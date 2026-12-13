@@ -68,3 +68,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v44: LED lights under the study table, following the LED colour |
 | 2026-12-13 | v45: pink-tinted spotlight on the character; under-desk light 30% dimmer; plant by the idea tower removed; small cactus on the study table |
 | 2026-12-13 | v46: soft light beam from the window (edges and ends fade out) instead of a hard-edged box |
+| 2026-12-13 | v47: scroll-position dots moved to the left edge |
