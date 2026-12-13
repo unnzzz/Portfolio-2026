@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v25)
+  Last updated: 2026-12-13 (v26)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -67,6 +67,10 @@
     2026-12-13 — v24: Cursor inverts (ring + dot) only over the 3D room; over text and menus it is a plain dot. Cat legs grow
                  smoothly out of the body (no shoulder balls, slimmer haunches, flatter paws).
     2026-12-13 — v25: Menu bars, name and day/night switch stay still (no pull toward the cursor).
+    2026-12-13 — v26: Project stop: camera sits level with the open folder, looking slightly up, folder centred and sized to the
+                 screen shape.
+                 Trophies restyled as chunky matte toys in yellow, blue and red; they stay still and spin only while hovered.
+                 Calendar and polaroids moved to the wall over the bed (tour order adjusted to match).
 -->
 <html lang="en">
 <head>
@@ -356,10 +360,6 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf. Everything I read this year below it.</p><p class="note">Entries and titles to add.</p>
  </div></section>
 
- <section class="st" data-stop="photos" id="s-photos"><div class="card">
-  <p class="k">Photos</p><h2>A photo a month</h2><p>Polaroids and one favourite picture from each month.</p><p class="note">Photos to add.</p>
- </div></section>
-
  <section class="st" data-stop="movies" id="s-movies"><div class="card">
   <p class="k">Films I love</p><h2>The poster wall</h2><div class="rows two" id="mov"></div><p class="note">Poster designs are my own title cards, not the official artwork.</p>
  </div></section>
@@ -370,6 +370,10 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="hobbies" id="s-hobbies"><div class="card">
   <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my bed is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button><div class="rows" id="hob"></div>
+ </div></section>
+
+ <section class="st" data-stop="photos" id="s-photos"><div class="card">
+  <p class="k">Photos</p><h2>A photo a month</h2><p>Polaroids and one favourite picture from each month.</p><p class="note">Photos to add.</p>
  </div></section>
 
  <section class="st" data-stop="garden" id="s-garden"><div class="card">
@@ -726,6 +730,7 @@ hotspot('photos','Calendar + polaroids · photos',[1,.1,0],g=>{
  A.pol=[.4,1.05,1.7].map((z,i)=>{const pv=grp(g,-4.82,2.25,z);B(pv,.04,.06,.03,'#1f5cff',0,-.02,0,.008);const q=polaroid(pv,0,-.26,0,Math.PI/2,0,['#d9402b','#ffbf1f','#1f5cff'][i],1.3);return pv});
 
 },2.8);
+relocate(H.photos,[-4.86,1.85,.6],[-4.86,2.35,3.5],0,[1,.1,0]);
 
 /* bed against the left wall, with the trophy shelf above */
 {const bd=grp(room,-3.42,0,3.35,Math.PI/2);bd.scale.set(1.3,1.12,1.3);const k='#1f1d22';
@@ -740,9 +745,12 @@ hotspot('photos','Calendar + polaroids · photos',[1,.1,0],g=>{
 hotspot('achievements','Trophy shelf · achievements',[1,.2,.1],g=>{
  B(g,.5,.08,2,'#ffbf1f',-4.65,2.35,3.35,.03);[-.7,.7].forEach(z=>B(g,.3,.16,.05,'#f0a500',-4.75,2.25,3.35+z,.015));
  const prof=[[0,0],[.13,0],[.13,.06],[.05,.08],[.035,.2],[.07,.24],[.17,.36],[.18,.5],[.16,.5],[.06,.28],[0,.27]];
- A.troph=[2.75,3.35,3.95].map((z,i)=>{const t=grp(g,-4.6,2.39,z);const col=['#e8b931','#c9ccd4','#c9844a'][i];
-  B(t,.26,.1,.26,'#1f1d22',0,.05,0,.02);lathe(t,prof,col,0,.1,0,GOLD).scale.setScalar(.8);[-1,1].forEach(s=>T(t,.07,.014,col,s*.15,.42,0,Math.PI,GOLD).rotation.z=s>0?-Math.PI/2:Math.PI/2);
-  star(t,.05,'#f3efe8',-.03,.18,.105,{},.01);return t});
+ /* chunky toy trophies in the room's colours: cream base, matte cup, star badge facing the room */
+ A.troph=[2.75,3.35,3.95].map((z,i)=>{const t=grp(g,-4.6,2.39,z);const col=['#ffbf1f','#1f5cff','#d9402b'][i],M={r:.45,m:0,env:.3};
+  B(t,.28,.09,.28,'#fbf8f4',0,.045,0,.03);B(t,.29,.025,.29,col,0,.075,0,.01,M);C(t,.035,.05,.1,col,0,.14,0,M);
+  lathe(t,[[0,0],[.06,0],[.11,.03],[.15,.12],[.165,.24],[.15,.25],[0,.25]],col,0,.19,0,M).scale.set(.95,1,.95);T(t,.15,.016,'#fbf8f4',0,.44,0,Math.PI*2,{r:.5}).rotation.x=Math.PI/2;
+  [-1,1].forEach(s=>{const hd=T(t,.055,.022,col,0,.33,s*.16,Math.PI*2,M);hd.rotation.y=Math.PI/2});
+  const st=star(t,.05,'#fbf8f4',.15,.3,0,{},.015);st.rotation.y=Math.PI/2;return t});
 },2.6);
 relocate(H.achievements,[-4.65,2.35,3.35],[-2.35,2.98,-4.62],-Math.PI/2,[0,.15,1]);
 
@@ -878,7 +886,7 @@ warmLight(2.3,3.1,-4.5,'#ffb347',1.8,3);warmLight(-1.45,.5,3.95,'#ffb347',1.4,2.
 /* plants everywhere */
 plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.45,0,.55,2.6,false,'#1f5cff');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,true,'#f3efe8');
 plant(room,-1.1,0,-3.45,1.2,false,'#1f5cff');
-plant(room,2.1,2.74,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');plant(room,-4.6,2.42,4.4,.6,true,'#1f5cff');
+plant(room,2.1,2.74,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');
 {const hp=grp(room,3.65,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
 
 /* beanbag */
@@ -1021,7 +1029,7 @@ function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
  views.hero={pos:new THREE.Vector3(11.5,9,11.5).multiplyScalar(k),tgt:new THREE.Vector3(0,1.5,0)};
  views.outro={pos:new THREE.Vector3(6,11,15).multiplyScalar(k),tgt:new THREE.Vector3(0,1,0)};
  views.about={pos:new THREE.Vector3(2.55,2.05,-.55),tgt:new THREE.Vector3(1.1,1.35,-4.4)};
- views.projects={pos:new THREE.Vector3(-1.52,2.3,.25),tgt:new THREE.Vector3(-1.55,2.08,-3.2)};if(nar){views.projects.pos.set(-1.55,2.6,1.3);views.projects.tgt.set(-1.55,1.95,-3.2)}
+ {const fd=(nar?1.25:1.08)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projects={pos:new THREE.Vector3(-1.55,2.0,-3.2+fd),tgt:new THREE.Vector3(-1.55,2.22,-3.2)}}
  hot.forEach(g=>{const id=g.userData.id;if(id==='hero')return;const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
 computeViews();
@@ -1139,7 +1147,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
 {const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}
  A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*1.25);
-  const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.55,2.05,-3.2),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.5*o);
+  const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.55,2.15,-3.2),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.5*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
  A.lens.rotation.z=t*W.film;[0,1,2].forEach(i=>A['vhs'+i].position.x=-.5+Math.sin(t*3+i)*.05*W.film);
  if(W.computer>.05){A.scr.userData.f(A.scr.userData.x,320,240,Math.floor((t*18)%90));A.scr.needsUpdate=true}
@@ -1154,7 +1162,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  A.posters.forEach((pv,i)=>{const on=(pHover===i||pSel===i)?1:0;pv.userData.h+=(on-pv.userData.h)*Math.min(1,dt*8);const h=pv.userData.h;pv.position.x=pv.userData.base.x+.12*h+Math.sin(t*2+i)*.01*W.movies;pv.scale.setScalar(1+.08*h);pv.rotation.z=Math.sin(t*1.5+i*1.7)*.025*W.movies});
  A.lava.forEach((b,i)=>b.position.y=.22+((t*.08+i*.33)%1)*.26);(A.lavas||[]).forEach((b,i)=>b.position.y=.2+((t*.07+i*.4)%1)*.24);FLAMES.forEach((f,i)=>f.scale.y=.038+Math.sin(t*13+i*2)*.005);if(MODE==='night')WARM.forEach((l,i)=>{if(l.userData.i<2)l.intensity=l.userData.i*(.9+Math.sin(t*11+i*3)*.1)});A.flame.scale.y=.036+Math.sin(t*13)*.004;A.cl.intensity=1.1+Math.sin(t*11)*.15;
  if(W.games>.05){A.arc.userData.f(A.arc.userData.x,160,128);A.arc.needsUpdate=true}
- A.troph.forEach((p,i)=>{p.rotation.y+=dt*3*W.achievements;p.position.y=2.39+Math.abs(Math.sin(t*3+i))*.1*W.achievements});
+ {const hv=hover===H.achievements;A.troph.forEach(p=>{if(hv)p.rotation.y+=dt*2.4;else{let r=((p.rotation.y%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(r>Math.PI)r-=2*Math.PI;p.rotation.y=r*(1-Math.min(1,dt*4))}})}
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;
