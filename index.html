@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-12 (v16)
+  Last updated: 2026-12-12 (v17)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -42,6 +42,9 @@
                  mirror moved right. Projects open as a file whose pages flip as you scroll. Calmer text hover.
     2026-12-12 — v16: Removed the flip-book. On each featured project its folder flies out, grows large and opens: the
                  inside shows a big picture of the project and the front flap folds down to show a second one.
+    2026-12-12 — v17: Depth of field: at each object stop the focused object stays sharp and the rest of the room blurs
+                 (off on the wide first, idea-tower and last screens).
+                 Face refined: no bangs (open forehead, middle part), eyebrows, smaller natural eyes, softer mouth and blush.
 -->
 <html lang="en">
 <head>
@@ -392,6 +395,10 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 try{await Promise.all([document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"')]);await document.fonts.load('600 40px Inter');await document.fonts.load('700 40px "Inter Tight"')}catch(e){}
 
 const $=s=>document.querySelector(s);
@@ -871,22 +878,27 @@ const head=grp(ch,0,1.95,0);head.scale.setScalar(1.08);
 add(head,sculpt(new THREE.SphereGeometry(.3,64,48),v=>{v.y*=1.08;if(v.y<0){const k=Math.pow(-v.y/.324,1.4);v.x*=1-.24*k;v.z*=1-.1*k}v.z*=.96}),skin,0,0,0,{r:.62});
 [-1,1].forEach(s=>E(head,.05,.5,.9,.55,skin,s*.29,-.03,0,{r:.62}));
 const eyes=[],LOOKP=[];[-1,1].forEach(s=>{const x=s*.108;
- const w=E(head,.066,1,1.05,.38,'#ffffff',x,-.03,.254,{r:.3}),ir=E(head,.05,1,1.08,.38,'#4a2c1c',x,-.032,.268,{r:.25}),pu=E(head,.026,1,1.05,.38,'#050505',x,-.033,.278,{r:.2});
- const h1=S(head,.013,'#ffffff',x+.018,-.012,.292),h2=S(head,.006,'#ffffff',x-.016,-.05,.29);
- const lid=T(head,.067,.012,'#151215',x,-.03,.262,Math.PI);lid.scale.set(1.02,1.22,1);const wing=K(head,.007,.026,'#151215',x+s*.074,.018,.25);wing.rotation.z=-s*1.15;
+ const w=E(head,.056,1.12,.82,.36,'#fbf8f4',x,-.035,.258,{r:.3}),ir=E(head,.04,1,1.04,.36,'#3b2418',x,-.036,.27,{r:.25}),pu=E(head,.02,1,1,.36,'#050505',x,-.036,.279,{r:.2});
+ const h1=S(head,.01,'#ffffff',x+.014,-.02,.292),h2=S(head,.004,'#ffffff',x-.012,-.05,.29);
+ const lid=T(head,.062,.007,'#1d1517',x,-.033,.262,Math.PI);lid.scale.set(1.02,.85,1);const wing=K(head,.004,.014,'#1d1517',x+s*.066,-.012,.256);wing.rotation.z=-s*1.25;
+ const brow=K(head,.0055,.062,'#33221d',x+s*.004,.058,.262);brow.rotation.z=Math.PI/2-s*.1;brow.rotation.y=s*.25;
  [w,ir,pu].forEach(m=>m.userData.sy=m.scale.y);eyes.push(w,ir,pu,h1,h2);[ir,pu,h1,h2].forEach((m,k)=>LOOKP.push({m,b:m.position.clone(),k:k<2?1:.7}));
- const bl=E(head,.052,1,.58,.25,'#ffa9ba',s*.168,-.105,.238,{r:.95});bl.material.transparent=true;bl.material.opacity=.75});
+ const bl=E(head,.048,1,.55,.25,'#f6a3ad',s*.16,-.11,.24,{r:.95});bl.material.transparent=true;bl.material.opacity=.4});
 E(head,.02,1,1.15,.85,skinD,0,-.085,.286,{r:.6});
-{const m=T(head,.032,.008,'#b2535f',0,-.155,.262,Math.PI);m.rotation.z=Math.PI}
+{const m=T(head,.028,.0055,'#9e4652',0,-.153,.266,Math.PI);m.rotation.z=Math.PI;m.scale.y=.55;const lip=E(head,.026,1,.42,.4,'#c86a76',0,-.17,.262,{r:.5})}
 /* thin round glasses */
 [-1,1].forEach(s=>{T(head,.09,.009,'#131118',s*.11,-.03,.296,Math.PI*2,{r:.3});const tp=B(head,.008,.008,.24,'#131118',s*.2,-.01,.17,.003);tp.rotation.y=-s*.18});
 tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
-/* hair: one sculpted shell — blunt bangs, face left open, straight lengths to the shoulders */
+/* hair: one sculpted shell — middle part, forehead open, straight lengths to the shoulders */
 {const hg=sculpt(new THREE.SphereGeometry(.322,72,56),v=>{v.y*=1.07;v.y+=.02;if(v.y<-.02&&v.z<.12){const t=(-.02-v.y);v.y=-.02-t*2.7;v.x*=1+t*.25;v.z=v.z*(1-t*.3)-t*.12}});
  const P=hg.attributes.position,I=hg.index.array,keep=[];const c=new THREE.Vector3(),q=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
- for(let i=0;i<I.length;i+=3){for(let k=0;k<3;k++)q[k].fromBufferAttribute(P,I[i+k]);c.copy(q[0]).add(q[1]).add(q[2]).divideScalar(3);if(c.z>.11&&c.y<.085)continue;if(c.y<-.08&&c.z>-.06&&Math.abs(c.x)<.22)continue;keep.push(I[i],I[i+1],I[i+2])}
+ for(let i=0;i<I.length;i+=3){for(let k=0;k<3;k++)q[k].fromBufferAttribute(P,I[i+k]);c.copy(q[0]).add(q[1]).add(q[2]).divideScalar(3);if(c.y<-.08&&c.z>-.06&&Math.abs(c.x)<.22)continue;keep.push(I[i],I[i+1],I[i+2])}
  hg.setIndex(keep);hg.computeVertexNormals();const hair=add(head,hg,hairC,0,0,-.005,{r:.32,env:1.2,ds:true});
- const clip=K(head,.014,.07,'#d5d8df',.13,.15,.3,SILVER);clip.rotation.set(-.3,0,-.6)}
+ /* smooth hairline with a middle part, cut per pixel so the edge stays clean */
+ hair.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHP=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('void main() {','void main() {\n if(vHP.z>0.06){float ax=abs(vHP.x);float line=0.2-1.5*ax*ax;if(vHP.y<line||(ax<0.006&&vHP.y<0.29))discard;}')};
+ hair.customDepthMaterial=undefined;
+ const clip=K(head,.012,.06,'#d5d8df',.17,.17,.24,SILVER);clip.rotation.set(-.3,0,-.9)}
 
 /* ---------- cats: Null (round) and Void (slim) ---------- */
 function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0,0,0);const ck='#151418';
@@ -996,6 +1008,10 @@ let first=true;const camT=new THREE.Vector3();
 function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<h?50:34;
  if(w>=760)camera.setViewOffset(w,h,-w*.2,0,w,h);else camera.setViewOffset(w,h,0,h*.2,w,h);camera.updateProjectionMatrix();computeViews()}
 addEventListener('resize',size);size();
+/* depth of field: whatever the camera is looking at stays sharp, the rest of the room softly blurs */
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const bokeh=new BokehPass(scene,camera,{focus:5,aperture:0,maxblur:.012});composer.addPass(bokeh);composer.addPass(new OutputPass());
+const DOF={a:0};const sizeFX=()=>{composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight)};addEventListener('resize',sizeFX);sizeFX();
 const W={};hot.forEach(g=>W[g.userData.id]=0);W.outro=0;W.about=0;
 scene.updateMatrixWorld(true);{const ws=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.getWorldScale(ws);if(o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z)<.14)o.castShadow=false})}
 let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';const EYE={x:0,y:0,sx:0,sy:0};addEventListener('pointermove',e=>{EYE.x=e.clientX/innerWidth*2-1;EYE.y=e.clientY/innerHeight*2-1});
@@ -1061,8 +1077,11 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;
  if(++frameN%4===0)renderer.shadowMap.needsUpdate=true;
- if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.024){lowRes=true;renderer.setPixelRatio(1);size()}slowT=slowN=0}}
- renderer.render(scene,camera)});
+ if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.024){lowRes=true;renderer.setPixelRatio(1);size();sizeFX()}slowT=slowN=0}}
+ {const wide=id==='hero'||id==='outro'||id==='garden';DOF.a+=((wide?0:1)-DOF.a)*Math.min(1,dt*3);
+  const dir=camera.getWorldDirection(new THREE.Vector3());const f=camT.clone().sub(camera.position).dot(dir);
+  bokeh.uniforms.focus.value=f;bokeh.uniforms.aperture.value=.009*DOF.a;bokeh.uniforms.maxblur.value=.014*DOF.a;
+  if(DOF.a>.02)composer.render();else renderer.render(scene,camera)}});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
 $('#load').classList.add('done');
 
