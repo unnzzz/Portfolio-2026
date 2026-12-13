@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v45)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v46)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -587,15 +587,20 @@ const DIR=new THREE.Vector3(.25,.75,-1).normalize();
 sun.position.copy(WIN).addScaledVector(DIR,14);sun.target.position.copy(WIN).addScaledVector(DIR,-5.5);scene.add(sun.target);
 Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:40});sun.shadow.camera.updateProjectionMatrix();sun.shadow.radius=3;
 const moon=new THREE.DirectionalLight('#8fa8ff',0);moon.position.copy(sun.position);moon.target=sun.target;moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:40});scene.add(moon);
-const beamM=new THREE.MeshBasicMaterial({color:'#fff2c8',transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-{const L=5.6,beam=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,L),beamM);beam.position.copy(WIN).addScaledVector(DIR,-L/2);beam.lookAt(WIN);room.add(beam)}
+/* (v46) soft shaft of light: the same box as before, but every side fades out toward its edges and toward the floor, so there are no hard lines */
+const beamU={color:{value:new THREE.Color('#fff2c8')},op:{value:.07},hw:{value:.7},hh:{value:.75},hl:{value:2.9}};
+const beamSM=new THREE.ShaderMaterial({uniforms:beamU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+ vertexShader:'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 color;uniform float op,hw,hh,hl;varying vec3 vP;varying vec3 vN;void main(){vec3 n=abs(vN);float a;if(n.z>.5){a=0.;}else if(n.x>.5){a=1.-smoothstep(.15,1.,abs(vP.y)/hh);}else{a=1.-smoothstep(.15,1.,abs(vP.x)/hw);}float t=(vP.z/hl)*.5+.5;a*=smoothstep(0.,.55,t)*smoothstep(1.,.88,t);gl_FragColor=vec4(color*a*op,1.);}'});
+const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
+{const L=5.8,beam=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,L),beamSM);beam.position.copy(WIN).addScaledVector(DIR,-L/2);beam.lookAt(WIN);beam.castShadow=false;beam.receiveShadow=false;room.add(beam)}
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
  scene.background.set(day?'#ffffff':'#1c1319');scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
- skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.08:.045;
+ skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
  ledM[0].color.set(day?'#e7e1d6':a);ledM[1].color.set(day?'#e7e1d6':b);haloM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});if(typeof washM!=='undefined')washM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});
  ledL.forEach(l=>{l.color.set(l.userData.k?b:a);l.intensity=day?0:7*(l.userData.m||1)});WARM.forEach(l=>l.intensity=day?0:l.userData.i);document.querySelectorAll('.flame').forEach(()=>0);
  fairyM.color.set(day?'#e9dcc8':'#ffe2a8');fairyL.forEach(l=>l.intensity=day?0:3);
@@ -1296,5 +1301,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  they follow the LED colour and switch off by day.
     2026-12-13 — v45: Spotlight on the character has a slight pink tint. Under-desk light 30% dimmer. Removed the big potted
                  plant next to the idea tower. Small cactus with a pink flower on the study table.
+    2026-12-13 — v46: Light beam from the window is soft (crossed sheets that fade at the edges and toward the floor) instead
+                 of one hard-edged see-through box.
 -->
 </html>
