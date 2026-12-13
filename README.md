@@ -46,3 +46,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v21: rounder cat legs and paws, cleaner wall over the desk, rounded square glasses, bigger and higher window, centred project folder, bedside stand for the camera, bigger bed |
 | 2026-12-13 | v22: higher window, taller mirror, ID cards on a corkboard, record cabinet along the right side with a big lava lamp, new cat legs |
 | 2026-12-13 | v23: cursor drawn in plain ink, no colour inverting |
+| 2026-12-13 | v24: inverting cursor only over the room, plain dot elsewhere; cat legs blend into the body |

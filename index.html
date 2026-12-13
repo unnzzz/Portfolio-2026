@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v23)
+  Last updated: 2026-12-13 (v24)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -64,6 +64,8 @@
                  Record cabinet turned to run along the right side facing the room, with a big orange lava lamp on it.
                  Cat legs rebuilt as tapered legs with rounded paws; gentler sitting pose.
     2026-12-13 — v23: Cursor no longer inverts colours; it is drawn in plain ink with a light edge.
+    2026-12-13 — v24: Cursor inverts (ring + dot) only over the 3D room; over text and menus it is a plain dot. Cat legs grow
+                 smoothly out of the body (no shoulder balls, slimmer haunches, flatter paws).
 -->
 <html lang="en">
 <head>
@@ -304,10 +306,8 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 .heart{position:fixed;z-index:6;pointer-events:none;font-style:normal;color:#ff5a8a;font-size:18px;text-shadow:0 1px 0 #fff;animation:hup 1.4s ease-out forwards}@keyframes hup{from{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1}to{opacity:0;transform:translate(-50%,-70px) scale(1.2)}}
 #flashfx{position:fixed;inset:0;z-index:30;pointer-events:none;background:#fff;opacity:0}#flashfx.go{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0}6%{opacity:.95}100%{opacity:0}}
 /* cursor: plain ink colours, no inverting */
-#cur,#ring{mix-blend-mode:normal!important}
-#cur{background:var(--ink)!important;box-shadow:0 0 0 1.5px var(--card)}
-#ring{border-color:var(--ink)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 60%,transparent)}
-#ring.big{background:var(--ink)!important}#ring b{color:var(--card)!important}
+#cur{mix-blend-mode:normal;background:var(--ink)}#ring{opacity:0;transition:opacity .2s,width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s}
+html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opacity:1}
 .catlab{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:600 11px/1 var(--mono);letter-spacing:.06em;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:999px;padding:4px 8px;transition:opacity .4s;opacity:0}
 .catlab::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;background:var(--card);border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
 </style>
@@ -951,10 +951,10 @@ function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0
  const belly=E(hip,.17,bw*.98,.8,1.2,ck,0,-.02,.18,{r:.75});
  const chest=E(hip,.15,bw*.92,1.05,.95,ck,0,.06,.34,{r:.7});
  if(fat)E(hip,.1,1.15,1.1,.55,wh,0,.03,.46,{r:.85});
- const haunch=[-1,1].map(s=>E(hip,.1,.8*bw,1.15,1.35,ck,s*.11*bw,-.03,-.02,{r:.7}));
- const legF=[-1,1].map(s=>{const L=grp(hip,s*.075*bw,-.02,.38);add(L,new THREE.CylinderGeometry(.036,.046,.2,14),ck,0,-.1,0,{r:.7});S(L,.046,ck,0,0,0,{r:.7});E(L,.042,1,.62,1.35,fat?wh:ck,0,-.205,.022,{r:.8});return L});
- const legB=[-1,1].map(s=>{const L=grp(hip,s*.1*bw,-.06,-.02);add(L,new THREE.CylinderGeometry(.036,.05,.16,14),ck,0,-.08,.01,{r:.7});E(L,.045,1,.62,1.45,fat?wh:ck,0,-.165,.035,{r:.8});return L});
- const pawB=[-1,1].map(s=>E(body,.05,1,.55,1.5,fat?wh:ck,s*.12*bw,.028,.02,{r:.8})),pawF=[-1,1].map(s=>E(body,.045,1,.55,1.2,fat?wh:ck,s*.07*bw,.025,.3,{r:.8}));
+ const haunch=[-1,1].map(s=>E(hip,.1,.62*bw,1.0,1.25,ck,s*.085*bw,-.01,-.02,{r:.7}));
+ const legF=[-1,1].map(s=>{const L=grp(hip,s*.07*bw,-.02,.36);add(L,new THREE.CylinderGeometry(.033,.05,.3,16),ck,0,-.06,0,{r:.7});E(L,.036,1,.5,1.25,fat?wh:ck,0,-.205,.012,{r:.8});return L});
+ const legB=[-1,1].map(s=>{const L=grp(hip,s*.085*bw,-.04,-.02);add(L,new THREE.CylinderGeometry(.034,.055,.26,16),ck,0,-.05,.01,{r:.7});E(L,.038,1,.5,1.35,fat?wh:ck,0,-.175,.025,{r:.8});return L});
+ const pawB=[-1,1].map(s=>E(body,.05,1,.55,1.5,fat?wh:ck,s*.1*bw,.022,.04,{r:.8})),pawF=[-1,1].map(s=>E(body,.045,1,.55,1.2,fat?wh:ck,s*.065*bw,.02,.3,{r:.8}));
  const neck=grp(hip,0,.12,.42);
  const head=grp(neck,0,.12,.05);
  E(head,.13,fat?1.12:1.02,.9,.92,ck,0,0,0,{r:.65});
@@ -991,7 +991,7 @@ function tickCats(t,dt,id){const about=id==='about';
   u.hip.rotation.x=-.6*S;u.hip.position.y=.24-.07*S-.1*L+Math.abs(Math.sin(wp))*.018*u.walk;u.hip.position.z=-.14-.03*S;
   u.legF.forEach((Lg,k)=>{const w=Math.sin(wp+(k?Math.PI:0))*.45*u.walk;Lg.rotation.x=w*(1-S)+.6*S;const k2=Math.max(.001,1-L);Lg.scale.set((1+.12*S)*k2,Math.max(.001,(1+.5*S)*k2),(1+.12*S)*k2)});
   u.legB.forEach((Lg,k)=>{const w=Math.sin(wp+(k?0:Math.PI))*.45*u.walk;Lg.rotation.x=w;Lg.scale.setScalar(Math.max(.001,1-Math.min(1,S+L)))});
-  u.pawB.forEach(p=>p.scale.setScalar(.001+.05*Math.min(1,S+L)));u.pawB.forEach(p=>p.scale.set(p.scale.x,p.scale.y*.55,p.scale.z*1.5));u.pawF.forEach(p=>{const k=Math.max(.001,L*.045);p.scale.set(k,k*.55,k*1.2)});
+  u.pawB.forEach(p=>{const k=.001+.038*Math.min(1,S+L);p.scale.set(k,k*.5,k*1.4)});u.pawF.forEach(p=>{const k=Math.max(.001,L*.036);p.scale.set(k,k*.5,k*1.25)});
   u.haunch.forEach(h=>h.scale.y=h.userData.sy0||(h.userData.sy0=h.scale.y));
   u.neck.rotation.x=.6*S-.25*L;u.neck.position.y=.12-.04*L;
   /* breathing */
@@ -1177,7 +1177,7 @@ $('#load').classList.add('done');
  if(!fine||reduce)return;
  const cur=document.createElement('div');cur.id='cur';const ring=document.createElement('div');ring.id='ring';const lab=document.createElement('b');ring.append(lab);document.body.append(cur,ring);document.documentElement.classList.add('hascur');
  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cur.style.transform=`translate(${x}px,${y}px)`});
- addEventListener('pointerdown',()=>ring.classList.add('down'));addEventListener('pointerup',()=>ring.classList.remove('down'));
+ document.addEventListener('pointerover',e=>document.documentElement.classList.toggle('inroom',e.target===renderer.domElement));addEventListener('pointerdown',()=>ring.classList.add('down'));addEventListener('pointerup',()=>ring.classList.remove('down'));
  const label=t=>{if(t){lab.textContent=t;ring.classList.add('big')}else ring.classList.remove('big')};
  document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-cur],a,button,summary,.rw,.pi');if(el){label(el.dataset.cur||(el.matches('a')?'go':el.matches('.rw')?'':'open'));if(el.matches('.rw'))ring.classList.remove('big')}else{const tip=$('#tip');label(e.target===renderer.domElement&&tip&&tip.style.display==='block'?'open':'')}});
  renderer.domElement.addEventListener('pointermove',()=>{const tip=$('#tip');const on=tip&&tip.style.display==='block';label(window.__petHover?'pet':on?'open':'')});
