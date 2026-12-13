@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v60)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v61)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -418,6 +418,19 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 /* (v51) night: deep blue page that matches the night sky */
 :root[data-mode=night]{--bg:#0a0e1f;--panel:#12192d;--card:#12192d;--chip:rgba(214,224,255,.07);--line:rgba(214,224,255,.14)}
 </style>
+<style>
+/* (v61) always-visible scroll hint: bottom centre, click for the next stop; on the last stop it goes back to the start */
+#scrollhint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:11;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#scrollhint .ms{position:relative;width:16px;height:24px;border:2px solid currentColor;border-radius:10px;flex:none}
+#scrollhint .ms::after{content:'';position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:shwheel 1.6s ease-in-out infinite}
+#scrollhint .ar{display:inline-block;animation:sharr 1.6s ease-in-out infinite}
+#scrollhint.up .ar{transform:rotate(180deg);animation:none}#scrollhint.up .ms{display:none}
+@keyframes shwheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}70%{opacity:1;transform:translateY(7px)}100%{opacity:0;transform:translateY(9px)}}
+@keyframes sharr{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (max-width:760px){#scrollhint{bottom:76px}}
+@media (prefers-reduced-motion:reduce){#scrollhint .ms::after,#scrollhint .ar{animation:none}}
+</style>
+<button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 window.__modStarted=true;
@@ -1143,7 +1156,10 @@ addEventListener('pointerup',()=>{drag=null;cnv.style.cursor='grab'});
 cnv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)dragged=true;if(!dragged)return;cnv.style.cursor='grabbing';tip.style.display='none';
  yawT=Math.max(-.8,Math.min(.8,drag.yaw-dx*.006));pitchT=Math.max(-.35,Math.min(.35,drag.pitch-dy*.004))});
 function goHome(){yawT=pitchT=0;window.scrollTo({top:0,behavior:'instant'})}
-$('#home').addEventListener('click',goHome);$('#top').addEventListener('click',goHome);$('#home').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}});
+$('#home').addEventListener('click',goHome);
+{const sh=$('#scrollhint'),lb=sh.querySelector('.lbl');let last=-1;
+ sh.addEventListener('click',()=>{if(actIdx>=secs.length-1)goHome();else secs[actIdx+1].scrollIntoView({behavior:'smooth'})});
+ setInterval(()=>{if(actIdx===last)return;last=actIdx;const end=actIdx>=secs.length-1;sh.classList.toggle('up',end);lb.textContent=end?'Back to the start':'Scroll';sh.setAttribute('aria-label',end?'Back to the start':'Scroll to the next part')},250)}$('#top').addEventListener('click',goHome);$('#home').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}});
 renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const g=pick(e);
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
  fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
@@ -1392,5 +1408,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  four-point star with a tiny one beside it, like the sparkle emoji).
     2026-12-13 — v60: Smaller sparkle earrings and a thinner belt. Removed an earlier internship from the About text, the
                  "Before" line, the work list and the ID cards.
+    2026-12-13 — v61: An always-visible "Scroll" button at the bottom centre (animated mouse and arrow) that goes to the
+                 next stop on click; on the last stop it reads "Back to the start".
 -->
 </html>
