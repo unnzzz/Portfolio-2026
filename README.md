@@ -87,3 +87,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v64: clicking an object jumps straight to it; Back to the room button jumps straight to the main screen |
 | 2026-12-13 | v65: back button removed; zoom out (pinch, ctrl+scroll, two-finger pinch) or Esc goes back to the main screen |
 | 2026-12-13 | v66: headline reads Product + Tech + Art |
+| 2026-12-13 | v67: orange loading cat at night; window weather follows the visitor's local weather and the light-mode background matches |

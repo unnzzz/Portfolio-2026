@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v66)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v67)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -41,13 +41,13 @@ a{color:var(--cyan)}
 .ldwel{font:500 17px/1.3 'Instrument Sans',Inter,system-ui,sans-serif;letter-spacing:-.005em;color:var(--ink);margin-top:-6px;text-align:center}
 .ldmsg{font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--mute);transition:opacity .18s;min-height:1.2em}
 .ldcat{position:absolute;left:0;top:6px;width:52px;height:38px;animation:ldwalk 3.2s linear infinite}
-.ldcat .bd{z-index:1;position:absolute;left:8px;top:12px;width:34px;height:18px;border-radius:12px 14px 10px 10px;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
-.ldcat .hd{position:absolute;left:34px;top:2px;width:18px;height:16px;border-radius:50%;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
-.ldcat .hd::before,.ldcat .hd::after{content:"";position:absolute;top:-5px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #151418}
+.ldcat .bd{z-index:1;position:absolute;left:8px;top:12px;width:34px;height:18px;border-radius:12px 14px 10px 10px;background:var(--catc,#151418);animation:ldbob .32s ease-in-out infinite alternate}
+.ldcat .hd{position:absolute;left:34px;top:2px;width:18px;height:16px;border-radius:50%;background:var(--catc,#151418);animation:ldbob .32s ease-in-out infinite alternate}
+.ldcat .hd::before,.ldcat .hd::after{content:"";position:absolute;top:-5px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid var(--catc,#151418)}
 .ldcat .hd::before{left:1px}.ldcat .hd::after{right:1px}
 .ldcat .hd i{position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:#ffd23f}.ldcat .hd i:first-child{left:5px}.ldcat .hd i:last-child{left:11px}
 .ldcat .tail{position:absolute;left:0;top:0;width:22px;height:26px;z-index:0;overflow:visible;transform-origin:17px 21px;animation:ldtail .6s ease-in-out infinite alternate}
-.ldcat .lg{position:absolute;top:27px;width:5px;height:11px;border-radius:3px;background:#151418;transform-origin:top center}
+.ldcat .lg{position:absolute;top:27px;width:5px;height:11px;border-radius:3px;background:var(--catc,#151418);transform-origin:top center}
 .ldcat .a{left:12px;animation:ldleg .32s ease-in-out infinite alternate}.ldcat .b{left:19px;animation:ldleg .32s ease-in-out infinite alternate-reverse}
 .ldcat .c{left:30px;animation:ldleg .32s ease-in-out infinite alternate-reverse}.ldcat .d{left:37px;animation:ldleg .32s ease-in-out infinite alternate}
 @keyframes ldwalk{from{left:-10%}to{left:96%}}@keyframes ldbob{to{transform:translateY(-2px)}}@keyframes ldleg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}@keyframes ldtail{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
@@ -90,11 +90,13 @@ nav a.on{color:var(--ink);background:var(--chip)}
 #case{z-index:45}
 </style>
 <div id="pgrid" role="dialog" aria-label="All projects"><div class="wrap"><div class="top"><h2>Projects</h2><button class="back" data-gclose>← Back to the room</button></div><div class="g" id="pg"></div></div></div>
+<script>/* (v67) know day/night before the room loads: dark loader with an orange cat at night */
+(function(){var m='auto';try{m=(JSON.parse(localStorage.getItem('ub-mode')||'{}').mode)||'auto'}catch(e){}var h=new Date().getHours();var night=m==='night'||(m==='auto'&&!(h>=7&&h<19));document.documentElement.dataset.mode=night?'night':'day';if(night)document.documentElement.style.setProperty('--catc','#f08a2c')})();</script>
 <div id="load" role="status" aria-live="polite">
  <div class="ld">
   <div class="ldname">unnati<i>.</i></div>
   <div class="ldwel">Welcome to my internet bedroom</div>
-  <div class="ldtrack"><div class="ldcat" aria-hidden="true"><svg class="tail" viewBox="0 0 22 26"><path d="M17 21C9 21 3.5 17 4.5 5.5" fill="none" stroke="#151418" stroke-width="3.6" stroke-linecap="round"/></svg><span class="bd"></span><span class="hd"><i></i><i></i></span><span class="lg a"></span><span class="lg b"></span><span class="lg c"></span><span class="lg d"></span></div><div class="ldbar"><b id="ldfill"></b></div></div>
+  <div class="ldtrack"><div class="ldcat" aria-hidden="true"><svg class="tail" viewBox="0 0 22 26"><path d="M17 21C9 21 3.5 17 4.5 5.5" fill="none" stroke="var(--catc,#151418)" style="stroke:var(--catc,#151418)" stroke-width="3.6" stroke-linecap="round"/></svg><span class="bd"></span><span class="hd"><i></i><i></i></span><span class="lg a"></span><span class="lg b"></span><span class="lg c"></span><span class="lg d"></span></div><div class="ldbar"><b id="ldfill"></b></div></div>
   <div class="ldmsg" id="ldmsg">Unlocking the door…</div>
  </div>
 </div>
@@ -418,6 +420,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 /* (v51) night: deep blue page that matches the night sky */
 :root[data-mode=night]{--bg:#0a0e1f;--panel:#12192d;--card:#12192d;--chip:rgba(214,224,255,.07);--line:rgba(214,224,255,.14)}
 </style>
+<style>:root:not([data-mode=night]) body{background:var(--wxbg,#ffffff)}</style>
 <style>
 /* (v61) always-visible scroll hint: bottom centre, click for the next stop; on the last stop it goes back to the start */
 #scrollhint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:11;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -624,6 +627,32 @@ const WIN=new THREE.Vector3(2.3,3.6,-5.05);
 const skyDay=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7fc3ff');g.addColorStop(1,'#dff1ff');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.95)';[[60,60,26],[86,52,30],[112,64,22],[180,120,20],[200,112,24]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});x.fillStyle='#fff6c9';x.beginPath();x.arc(210,40,22,0,7);x.fill()});
 const skyNight=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#050813');g.addColorStop(1,'#141c36');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+rnd()*.6})`;x.fillRect(rnd()*w,rnd()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle='#070b18';x.beginPath();x.arc(200,52,22,0,7);x.fill()});
 const skyM=new THREE.MeshBasicMaterial({map:skyDay});
+/* (v67) the weather outside the window follows the visitor's local weather (area guessed from their time zone, no location prompt) */
+const WX={state:'clear',bg:{clear:'#eaf4ff',partly:'#eef3f9',cloudy:'#e7eaef',fog:'#eceeef',rain:'#dde3ea',snow:'#f2f5f9',storm:'#d3d9e2'}};
+function drawSky(x,w,h,night,st){const top={clear:night?'#050813':'#7fc3ff',partly:night?'#070b18':'#9fcdf6',cloudy:night?'#0c0f18':'#b7c3d1',fog:night?'#11141b':'#d4d9de',rain:night?'#0a0d15':'#8e9bab',snow:night?'#141a26':'#c9d3de',storm:night?'#06080e':'#5d6878'}[st],bot={clear:night?'#141c36':'#dff1ff',partly:night?'#141c36':'#e6f2fd',cloudy:night?'#161b27':'#dde3ea',fog:night?'#1b1f27':'#eef0f2',rain:night?'#141925':'#c3ccd6',snow:night?'#222a38':'#eef2f6',storm:night?'#121620':'#8f99a7'}[st];
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,w,h);
+ if(night&&(st==='clear'||st==='partly')){for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+Math.random()*.6})`;x.fillRect(Math.random()*w,Math.random()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle=top;x.beginPath();x.arc(200,52,22,0,7);x.fill()}
+ if(!night&&(st==='clear'||st==='partly')){x.fillStyle='#fff6c9';x.beginPath();x.arc(210,40,22,0,7);x.fill()}
+ const cl=(n,col,big)=>{x.fillStyle=col;for(let i=0;i<n;i++){const cx=Math.random()*w,cy=10+Math.random()*h*.55,r=big?26+Math.random()*24:16+Math.random()*12;for(let k=0;k<4;k++){x.beginPath();x.arc(cx+k*r*.7-r,cy+(k%2?-r*.25:0),r*(k%2?1:.8),0,7);x.fill()}}};
+ if(st==='clear'&&!night)cl(2,'rgba(255,255,255,.95)',false);
+ if(st==='partly')cl(4,night?'rgba(60,66,84,.85)':'rgba(255,255,255,.95)',false);
+ if(st==='cloudy'||st==='rain'||st==='storm'||st==='snow')cl(st==='cloudy'?7:9,night?'rgba(40,46,60,.9)':(st==='storm'?'rgba(70,78,92,.95)':st==='rain'?'rgba(150,160,174,.95)':'rgba(236,240,245,.95)'),true);
+ if(st==='fog'){for(let i=0;i<6;i++){x.fillStyle=night?'rgba(80,86,98,.35)':'rgba(255,255,255,.45)';x.fillRect(0,30+i*30,w,16)}}}
+function setWeather(st){WX.state=st;[skyDay,skyNight].forEach((t,k)=>{const u=t.userData;if(!u||!u.x)return;drawSky(u.x,u.w,u.h,k===1,st);t.needsUpdate=true});
+ WXP.visible=st==='rain'||st==='snow'||st==='storm';WXP.userData.snow=st==='snow';WXP.material.size=st==='snow'?.05:.022;WXP.material.color.set(st==='snow'?'#ffffff':'#cfe0f2');
+ if(typeof applyMode==='function'&&typeof MODE!=='undefined')applyMode()}
+const WXP=(()=>{const n=160,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=1.45+Math.random()*1.7;pos[i*3+1]=2.7+Math.random()*1.8;pos[i*3+2]=-5.6+Math.random()*.35}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:'#cfe0f2',size:.022,transparent:true,opacity:.85,depthWrite:false}));p.visible=false;room.add(p);
+ p.userData.tick=dt=>{if(!p.visible)return;const a=g.attributes.position.array,sn=p.userData.snow;for(let i=0;i<n;i++){a[i*3+1]-=dt*(sn?.35:3.2);if(sn)a[i*3]+=Math.sin(performance.now()/700+i)*dt*.08;if(a[i*3+1]<2.75)a[i*3+1]=4.5}g.attributes.position.needsUpdate=true};return p})();
+window.__setWeather=s=>setWeather(s);
+(async()=>{try{const TZ={'America/New_York':[40.7,-74],'America/Detroit':[42.3,-83.1],'America/Chicago':[41.9,-87.6],'America/Denver':[39.7,-105],'America/Los_Angeles':[34.1,-118.2],'America/Phoenix':[33.4,-112.1],'America/Toronto':[43.7,-79.4],'America/Vancouver':[49.3,-123.1],'America/Mexico_City':[19.4,-99.1],'America/Sao_Paulo':[-23.5,-46.6],'America/Bogota':[4.7,-74.1],'America/Lima':[-12,-77],'America/Santiago':[-33.4,-70.6],'America/Argentina/Buenos_Aires':[-34.6,-58.4],'America/Halifax':[44.6,-63.6],'America/Anchorage':[61.2,-149.9],'Pacific/Honolulu':[21.3,-157.9],'America/Indiana/Indianapolis':[39.8,-86.2],
+  'Europe/London':[51.5,-.1],'Europe/Dublin':[53.3,-6.3],'Europe/Lisbon':[38.7,-9.1],'Europe/Paris':[48.9,2.35],'Europe/Berlin':[52.5,13.4],'Europe/Madrid':[40.4,-3.7],'Europe/Rome':[41.9,12.5],'Europe/Amsterdam':[52.4,4.9],'Europe/Zurich':[47.4,8.5],'Europe/Stockholm':[59.3,18.1],'Europe/Warsaw':[52.2,21],'Europe/Athens':[38,23.7],'Europe/Istanbul':[41,29],'Europe/Moscow':[55.8,37.6],
+  'Asia/Dubai':[25.2,55.3],'Asia/Karachi':[24.9,67],'Asia/Kolkata':[28.6,77.2],'Asia/Calcutta':[28.6,77.2],'Asia/Dhaka':[23.8,90.4],'Asia/Bangkok':[13.75,100.5],'Asia/Singapore':[1.35,103.8],'Asia/Jakarta':[-6.2,106.8],'Asia/Hong_Kong':[22.3,114.2],'Asia/Shanghai':[31.2,121.5],'Asia/Manila':[14.6,121],'Asia/Seoul':[37.6,127],'Asia/Tokyo':[35.7,139.7],
+  'Australia/Sydney':[-33.9,151.2],'Australia/Melbourne':[-37.8,145],'Pacific/Auckland':[-36.8,174.8],'Africa/Johannesburg':[-26.2,28],'Africa/Lagos':[6.5,3.4],'Africa/Cairo':[30,31.2],'Africa/Nairobi':[-1.3,36.8]};
+ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;const [lat,lon]=TZ[tz]||[40,-new Date().getTimezoneOffset()/4];
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`);const c=(await r.json()).current.weather_code;
+ const st=c<=1?'clear':c===2?'partly':c===3?'cloudy':c<=48?'fog':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'rain';setWeather(st)}catch(e){}})();
+
 {const sky=new THREE.Mesh(new THREE.PlaneGeometry(3,2.6),skyM);sky.position.set(2.3,3.6,-5.75);room.add(sky);
  const w=grp(room,2.3,3.6,-5.05,0);add(w,frameGeo(1.6,1.7,.07,.03,.32),'#f3efe8',0,0,-.16);B(w,.05,1.6,.06,'#f3efe8',0,0,0,.01);B(w,1.5,.05,.06,'#f3efe8',0,0,0,.01);B(w,1.8,.06,.3,'#f3efe8',0,-.86,.14,.02);
  C(room,.018,.018,2.4,'#1f1d22',2.3,4.58,-4.8,SILVER,10).rotation.z=Math.PI/2;
@@ -644,7 +673,7 @@ const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
- scene.background.set(day?'#ffffff':'#0a0e1f');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
+ scene.background.set(day?(WX.bg[WX.state]||'#ffffff'):'#0a0e1f');document.documentElement.style.setProperty('--wxbg',WX.bg[WX.state]||'#ffffff');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
@@ -1242,7 +1271,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const bl=(t%3.8)<.12?.08:1;eyes.forEach(m=>{if(m.userData.sy)m.scale.y=m.userData.sy*bl;else m.visible=bl>.5})}
  /* objects */
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
-{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}if(window.__expL&&views.experience){const L=__expL,v=views.experience,w=W.experience||0;L.target.position.copy(v.tgt);L.position.copy(v.tgt).addScaledVector(new THREE.Vector3().subVectors(v.pos,v.tgt).normalize(),2.2);L.position.y+=1.1;L.intensity=(MODE==='day'?0:8)*w}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
+{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}WXP.userData.tick(Math.min(dt,.05));if(window.__expL&&views.experience){const L=__expL,v=views.experience,w=W.experience||0;L.target.position.copy(v.tgt);L.position.copy(v.tgt).addScaledVector(new THREE.Vector3().subVectors(v.pos,v.tgt).normalize(),2.2);L.position.y+=1.1;L.intensity=(MODE==='day'?0:8)*w}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
  A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*1.25);
   const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.72,2.72,-2.95),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.36*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
@@ -1439,5 +1468,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  on a trackpad or ctrl+scroll out, two-finger pinch on phones, or Esc. A short tip says so the first
                  time you click into an object.
     2026-12-13 — v66: Headline now reads Product + Tech + Art.
+    2026-12-13 — v67: Loading cat is orange at night (the loader knows day/night before the room loads). The weather in the
+                 window follows the visitor's local weather (clear, partly cloudy, cloudy, fog, rain, snow, storm; area
+                 guessed from their time zone, looked up on Open-Meteo), and the light-mode background matches it.
 -->
 </html>
