@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v30)
+  Last updated: 2026-12-13 (v31)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -79,6 +79,8 @@
     2026-12-13 — v29: Hair made soft and matte (no shiny light spots).
     2026-12-13 — v30: Nothing sinks into the floor: Null's loaf pose and both tails sit on the floor, cats lift themselves if any
                  part would dip below it, and the floor plant's trailing vines were removed.
+    2026-12-13 — v31: Loading screen: a little black cat trots along a progress bar with rotating messages. Faster start: fonts
+                 load together with a 1.5 s cap, lighter rounded boxes, shaders compiled before the reveal.
 -->
 <html lang="en">
 <head>
@@ -110,6 +112,23 @@ a{color:var(--cyan)}
 #gl canvas{display:block}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:30;font-weight:500;color:var(--mute);transition:opacity .5s}
 #load.done{opacity:0;pointer-events:none}
+.ld{display:grid;justify-items:center;gap:18px;width:min(320px,80vw)}
+.ldname{font:400 54px/1 'Instrument Serif',Georgia,serif;color:var(--ink);letter-spacing:-.02em}.ldname i{color:var(--pink);font-style:normal}
+.ldtrack{position:relative;width:100%;padding-top:46px}
+.ldbar{height:6px;border-radius:9px;background:var(--chip);border:1.5px solid var(--ink);overflow:hidden}.ldbar b{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.04)}
+.ldmsg{font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--mute);transition:opacity .18s;min-height:1.2em}
+.ldcat{position:absolute;left:0;top:6px;width:52px;height:38px;animation:ldwalk 3.2s linear infinite}
+.ldcat .bd{position:absolute;left:8px;top:12px;width:34px;height:18px;border-radius:12px 14px 10px 10px;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
+.ldcat .hd{position:absolute;left:34px;top:2px;width:18px;height:16px;border-radius:50%;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
+.ldcat .hd::before,.ldcat .hd::after{content:"";position:absolute;top:-5px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #151418}
+.ldcat .hd::before{left:1px}.ldcat .hd::after{right:1px}
+.ldcat .hd i{position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:#ffd23f}.ldcat .hd i:first-child{left:5px}.ldcat .hd i:last-child{left:11px}
+.ldcat .tail{position:absolute;left:0;top:4px;width:12px;height:18px;border:3px solid #151418;border-right:0;border-bottom:0;border-radius:12px 0 0 0;transform-origin:bottom right;animation:ldtail .6s ease-in-out infinite alternate}
+.ldcat .lg{position:absolute;top:27px;width:5px;height:11px;border-radius:3px;background:#151418;transform-origin:top center}
+.ldcat .a{left:12px;animation:ldleg .32s ease-in-out infinite alternate}.ldcat .b{left:19px;animation:ldleg .32s ease-in-out infinite alternate-reverse}
+.ldcat .c{left:30px;animation:ldleg .32s ease-in-out infinite alternate-reverse}.ldcat .d{left:37px;animation:ldleg .32s ease-in-out infinite alternate}
+@keyframes ldwalk{from{left:-10%}to{left:96%}}@keyframes ldbob{to{transform:translateY(-2px)}}@keyframes ldleg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}@keyframes ldtail{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.ldcat,.ldcat *{animation:none!important}}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:2px;padding:14px 20px;overflow-x:auto;pointer-events:none}
 nav>*{pointer-events:auto}
 #home{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:18px;margin-right:auto;cursor:pointer;padding:6px 4px}
@@ -129,7 +148,20 @@ nav a.on{color:var(--ink);background:var(--chip)}
 .sw.on{border-color:#fff;box-shadow:0 0 12px var(--a)}
 @media(max-width:760px){#lights small{display:none}#dots{display:none}}
 </style>
-<div id="load">Opening the room…</div>
+<div id="load" role="status" aria-live="polite">
+ <div class="ld">
+  <div class="ldname">unnati<i>.</i></div>
+  <div class="ldtrack"><div class="ldcat" aria-hidden="true"><span class="tail"></span><span class="bd"></span><span class="hd"><i></i><i></i></span><span class="lg a"></span><span class="lg b"></span><span class="lg c"></span><span class="lg d"></span></div><div class="ldbar"><b id="ldfill"></b></div></div>
+  <div class="ldmsg" id="ldmsg">Unlocking the door…</div>
+ </div>
+</div>
+<script>
+/* loader runs before anything heavy: rotating messages + progress the room reports as it builds */
+(function(){const M=['Unlocking the door…','Arranging the furniture…','Watering the plants…','Pinning up the ID cards…','Waking up Null and Void…','Warming up the lava lamps…','Dusting the trophies…','Almost there…'];let i=0,p=.04,shown=.04;const msg=document.getElementById('ldmsg'),fill=document.getElementById('ldfill');
+ const iv=setInterval(()=>{i=(i+1)%M.length;msg.style.opacity=0;setTimeout(()=>{msg.textContent=M[i];msg.style.opacity=1},180)},1300);
+ (function tick(){shown+=(Math.min(p+.06,.97)-shown)*.04;fill.style.transform='scaleX('+shown+')';if(!window.__ldDone)requestAnimationFrame(tick);else{fill.style.transform='scaleX(1)';clearInterval(iv)}})();
+ window.__lp=v=>{p=Math.max(p,v)};})();
+</script>
 <div id="gl"></div>
 <nav><span id="home" role="button" tabindex="0" title="Back to the start">unnati<i>.</i></span><span class="navl"><a href="#s-about">About</a><a href="#s-experience">Work</a><a href="#s-projects">Projects</a><a href="#s-achievements">Achievements</a><a href="#s-computer">Writing</a><a href="#s-film">More</a></span></nav>
 <div id="dots"></div>
@@ -440,7 +472,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-try{await Promise.all([document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')]);await document.fonts.load('600 40px Inter');await document.fonts.load('700 40px "Inter Tight"')}catch(e){}
+window.__lp&&__lp(.18);try{await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all([document.fonts.load('600 40px Inter'),document.fonts.load('700 40px "Inter Tight"'),document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')])])}catch(e){}window.__lp&&__lp(.3);
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -505,7 +537,7 @@ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.55,m
 const SILVER={m:.9,r:.28},GOLD={m:.85,r:.3};
 function add(p,geo,c,x=0,y=0,z=0,o){const m=new THREE.Mesh(geo,c&&c.isMaterial?c:mat(c,o));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
 const SPH=new THREE.SphereGeometry(1,32,24);
-const B=(p,w,h,d,c,x,y,z,r,o)=>add(p,new RoundedBoxGeometry(w,h,d,3,Math.min(r??Math.min(w,h,d)*.2,Math.min(w,h,d)/2-.0005)),c,x,y,z,o);
+const B=(p,w,h,d,c,x,y,z,r,o)=>add(p,new RoundedBoxGeometry(w,h,d,2,Math.min(r??Math.min(w,h,d)*.2,Math.min(w,h,d)/2-.0005)),c,x,y,z,o);
 const S=(p,r,c,x,y,z,o)=>{const m=add(p,SPH,c,x,y,z,o);m.scale.setScalar(r);return m};
 const E=(p,r,sx,sy,sz,c,x,y,z,o)=>{const m=add(p,SPH,c,x,y,z,o);m.scale.set(r*sx,r*sy,r*sz);return m};
 const C=(p,r1,r2,h,c,x,y,z,o,seg=32)=>add(p,new THREE.CylinderGeometry(r1,r2,h,seg),c,x,y,z,o);
@@ -630,6 +662,7 @@ $('#sws').addEventListener('click',e=>{const bt=e.target.closest('.sw');if(bt){L
 $('#modes').addEventListener('click',e=>{const bt=e.target.closest('button');if(bt){LS.mode=bt.dataset.m;applyMode()}});
 setInterval(()=>{if(LS.mode==='auto'&&resolveMode()!==MODE)applyMode()},60000);
 
+__lp(.45);await new Promise(r=>setTimeout(r,0));
 /* ---------- hotspots ---------- */
 const hot=[],H={},A={};
 function hotspot(id,label,n,build,dist){const g=new THREE.Group();g.userData={id,label,n:new THREE.Vector3(...n).normalize(),dist};build(g);scene.add(g);hot.push(g);H[id]=g;return g}
@@ -900,6 +933,7 @@ plant(room,2.1,2.74,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,tru
 /* beanbag */
 {const bb=grp(room,-2.6,0,1.35);const b=E(bb,.55,1,.62,1,'#d9402b',0,.32,0,{r:.8});E(bb,.4,1,.35,.9,'#c4361f',.05,.55,-.05,{r:.8})}
 
+__lp(.65);await new Promise(r=>setTimeout(r,0));
 /* ---------- character: you (original chunky cartoon style: big round head, big eyes, round glasses) ---------- */
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
@@ -1033,6 +1067,7 @@ function tickCats(t,dt,id){const about=id==='about';
   const p=c.position.clone();p.y+=u.fat?.85:.95;p.project(camera);const el=catLab[i];
   el.style.opacity=(window.__petCat===c||(u.pet||0)>.15)&&p.z<1?1:0;el.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`})}
 
+__lp(.8);await new Promise(r=>setTimeout(r,0));
 /* ---------- camera stops ---------- */
 const secs=[...document.querySelectorAll('.st')];
 const views={};
@@ -1184,7 +1219,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   bokeh.uniforms.focus.value=f;bokeh.uniforms.aperture.value=0;bokeh.uniforms.maxblur.value=.014*DOF.a;
   renderer.render(scene,camera)}});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
-$('#load').classList.add('done');
+window.__ldDone=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#load').classList.add('done')));
 
 
 /* ---- v13 interactions: custom cursor, scramble text, magnetic pills, word reveals ---- */
