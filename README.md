@@ -73,3 +73,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v49: cleaner projects (title, one line, tags, two highlights; open folder fills the view; night reading light) and a separate all-projects page |
 | 2026-12-13 | v50–51: Back to the start jumps straight to page 1; hand-drawn heading underline; deeper blue night sky with a matching page background; twinkling lights on the idea tower at night |
 | 2026-12-13 | v52: darker, richer night blue (page, panels and sky) |
+| 2026-12-13 | v53: night blue changed to a very dark, muted navy |

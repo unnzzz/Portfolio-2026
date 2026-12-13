@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v52)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v53)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -416,7 +416,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 .st.on .card h2,#case h2{background-size:100% 13px!important}
 @media (prefers-reduced-motion:reduce){.card h2{transition:none}}
 /* (v51) night: deep blue page that matches the night sky */
-:root[data-mode=night]{--bg:#040a30;--panel:#0b1546;--card:#0b1546;--chip:rgba(214,224,255,.07);--line:rgba(214,224,255,.14)}
+:root[data-mode=night]{--bg:#0a0d17;--panel:#121725;--card:#121725;--chip:rgba(214,224,255,.07);--line:rgba(214,224,255,.14)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -601,7 +601,7 @@ const lavaL=new THREE.PointLight('#ff7ad9',0,3);lavaL.position.set(-4.3,3.85,-2.
 /* window: sky behind the opening, curtains, sill; light pours through it */
 const WIN=new THREE.Vector3(2.3,3.6,-5.05);
 const skyDay=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7fc3ff');g.addColorStop(1,'#dff1ff');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.95)';[[60,60,26],[86,52,30],[112,64,22],[180,120,20],[200,112,24]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});x.fillStyle='#fff6c9';x.beginPath();x.arc(210,40,22,0,7);x.fill()});
-const skyNight=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#01041c');g.addColorStop(1,'#0a1756');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+rnd()*.6})`;x.fillRect(rnd()*w,rnd()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle='#020620';x.beginPath();x.arc(200,52,22,0,7);x.fill()});
+const skyNight=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#05070e');g.addColorStop(1,'#141a2c');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+rnd()*.6})`;x.fillRect(rnd()*w,rnd()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle='#070a13';x.beginPath();x.arc(200,52,22,0,7);x.fill()});
 const skyM=new THREE.MeshBasicMaterial({map:skyDay});
 {const sky=new THREE.Mesh(new THREE.PlaneGeometry(3,2.6),skyM);sky.position.set(2.3,3.6,-5.75);room.add(sky);
  const w=grp(room,2.3,3.6,-5.05,0);add(w,frameGeo(1.6,1.7,.07,.03,.32),'#f3efe8',0,0,-.16);B(w,.05,1.6,.06,'#f3efe8',0,0,0,.01);B(w,1.5,.05,.06,'#f3efe8',0,0,0,.01);B(w,1.8,.06,.3,'#f3efe8',0,-.86,.14,.02);
@@ -623,7 +623,7 @@ const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
- scene.background.set(day?'#ffffff':'#040a30');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
+ scene.background.set(day?'#ffffff':'#0a0d17');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
@@ -1352,5 +1352,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  reach a stop. Night sky is a deeper blue and the night page background matches it. Tiny twinkling
                  lights spiral up the idea tower at night.
     2026-12-13 — v52: Night blue is darker and richer (page, panels and night sky).
+    2026-12-13 — v53: Night blue changed to a very dark, muted navy (not bright or saturated) for page, panels and sky.
 -->
 </html>
