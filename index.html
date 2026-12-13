@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v47)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v48)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -524,7 +524,7 @@ neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
 let MIRROR=null;
 /* mirror leaning on the wall */
-{const m=grp(room,1.3,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:768,textureHeight:1536,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
+{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:768,textureHeight:1536,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
 
 /* ---------- desk set ---------- */
 const desk=grp(room,-1.6,0,-4.1);
@@ -982,7 +982,7 @@ function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0
  root.userData={name,fat,body,hip,head,neck,ears,legF,legB,pawB,pawF,haunch,tail,lids,torso,pos:new THREE.Vector3(),tgt:new THREE.Vector3(),yaw:0,tyaw:0,walk:0,sit:0,loaf:0,ph:Math.random()*6};return root}
 const cats=[makeCat('null',true,'#9fd36a'),makeCat('void',false,'#ffd23f')];const cat=cats[0];
 /* home spots, and at the mirror both sit to her right, apart, facing the glass */
-const CATSPOT={home:[[-1.2,1.0,.7],[1.05,1.55,-.9]],about:[[1.3,-3.92,Math.PI+.12],[1.72,-4.33,Math.PI-.12]]};
+const CATSPOT={home:[[-1.2,1.0,.7],[1.05,1.55,-.9]],about:[[2.0,-3.92,Math.PI+.12],[2.42,-4.33,Math.PI-.12]]};
 const VOIDWANDER=[[1.05,1.55,-.9],[1.6,1.0,-1.9],[.75,.9,-.2]];
 cats.forEach((c,i)=>{const [x,z,y]=CATSPOT.home[i];c.position.set(x,0,z);c.userData.tgt.set(x,0,z);c.rotation.y=c.userData.yaw=c.userData.tyaw=y});
 const catLab=cats.map(c=>{const d=document.createElement('div');d.className='catlab';d.textContent=c.userData.name;document.body.append(d);return d});
@@ -1032,7 +1032,7 @@ const views={};
 function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
  views.hero={pos:new THREE.Vector3(11.5,9,11.5).multiplyScalar(k),tgt:new THREE.Vector3(0,1.5,0)};
  views.outro={pos:new THREE.Vector3(6,11,15).multiplyScalar(k),tgt:new THREE.Vector3(0,1,0)};
- views.about={pos:new THREE.Vector3(2.55,2.05,-.55),tgt:new THREE.Vector3(1.1,1.35,-4.4)};
+ views.about={pos:new THREE.Vector3(3.25,2.05,-.55),tgt:new THREE.Vector3(1.8,1.35,-4.4)};
  {const fd=(nar?1.25:1.08)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projects={pos:new THREE.Vector3(-1.55,2.0,-3.2+fd),tgt:new THREE.Vector3(-1.55,2.22,-3.2)}}
  hot.forEach(g=>{const id=g.userData.id;if(id==='hero')return;const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
@@ -1138,7 +1138,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const off=s.pos.clone().sub(s.tgt),sp=new THREE.Spherical().setFromVector3(off);sp.theta+=yawC;sp.phi=Math.max(.2,Math.min(1.5,sp.phi+pitchC));s.pos=s.tgt.clone().add(new THREE.Vector3().setFromSpherical(sp))}
  camera.position.lerp(s.pos.add(new THREE.Vector3(mx*.4,-my*.3,0)),k);camT.lerp(s.tgt,k);camera.lookAt(camT);
  /* character */
- {const mw=W.about,e=mw*mw*(3-2*mw);ch.position.set(.74*e,Math.sin(t*2.2)*.015+Math.abs(Math.sin(t*9))*.04*Math.sin(e*Math.PI),.75+(-3.6-.75)*e);ch.rotation.y=Math.PI/4+(Math.PI*.75)*e}
+ {const mw=W.about,e=mw*mw*(3-2*mw);ch.position.set(1.44*e,Math.sin(t*2.2)*.015+Math.abs(Math.sin(t*9))*.04*Math.sin(e*Math.PI),.75+(-3.6-.75)*e);ch.rotation.y=Math.PI/4+(Math.PI*.75)*e}
  ch.getWorldPosition(_chW);chSpot.position.set(_chW.x+1.4,_chW.y+3.6,_chW.z+2.6);chSpot.target.position.set(_chW.x,_chW.y+.9,_chW.z);
  if((id==='hero'||id==='outro')&&waveId!==id){waveId=id;waveT=t}if(id!=='hero'&&id!=='outro')waveId='';const wv=Math.min(1,W.hero+W.outro)*Math.max(0,Math.min(1,1-(t-waveT-3.2)/.8));armR.rotation.z=.14*(1-wv)+(2.05+Math.sin(t*7)*.22)*wv;armR.rotation.x=-.35*wv;armR.userData.el.rotation.z=(.35+Math.sin(t*7)*.15)*wv;
  let yaw=0;if(id!=='hero'&&id!=='outro'&&id!=='about'&&views[id]){const c=views[id].tgt,dx=c.x-ch.position.x,dz=c.z-ch.position.z;yaw=Math.atan2(dx,dz)-ch.rotation.y;yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));yaw=Math.max(-1.1,Math.min(1.1,yaw))}
@@ -1304,5 +1304,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v46: Light beam from the window is soft (crossed sheets that fade at the edges and toward the floor) instead
                  of one hard-edged see-through box.
     2026-12-13 — v47: The scroll-position dots moved from the right edge to the left edge.
+    2026-12-13 — v48: Mirror moved right (under the window) so the study table no longer blocks it; she, the cats and the
+                 About camera moved with it.
 -->
 </html>
