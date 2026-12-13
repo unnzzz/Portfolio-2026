@@ -46,11 +46,11 @@ a{color:var(--cyan)}
 .ldcat .hd::before,.ldcat .hd::after{content:"";position:absolute;top:-5px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #151418}
 .ldcat .hd::before{left:1px}.ldcat .hd::after{right:1px}
 .ldcat .hd i{position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:#ffd23f}.ldcat .hd i:first-child{left:5px}.ldcat .hd i:last-child{left:11px}
-.ldcat .tail{position:absolute;left:-1px;top:1px;width:12px;height:17px;z-index:0;border:3px solid #151418;border-right:0;border-bottom:0;border-radius:12px 0 0 0;transform-origin:bottom right;animation:ldtail .6s ease-in-out infinite alternate}
+.ldcat .tail{position:absolute;left:0;top:0;width:22px;height:26px;z-index:0;overflow:visible;transform-origin:17px 21px;animation:ldtail .6s ease-in-out infinite alternate}
 .ldcat .lg{position:absolute;top:27px;width:5px;height:11px;border-radius:3px;background:#151418;transform-origin:top center}
 .ldcat .a{left:12px;animation:ldleg .32s ease-in-out infinite alternate}.ldcat .b{left:19px;animation:ldleg .32s ease-in-out infinite alternate-reverse}
 .ldcat .c{left:30px;animation:ldleg .32s ease-in-out infinite alternate-reverse}.ldcat .d{left:37px;animation:ldleg .32s ease-in-out infinite alternate}
-@keyframes ldwalk{from{left:-10%}to{left:96%}}@keyframes ldbob{to{transform:translateY(-2px)}}@keyframes ldleg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}@keyframes ldtail{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+@keyframes ldwalk{from{left:-10%}to{left:96%}}@keyframes ldbob{to{transform:translateY(-2px)}}@keyframes ldleg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}@keyframes ldtail{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){.ldcat,.ldcat *{animation:none!important}}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:2px;padding:14px 20px;overflow-x:auto;pointer-events:none}
 nav>*{pointer-events:auto}
@@ -75,7 +75,7 @@ nav a.on{color:var(--ink);background:var(--chip)}
  <div class="ld">
   <div class="ldname">unnati<i>.</i></div>
   <div class="ldwel">Welcome to my internet bedroom</div>
-  <div class="ldtrack"><div class="ldcat" aria-hidden="true"><span class="tail"></span><span class="bd"></span><span class="hd"><i></i><i></i></span><span class="lg a"></span><span class="lg b"></span><span class="lg c"></span><span class="lg d"></span></div><div class="ldbar"><b id="ldfill"></b></div></div>
+  <div class="ldtrack"><div class="ldcat" aria-hidden="true"><svg class="tail" viewBox="0 0 22 26"><path d="M17 21C9 21 3.5 17 4.5 5.5" fill="none" stroke="#151418" stroke-width="3.6" stroke-linecap="round"/></svg><span class="bd"></span><span class="hd"><i></i><i></i></span><span class="lg a"></span><span class="lg b"></span><span class="lg c"></span><span class="lg d"></span></div><div class="ldbar"><b id="ldfill"></b></div></div>
   <div class="ldmsg" id="ldmsg">Unlocking the door…</div>
  </div>
 </div>
@@ -1255,6 +1255,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  The history now lives here at the end of the file.
     2026-12-13 — v37: Tried a peeking cat on the loading screen that you could pet (hearts, purr) and a "Come in" button.
     2026-12-13 — v38: Back to the little walking cat (tail attached) on the loading screen; no purr sound, no peeking cat,
-                 no "Come in" button.
+                 no "Come in" button. Tail redrawn as one curve that starts inside the cat's back, so it can't
+                 come apart from the body.
 -->
 </html>
