@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v57)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v58)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -951,12 +951,15 @@ const JK='#efe4d3',JKD='#e2d4bf',TOP='#f6a5c0',TOPD='#ec8fae';
  const top=add(ch,lath([[.18,0],[.186,.03],[.192,.14],[.2,.26],[.19,.33],[.16,.36],[0,.36]]),TOP,0,1.07,0,{r:.85});top.scale.z=.74;
  const tsh=add(ch,lath([[.19,0],[.205,.04],[.195,.09],[.14,.13],[.075,.155],[0,.16]]),TOP,0,1.42,0,{r:.85});tsh.scale.z=.74;
  T(ch,.186,.009,TOPD,0,1.075,0,Math.PI*2,{r:.85}).rotation.x=Math.PI/2;
- /* the V: skin showing down the front, with a rib trim on each edge */
- {const v=new THREE.Shape();v.moveTo(-.075,0);v.lineTo(.075,0);v.lineTo(0,-.15);v.closePath();const vm=add(ch,new THREE.ShapeGeometry(v),skin,0,1.585,.158,{r:.6});vm.rotation.x=-.3;
-  [-1,1].forEach(s2=>{tube(ch,[[s2*.078,1.585,.16],[s2*.04,1.51,.172],[0,1.44,.18]],.009,TOPD)});
-  0}
+ /* (v58) deep V: skin that follows the curve of the top, down to mid-chest, with a rib trim on each edge */
+ {const RY=[[1.31,.203],[1.40,.194],[1.42,.195],[1.46,.209],[1.51,.199],[1.55,.146],[1.575,.08]];const rAt=y=>{for(let k=1;k<RY.length;k++)if(y<=RY[k][0]){const [y0,r0]=RY[k-1],[y1,r1]=RY[k];return r0+(r1-r0)*(y-y0)/(y1-y0)}return RY[RY.length-1][1]};
+  const yb=1.31,yt=1.56,hw=.095,wAt=y=>hw*Math.max(0,(y-yb)/(yt-yb));
+  const g=new THREE.LatheGeometry(RY.map(([y,r])=>new THREE.Vector2(r+.004,y)),40,-.7,1.4);const P=g.attributes.position,I=g.index.array,keep=[],c=new THREE.Vector3(),q=new THREE.Vector3();
+  for(let k=0;k<I.length;k+=3){c.set(0,0,0);for(let m=0;m<3;m++){q.fromBufferAttribute(P,I[k+m]);c.add(q)}c.divideScalar(3);if(Math.abs(c.x)<wAt(c.y)&&c.y<yt)keep.push(I[k],I[k+1],I[k+2])}
+  g.setIndex(keep);g.computeVertexNormals();const vm=add(ch,g,skin,0,0,0,{r:.6});vm.scale.z=.74;
+  [-1,1].forEach(s2=>{const pts=[];for(let k=0;k<=10;k++){const y=yb+(yt-yb)*k/10,x=s2*wAt(y),r=rAt(y)+.006;pts.push([x,y,Math.sqrt(Math.max(0,r*r-x*x))*.74])}tube(ch,pts,.009,TOPD)})}
  /* black star in the middle */
- const bs=star(ch,.05,'#141217',0,1.27,.158,{},.008)}
+ const bs=star(ch,.045,'#141217',0,1.2,.147,{},.008)}
 C(ch,.052,.058,.14,skin,0,1.6,0,{r:.6});
 /* arms with mitten hands */
 function arm(side){const g=grp(ch,side*.22,1.53,0);const up=K(g,.052,.22,TOP,0,-.15,0,{r:.85});const el=grp(g,0,-.29,0);K(el,.046,.2,TOP,0,-.12,0,{r:.85});T(el,.041,.011,TOPD,0,-.22,0,Math.PI*2,{r:.85}).rotation.x=Math.PI/2;const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
@@ -1381,5 +1384,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  longer dip into the floor. Shelf and sill plants no longer have trailing vines poking through shelves.
     2026-12-13 — v57: Bomber replaced by a cute pink V-neck crop top with long sleeves and a black star in the middle,
                  a little midriff above the jeans. (A chunky puffer over it was tried and dropped.)
+    2026-12-13 — v58: Crop top has a deep V-neck (follows the curve of the top, with rib trim); black star moved lower.
 -->
 </html>

@@ -78,3 +78,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v55: movie poster text no longer overlaps (year above title, clean band); bigger, bold folder tab names; text redrawn after fonts load |
 | 2026-12-13 | v56: new outfit (rose satin bomber over a black star tee); cat tails stay above the floor; no plant vines through shelves; About camera clear of the idea tower |
 | 2026-12-13 | v57: outfit is now a pink V-neck crop top with long sleeves and a black star; window light hidden at the mirror stop |
+| 2026-12-13 | v58: deep V-neck on the crop top |
