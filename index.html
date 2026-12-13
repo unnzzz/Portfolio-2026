@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v40)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v41)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -510,15 +510,15 @@ function poster(p,x,y,z,ry,w,h,draw){const g=grp(p,x,y,z,ry);add(g,frameGeo(w,h,
 const nPts=starPts(.42,.19).map(([a,b])=>[a,b,0]);
 const neon=grp(room,-3.9,3.75,-4.86);
 A0.neon=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.028,12,true),new THREE.MeshBasicMaterial({color:'#ffe3f6'}));
-add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.07,12,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending})).castShadow=false;A0.neonOut=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.15,12,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}));A0.neonOut.castShadow=false;
-const neonL=new THREE.PointLight('#ff4fc8',4.5,4.5);neonL.position.set(-3.9,3.7,-4.4);room.add(neonL);A0.neonL=neonL;
+add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.07,12,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending})).castShadow=false;A0.neonOut=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.15,12,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));A0.neonOut.castShadow=false;
+const neonL=new THREE.PointLight('#ff4fc8',3.15,4.5);neonL.position.set(-3.9,3.7,-4.4);room.add(neonL);A0.neonL=neonL;
 /* (v39) two more glowing neon stars: amber over the bed wall, blue on the back wall */
 const NEONS=[];
 function neonStar(x,y,z,ry,R,core,glow){const g=grp(room,x,y,z,ry);const pts=starPts(R,R*.45).map(([a,b])=>[a,b,0]);
  const c=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.066,10,true),new THREE.MeshBasicMaterial({color:core}));
- const h=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.17,10,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending}));h.castShadow=false;
- const o=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.36,10,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}));o.castShadow=false;
- const L=new THREE.PointLight(glow,4,4.2);L.position.set(x+(Math.abs(ry)>.1?.4:0),y,z+(Math.abs(ry)>.1?0:.4));room.add(L);NEONS.push({c,h,o,L,core})}
+ const h=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.17,10,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending}));h.castShadow=false;
+ const o=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.36,10,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));o.castShadow=false;
+ const L=new THREE.PointLight(glow,2.8,4.2);L.position.set(x+(Math.abs(ry)>.1?.4:0),y,z+(Math.abs(ry)>.1?0:.4));room.add(L);NEONS.push({c,h,o,L,core})}
 neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
 let MIRROR=null;
@@ -583,7 +583,7 @@ function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||
  ledL.forEach(l=>{l.color.set(l.userData.k?b:a);l.intensity=day?0:3.5});WARM.forEach(l=>l.intensity=day?0:l.userData.i);document.querySelectorAll('.flame').forEach(()=>0);
  fairyM.color.set(day?'#e9dcc8':'#ffe2a8');fairyL.forEach(l=>l.intensity=day?0:3);
  const lamp=!day&&LS.lamp;if(A0.floorBulb)A0.floorBulb.material.emissiveIntensity=day?0:2.5;FLAMES.forEach(f=>f.visible=!day);if(A0.lamp)A0.lamp.intensity=lamp?4:0;if(A0.bulb)A0.bulb.material.emissiveIntensity=lamp?2.2:0;
- screenL.intensity=day?.3:1.4;lavaL.intensity=day?0:2.4;if(A0.neon){A0.neon.material.color.set(day?'#e7d9d0':'#ffe3f6');A0.neon.parent.children[1].material.opacity=day?0:.6;if(A0.neonOut)A0.neonOut.material.opacity=day?0:.22;A0.neonL.intensity=day?0:4.5}NEONS.forEach(n=>{n.c.material.color.set(day?'#e7d9d0':n.core);n.h.material.opacity=day?0:.6;n.o.material.opacity=day?0:.22;n.L.intensity=day?0:4});
+ screenL.intensity=day?.3:1.4;if(window.__chSpot)__chSpot.intensity=day?0:14;lavaL.intensity=day?0:2.4;if(A0.neon){A0.neon.material.color.set(day?'#e7d9d0':'#ffe3f6');A0.neon.parent.children[1].material.opacity=day?0:.42;if(A0.neonOut)A0.neonOut.material.opacity=day?0:.15;A0.neonL.intensity=day?0:3.15}NEONS.forEach(n=>{n.c.material.color.set(day?'#e7d9d0':n.core);n.h.material.opacity=day?0:.42;n.o.material.opacity=day?0:.15;n.L.intensity=day?0:2.8});
  document.querySelectorAll('#modes button').forEach(bt=>bt.classList.toggle('on',bt.dataset.m===LS.mode));
  $('#ledrow').hidden=day;document.querySelectorAll('.sw').forEach((s2,i)=>s2.classList.toggle('on',i===LS.p));
  budgetLights();renderer.shadowMap.needsUpdate=true;
@@ -871,6 +871,8 @@ window.__lp&&__lp(.65);await new Promise(r=>setTimeout(r,0));
 /* ---------- character: you (original chunky cartoon style: big round head, big eyes, round glasses) ---------- */
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
+/* (v41) soft warm spotlight that follows her at night so she isn't lost in the dark */
+const chSpot=window.__chSpot=new THREE.SpotLight('#ffe6d6',MODE==='day'?0:14,9,.42,.85,1);chSpot.castShadow=false;scene.add(chSpot);scene.add(chSpot.target);const _chW=new THREE.Vector3();
 const skin='#f6d3c2',skinD='#eab9a4',hairC='#121015',pantC='#1f1d24',wht='#fbf8f4',sv='#d4d7de';
 const sculpt=(geo,f)=>{const p=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f(v);p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return geo};
 const lath=(pts,seg=40)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg);
@@ -1115,6 +1117,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  camera.position.lerp(s.pos.add(new THREE.Vector3(mx*.4,-my*.3,0)),k);camT.lerp(s.tgt,k);camera.lookAt(camT);
  /* character */
  {const mw=W.about,e=mw*mw*(3-2*mw);ch.position.set(.74*e,Math.sin(t*2.2)*.015+Math.abs(Math.sin(t*9))*.04*Math.sin(e*Math.PI),.75+(-3.6-.75)*e);ch.rotation.y=Math.PI/4+(Math.PI*.75)*e}
+ ch.getWorldPosition(_chW);chSpot.position.set(_chW.x+1.4,_chW.y+3.6,_chW.z+2.6);chSpot.target.position.set(_chW.x,_chW.y+.9,_chW.z);
  if((id==='hero'||id==='outro')&&waveId!==id){waveId=id;waveT=t}if(id!=='hero'&&id!=='outro')waveId='';const wv=Math.min(1,W.hero+W.outro)*Math.max(0,Math.min(1,1-(t-waveT-3.2)/.8));armR.rotation.z=.14*(1-wv)+(2.05+Math.sin(t*7)*.22)*wv;armR.rotation.x=-.35*wv;armR.userData.el.rotation.z=(.35+Math.sin(t*7)*.15)*wv;
  let yaw=0;if(id!=='hero'&&id!=='outro'&&id!=='about'&&views[id]){const c=views[id].tgt,dx=c.x-ch.position.x,dz=c.z-ch.position.z;yaw=Math.atan2(dx,dz)-ch.rotation.y;yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));yaw=Math.max(-1.1,Math.min(1.1,yaw))}
  EYE.sx+=(EYE.x-EYE.sx)*Math.min(1,dt*10);EYE.sy+=(EYE.y-EYE.sy)*Math.min(1,dt*10);LOOKP.forEach(p=>{p.m.position.set(p.b.x+EYE.sx*.022*p.k,p.b.y-EYE.sy*.016*p.k,p.b.z)});
@@ -1267,5 +1270,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v39: Removed the wavy fairy-light string above the neon star and the plant under the study table. Added
                  two more glowing neon stars: amber on the wall over the bed, blue high on the back wall.
     2026-12-13 — v40: All three neon stars are pink and glow much more (brighter core, wider glow halo, stronger pink light).
+    2026-12-13 — v41: Neon stars 30% less bright. A soft warm spotlight follows the character at night so she is lit.
 -->
 </html>
