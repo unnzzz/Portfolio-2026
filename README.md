@@ -37,3 +37,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-12 | v10–v11: faster rendering, ID cards moved clear of the window, chunkier character |
 | 2026-12-12 | v12–v14: new type and panels, one accent colour, custom cursor and hover interactions, smaller panels, serif name |
 | 2026-12-12 | Repository created |
+| 2026-12-12 | v15: two pettable cats (Null and Void), eyes follow the cursor, project file with flipping pages, bigger desk, red beanbag, calmer text |
