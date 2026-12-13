@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v48)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v49)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -70,7 +70,26 @@ nav a.on{color:var(--ink);background:var(--chip)}
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;padding:0;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
 .sw.on{border-color:#fff;box-shadow:0 0 12px var(--a)}
 @media(max-width:760px){#lights small{display:none}#dots{display:none}}
+.pc ul.hl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.pc ul.hl li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45}.pc ul.hl li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+#pall[hidden]{display:none!important}.pc .lnk{all:unset;cursor:pointer;margin:14px 0 0 14px;font-size:14px;font-weight:500;color:var(--lede);text-decoration:underline;text-underline-offset:3px}.pc .lnk:hover{color:var(--ink)}
+#pgrid{position:fixed;inset:0;z-index:38;background:var(--bg);overflow:auto;display:none}
+#pgrid.on{display:block;animation:pgin .35s ease-out}@keyframes pgin{from{opacity:0;transform:translateY(12px)}}
+#pgrid .wrap{max-width:1180px;margin:0 auto;padding:90px 28px 60px}
+#pgrid .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+#pgrid h2{font:400 clamp(40px,5vw,64px)/1 'Instrument Serif',Georgia,serif;margin:0;color:var(--ink)}
+#pgrid .back{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:10px 16px;font:500 14px Inter,sans-serif}
+#pgrid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+#pgrid .pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
+#pgrid .pcard:hover{transform:translateY(-4px)}
+#pgrid .ph{height:150px;background:linear-gradient(135deg,var(--pcol),color-mix(in srgb,var(--pcol) 35%,#140f18));display:flex;align-items:flex-end;padding:14px 16px;color:#fff;font:400 30px/1 'Instrument Serif',Georgia,serif}
+#pgrid .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+#pgrid .bd p{margin:0 0 10px;font-size:14.5px;color:var(--lede)}
+#pgrid .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#pgrid .meta span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--lede)}
+#pgrid ul{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:7px}#pgrid li{position:relative;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink)}#pgrid li::before{content:'';position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+#pgrid .btn{margin-top:auto;align-self:flex-start}
+#case{z-index:45}
 </style>
+<div id="pgrid" role="dialog" aria-label="All projects"><div class="wrap"><div class="top"><h2>Projects</h2><button class="back" data-gclose>← Back to the room</button></div><div class="g" id="pg"></div></div></div>
 <div id="load" role="status" aria-live="polite">
  <div class="ld">
   <div class="ldname">unnati<i>.</i></div>
@@ -313,9 +332,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="projects" data-proj="2" id="s-proj-3"><div class="card pc" id="pc2"></div></section>
 
- <section class="st" data-stop="projects" data-proj="all" id="s-projects-all"><div class="card">
-  <p class="k">All projects</p><h2>Everything in the folders</h2><p>Hover a project for the details, or open its page.</p><div class="plist" id="pall"></div>
- </div></section>
+ <section class="st" data-stop="projects" data-proj="all" id="s-projects-all"><div class="card"><p class="k">All projects</p><h2>Everything in the folders</h2><p>Every project on one clean page, with a short summary and a link to each case study.</p><button class="btn" data-grid>See all projects →</button><div class="plist" id="pall" hidden></div></div></section>
 
  <section class="st" data-stop="achievements" id="s-achievements"><div class="card">
   <p class="k">Achievements</p><h2>Milestones</h2>
@@ -413,22 +430,22 @@ const EXP=[
  {org:'Delhivery',role:'SDE intern · warehouse management system',when:'Mar – May 2023',c:'#1f5cff'},
  {org:'IIT Roorkee',role:'Research intern · AR tool for dementia patients',when:'Mar – Aug 2022',c:'#ffbf1f'}];
 const PROJ=[
- {id:'digital-gallery',t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',
+ {id:'digital-gallery',hi:["Built on WRTH's existing modules for gallery owners, artists and buyers", 'Public gallery pages, NFC item pages and a 3D floor plan for Miami Art Week'],t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',
   tag:"A digital gallery for the Art Basel show at Miami Art Week, built on WRTH's event platform.",
   problem:'Galleries and artists at a live art show needed a way for visitors to explore and buy work online, without new tools for organizers or a complicated checkout.',
   did:["Defined how the gallery is built on WRTH's existing modules for three roles: gallery owners, artists and buyers.",'Designed public gallery pages and NFC item pages, with a provenance tab that artists fill in (date, genre, story).',"Turned each organizer's 2D floor map into an interactive 3D floor plan on the public site, and owned the gallery site's front end.",'Scoped the December release: all-digital payments, items simply sold or not, and artists handling shipping with a flat fee and tracking.'],
   outcome:null,tools:['Product strategy','Marketplaces','NFC','3D web','Scoping','Front end']},
- {id:'arc',t:'Arc',org:'NC State · independent research',year:'During my MS',role:'Researcher',type:'Privacy research · wearables',status:'Research project',c:'#1f5cff',
+ {id:'arc',hi:['Independent research under Prof. Anupam Das at NC State', 'A streaming approach that blurs bystanders in smart-glasses video'],t:'Arc',org:'NC State · independent research',year:'During my MS',role:'Researcher',type:'Privacy research · wearables',status:'Research project',c:'#1f5cff',
   tag:'Blurring bystanders in smart-glasses live streams, so people who never agreed to be filmed stay private.',
   problem:'Smart glasses can stream everyone around the wearer, and bystanders have no say in being recorded and shared.',
   did:["Ran Arc as an independent research project under Prof. Anupam Das, who teaches NC State's Digital Privacy course.",'Built a streaming approach that blurs bystanders in smart-glasses video.'],
   outcome:null,tools:['Privacy','Computer vision','Wearables','Research']},
- {id:'goal-digger',t:'Goal-Digger',org:'Personal project',year:'Shipped, now sunset',role:'Founder and builder',type:'AI · gamified learning',status:'Sunset (API costs)',c:'#ffbf1f',
+ {id:'goal-digger',hi:['Gemini turns any learning goal into a roadmap of daily quests', 'Shipped end to end, then sunset it on unit economics'],t:'Goal-Digger',org:'Personal project',year:'Shipped, now sunset',role:'Founder and builder',type:'AI · gamified learning',status:'Sunset (API costs)',c:'#ffbf1f',
   tag:'An app that uses Gemini to turn any learning goal into daily side-quests.',
   problem:'Big learning goals stall without small daily next steps and a reason to come back.',
   did:['Built it on Gemini: each goal becomes a roadmap of daily quests to learn, practise, reflect and quiz.','Added game loops: coins, an avatar room and progress stats.','Shipped it, then sunset the web app when API costs outgrew it.'],
   outcome:'Shipped an AI product end to end, and made the call to sunset it on unit economics.',tools:['Gemini API','AI product','Gamification','Shipping']},
- {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',
+ {id:'rerouted',hi:['Designed for both phone and in-car screens', 'Accessible, uncluttered interface with colourful 3D onboarding'],t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',
   tag:'A map app for discovering stops along your route, designed for phone and car.',
   problem:'Navigation gets you there fast, but finding good stops on the way is hard.',
   did:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.'],
@@ -440,7 +457,7 @@ const PLS=['focus mode','late-night docs','show day','sunday reset'];
 $('#exp').innerHTML=EXP.map(e=>`<div><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></div>`).join('');
 $('#art').innerHTML=ART.map((a,i)=>`<div class="wr" data-cur="read"><span class="n">0${i+1}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="ar" aria-hidden="true">↗</span></div>`).join('');
 $('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
-PROJ.slice(0,3).forEach((p,i)=>$('#pc'+i).innerHTML=`<p class="k">Featured project <span class="count">${i+1} / 3</span></p><h2>${esc(p.t)}</h2><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.org)}</span><span>${esc(p.status)}</span></div><h4>The problem</h4><p>${esc(p.problem)}</p><h4>What I did</h4><ul>${p.did.slice(0,3).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">Open case study →</button>`);
+PROJ.slice(0,3).forEach((p,i)=>$('#pc'+i).innerHTML=`<p class="k">Featured project <span class="count">${i+1} / 3</span></p><h2>${esc(p.t)}</h2><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.org)}</span><span>${esc(p.status)}</span></div><ul class="hl">${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">Open case study →</button><button class="lnk" data-grid>See all projects</button>`);
 $('#pall').innerHTML=PROJ.map((p,i)=>`<div class="pi" data-i="${i}" tabindex="0"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(p.t)}</b><span class="sub">${esc(p.status)}</span></div><div class="sub">${esc(p.tag)}</div><div class="more"><p>${esc(p.problem)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.type)}</span><span>${esc(p.year)}</span></div><button class="btn" data-open="${p.id}">Open project →</button></div></div>`).join('');
 
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -1056,6 +1073,11 @@ let fHover=-1,fSel=-1;const pallEl=$('#pall');
 pallEl.addEventListener('pointerover',e=>{const b=e.target.closest('.pi');fHover=b?+b.dataset.i:-1});pallEl.addEventListener('pointerleave',()=>fHover=-1);
 pallEl.addEventListener('focusin',e=>{const b=e.target.closest('.pi');if(b)fHover=+b.dataset.i});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openCase(o.dataset.open)});
+/* all projects on one clean page (opens from the last projects stop or "See all projects") */
+$('#pg').innerHTML=PROJ.map(p=>`<article class="pcard"><div class="ph" style="--pcol:${p.c}">${esc(p.t)}</div><div class="bd"><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.status)}</span></div><ul>${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">Open case study →</button></div></article>`).join('');
+const pgrid=$('#pgrid');const openGrid=()=>{pgrid.classList.add('on');pgrid.scrollTop=0;pgrid.querySelector('[data-gclose]').focus({preventScroll:true})};
+document.addEventListener('click',e=>{if(e.target.closest('[data-grid]'))openGrid();if(e.target.closest('[data-gclose]'))pgrid.classList.remove('on')},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pgrid.classList.contains('on')&&!caseEl.classList.contains('open'))pgrid.classList.remove('on')});
 /* project pages */
 const caseEl=$('#case');
 const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length];return `<div class="wrap"><div class="bar"><button data-close>← Back to portfolio</button><span style="color:var(--mute);font-size:13px">Project ${i+1} of ${PROJ.length}</span></div>
@@ -1148,9 +1170,9 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const bl=(t%3.8)<.12?.08:1;eyes.forEach(m=>{if(m.userData.sy)m.scale.y=m.userData.sy*bl;else m.visible=bl>.5})}
  /* objects */
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
-{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}
+{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}if(!window.__projL){const L=new THREE.SpotLight('#fff3e8',0,7,.36,.8,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__projL=L}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
  A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*1.25);
-  const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.55,2.15,-3.2),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.5*o);
+  const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.72,2.72,-2.95),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.36*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
  A.lens.rotation.z=t*W.film;[0,1,2].forEach(i=>A['vhs'+i].position.x=-.5+Math.sin(t*3+i)*.05*W.film);
  if(W.computer>.05){A.scr.userData.f(A.scr.userData.x,320,240,Math.floor((t*18)%90));A.scr.needsUpdate=true}
@@ -1306,5 +1328,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v47: The scroll-position dots moved from the right edge to the left edge.
     2026-12-13 — v48: Mirror moved right (under the window) so the study table no longer blocks it; she, the cats and the
                  About camera moved with it.
+    2026-12-13 — v49: Projects cleaned up. Each featured project shows title, one line, tags, two short highlights and
+                 "Open case study"; the open folder comes forward and fills the view, with a soft reading light on it
+                 at night. "See all projects" opens a separate page with every project as a card.
 -->
 </html>

@@ -70,3 +70,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v46: soft light beam from the window (edges and ends fade out) instead of a hard-edged box |
 | 2026-12-13 | v47: scroll-position dots moved to the left edge |
 | 2026-12-13 | v48: mirror moved under the window so the study table no longer blocks it |
+| 2026-12-13 | v49: cleaner projects (title, one line, tags, two highlights; open folder fills the view; night reading light) and a separate all-projects page |
