@@ -38,3 +38,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-12 | v12–v14: new type and panels, one accent colour, custom cursor and hover interactions, smaller panels, serif name |
 | 2026-12-12 | Repository created |
 | 2026-12-12 | v15: two pettable cats (Null and Void), eyes follow the cursor, project file with flipping pages, bigger desk, red beanbag, calmer text |
+| 2026-12-12 | v16: featured projects open as big folders with pictures of each project (replaces the flip-book) |
