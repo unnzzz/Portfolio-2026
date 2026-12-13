@@ -80,3 +80,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v57: outfit is now a pink V-neck crop top with long sleeves and a black star; window light hidden at the mirror stop |
 | 2026-12-13 | v58: deep V-neck on the crop top |
 | 2026-12-13 | v59: back to the earlier V-neck; thin shiny silver belt; silver sparkle-star earrings |
+| 2026-12-13 | v60: smaller earrings on the earlobes (hair tucked behind the ears); thinner belt; an earlier internship removed from the site |

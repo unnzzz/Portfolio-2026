@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v59)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v60)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -317,8 +317,8 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="about" id="s-about"><div class="card">
   <p class="k">In the mirror</p><h2>About me</h2>
-  <p>I'm a product manager who still thinks like an artist and builds like an engineer. I started writing warehouse software at Delhivery, built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I lead the Digital Gallery. Outside work I make films and direct theatre.</p>
-  <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · Delhivery · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div></div>
+  <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I lead the Digital Gallery. Outside work I make films and direct theatre.</p>
+  <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div></div>
   <p class="note">The two cats at my feet are Null (the round one) and Void (the slim one). Press and stroke either of them to pet them; they purr.</p>
  </div></section>
 
@@ -436,7 +436,6 @@ const EXP=[
  {org:'VibeSea',role:'Role to add',when:'Aug 2025 – Apr 2026',c:'#1f5cff'},
  {org:'Tinder',role:'Product · Astrology Mode',when:'',c:'#ffbf1f'},
  {org:'NC State',role:'Hiring manager, Campus Enterprises',when:'During my MS',c:'#d9402b'},
- {org:'Delhivery',role:'SDE intern · warehouse management system',when:'Mar – May 2023',c:'#1f5cff'},
  {org:'IIT Roorkee',role:'Research intern · AR tool for dementia patients',when:'Mar – Aug 2022',c:'#ffbf1f'}];
 const PROJ=[
  {id:'digital-gallery',hi:["Built on WRTH's existing modules for gallery owners, artists and buyers", 'Public gallery pages, NFC item pages and a 3D floor plan for Miami Art Week'],t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',
@@ -941,7 +940,7 @@ const lath=(pts,seg=40)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vect
 [-1,1].forEach(s=>{const l=add(ch,lath([[.15,0],[.158,.06],[.152,.2],[.148,.4],[.15,.6],[.152,.78],[.12,.82]],36),pantC,s*.125,.06,0,{r:.85});l.scale.z=.97;
  [.1,.2].forEach((y,k)=>T(ch,.152-k*.002,.012,pantC,s*.125,.06+y,0,Math.PI*2,{r:.85}).rotation.x=Math.PI/2);
  [-1,1].forEach(q=>{const sm=B(ch,.006,.6,.006,'#3a3842',s*.125+q*.15*.97,.5,0,.002);sm.visible=false})});
-E(ch,.29,1,.4,.72,pantC,0,.88,0,{r:.85});/* (v59) thin shiny silver belt */{const bt=C(ch,.242,.242,.024,'#e6e9ef',0,.95,0,{m:.65,r:.2,env:2.4},48);bt.scale.z=.76;const bk=T(ch,.028,.007,'#f2f4f8',0,.95,.186,Math.PI*2,{m:.65,r:.18,env:2.4});B(ch,.007,.03,.006,'#f2f4f8',0,.95,.19,.002,{m:.65,r:.18,env:2.4})}
+E(ch,.29,1,.4,.72,pantC,0,.88,0,{r:.85});/* (v59) thin shiny silver belt */{const bt=C(ch,.242,.242,.011,'#e6e9ef',0,.95,0,{m:.65,r:.2,env:2.4},48);bt.scale.z=.76;const bk=T(ch,.018,.004,'#f2f4f8',0,.95,.186,Math.PI*2,{m:.65,r:.18,env:2.4});B(ch,.004,.018,.004,'#f2f4f8',0,.95,.19,.001,{m:.65,r:.18,env:2.4})}
 {const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push([.07+t*.15,.93-Math.sin(t*Math.PI)*.16,.19-t*.12])}const cv=curve(pts);for(let i=0;i<16;i++){const p=cv.getPointAt(i/15);const l=T(ch,.017,.005,sv,p.x,p.y,p.z,Math.PI*2,SILVER);l.rotation.set(i%2?Math.PI/2:0,.6,0)}}
 /* (v57) outfit: cute pink V-neck crop top with long sleeves and a black star, a little midriff above the jeans */
 const JK='#efe4d3',JKD='#e2d4bf',TOP='#f6a5c0',TOPD='#ec8fae';
@@ -987,16 +986,16 @@ tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
  hg.setIndex(keep);hg.computeVertexNormals();const hair=add(head,hg,hairC,0,0,-.005,{r:.7,env:.25,ds:true});
  /* side-swept hair: a deep side part, one curve across the forehead and one down the temple (from Unnati's sketch) */
  hair.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHP=position;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('void main() {','void main() {\n if(vHP.z>0.06){float u=vHP.x/0.3;float v=vHP.y/0.31;float ln;if(u<-0.3){float k=clamp((u+0.95)/0.65,0.0,1.0);ln=-0.2+k*0.62+0.06*sin(3.14159*k);}else if(u<0.25){float q=(u+0.3)/0.55;ln=0.42-0.24*sin(q*1.5708);}else{ln=0.18+(u-0.25)*0.22;}if(abs(u)<1.02&&v<ln)discard;}')};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('void main() {','void main() {\n {vec2 ed=vec2((abs(vHP.x)-0.3)/0.09,(vHP.y+0.07)/0.11);if(abs(vHP.x)>0.2&&vHP.z>-0.07&&vHP.z<0.16&&dot(ed,ed)<1.0)discard;}\n if(vHP.z>0.06){float u=vHP.x/0.3;float v=vHP.y/0.31;float ln;if(u<-0.3){float k=clamp((u+0.95)/0.65,0.0,1.0);ln=-0.2+k*0.62+0.06*sin(3.14159*k);}else if(u<0.25){float q=(u+0.3)/0.55;ln=0.42-0.24*sin(q*1.5708);}else{ln=0.18+(u-0.25)*0.22;}if(abs(u)<1.02&&v<ln)discard;}')};
  hair.customDepthMaterial=undefined;
  const clip=K(head,.012,.06,'#d5d8df',.17,.17,.24,SILVER);clip.rotation.set(-.3,0,-.9)}
 
 const EARR=[];
 /* (v59) silver sparkle earrings (like the sparkle emoji): a big four-point star with a tiny one beside it */
 {const sp=(R)=>{const sh=new THREE.Shape(),k=R*.14;sh.moveTo(0,R);sh.quadraticCurveTo(k,k,R,0);sh.quadraticCurveTo(k,-k,0,-R);sh.quadraticCurveTo(-k,-k,-R,0);sh.quadraticCurveTo(-k,k,0,R);return new THREE.ExtrudeGeometry(sh,{depth:R*.18,bevelEnabled:true,bevelSize:R*.05,bevelThickness:R*.06,bevelSegments:2,curveSegments:10})};
- const BIG=sp(.068),SM=sp(.026),SVM={m:.6,r:.16,env:2.6};
- [-1,1].forEach(s2=>{const e=grp(head,s2*.255,-.15,.175);e.rotation.y=s2*.15;T(e,.012,.003,'#eef0f4',0,.012,0,Math.PI*2,SVM);
-  const d=grp(e,0,-.045,0);add(d,BIG,'#eef0f4',0,-.035,0,SVM);add(d,SM,'#eef0f4',s2*.065,.025,0,SVM);
+ const BIG=sp(.042),SM=sp(.017),SVM={m:.6,r:.16,env:2.6};
+ [-1,1].forEach(s2=>{const e=grp(head,s2*.298,-.085,.035);e.rotation.y=s2*.7;T(e,.012,.003,'#eef0f4',0,.012,0,Math.PI*2,SVM);
+  const d=grp(e,0,-.03,0);add(d,BIG,'#eef0f4',0,-.022,0,SVM);add(d,SM,'#eef0f4',s2*.042,.016,0,SVM);
   d.userData.ph=s2;EARR.push(d)})}
 const EYE={x:0,y:0,sx:0,sy:0};
 /* ---------- cats: Null (round, lazy) and Void (slim, curious) — posed bodies: stand, sit, loaf ---------- */
@@ -1391,5 +1390,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v58: Crop top has a deep V-neck (follows the curve of the top, with rib trim); black star moved lower.
     2026-12-13 — v59: Back to the earlier V-neck crop top. Thin shiny silver belt. Silver sparkle earrings (a big
                  four-point star with a tiny one beside it, like the sparkle emoji).
+    2026-12-13 — v60: Smaller sparkle earrings and a thinner belt. Removed an earlier internship from the About text, the
+                 "Before" line, the work list and the ID cards.
 -->
 </html>
