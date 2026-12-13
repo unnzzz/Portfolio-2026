@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-12 (v17)
+  Last updated: 2026-12-13 (v18)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -45,6 +45,8 @@
     2026-12-12 — v17: Depth of field: at each object stop the focused object stays sharp and the rest of the room blurs
                  (off on the wide first, idea-tower and last screens).
                  Face refined: no bangs (open forehead, middle part), eyebrows, smaller natural eyes, softer mouth and blush.
+    2026-12-13 — v18: Hair styled from Unnati's sketch: deep side part, a swoop across the forehead and a strand down the
+                 other temple, face and glasses left clear. Depth-of-field blur removed (it was blurring the focused object).
 -->
 <html lang="en">
 <head>
@@ -894,9 +896,9 @@ tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
  const P=hg.attributes.position,I=hg.index.array,keep=[];const c=new THREE.Vector3(),q=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
  for(let i=0;i<I.length;i+=3){for(let k=0;k<3;k++)q[k].fromBufferAttribute(P,I[i+k]);c.copy(q[0]).add(q[1]).add(q[2]).divideScalar(3);if(c.y<-.08&&c.z>-.06&&Math.abs(c.x)<.22)continue;keep.push(I[i],I[i+1],I[i+2])}
  hg.setIndex(keep);hg.computeVertexNormals();const hair=add(head,hg,hairC,0,0,-.005,{r:.32,env:1.2,ds:true});
- /* smooth hairline with a middle part, cut per pixel so the edge stays clean */
+ /* side-swept hair: a deep side part, one curve across the forehead and one down the temple (from Unnati's sketch) */
  hair.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHP=position;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('void main() {','void main() {\n if(vHP.z>0.06){float ax=abs(vHP.x);float line=0.2-1.5*ax*ax;if(vHP.y<line||(ax<0.006&&vHP.y<0.29))discard;}')};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('void main() {','void main() {\n if(vHP.z>0.06){float u=vHP.x/0.3;float v=vHP.y/0.31;float ln;if(u<-0.25){float k=clamp((u+0.95)/0.7,0.0,1.0);ln=-0.25+k*1.2+0.1*sin(3.14159*k);}else if(u<0.25){ln=0.25+(u-0.25)*(u-0.25)*2.8;}else{ln=0.25+(u-0.25)*0.25;}if(abs(u)<1.02&&v<ln)discard;}')};
  hair.customDepthMaterial=undefined;
  const clip=K(head,.012,.06,'#d5d8df',.17,.17,.24,SILVER);clip.rotation.set(-.3,0,-.9)}
 
@@ -1080,8 +1082,8 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.024){lowRes=true;renderer.setPixelRatio(1);size();sizeFX()}slowT=slowN=0}}
  {const wide=id==='hero'||id==='outro'||id==='garden';DOF.a+=((wide?0:1)-DOF.a)*Math.min(1,dt*3);
   const dir=camera.getWorldDirection(new THREE.Vector3());const f=camT.clone().sub(camera.position).dot(dir);
-  bokeh.uniforms.focus.value=f;bokeh.uniforms.aperture.value=.009*DOF.a;bokeh.uniforms.maxblur.value=.014*DOF.a;
-  if(DOF.a>.02)composer.render();else renderer.render(scene,camera)}});
+  bokeh.uniforms.focus.value=f;bokeh.uniforms.aperture.value=0;bokeh.uniforms.maxblur.value=.014*DOF.a;
+  renderer.render(scene,camera)}});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
 $('#load').classList.add('done');
 
