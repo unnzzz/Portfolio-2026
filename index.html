@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v33)
+  Last updated: 2026-12-13 (v34)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -84,6 +84,7 @@
     2026-12-13 — v32: Loader says "Welcome to my internet bedroom" with "Unlocking the door…". Faster download: minified three.js
                  and the unused blur effect removed (8 fewer files). Loader can never get stuck (timer-based reveal, 15 s safety net).
     2026-12-13 — v33: Loader cat's tail attached to its body; welcome line set in Instrument Sans.
+    2026-12-13 — v34: Loading screen reports what went wrong (download, 3D off, script error) instead of hanging.
 -->
 <html lang="en">
 <head>
@@ -166,8 +167,12 @@ nav a.on{color:var(--ink);background:var(--chip)}
  const iv=setInterval(()=>{i=(i+1)%M.length;msg.style.opacity=0;setTimeout(()=>{msg.textContent=M[i];msg.style.opacity=1},180)},1300);
  (function tick(){shown+=(Math.min(p+.06,.97)-shown)*.04;fill.style.transform='scaleX('+shown+')';if(!window.__ldDone)requestAnimationFrame(tick);else{fill.style.transform='scaleX(1)';clearInterval(iv)}})();
  window.__lp=v=>{p=Math.max(p,v)};
- setTimeout(()=>{const l=document.getElementById('load');if(l&&!l.classList.contains('done')){window.__ldDone=true;l.classList.add('done')}},15000);
- addEventListener('error',()=>{const m=document.getElementById('ldmsg');if(m&&!window.__ldDone)m.textContent='Still unlocking… try refreshing if this takes long.'});})();
+ /* if something goes wrong, say what, on the loading screen, instead of hanging silently */
+ const say=t=>{const m=document.getElementById('ldmsg');if(m&&!window.__ldDone){clearInterval(iv);m.style.opacity=1;m.textContent=t}};window.__ldSay=say;
+ addEventListener('error',e=>say('Couldn\u2019t open the room: '+(e.message||(e.target&&e.target.src?'could not download '+e.target.src:'unknown error'))),true);
+ addEventListener('unhandledrejection',e=>say('Couldn\u2019t open the room: '+((e.reason&&e.reason.message)||e.reason)));
+ setTimeout(()=>{if(!window.__modStarted)say('Still downloading the 3D engine… check your connection, then refresh.')},12000);
+ setTimeout(()=>{if(window.__modStarted&&!window.__ldDone)say('Building the room is taking longer than usual…')},20000);})();
 </script>
 <div id="gl"></div>
 <nav><span id="home" role="button" tabindex="0" title="Back to the start">unnati<i>.</i></span><span class="navl"><a href="#s-about">About</a><a href="#s-experience">Work</a><a href="#s-projects">Projects</a><a href="#s-achievements">Achievements</a><a href="#s-computer">Writing</a><a href="#s-film">More</a></span></nav>
@@ -471,11 +476,12 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+window.__modStarted=true;
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-window.__lp&&__lp(.18);try{await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all([document.fonts.load('600 40px Inter'),document.fonts.load('700 40px "Inter Tight"'),document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')])])}catch(e){}window.__lp&&__lp(.3);
+window.__lp&&__lp(.18);if(!window.WebGLRenderingContext){window.__ldSay&&__ldSay('This browser has 3D (WebGL) switched off, so the room can\u2019t be drawn.')}try{await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all([document.fonts.load('600 40px Inter'),document.fonts.load('700 40px "Inter Tight"'),document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')])])}catch(e){}window.__lp&&__lp(.3);
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
