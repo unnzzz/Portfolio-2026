@@ -65,3 +65,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v41: neon stars 30% less bright; soft warm spotlight follows the character at night |
 | 2026-12-13 | v42: LED strips light the walls as one even band (long flat strip lights) instead of round blobs |
 | 2026-12-13 | v43: no dark gap under the LED strips (lights level with the strip + soft glow fading down the wall) |
+| 2026-12-13 | v44: LED lights under the study table, following the LED colour |

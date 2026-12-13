@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v43)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v44)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -557,6 +557,9 @@ const washTex=tex(4,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addC
 const washM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#fff',map:washTex,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}));
 {const a=new THREE.Mesh(new THREE.PlaneGeometry(9.7,1.5),washM[0]);a.position.set(.1,4.72,-4.845);a.renderOrder=2;room.add(a);
  const b=new THREE.Mesh(new THREE.PlaneGeometry(9.7,1.5),washM[1]);b.position.set(-4.845,4.72,.1);b.rotation.y=Math.PI/2;b.renderOrder=2;room.add(b)}
+/* (v44) LED strip under the study table: glowing tape along the front underside + a flat light washing the floor and wall below */
+{const y=1.33,z0=-4.1+.66;strip([[-3.55,y,z0],[-.4,y,z0]],0);strip([[-3.55,y,-4.1-.66],[-.4,y,-4.1-.66]],0);
+ const u=new THREE.RectAreaLight('#fff',0,3.1,1.25);u.position.set(-1.98,1.32,-4.1);room.add(u);u.updateMatrixWorld();u.lookAt(-1.98,0,-4.05);u.userData.k=0;u.userData.m=2;ledL.push(u)}
 /* fairy lights over the desk */
 const fairyM=new THREE.MeshBasicMaterial({color:'#ffe2a8'});const fairyL=[];
 /* (v39) the wavy fairy-light string above the neon star was removed */
@@ -588,7 +591,7 @@ function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.08:.045;
  ledM[0].color.set(day?'#e7e1d6':a);ledM[1].color.set(day?'#e7e1d6':b);haloM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});if(typeof washM!=='undefined')washM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});
- ledL.forEach(l=>{l.color.set(l.userData.k?b:a);l.intensity=day?0:7});WARM.forEach(l=>l.intensity=day?0:l.userData.i);document.querySelectorAll('.flame').forEach(()=>0);
+ ledL.forEach(l=>{l.color.set(l.userData.k?b:a);l.intensity=day?0:7*(l.userData.m||1)});WARM.forEach(l=>l.intensity=day?0:l.userData.i);document.querySelectorAll('.flame').forEach(()=>0);
  fairyM.color.set(day?'#e9dcc8':'#ffe2a8');fairyL.forEach(l=>l.intensity=day?0:3);
  const lamp=!day&&LS.lamp;if(A0.floorBulb)A0.floorBulb.material.emissiveIntensity=day?0:2.5;FLAMES.forEach(f=>f.visible=!day);if(A0.lamp)A0.lamp.intensity=lamp?4:0;if(A0.bulb)A0.bulb.material.emissiveIntensity=lamp?2.2:0;
  screenL.intensity=day?.3:1.4;if(window.__chSpot)__chSpot.intensity=day?0:14;lavaL.intensity=day?0:2.4;if(A0.neon){A0.neon.material.color.set(day?'#e7d9d0':'#ffe3f6');A0.neon.parent.children[1].material.opacity=day?0:.42;if(A0.neonOut)A0.neonOut.material.opacity=day?0:.15;A0.neonL.intensity=day?0:3.15}NEONS.forEach(n=>{n.c.material.color.set(day?'#e7d9d0':n.core);n.h.material.opacity=day?0:.42;n.o.material.opacity=day?0:.15;n.L.intensity=day?0:2.8});
@@ -1283,5 +1286,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  two long flat strip lights, so each wall gets one even band of colour.
     2026-12-13 — v43: No dark gap under the LED strips: the strip lights sit level with the LEDs and a soft glow fades
                  down the wall from each strip.
+    2026-12-13 — v44: LED lights under the study table (glowing strips along the underside, lighting the floor below);
+                 they follow the LED colour and switch off by day.
 -->
 </html>
