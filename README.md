@@ -1,1 +1,39 @@
-# Portfolio-2026
+# Portfolio 2026 — Unnati Bukhariya
+
+**Author:** Unnati Bukhariya
+**Created:** 2026-12-11
+**Last updated:** 2026-12-12
+
+An interactive 3D room portfolio. Scroll and the camera moves from object to object: about me, work, projects, achievements, writing, films, music and more. Drag to rotate the room, click objects to open them, and switch between day and night (it follows the visitor's local time by default).
+
+## Run it
+
+It's a single static page, so there's no build step. Open `index.html` through any static server:
+
+```sh
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+It also works on GitHub Pages: set Pages to deploy from the `main` branch, root folder.
+
+## Built with
+
+- [three.js](https://threejs.org) r160 (loaded from jsDelivr), with every model built in code
+- Google Fonts: Instrument Serif, Instrument Sans, JetBrains Mono, Inter
+
+## Notes
+
+- The idea tower stores shared likes and ideas only when the page runs as a Claude artifact. Anywhere else, likes and ideas are saved in each visitor's own browser.
+- Characters, furniture and textures are original, made for this portfolio.
+
+## Change history
+
+| Date | Change |
+|---|---|
+| 2026-12-11 | v1–v4: first 3D room, flat and toon styles, real file folders |
+| 2026-12-12 | v5–v8: snap scrolling, poster wall, drag to rotate, day and night modes with a real window, warm night lighting |
+| 2026-12-12 | v9: new first screen, mirror and dress-up stop, idea tower, roomier record cabinet |
+| 2026-12-12 | v10–v11: faster rendering, ID cards moved clear of the window, chunkier character |
+| 2026-12-12 | v12–v14: new type and panels, one accent colour, custom cursor and hover interactions, smaller panels, serif name |
+| 2026-12-12 | Repository created |
