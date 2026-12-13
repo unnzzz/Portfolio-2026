@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v61)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v62)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -438,7 +438,6 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 window.__lp&&__lp(.18);if(!window.WebGLRenderingContext){window.__ldSay&&__ldSay('This browser has 3D (WebGL) switched off, so the room can\u2019t be drawn.')}try{await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all([document.fonts.load('600 40px Inter'),document.fonts.load('700 40px "Inter Tight"'),document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')])])}catch(e){}window.__lp&&__lp(.3);
 
 const $=s=>document.querySelector(s);
@@ -484,7 +483,7 @@ $('#pall').innerHTML=PROJ.map((p,i)=>`<div class="pi" data-i="${i}" tabindex="0"
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ---------- renderer, light, environment ---------- */
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.NoToneMapping;
@@ -502,15 +501,15 @@ const fill=new THREE.DirectionalLight('#c9b8ff',.3);fill.position.set(-8,6,6);sc
 const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.55,metalness:o.m??0,emissive:o.e??0,emissiveIntensity:o.ei??1,transparent:o.t!==undefined,opacity:o.t??1,side:o.ds?THREE.DoubleSide:THREE.FrontSide,envMapIntensity:o.env??.45});
 const SILVER={m:.9,r:.28},GOLD={m:.85,r:.3};
 function add(p,geo,c,x=0,y=0,z=0,o){const m=new THREE.Mesh(geo,c&&c.isMaterial?c:mat(c,o));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
-const SPH=new THREE.SphereGeometry(1,32,24);
+const SPH=new THREE.SphereGeometry(1,20,14);
 const B=(p,w,h,d,c,x,y,z,r,o)=>add(p,new RoundedBoxGeometry(w,h,d,2,Math.min(r??Math.min(w,h,d)*.2,Math.min(w,h,d)/2-.0005)),c,x,y,z,o);
 const S=(p,r,c,x,y,z,o)=>{const m=add(p,SPH,c,x,y,z,o);m.scale.setScalar(r);return m};
 const E=(p,r,sx,sy,sz,c,x,y,z,o)=>{const m=add(p,SPH,c,x,y,z,o);m.scale.set(r*sx,r*sy,r*sz);return m};
 const C=(p,r1,r2,h,c,x,y,z,o,seg=32)=>add(p,new THREE.CylinderGeometry(r1,r2,h,seg),c,x,y,z,o);
-const K=(p,r,l,c,x,y,z,o)=>add(p,new THREE.CapsuleGeometry(r,l,8,20),c,x,y,z,o);
-const T=(p,R,r,c,x,y,z,arc=Math.PI*2,o)=>add(p,new THREE.TorusGeometry(R,r,14,48,arc),c,x,y,z,o);
+const K=(p,r,l,c,x,y,z,o)=>add(p,new THREE.CapsuleGeometry(r,l,4,12),c,x,y,z,o);
+const T=(p,R,r,c,x,y,z,arc=Math.PI*2,o)=>add(p,new THREE.TorusGeometry(R,r,8,Math.max(12,Math.round(28*arc/6.283)),arc),c,x,y,z,o);
 const curve=(pts,closed=false,type='centripetal')=>new THREE.CatmullRomCurve3(pts.map(a=>new THREE.Vector3(...a)),closed,type,.15);
-const tube=(p,pts,r,c,o,closed=false,type)=>add(p,new THREE.TubeGeometry(curve(pts,closed,type),Math.max(32,pts.length*14),r,10,closed),c,0,0,0,o);
+const tube=(p,pts,r,c,o,closed=false,type)=>add(p,new THREE.TubeGeometry(curve(pts,closed,type),Math.min(96,Math.max(16,pts.length*6)),r,7,closed),c,0,0,0,o);
 const lathe=(p,pts,c,x,y,z,o)=>add(p,new THREE.LatheGeometry(pts.map(([a,b])=>new THREE.Vector2(a,b)),48),c,x,y,z,o);
 const grp=(p,x=0,y=0,z=0,ry=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
 const TEXTFIX=[];
@@ -549,15 +548,15 @@ function poster(p,x,y,z,ry,w,h,draw){const g=grp(p,x,y,z,ry);add(g,frameGeo(w,h,
 /* ---------- back wall decor ---------- */
 const nPts=starPts(.42,.19).map(([a,b])=>[a,b,0]);
 const neon=grp(room,-3.9,3.75,-4.86);
-A0.neon=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.028,12,true),new THREE.MeshBasicMaterial({color:'#ffe3f6'}));
-add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.07,12,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending})).castShadow=false;A0.neonOut=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.15,12,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));A0.neonOut.castShadow=false;
+A0.neon=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),80,.028,8,true),new THREE.MeshBasicMaterial({color:'#ffe3f6'}));
+add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),80,.07,8,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending})).castShadow=false;A0.neonOut=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),80,.15,8,true),new THREE.MeshBasicMaterial({color:'#ff4fc8',transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));A0.neonOut.castShadow=false;
 const neonL=new THREE.PointLight('#ff4fc8',3.15,4.5);neonL.position.set(-3.9,3.7,-4.4);room.add(neonL);A0.neonL=neonL;
 /* (v39) two more glowing neon stars: amber over the bed wall, blue on the back wall */
 const NEONS=[];
 function neonStar(x,y,z,ry,R,core,glow){const g=grp(room,x,y,z,ry);const pts=starPts(R,R*.45).map(([a,b])=>[a,b,0]);
- const c=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.066,10,true),new THREE.MeshBasicMaterial({color:core}));
- const h=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.17,10,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending}));h.castShadow=false;
- const o=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),160,R*.36,10,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));o.castShadow=false;
+ const c=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),70,R*.066,8,true),new THREE.MeshBasicMaterial({color:core}));
+ const h=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),70,R*.17,8,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending}));h.castShadow=false;
+ const o=add(g,new THREE.TubeGeometry(curve(pts,true,'catmullrom'),70,R*.36,8,true),new THREE.MeshBasicMaterial({color:glow,transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));o.castShadow=false;
  const L=new THREE.PointLight(glow,2.8,4.2);L.position.set(x+(Math.abs(ry)>.1?.4:0),y,z+(Math.abs(ry)>.1?0:.4));room.add(L);NEONS.push({c,h,o,L,core})}
 neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
@@ -592,11 +591,10 @@ B(desk,.8,1.34,1.42,'#1f5cff',1.73,.67,0,.04);[0,1,2].forEach(k=>{B(desk,.68,.36
 const PRE=[['#ffb35e','#ff7a9c'],['#ffd27a','#fff3df'],['#ff5f4a','#ffb35e'],['#ff7ad9','#ffc46b'],['#ff9fd2','#8fd8ff']];
 const LS={mode:'auto',p:0,lamp:true};try{Object.assign(LS,JSON.parse(localStorage.getItem('ub-mode')||'{}'))}catch(e){}
 const ledM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#fff'})),haloM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false}));
-function strip(pts,k){const cv=curve(pts);room.add(new THREE.Mesh(new THREE.TubeGeometry(cv,200,.02,8),ledM[k]),new THREE.Mesh(new THREE.TubeGeometry(cv,200,.07,8),haloM[k]))}
+function strip(pts,k){const cv=curve(pts);room.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,.02,6),ledM[k]),new THREE.Mesh(new THREE.TubeGeometry(cv,24,.07,6),haloM[k]))}
 {const back=[],left=[];for(let i=0;i<=24;i++){back.push([-4.82+i*.41,5.45,-4.86]);left.push([-4.86,5.45,-4.82+i*.41])}strip(back,0);strip(left,1)}
 /* (v42) LED strips light the walls with long flat strip lights (an even band of colour), not round point lights (which made circle blobs) */
-RectAreaLightUniformsLib.init();
-const ledL=[[.1,5.55,-4.6,.1,3.9,-4.3,0],[-4.6,5.55,.1,-4.3,3.9,.1,1]].map(([x,y,z,tx,ty,tz,k])=>{const l=new THREE.RectAreaLight('#fff',0,9.7,.22);l.position.set(x,y,z);room.add(l);l.updateMatrixWorld();l.lookAt(tx,ty,tz);l.userData.k=k;return l});
+const ledL=[];/* (v62) the LED strips glow through the wash planes; no real strip lights (they were costly on every surface) */
 /* (v43) soft glow that fades down the wall from each strip, so there's no dark gap right under the LEDs */
 const washTex=tex(4,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
 const washM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#fff',map:washTex,transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}));
@@ -604,7 +602,12 @@ const washM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#fff',map:washTex,
  const b=new THREE.Mesh(new THREE.PlaneGeometry(9.7,1.5),washM[1]);b.position.set(-4.845,4.72,.1);b.rotation.y=Math.PI/2;b.renderOrder=2;room.add(b)}
 /* (v44) LED strip under the study table: glowing tape along the front underside + a flat light washing the floor and wall below */
 {const y=1.33,z0=-4.1+.66;strip([[-3.55,y,z0],[-.4,y,z0]],0);strip([[-3.55,y,-4.1-.66],[-.4,y,-4.1-.66]],0);
- const u=new THREE.RectAreaLight('#fff',0,3.1,1.25);u.position.set(-1.98,1.32,-4.1);room.add(u);u.updateMatrixWorld();u.lookAt(-1.98,0,-4.05);u.userData.k=0;u.userData.m=1.4;ledL.push(u)}
+ const gt=tex(4,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+ const rg=tex(128,64,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+ const um=new THREE.MeshBasicMaterial({color:'#fff',map:rg,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});washM.push(um);um.userData.k=0;um.userData.o=.42;
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.8),um);fl.rotation.x=-Math.PI/2;fl.position.set(-1.98,.012,-4.0);room.add(fl);
+ const wm=new THREE.MeshBasicMaterial({color:'#fff',map:gt,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});washM.push(wm);wm.userData.k=0;wm.userData.o=.3;
+ const wl=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.3),wm);wl.position.set(-1.98,.66,-4.84);room.add(wl)}
 /* fairy lights over the desk */
 const fairyM=new THREE.MeshBasicMaterial({color:'#ffe2a8'});const fairyL=[];
 /* (v39) the wavy fairy-light string above the neon star was removed */
@@ -640,7 +643,7 @@ function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
- ledM[0].color.set(day?'#e7e1d6':a);ledM[1].color.set(day?'#e7e1d6':b);haloM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});if(typeof washM!=='undefined')washM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});
+ ledM[0].color.set(day?'#e7e1d6':a);ledM[1].color.set(day?'#e7e1d6':b);haloM.forEach((m,i)=>{m.color.set(i?b:a);m.opacity=day?0:.3});if(typeof washM!=='undefined')washM.forEach((m,i)=>{const k=m.userData.k??i;m.color.set(k?b:a);m.opacity=day?0:(m.userData.o??.42)});
  ledL.forEach(l=>{l.color.set(l.userData.k?b:a);l.intensity=day?0:7*(l.userData.m||1)});WARM.forEach(l=>l.intensity=day?0:l.userData.i);document.querySelectorAll('.flame').forEach(()=>0);
  fairyM.color.set(day?'#e9dcc8':'#ffe2a8');fairyL.forEach(l=>l.intensity=day?0:3);
  const lamp=!day&&LS.lamp;if(A0.floorBulb)A0.floorBulb.material.emissiveIntensity=day?0:2.5;FLAMES.forEach(f=>f.visible=!day);if(A0.lamp)A0.lamp.intensity=lamp?4:0;if(A0.bulb)A0.bulb.material.emissiveIntensity=lamp?2.2:0;
@@ -943,6 +946,7 @@ window.__lp&&__lp(.65);await new Promise(r=>setTimeout(r,0));
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
 /* (v41) soft warm spotlight that follows her at night so she isn't lost in the dark */
+{const L=new THREE.SpotLight('#fff3e8',0,7,.36,.8,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__projL=L}
 const chSpot=window.__chSpot=new THREE.SpotLight('#ffd6e6',MODE==='day'?0:14,9,.42,.85,1);chSpot.castShadow=false;scene.add(chSpot);scene.add(chSpot.target);const _chW=new THREE.Vector3();
 const skin='#f6d3c2',skinD='#eab9a4',hairC='#121015',pantC='#1f1d24',wht='#fbf8f4',sv='#d4d7de';
 const sculpt=(geo,f)=>{const p=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f(v);p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return geo};
@@ -1179,7 +1183,7 @@ addEventListener('resize',size);size();
 /* depth of field: whatever the camera is looking at stays sharp, the rest of the room softly blurs */
 
 const W={};hot.forEach(g=>W[g.userData.id]=0);W.outro=0;W.about=0;
-scene.updateMatrixWorld(true);{const ws=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.getWorldScale(ws);if(o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z)<.14)o.castShadow=false})}
+scene.updateMatrixWorld(true);{const ws=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.getWorldScale(ws);if(o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z)<.3)o.castShadow=false})}
 let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';addEventListener('pointermove',e=>{EYE.x=e.clientX/innerWidth*2-1;EYE.y=e.clientY/innerHeight*2-1});
 
 /* ---------- pet the cats: press and stroke; they purr, squint, lean in and send hearts ---------- */
@@ -1224,7 +1228,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const bl=(t%3.8)<.12?.08:1;eyes.forEach(m=>{if(m.userData.sy)m.scale.y=m.userData.sy*bl;else m.visible=bl>.5})}
  /* objects */
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
-{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}if(!window.__projL){const L=new THREE.SpotLight('#fff3e8',0,7,.36,.8,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__projL=L}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
+{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
  A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*1.25);
   const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.72,2.72,-2.95),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.36*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
@@ -1245,8 +1249,8 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
- if(++frameN%4===0)renderer.shadowMap.needsUpdate=true;
- if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.024){lowRes=true;renderer.setPixelRatio(1);size()}slowT=slowN=0}}
+ if(++frameN%(lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;
+ if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.02){lowRes=true;renderer.setPixelRatio(Math.min(1,devicePixelRatio));size()}slowT=slowN=0}}
   renderer.render(scene,camera)});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
 window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
@@ -1410,5 +1414,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  "Before" line, the work list and the ID cards.
     2026-12-13 — v61: An always-visible "Scroll" button at the bottom centre (animated mouse and arrow) that goes to the
                  next stop on click; on the last stop it reads "Back to the start".
+    2026-12-13 — v62: Much lighter to run. Fewer triangles (simpler spheres, capsules, rings and tubes, ~60% less), shadows
+                 refreshed less often, no costly strip lights (the LED glow and under-desk glow are drawn instead),
+                 the projects reading light exists from the start (no stall when you reach Projects), and the
+                 automatic low-quality mode kicks in sooner on slow machines.
 -->
 </html>
