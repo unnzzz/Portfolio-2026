@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v44)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v45)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -531,6 +531,12 @@ const desk=grp(room,-1.6,0,-4.1);
 B(desk,4.4,.12,1.5,'#ffbf1f',0,1.4,0,.04,{r:.6});
 [[-2.05,-.65],[-2.05,.65]].forEach(([x,z])=>B(desk,.12,1.34,.12,'#f0a500',x,.67,z,.03));
 B(desk,.8,1.34,1.42,'#1f5cff',1.73,.67,0,.04);[0,1,2].forEach(k=>{B(desk,.68,.36,.04,'#4f86ff',1.73,.25+k*.42,.72,.02);C(desk,.018,.018,.16,'#c9cbd1',1.73,.3+k*.42,.76,SILVER,12).rotation.z=Math.PI/2});
+/* (v45) small cactus on the study table */
+{const c=grp(desk,.95,1.46,-.42);c.scale.setScalar(1.7);c.rotation.y=.6;C(c,.075,.06,.12,'#d9724a',0,.06,0);C(c,.082,.082,.025,'#e48a63',0,.12,0);C(c,.068,.068,.01,'#5a3b2a',0,.128,0);
+ const gm='#3f8f4a';add(c,new THREE.CapsuleGeometry(.045,.13,6,14),gm,0,.23,0);
+ const a1=add(c,new THREE.CapsuleGeometry(.026,.05,6,12),gm,.06,.24,0);a1.rotation.z=-.15;const a1b=add(c,new THREE.CapsuleGeometry(.024,.035,6,12),gm,.035,.21,0);a1b.rotation.z=Math.PI/2;
+ const a2=add(c,new THREE.CapsuleGeometry(.022,.04,6,12),gm,-.055,.2,0);a2.rotation.z=.15;const a2b=add(c,new THREE.CapsuleGeometry(.02,.03,6,12),gm,-.035,.18,0);a2b.rotation.z=Math.PI/2;
+ S(c,.022,'#ff7ab8',0,.33,0)}
 /* red desk lamp */
 {const l=grp(room,-3.55,1.46,-4.5,.5);C(l,.16,.18,.05,'#d9402b',0,0,0);S(l,.035,'#b23524',0,.05,0);
  tube(l,[[0,.05,0],[.02,.35,-.05],[.05,.62,-.1]],.022,'#d9402b');S(l,.04,'#b23524',.05,.62,-.1);tube(l,[[.05,.62,-.1],[.2,.72,.05],[.33,.74,.2]],.02,'#d9402b');
@@ -559,7 +565,7 @@ const washM=[0,1].map(()=>new THREE.MeshBasicMaterial({color:'#fff',map:washTex,
  const b=new THREE.Mesh(new THREE.PlaneGeometry(9.7,1.5),washM[1]);b.position.set(-4.845,4.72,.1);b.rotation.y=Math.PI/2;b.renderOrder=2;room.add(b)}
 /* (v44) LED strip under the study table: glowing tape along the front underside + a flat light washing the floor and wall below */
 {const y=1.33,z0=-4.1+.66;strip([[-3.55,y,z0],[-.4,y,z0]],0);strip([[-3.55,y,-4.1-.66],[-.4,y,-4.1-.66]],0);
- const u=new THREE.RectAreaLight('#fff',0,3.1,1.25);u.position.set(-1.98,1.32,-4.1);room.add(u);u.updateMatrixWorld();u.lookAt(-1.98,0,-4.05);u.userData.k=0;u.userData.m=2;ledL.push(u)}
+ const u=new THREE.RectAreaLight('#fff',0,3.1,1.25);u.position.set(-1.98,1.32,-4.1);room.add(u);u.updateMatrixWorld();u.lookAt(-1.98,0,-4.05);u.userData.k=0;u.userData.m=1.4;ledL.push(u)}
 /* fairy lights over the desk */
 const fairyM=new THREE.MeshBasicMaterial({color:'#ffe2a8'});const fairyL=[];
 /* (v39) the wavy fairy-light string above the neon star was removed */
@@ -871,7 +877,7 @@ warmLight(2.3,3.1,-4.5,'#ffb347',1.8,3);warmLight(-1.45,.5,3.95,'#ffb347',1.4,2.
  const sh=grp(fl,1.1,2.2,.55);add(sh,new THREE.SphereGeometry(.22,32,16,0,Math.PI*2,0,Math.PI/2),'#ffbf1f',0,0,0,{ds:true});const fb=S(sh,.07,'#fff3d0',0,-.02,0,{e:'#ffd27a',ei:0});A0.floorBulb=fb;
  warmLight(-2.5,2.0,1.6,'#ffc27a',5,6)}
 /* plants everywhere */
-plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.5,0,2.3,2.6,false,'#1f5cff');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,false,'#f3efe8');
+plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,false,'#f3efe8');
 plant(room,2.1,2.74,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');
 {const hp=grp(room,3.65,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
 
@@ -883,7 +889,7 @@ window.__lp&&__lp(.65);await new Promise(r=>setTimeout(r,0));
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
 /* (v41) soft warm spotlight that follows her at night so she isn't lost in the dark */
-const chSpot=window.__chSpot=new THREE.SpotLight('#ffe6d6',MODE==='day'?0:14,9,.42,.85,1);chSpot.castShadow=false;scene.add(chSpot);scene.add(chSpot.target);const _chW=new THREE.Vector3();
+const chSpot=window.__chSpot=new THREE.SpotLight('#ffd6e6',MODE==='day'?0:14,9,.42,.85,1);chSpot.castShadow=false;scene.add(chSpot);scene.add(chSpot.target);const _chW=new THREE.Vector3();
 const skin='#f6d3c2',skinD='#eab9a4',hairC='#121015',pantC='#1f1d24',wht='#fbf8f4',sv='#d4d7de';
 const sculpt=(geo,f)=>{const p=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f(v);p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return geo};
 const lath=(pts,seg=40)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg);
@@ -1288,5 +1294,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  down the wall from each strip.
     2026-12-13 — v44: LED lights under the study table (glowing strips along the underside, lighting the floor below);
                  they follow the LED colour and switch off by day.
+    2026-12-13 — v45: Spotlight on the character has a slight pink tint. Under-desk light 30% dimmer. Removed the big potted
+                 plant next to the idea tower. Small cactus with a pink flower on the study table.
 -->
 </html>
