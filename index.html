@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v28)
+  Last updated: 2026-12-13 (v29)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -76,6 +76,7 @@
     2026-12-13 — v28: Rounder, softer face (no long chin), hair fully covers the top with a small side part, slightly bigger
                  eyes, rosier cheeks, tiny smile.
                  Baggy, chunky black jeans pooling over the sneakers. Idea tower moved next to the record cabinet.
+    2026-12-13 — v29: Hair made soft and matte (no shiny light spots).
 -->
 <html lang="en">
 <head>
@@ -942,7 +943,7 @@ tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
 {const hg=sculpt(new THREE.SphereGeometry(.322,72,56),v=>{v.y*=1.07;v.y+=.02;if(v.y<-.02&&v.z<.12){const t=(-.02-v.y);v.y=-.02-t*2.7;v.x*=1+t*.25;v.z=v.z*(1-t*.3)-t*.12}});
  const P=hg.attributes.position,I=hg.index.array,keep=[];const c=new THREE.Vector3(),q=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
  for(let i=0;i<I.length;i+=3){for(let k=0;k<3;k++)q[k].fromBufferAttribute(P,I[i+k]);c.copy(q[0]).add(q[1]).add(q[2]).divideScalar(3);if(c.y<-.08&&c.z>-.06&&Math.abs(c.x)<.22)continue;keep.push(I[i],I[i+1],I[i+2])}
- hg.setIndex(keep);hg.computeVertexNormals();const hair=add(head,hg,hairC,0,0,-.005,{r:.32,env:1.2,ds:true});
+ hg.setIndex(keep);hg.computeVertexNormals();const hair=add(head,hg,hairC,0,0,-.005,{r:.7,env:.25,ds:true});
  /* side-swept hair: a deep side part, one curve across the forehead and one down the temple (from Unnati's sketch) */
  hair.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHP=position;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vHP;').replace('void main() {','void main() {\n if(vHP.z>0.06){float u=vHP.x/0.3;float v=vHP.y/0.31;float ln;if(u<-0.3){float k=clamp((u+0.95)/0.65,0.0,1.0);ln=-0.2+k*0.62+0.06*sin(3.14159*k);}else if(u<0.25){float q=(u+0.3)/0.55;ln=0.42-0.24*sin(q*1.5708);}else{ln=0.18+(u-0.25)*0.22;}if(abs(u)<1.02&&v<ln)discard;}')};
