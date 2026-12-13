@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v55)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v56)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -740,7 +740,7 @@ hotspot('experience','ID cards · experience',[0,0,1],g=>{
 },3.8);
 
 /* bookshelf (frame is scenery) */
-{const b=grp(room,-4.55,0,-2.2);B(b,.1,3.4,1.9,'#f0a500',-.28,1.7,0,.03);for(const y of [.05,1.15,2.25,3.35])B(b,.7,.1,1.9,'#ffbf1f',0,y,0,.03);for(const z of [-.92,.92])B(b,.7,3.4,.1,'#ffbf1f',0,1.7,z,.03);plant(b,0,3.4,.55,.8,true);
+{const b=grp(room,-4.55,0,-2.2);B(b,.1,3.4,1.9,'#f0a500',-.28,1.7,0,.03);for(const y of [.05,1.15,2.25,3.35])B(b,.7,.1,1.9,'#ffbf1f',0,y,0,.03);for(const z of [-.92,.92])B(b,.7,3.4,.1,'#ffbf1f',0,1.7,z,.03);plant(b,0,3.4,.55,.8,false);
  const mg=grp(b,0,3.4,-.5);lathe(mg,[[0,.001],[.07,0],[.075,.16],[.065,.16],[.06,.01],[0,.012]],'#d9402b');T(mg,.045,.012,'#d9402b',0,.08,.075,Math.PI*2).rotation.y=Math.PI/2}
 hotspot('shelf','Bookshelf · journal + books',[1,.25,.15],g=>{
  A.books=[];const P=['#1f1d22','#d9402b','#ffbf1f','#1f5cff','#2b2a2f','#f3efe8','#efe8da','#4f86ff'];
@@ -920,7 +920,7 @@ warmLight(2.3,3.1,-4.5,'#ffb347',1.8,3);warmLight(-1.45,.5,3.95,'#ffb347',1.4,2.
  warmLight(-2.5,2.0,1.6,'#ffc27a',5,6)}
 /* plants everywhere */
 plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,false,'#f3efe8');
-plant(room,2.1,2.74,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');
+plant(room,2.1,2.74,-4.78,.45,false,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,false,'#f3efe8');
 {const hp=grp(room,3.65,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
 
 /* beanbag */
@@ -943,13 +943,20 @@ const lath=(pts,seg=40)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vect
  [-1,1].forEach(q=>{const sm=B(ch,.006,.6,.006,'#3a3842',s*.125+q*.15*.97,.5,0,.002);sm.visible=false})});
 E(ch,.29,1,.4,.72,pantC,0,.88,0,{r:.85});C(ch,.2,.2,.045,'#141217',0,.95,0);B(ch,.06,.045,.02,sv,0,.95,.2,.008,SILVER);
 {const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push([.07+t*.15,.93-Math.sin(t*Math.PI)*.16,.19-t*.12])}const cv=curve(pts);for(let i=0;i<16;i++){const p=cv.getPointAt(i/15);const l=T(ch,.017,.005,sv,p.x,p.y,p.z,Math.PI*2,SILVER);l.rotation.set(i%2?Math.PI/2:0,.6,0)}}
-/* torso: white cami, bare shoulders, little black bow */
-{const tor=add(ch,lath([[.19,0],[.185,.1],[.175,.2],[.19,.32],[.198,.4],[.185,.46],[0,.46]]),wht,0,.96,0,{r:.7});tor.scale.z=.72;
- const sh=add(ch,lath([[.185,0],[.215,.04],[.205,.09],[.14,.13],[.075,.155],[0,.16]]),wht,0,1.42,0,{r:.7});sh.scale.z=.72;
- [-1,1].forEach(s=>{tube(ch,[[s*.08,1.4,.13],[s*.11,1.51,.08],[s*.13,1.55,0],[s*.11,1.51,-.08],[s*.08,1.4,-.13]],.006,wht);const lp=E(ch,.03,1.4,.85,.45,'#141217',s*.034,1.41,.148);lp.rotation.z=-s*.5;const tl=K(ch,.007,.05,'#141217',s*.015,1.365,.148);tl.rotation.z=s*.3});S(ch,.012,'#141217',0,1.41,.152)}
+/* (v56) outfit: black graphic tee under a cropped rose satin bomber, open at the front, cream ribbed trims */
+const JK='#d9466f',RIB='#f1e8dc',TEE='#16141a';
+{const tor=add(ch,lath([[.19,0],[.185,.1],[.175,.2],[.19,.32],[.198,.4],[.185,.46],[0,.46]]),TEE,0,.96,0,{r:.8});tor.scale.z=.72;
+ const gfx=star(ch,.055,'#ff8fb1',0,1.24,.142,{},.006);const g2=star(ch,.025,'#ffd84d',.075,1.31,.138,{},.005);
+ const jl=(pts,ps,pl2)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),48,ps,pl2);
+ const jk=add(ch,jl([[.224,0],[.218,.12],[.212,.24],[.226,.34],[.232,.42],[.22,.5]],.42,Math.PI*2-.84),JK,0,.95,0,{r:.32,m:.05,ds:true});jk.scale.z=.8;
+ const hem=add(ch,jl([[.232,0],[.236,.035],[.232,.07]],.42,Math.PI*2-.84),RIB,0,.92,0,{r:.9,ds:true});hem.scale.z=.8;
+ const sh=add(ch,lath([[.222,0],[.24,.04],[.228,.09],[.16,.13],[.09,.155],[0,.16]]),JK,0,1.42,0,{r:.32,m:.05});sh.scale.z=.78;
+ const col=T(ch,.085,.028,RIB,0,1.565,0,Math.PI*2,{r:.9});col.rotation.x=Math.PI/2;col.scale.set(1.05,.82,1);
+ /* zip edges down the open front */
+ [-1,1].forEach(s2=>{const a=.42*s2,r=.226;const ed=B(ch,.018,.5,.012,RIB,Math.sin(a)*r,1.19,Math.cos(a)*r*.8,.004);ed.rotation.y=a});}
 C(ch,.052,.058,.14,skin,0,1.6,0,{r:.6});
 /* arms with mitten hands */
-function arm(side){const g=grp(ch,side*.215,1.53,0);const up=K(g,.054,.22,wht,0,-.15,0,{r:.75});const el=grp(g,0,-.29,0);K(el,.048,.2,wht,0,-.12,0,{r:.75});T(el,.042,.012,wht,0,-.22,0,Math.PI*2,{r:.75}).rotation.x=Math.PI/2;const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
+function arm(side){const g=grp(ch,side*.235,1.53,0);const up=K(g,.064,.22,JK,0,-.15,0,{r:.32,m:.05});const el=grp(g,0,-.29,0);K(el,.058,.2,JK,0,-.12,0,{r:.32,m:.05});const cf=C(el,.05,.05,.06,RIB,0,-.235,0,{r:.9});if(side<0){const pt=star(g,.035,'#ffd84d',0,-.13,.06,{},.006)}const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
 const armL=arm(-1);armL.rotation.z=-.14;armL.userData.el.rotation.x=-.15;
 const armR=arm(1);armR.userData.el.rotation.x=-.15;
 /* head: sculpted sphere with a soft jaw */
@@ -988,7 +995,9 @@ function makeTail(parent,ck,r0){const S=20,R=10,pos=new Float32Array((S+1)*R*3),
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);
  const m=new THREE.Mesh(g,mat(ck,{r:.7}));m.castShadow=true;m.frustumCulled=false;parent.add(m);const tip=new THREE.Mesh(SPH,mat(ck,{r:.7}));tip.scale.setScalar(r0*.5);parent.add(tip);
  const P=[],T=new THREE.Vector3(),N=new THREE.Vector3(),Bn=new THREE.Vector3(),ref=new THREE.Vector3(1,0,0);for(let i=0;i<=S;i++)P.push(new THREE.Vector3());
- return {update(fn){for(let i=0;i<=S;i++)fn(i/S,P[i]);
+ const _w=new THREE.Vector3();return {update(fn){for(let i=0;i<=S;i++)fn(i/S,P[i]);
+  /* (v56) keep every bit of the tail above the floor */
+  parent.updateWorldMatrix(true,false);for(let i=0;i<=S;i++){const rr=r0*(1-.5*Math.pow(i/S,1.4))+.008;_w.copy(P[i]);parent.localToWorld(_w);if(_w.y<rr){_w.y=rr;parent.worldToLocal(_w);P[i].copy(_w)}}
   for(let i=0;i<=S;i++){T.subVectors(P[Math.min(S,i+1)],P[Math.max(0,i-1)]).normalize();N.crossVectors(T,ref);if(N.lengthSq()<1e-4)N.set(0,1,0);N.normalize();Bn.crossVectors(T,N);
    const r=r0*(1-.5*Math.pow(i/S,1.4));for(let j=0;j<R;j++){const a=j/R*Math.PI*2,k=(i*R+j)*3,ca=Math.cos(a),sa=Math.sin(a);pos[k]=P[i].x+(N.x*ca+Bn.x*sa)*r;pos[k+1]=P[i].y+(N.y*ca+Bn.y*sa)*r;pos[k+2]=P[i].z+(N.z*ca+Bn.z*sa)*r}}
   g.attributes.position.needsUpdate=true;g.computeVertexNormals();tip.position.copy(P[S])}}}
@@ -1069,7 +1078,7 @@ const views={};
 function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
  views.hero={pos:new THREE.Vector3(11.5,9,11.5).multiplyScalar(k),tgt:new THREE.Vector3(0,1.5,0)};
  views.outro={pos:new THREE.Vector3(6,11,15).multiplyScalar(k),tgt:new THREE.Vector3(0,1,0)};
- views.about={pos:new THREE.Vector3(3.25,2.05,-.55),tgt:new THREE.Vector3(1.8,1.35,-4.4)};
+ views.about={pos:new THREE.Vector3(2.45,2.1,-1.0),tgt:new THREE.Vector3(1.85,1.35,-4.4)};
  {const fd=(nar?1.25:1.08)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projects={pos:new THREE.Vector3(-1.55,2.0,-3.2+fd),tgt:new THREE.Vector3(-1.55,2.22,-3.2)}}
  hot.forEach(g=>{const id=g.userData.id;if(id==='hero')return;const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
@@ -1364,5 +1373,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v55: Movie posters: title sized to fit, year placed above it with space, on a clean band so the
                  patterns never run through the text; sharper. Project folder tabs bigger with bold, readable names.
                  Poster and tab text is redrawn once the site fonts finish loading.
+    2026-12-13 — v56: New outfit: black graphic tee (pink and yellow stars) under a cropped rose satin bomber, open at
+                 the front, with cream ribbed collar, hem and cuffs and a star patch on the sleeve. Cat tails can no
+                 longer dip into the floor. Shelf and sill plants no longer have trailing vines poking through shelves.
 -->
 </html>
