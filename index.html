@@ -1,90 +1,8 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya
-  Created: 2026-12-11
-  Last updated: 2026-12-13 (v34)
-  Change history:
-    2026-12-11 — v1: 3D retro room (three.js) + intro page
-    2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
-    2026-12-11 — v3: Full 3D scroll room; camera flies to each object
-    2026-12-11 — v4: Bold flat toon style; real file folders; retro-window cards
-    2026-12-12 — v5: Pastel-grunge roomcore remodel; snap scrolling; desk phone call; poster wall; drag to rotate
-    2026-12-12 — v6: Glowy night room (neon LED strips, lava lamps, glowing window and screens) with lights on/off and
-                 LED colour presets; calmer single palette; dark, cleaner UI; story reordered (About, Work, Projects,
-                 Achievements, Writing, then everything else); three featured project stops, an all-projects list with
-                 full detail on hover, and a page for each project
-    2026-12-12 — v7: Day and night modes (follow the visitor's local time, or pick Auto / Day / Night): white page and
-                 sunlight through a real window by day; LEDs, lamp, screen, lava lamp and fairy lights light the room
-                 at night. Warm palette from the references. Character remodelled with her face clear; no headphones
-    2026-12-12 — v8: Warm night (amber, pink and white light from candles, lava lamps, an arc floor lamp, fairy lights
-                 and LEDs); lots of plants; yellow-and-blue day palette with a checkered rug; character rebuilt in a
-                 Duolingo-like style with human proportions, sculpted head and hair shell
-    2026-12-12 — v9: Brighter day colours. New first screen (name + PM, Artist, Designer, SDE). New About stop: she walks to a
-      real mirror and visitors can dress her up. Waving arm no longer passes through her hair. Roomier record cabinet with the
-      turntable and speaker on top. Community garden replaced by a hydroponic idea tower: likes and visitor ideas, shared when
-      the database is on, with contact details visible only to Unnati.
-    2026-12-12 — v10: Faster: at most 8 lights on at night (3 by day), one shadow light at a time with cheaper shadows
-                 refreshed a few times a second, small objects cast no shadow, the mirror reflects only on the About stop,
-                 lower pixel ratio with an automatic drop on slow devices. ID cards moved up so the window no longer covers them.
-    2026-12-12 — v11: Character restyled (original design): bigger round head, bigger eyes, bolder round glasses, chunkier arms.
-    2026-12-12 — v12: New type and panels: Bricolage Grotesque headings with a highlighter stroke, Instrument Sans body,
-                 JetBrains Mono labels as sticker tags; cream cards with an ink outline and hard offset shadow; matching nav and buttons.
-    2026-12-12 — v13: One accent colour (ink + yellow by day, cream + amber by night); new calmer night palette. First screen roles
-                 as one line of type with a scrambling caption. Writing as a numbered index list with an ink fill on hover.
-                 Custom cursor with labels, magnetic menu and buttons, scramble on menu hover, headings that slide up word by word.
-    2026-12-12 — v14: Smaller panels so the room stays visible; name and titles in Instrument Serif (no outline,
-                 surname in italic); room shifted further right of the panel.
-    2026-12-12 — v15: Character more human (smaller head and eyes, slimmer arms); eyes and head follow the cursor; she waves
-                 only for a few seconds on arrival. Dress-up removed. Two cats, Null (round) and Void (slim), with name tags,
-                 breathing, blinking, swaying tails and walking; they join her at the mirror; press and stroke to pet them
-                 (purring sound, squinting, leaning in, hearts). Red beanbag. Books no longer float. Bigger, tidier desk;
-                 mirror moved right. Projects open as a file whose pages flip as you scroll. Calmer text hover.
-    2026-12-12 — v16: Removed the flip-book. On each featured project its folder flies out, grows large and opens: the
-                 inside shows a big picture of the project and the front flap folds down to show a second one.
-    2026-12-12 — v17: Depth of field: at each object stop the focused object stays sharp and the rest of the room blurs
-                 (off on the wide first, idea-tower and last screens).
-                 Face refined: no bangs (open forehead, middle part), eyebrows, smaller natural eyes, softer mouth and blush.
-    2026-12-13 — v18: Hair styled from Unnati's sketch: deep side part, a swoop across the forehead and a strand down the
-                 other temple, face and glasses left clear. Depth-of-field blur removed (it was blurring the focused object).
-    2026-12-13 — v19: Full sleeves. Square glasses. Smooth tapered cat tails. Null loafs, yawns and thumps its tail; Void
-                 wanders, follows the cursor and twitches an ear. Cat names show only on hover or while petting. Cats sit
-                 to her right at the mirror so both show in the reflection. Open project folder made smaller.
-    2026-12-13 — v20: Cats remodelled with proper anatomy (haunches, cheeks, muzzle, almond eyes, slit pupils) and real poses:
-                 Void sits, Null loafs and yawns, tails wrap round their paws. Wider mirror and spaced-out cat spots so
-                 nobody overlaps. Room tour now moves one way round the room: mirror, ID cards (moved over the desk),
-                 folders, trophies (moved over the desk), computer, bookshelf, calendar, posters, camera (moved by the
-                 beanbag), phone (moved onto the bed), idea tower, turntable, arcade. Folder opens slowly. Camera flash works.
-    2026-12-13 — v21: Cat legs rebuilt (shorter, rounder, tucked away when sitting or loafing, with neat paws). Wall over the
-                 desk decluttered: only the ID cards and the trophy shelf remain.
-                 Glasses: square with rounded corners. Window bigger and higher. Open project folder centred on screen.
-                 Camera and tapes now sit on a bedside stand by the bed.
-                 Bed made about 30% bigger.
-    2026-12-13 — v22: Window moved higher. Mirror taller. ID cards pinned to a corkboard between the mirror and the desk.
-                 Record cabinet turned to run along the right side facing the room, with a big orange lava lamp on it.
-                 Cat legs rebuilt as tapered legs with rounded paws; gentler sitting pose.
-    2026-12-13 — v23: Cursor no longer inverts colours; it is drawn in plain ink with a light edge.
-    2026-12-13 — v24: Cursor inverts (ring + dot) only over the 3D room; over text and menus it is a plain dot. Cat legs grow
-                 smoothly out of the body (no shoulder balls, slimmer haunches, flatter paws).
-    2026-12-13 — v25: Menu bars, name and day/night switch stay still (no pull toward the cursor).
-    2026-12-13 — v26: Project stop: camera sits level with the open folder, looking slightly up, folder centred and sized to the
-                 screen shape.
-                 Trophies restyled as chunky toy trophies, all silver; they stay still and spin only while hovered.
-                 Calendar and polaroids moved to the wall over the bed (tour order adjusted to match).
-    2026-12-13 — v27: Calendar and polaroids moved clear of the posters. Text on the 3D project folders, pictures, ID cards and
-                 calendar now uses the site's fonts (Instrument Sans/Serif, JetBrains Mono), drawn larger so it stays sharp.
-    2026-12-13 — v28: Rounder, softer face (no long chin), hair fully covers the top with a small side part, slightly bigger
-                 eyes, rosier cheeks, tiny smile.
-                 Baggy, chunky black jeans pooling over the sneakers. Idea tower moved next to the record cabinet.
-    2026-12-13 — v29: Hair made soft and matte (no shiny light spots).
-    2026-12-13 — v30: Nothing sinks into the floor: Null's loaf pose and both tails sit on the floor, cats lift themselves if any
-                 part would dip below it, and the floor plant's trailing vines were removed.
-    2026-12-13 — v31: Loading screen: a little black cat trots along a progress bar with rotating messages. Faster start: fonts
-                 load together with a 1.5 s cap, lighter rounded boxes, shaders compiled before the reveal.
-    2026-12-13 — v32: Loader says "Welcome to my internet bedroom" with "Unlocking the door…". Faster download: minified three.js
-                 and the unused blur effect removed (8 fewer files). Loader can never get stuck (timer-based reveal, 15 s safety net).
-    2026-12-13 — v33: Loader cat's tail attached to its body; welcome line set in Instrument Sans.
-    2026-12-13 — v34: Loading screen reports what went wrong (download, 3D off, script error) instead of hanging.
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v36)
+  Full change history is at the end of this file.
 -->
 <html lang="en">
 <head>
@@ -1246,4 +1164,94 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
   requestAnimationFrame(loop)})()})();
 </script>
 </body>
+<!-- CHANGE HISTORY
+  Unnati Bukhariya — portfolio (3D scroll room)
+  Author: Unnati Bukhariya
+  Created: 2026-12-11
+  Last updated: 2026-12-13 (v36)
+  Change history:
+    2026-12-11 — v1: 3D retro room (three.js) + intro page
+    2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
+    2026-12-11 — v3: Full 3D scroll room; camera flies to each object
+    2026-12-11 — v4: Bold flat toon style; real file folders; retro-window cards
+    2026-12-12 — v5: Pastel-grunge roomcore remodel; snap scrolling; desk phone call; poster wall; drag to rotate
+    2026-12-12 — v6: Glowy night room (neon LED strips, lava lamps, glowing window and screens) with lights on/off and
+                 LED colour presets; calmer single palette; dark, cleaner UI; story reordered (About, Work, Projects,
+                 Achievements, Writing, then everything else); three featured project stops, an all-projects list with
+                 full detail on hover, and a page for each project
+    2026-12-12 — v7: Day and night modes (follow the visitor's local time, or pick Auto / Day / Night): white page and
+                 sunlight through a real window by day; LEDs, lamp, screen, lava lamp and fairy lights light the room
+                 at night. Warm palette from the references. Character remodelled with her face clear; no headphones
+    2026-12-12 — v8: Warm night (amber, pink and white light from candles, lava lamps, an arc floor lamp, fairy lights
+                 and LEDs); lots of plants; yellow-and-blue day palette with a checkered rug; character rebuilt in a
+                 Duolingo-like style with human proportions, sculpted head and hair shell
+    2026-12-12 — v9: Brighter day colours. New first screen (name + PM, Artist, Designer, SDE). New About stop: she walks to a
+      real mirror and visitors can dress her up. Waving arm no longer passes through her hair. Roomier record cabinet with the
+      turntable and speaker on top. Community garden replaced by a hydroponic idea tower: likes and visitor ideas, shared when
+      the database is on, with contact details visible only to Unnati.
+    2026-12-12 — v10: Faster: at most 8 lights on at night (3 by day), one shadow light at a time with cheaper shadows
+                 refreshed a few times a second, small objects cast no shadow, the mirror reflects only on the About stop,
+                 lower pixel ratio with an automatic drop on slow devices. ID cards moved up so the window no longer covers them.
+    2026-12-12 — v11: Character restyled (original design): bigger round head, bigger eyes, bolder round glasses, chunkier arms.
+    2026-12-12 — v12: New type and panels: Bricolage Grotesque headings with a highlighter stroke, Instrument Sans body,
+                 JetBrains Mono labels as sticker tags; cream cards with an ink outline and hard offset shadow; matching nav and buttons.
+    2026-12-12 — v13: One accent colour (ink + yellow by day, cream + amber by night); new calmer night palette. First screen roles
+                 as one line of type with a scrambling caption. Writing as a numbered index list with an ink fill on hover.
+                 Custom cursor with labels, magnetic menu and buttons, scramble on menu hover, headings that slide up word by word.
+    2026-12-12 — v14: Smaller panels so the room stays visible; name and titles in Instrument Serif (no outline,
+                 surname in italic); room shifted further right of the panel.
+    2026-12-12 — v15: Character more human (smaller head and eyes, slimmer arms); eyes and head follow the cursor; she waves
+                 only for a few seconds on arrival. Dress-up removed. Two cats, Null (round) and Void (slim), with name tags,
+                 breathing, blinking, swaying tails and walking; they join her at the mirror; press and stroke to pet them
+                 (purring sound, squinting, leaning in, hearts). Red beanbag. Books no longer float. Bigger, tidier desk;
+                 mirror moved right. Projects open as a file whose pages flip as you scroll. Calmer text hover.
+    2026-12-12 — v16: Removed the flip-book. On each featured project its folder flies out, grows large and opens: the
+                 inside shows a big picture of the project and the front flap folds down to show a second one.
+    2026-12-12 — v17: Depth of field: at each object stop the focused object stays sharp and the rest of the room blurs
+                 (off on the wide first, idea-tower and last screens).
+                 Face refined: no bangs (open forehead, middle part), eyebrows, smaller natural eyes, softer mouth and blush.
+    2026-12-13 — v18: Hair styled from Unnati's sketch: deep side part, a swoop across the forehead and a strand down the
+                 other temple, face and glasses left clear. Depth-of-field blur removed (it was blurring the focused object).
+    2026-12-13 — v19: Full sleeves. Square glasses. Smooth tapered cat tails. Null loafs, yawns and thumps its tail; Void
+                 wanders, follows the cursor and twitches an ear. Cat names show only on hover or while petting. Cats sit
+                 to her right at the mirror so both show in the reflection. Open project folder made smaller.
+    2026-12-13 — v20: Cats remodelled with proper anatomy (haunches, cheeks, muzzle, almond eyes, slit pupils) and real poses:
+                 Void sits, Null loafs and yawns, tails wrap round their paws. Wider mirror and spaced-out cat spots so
+                 nobody overlaps. Room tour now moves one way round the room: mirror, ID cards (moved over the desk),
+                 folders, trophies (moved over the desk), computer, bookshelf, calendar, posters, camera (moved by the
+                 beanbag), phone (moved onto the bed), idea tower, turntable, arcade. Folder opens slowly. Camera flash works.
+    2026-12-13 — v21: Cat legs rebuilt (shorter, rounder, tucked away when sitting or loafing, with neat paws). Wall over the
+                 desk decluttered: only the ID cards and the trophy shelf remain.
+                 Glasses: square with rounded corners. Window bigger and higher. Open project folder centred on screen.
+                 Camera and tapes now sit on a bedside stand by the bed.
+                 Bed made about 30% bigger.
+    2026-12-13 — v22: Window moved higher. Mirror taller. ID cards pinned to a corkboard between the mirror and the desk.
+                 Record cabinet turned to run along the right side facing the room, with a big orange lava lamp on it.
+                 Cat legs rebuilt as tapered legs with rounded paws; gentler sitting pose.
+    2026-12-13 — v23: Cursor no longer inverts colours; it is drawn in plain ink with a light edge.
+    2026-12-13 — v24: Cursor inverts (ring + dot) only over the 3D room; over text and menus it is a plain dot. Cat legs grow
+                 smoothly out of the body (no shoulder balls, slimmer haunches, flatter paws).
+    2026-12-13 — v25: Menu bars, name and day/night switch stay still (no pull toward the cursor).
+    2026-12-13 — v26: Project stop: camera sits level with the open folder, looking slightly up, folder centred and sized to the
+                 screen shape.
+                 Trophies restyled as chunky toy trophies, all silver; they stay still and spin only while hovered.
+                 Calendar and polaroids moved to the wall over the bed (tour order adjusted to match).
+    2026-12-13 — v27: Calendar and polaroids moved clear of the posters. Text on the 3D project folders, pictures, ID cards and
+                 calendar now uses the site's fonts (Instrument Sans/Serif, JetBrains Mono), drawn larger so it stays sharp.
+    2026-12-13 — v28: Rounder, softer face (no long chin), hair fully covers the top with a small side part, slightly bigger
+                 eyes, rosier cheeks, tiny smile.
+                 Baggy, chunky black jeans pooling over the sneakers. Idea tower moved next to the record cabinet.
+    2026-12-13 — v29: Hair made soft and matte (no shiny light spots).
+    2026-12-13 — v30: Nothing sinks into the floor: Null's loaf pose and both tails sit on the floor, cats lift themselves if any
+                 part would dip below it, and the floor plant's trailing vines were removed.
+    2026-12-13 — v31: Loading screen: a little black cat trots along a progress bar with rotating messages. Faster start: fonts
+                 load together with a 1.5 s cap, lighter rounded boxes, shaders compiled before the reveal.
+    2026-12-13 — v32: Loader says "Welcome to my internet bedroom" with "Unlocking the door…". Faster download: minified three.js
+                 and the unused blur effect removed (8 fewer files). Loader can never get stuck (timer-based reveal, 15 s safety net).
+    2026-12-13 — v33: Loader cat's tail attached to its body; welcome line set in Instrument Sans.
+    2026-12-13 — v34: Loading screen reports what went wrong (download, 3D off, script error) instead of hanging.
+    2026-12-13 — v36: Fixed the room not loading. The change-history notes at the top of the file had grown past 8 KB, which
+                 pushed the page's <head> too far down for the viewer, so it ran the page with all scripts switched off.
+                 The history now lives here at the end of the file.
+-->
 </html>
