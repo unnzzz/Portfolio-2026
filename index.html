@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v36)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v37)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -40,18 +40,41 @@ a{color:var(--cyan)}
 .ldbar{height:6px;border-radius:9px;background:var(--chip);border:1.5px solid var(--ink);overflow:hidden}.ldbar b{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.04)}
 .ldwel{font:500 17px/1.3 'Instrument Sans',Inter,system-ui,sans-serif;letter-spacing:-.005em;color:var(--ink);margin-top:-6px;text-align:center}
 .ldmsg{font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--mute);transition:opacity .18s;min-height:1.2em}
-.ldcat{position:absolute;left:0;top:6px;width:52px;height:38px;animation:ldwalk 3.2s linear infinite}
-.ldcat .bd{z-index:1;position:absolute;left:8px;top:12px;width:34px;height:18px;border-radius:12px 14px 10px 10px;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
-.ldcat .hd{position:absolute;left:34px;top:2px;width:18px;height:16px;border-radius:50%;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
-.ldcat .hd::before,.ldcat .hd::after{content:"";position:absolute;top:-5px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #151418}
-.ldcat .hd::before{left:1px}.ldcat .hd::after{right:1px}
-.ldcat .hd i{position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:#ffd23f}.ldcat .hd i:first-child{left:5px}.ldcat .hd i:last-child{left:11px}
-.ldcat .tail{position:absolute;left:-1px;top:1px;width:12px;height:17px;z-index:0;border:3px solid #151418;border-right:0;border-bottom:0;border-radius:12px 0 0 0;transform-origin:bottom right;animation:ldtail .6s ease-in-out infinite alternate}
-.ldcat .lg{position:absolute;top:27px;width:5px;height:11px;border-radius:3px;background:#151418;transform-origin:top center}
-.ldcat .a{left:12px;animation:ldleg .32s ease-in-out infinite alternate}.ldcat .b{left:19px;animation:ldleg .32s ease-in-out infinite alternate-reverse}
-.ldcat .c{left:30px;animation:ldleg .32s ease-in-out infinite alternate-reverse}.ldcat .d{left:37px;animation:ldleg .32s ease-in-out infinite alternate}
-@keyframes ldwalk{from{left:-10%}to{left:96%}}@keyframes ldbob{to{transform:translateY(-2px)}}@keyframes ldleg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}@keyframes ldtail{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
-@media (prefers-reduced-motion:reduce){.ldcat,.ldcat *{animation:none!important}}
+/* loader cat: peeks up over the progress bar; press and stroke to pet (hearts + purr) */
+.ldtrack{padding-top:0}
+.peek{position:relative;width:100%;height:96px;overflow:hidden;margin-bottom:-2px}
+.pk{position:absolute;left:50%;bottom:-62px;width:92px;height:84px;margin-left:-46px;transform:scale(1.18);transform-origin:50% 100%;cursor:grab;touch-action:none;animation:pkup 4.6s cubic-bezier(.5,0,.3,1) infinite;transition:bottom .35s cubic-bezier(.3,1.4,.5,1)}
+.pk,.paws{filter:drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink))}
+.pk.on,.pk.stay{animation:none;bottom:-2px;cursor:grabbing}
+@keyframes pkup{0%,8%{bottom:-62px}22%,30%{bottom:-30px}38%,78%{bottom:-2px}92%,100%{bottom:-62px}}
+.pkh{z-index:1;position:absolute;left:4px;top:14px;width:84px;height:70px;border-radius:46% 46% 40% 40%/52% 52% 44% 44%;background:#151418;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.pk.on .pkh{transform:rotate(-7deg) scale(1.03)}
+.pke{position:absolute;top:-2px;z-index:0;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:28px solid #151418;transition:transform .3s}
+.pke::after{content:"";position:absolute;left:-7px;top:10px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid #ff8fb1;opacity:.75}
+.pke.cl{left:12px;transform:rotate(-14deg)}.pke.cr{right:12px;transform:rotate(14deg)}
+.pk.on .pke.cl{transform:rotate(-30deg) translateY(4px)}.pk.on .pke.cr{transform:rotate(30deg) translateY(4px)}
+.pky{position:absolute;top:26px;width:15px;height:17px;border-radius:50%;background:#ffd23f;overflow:hidden;transition:height .18s,top .18s;animation:pkblink 5s infinite}
+.pky::after{content:"";position:absolute;left:5px;top:3px;width:5px;height:11px;border-radius:50%;background:#151418}
+.pky.cl{left:16px}.pky.cr{right:16px}
+@keyframes pkblink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.pkc{position:absolute;top:28px;width:16px;height:9px;border:3px solid #ffd23f;border-bottom:0;border-radius:12px 12px 0 0;opacity:0;transition:opacity .15s}
+.pkc.cl{left:15px}.pkc.cr{right:15px}
+.pk.on .pky{opacity:0}.pk.on .pkc{opacity:1}
+.pkn{position:absolute;left:39px;top:44px;width:7px;height:5px;border-radius:50% 50% 60% 60%;background:#ff8fb1}
+.pkm{position:absolute;left:33px;top:48px;width:18px;height:7px;border:2px solid #3a3940;border-top:0;border-radius:0 0 9px 9px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.pkb{position:absolute;top:44px;width:12px;height:6px;border-radius:50%;background:#ff8fb1;opacity:0;transition:opacity .25s}.pkb.cl{left:12px}.pkb.cr{right:12px}.pk.on .pkb{opacity:.65}
+.pkw{position:absolute;top:47px;width:22px;height:1.5px;background:#3a3940}.pkw.cl{left:-8px;transform:rotate(6deg)}.pkw.cr{right:-8px;transform:rotate(-6deg)}
+.paws{position:absolute;left:50%;bottom:0;width:92px;margin-left:-46px;height:14px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+.paws i{position:absolute;bottom:0;width:22px;height:14px;border-radius:11px 11px 6px 6px;background:#151418}.paws i:first-child{left:14px}.paws i:last-child{right:14px}
+.peek.up .paws{opacity:1}
+.hrt{position:absolute;z-index:3;pointer-events:none;color:var(--pink,#ff5f8f);font:700 18px/1 system-ui;animation:hrt 1.3s ease-out forwards}
+@keyframes hrt{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-70px) scale(1.25) rotate(var(--r))}}
+.pkhint{font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--mute);opacity:.8;margin-top:-8px}
+.ldtrack{overflow:visible}
+@media (prefers-reduced-motion:reduce){.pk{animation:none;bottom:-12px}.pky{animation:none}}
+.ldgo{display:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 14px 'Instrument Sans',Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.ldgo:hover{transform:translateY(-2px)}#load.ready .ldgo{display:block;animation:ldgo .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes ldgo{from{opacity:0;transform:translateY(8px)}}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:2px;padding:14px 20px;overflow-x:auto;pointer-events:none}
 nav>*{pointer-events:auto}
 #home{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:18px;margin-right:auto;cursor:pointer;padding:6px 4px}
@@ -75,8 +98,10 @@ nav a.on{color:var(--ink);background:var(--chip)}
  <div class="ld">
   <div class="ldname">unnati<i>.</i></div>
   <div class="ldwel">Welcome to my internet bedroom</div>
-  <div class="ldtrack"><div class="ldcat" aria-hidden="true"><span class="tail"></span><span class="bd"></span><span class="hd"><i></i><i></i></span><span class="lg a"></span><span class="lg b"></span><span class="lg c"></span><span class="lg d"></span></div><div class="ldbar"><b id="ldfill"></b></div></div>
+  <div class="ldtrack"><div class="peek" id="peek"><div class="pk" id="pk" role="button" tabindex="0" aria-label="Pet the cat"><span class="pke cl"></span><span class="pke cr"></span><span class="pkh"><span class="pky cl"></span><span class="pky cr"></span><span class="pkc cl"></span><span class="pkc cr"></span><span class="pkb cl"></span><span class="pkb cr"></span><span class="pkn"></span><span class="pkm"></span><span class="pkw cl"></span><span class="pkw cr"></span></span></div><div class="paws"><i></i><i></i></div></div><div class="ldbar"><b id="ldfill"></b></div></div>
   <div class="ldmsg" id="ldmsg">Unlocking the door…</div>
+  <div class="pkhint" id="pkhint">psst — pet the cat while you wait</div>
+  <button class="ldgo" id="ldgo" type="button">Come in →</button>
  </div>
 </div>
 <script>
@@ -91,6 +116,33 @@ nav a.on{color:var(--ink);background:var(--chip)}
  addEventListener('unhandledrejection',e=>say('Couldn\u2019t open the room: '+((e.reason&&e.reason.message)||e.reason)));
  setTimeout(()=>{if(!window.__modStarted)say('Still downloading the 3D engine… check your connection, then refresh.')},12000);
  setTimeout(()=>{if(window.__modStarted&&!window.__ldDone)say('Building the room is taking longer than usual…')},20000);})();
+
+/* when the room is built, the door opens: the loader waits for "Come in" so the cat can be petted as long as you like */
+window.__ldReady=function(){const L=document.getElementById('load'),m=document.getElementById('ldmsg'),h=document.getElementById('pkhint'),b=document.getElementById('ldgo'),pk=document.getElementById('pk');
+ if(!L||L.classList.contains('ready'))return;L.classList.add('ready');if(m){m.style.opacity=1;m.textContent='The door’s open.'}if(h)h.textContent='pet the cat a little more, or come on in';pk&&pk.classList.add('stay');
+ const go=()=>{L.classList.add('done');window.__ldGone=true;removeEventListener('keydown',kd)};const kd=e=>{if(e.key==='Enter'&&document.activeElement!==pk)go()};
+ b.addEventListener('click',go);addEventListener('keydown',kd);setTimeout(()=>b.focus({preventScroll:true}),400)};
+/* loader cat: hold and stroke to pet; hearts float up and it purrs (purr is synthesised, no audio file) */
+(function(){const pk=document.getElementById('pk'),pe=document.getElementById('peek');if(!pk)return;
+ let on=false,ac=null,g=null,last=0,lx=0,ly=0,stroke=0;
+ const upChk=setInterval(()=>{const b=parseFloat(getComputedStyle(pk).bottom);pe.classList.toggle('up',b>-24);if(window.__ldGone){clearInterval(upChk);stop()}},120);
+ function purr(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+   const n=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=n.getChannelData(0);let v=0;for(let k=0;k<d.length;k++){v=(v+.02*(Math.random()*2-1))/1.02;d[k]=v*3.2}
+   const src=ac.createBufferSource();src.buffer=n;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;
+   const am=ac.createGain();am.gain.value=.5;const lfo=ac.createOscillator();lfo.frequency.value=24;const lg=ac.createGain();lg.gain.value=.5;lfo.connect(lg).connect(am.gain);
+   const br=ac.createOscillator();br.frequency.value=.75;const bg=ac.createGain();bg.gain.value=.25;br.connect(bg);
+   g=ac.createGain();g.gain.value=0;bg.connect(g.gain);src.connect(lp).connect(am).connect(g).connect(ac.destination);src.start();lfo.start();br.start()}
+   if(ac.state==='suspended')ac.resume();g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(.5,ac.currentTime,.12)}catch(e){}}
+ function stop(){on=false;pk.classList.remove('on');if(g&&ac){g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.15)}}
+ function heart(x,y){const h=document.createElement('span');h.className='hrt';h.textContent='♥';const r=pe.getBoundingClientRect();
+  h.style.left=(x-r.left-8)+'px';h.style.top=(y-r.top-14)+'px';h.style.setProperty('--dx',(Math.random()*40-20)+'px');h.style.setProperty('--r',(Math.random()*30-15)+'deg');
+  h.style.fontSize=(14+Math.random()*10)+'px';pe.appendChild(h);setTimeout(()=>h.remove(),1350)}
+ function start(e){on=true;pk.classList.add('on');pe.classList.add('up');purr();lx=e.clientX;ly=e.clientY;stroke=0;heart(e.clientX,e.clientY);try{pk.setPointerCapture(e.pointerId)}catch(_){}}
+ pk.addEventListener('pointerdown',e=>{e.preventDefault();start(e)});
+ pk.addEventListener('pointermove',e=>{if(!on)return;stroke+=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;const t=performance.now();if(stroke>26&&t-last>110){stroke=0;last=t;heart(e.clientX,e.clientY)}});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>pk.addEventListener(ev,stop));
+ pk.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();const r=pk.getBoundingClientRect();start({clientX:r.left+r.width/2,clientY:r.top+20});let n=0;const iv=setInterval(()=>{heart(r.left+20+Math.random()*50,r.top+10+Math.random()*20);if(++n>5){clearInterval(iv);stop()}},180)}});
+})();
 </script>
 <div id="gl"></div>
 <nav><span id="home" role="button" tabindex="0" title="Back to the start">unnati<i>.</i></span><span class="navl"><a href="#s-about">About</a><a href="#s-experience">Work</a><a href="#s-projects">Projects</a><a href="#s-achievements">Achievements</a><a href="#s-computer">Writing</a><a href="#s-film">More</a></span></nav>
@@ -1141,7 +1193,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.024){lowRes=true;renderer.setPixelRatio(1);size()}slowT=slowN=0}}
   renderer.render(scene,camera)});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
-window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
+window.__ldDone=true;window.__ldReady&&__ldReady();
 
 
 /* ---- v13 interactions: custom cursor, scramble text, magnetic pills, word reveals ---- */
@@ -1253,5 +1305,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v36: Fixed the room not loading. The change-history notes at the top of the file had grown past 8 KB, which
                  pushed the page's <head> too far down for the viewer, so it ran the page with all scripts switched off.
                  The history now lives here at the end of the file.
+    2026-12-13 — v37: New loading screen: a black cat peeks up over the progress bar. Press and stroke it to pet it:
+                 hearts float up, its eyes close happily, ears flatten and it purrs (sound made in the browser, no file).
+                 The loading screen now waits for a "Come in →" click (or Enter) once the room is ready.
 -->
 </html>
