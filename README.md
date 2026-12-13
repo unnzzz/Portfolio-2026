@@ -89,3 +89,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v66: headline reads Product + Tech + Art |
 | 2026-12-13 | v67: orange loading cat at night; window weather follows the visitor's local weather and the light-mode background matches |
 | 2026-12-13 | v68: smooth on phones and weaker computers — static objects merged, light setup for weak GPUs, self-adjusting resolution, shaders prepared before reveal |
+| 2026-12-13 | v69: character spotlight and reading lights on for all devices; lamps nearest the current stop switch on; cheap shadows on light setup fix the flat rug in day mode |
