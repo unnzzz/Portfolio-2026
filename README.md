@@ -2,7 +2,7 @@
 
 **Author:** Unnati Bukhariya
 **Created:** 2026-12-11
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13
 
 An interactive 3D room portfolio. Scroll and the camera moves from object to object: about me, work, projects, achievements, writing, films, music and more. Drag to rotate the room, click objects to open them, and switch between day and night (it follows the visitor's local time by default).
 
@@ -41,3 +41,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-12 | v16: featured projects open as big folders with pictures of each project (replaces the flip-book) |
 | 2026-12-12 | v17: depth of field on object stops; face refined, no bangs (open forehead, middle part), eyebrows |
 | 2026-12-13 | v18: side-swept hair from Unnati's sketch; depth-of-field blur removed |
+| 2026-12-13 | v19: full sleeves, square glasses, smooth cat tails, Null and Void animate differently, cat names on hover only, cats visible in the mirror, smaller project folder |

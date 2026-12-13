@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v18)
+  Last updated: 2026-12-13 (v19)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -47,6 +47,9 @@
                  Face refined: no bangs (open forehead, middle part), eyebrows, smaller natural eyes, softer mouth and blush.
     2026-12-13 — v18: Hair styled from Unnati's sketch: deep side part, a swoop across the forehead and a strand down the
                  other temple, face and glasses left clear. Depth-of-field blur removed (it was blurring the focused object).
+    2026-12-13 — v19: Full sleeves. Square glasses. Smooth tapered cat tails. Null loafs, yawns and thumps its tail; Void
+                 wanders, follows the cursor and twitches an ear. Cat names show only on hover or while petting. Cats sit
+                 to her right at the mirror so both show in the reflection. Open project folder made smaller.
 -->
 <html lang="en">
 <head>
@@ -846,7 +849,7 @@ warmLight(2.3,2.4,-4.5,'#ffb347',1.8,3);warmLight(-1.9,.5,3.9,'#ffb347',1.4,2.4)
  const sh=grp(fl,1.1,2.2,.55);add(sh,new THREE.SphereGeometry(.22,32,16,0,Math.PI*2,0,Math.PI/2),'#ffbf1f',0,0,0,{ds:true});const fb=S(sh,.07,'#fff3d0',0,-.02,0,{e:'#ffd27a',ei:0});A0.floorBulb=fb;
  warmLight(-2.5,2.0,1.6,'#ffc27a',5,6)}
 /* plants everywhere */
-plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.45,0,.4,2.6,false,'#1f5cff');plant(room,1.6,0,-4.55,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,true,'#f3efe8');
+plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.45,0,.4,2.6,false,'#1f5cff');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,true,'#f3efe8');
 plant(room,-1.1,0,-3.45,1.2,false,'#1f5cff');
 plant(room,2.15,2.06,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');plant(room,-4.6,2.42,4.4,.6,true,'#1f5cff');
 {const hp=grp(room,-.9,4.7,-4.7);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
@@ -868,11 +871,11 @@ E(ch,.24,1,.42,.78,pantC,0,.9,0,{r:.8});C(ch,.2,.2,.045,'#141217',0,.95,0);B(ch,
 {const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push([.07+t*.15,.93-Math.sin(t*Math.PI)*.16,.19-t*.12])}const cv=curve(pts);for(let i=0;i<16;i++){const p=cv.getPointAt(i/15);const l=T(ch,.017,.005,sv,p.x,p.y,p.z,Math.PI*2,SILVER);l.rotation.set(i%2?Math.PI/2:0,.6,0)}}
 /* torso: white cami, bare shoulders, little black bow */
 {const tor=add(ch,lath([[.19,0],[.185,.1],[.175,.2],[.19,.32],[.198,.4],[.185,.46],[0,.46]]),wht,0,.96,0,{r:.7});tor.scale.z=.72;
- const sh=add(ch,lath([[.185,0],[.215,.04],[.205,.09],[.14,.13],[.075,.155],[0,.16]]),skin,0,1.42,0,{r:.6});sh.scale.z=.72;
+ const sh=add(ch,lath([[.185,0],[.215,.04],[.205,.09],[.14,.13],[.075,.155],[0,.16]]),wht,0,1.42,0,{r:.7});sh.scale.z=.72;
  [-1,1].forEach(s=>{tube(ch,[[s*.08,1.4,.13],[s*.11,1.51,.08],[s*.13,1.55,0],[s*.11,1.51,-.08],[s*.08,1.4,-.13]],.006,wht);const lp=E(ch,.03,1.4,.85,.45,'#141217',s*.034,1.41,.148);lp.rotation.z=-s*.5;const tl=K(ch,.007,.05,'#141217',s*.015,1.365,.148);tl.rotation.z=s*.3});S(ch,.012,'#141217',0,1.41,.152)}
 C(ch,.052,.058,.14,skin,0,1.6,0,{r:.6});
 /* arms with mitten hands */
-function arm(side){const g=grp(ch,side*.215,1.53,0);const up=K(g,.046,.22,skin,0,-.15,0,{r:.6});const el=grp(g,0,-.29,0);K(el,.04,.2,skin,0,-.12,0,{r:.6});const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
+function arm(side){const g=grp(ch,side*.215,1.53,0);const up=K(g,.054,.22,wht,0,-.15,0,{r:.75});const el=grp(g,0,-.29,0);K(el,.048,.2,wht,0,-.12,0,{r:.75});T(el,.042,.012,wht,0,-.22,0,Math.PI*2,{r:.75}).rotation.x=Math.PI/2;const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
 const armL=arm(-1);armL.rotation.z=-.14;armL.userData.el.rotation.x=-.15;
 const armR=arm(1);armR.userData.el.rotation.x=-.15;
 /* head: sculpted sphere with a soft jaw */
@@ -889,7 +892,7 @@ const eyes=[],LOOKP=[];[-1,1].forEach(s=>{const x=s*.108;
 E(head,.02,1,1.15,.85,skinD,0,-.085,.286,{r:.6});
 {const m=T(head,.028,.0055,'#9e4652',0,-.153,.266,Math.PI);m.rotation.z=Math.PI;m.scale.y=.55;const lip=E(head,.026,1,.42,.4,'#c86a76',0,-.17,.262,{r:.5})}
 /* thin round glasses */
-[-1,1].forEach(s=>{T(head,.09,.009,'#131118',s*.11,-.03,.296,Math.PI*2,{r:.3});const tp=B(head,.008,.008,.24,'#131118',s*.2,-.01,.17,.003);tp.rotation.y=-s*.18});
+[-1,1].forEach(s=>{const fr=grp(head,s*.112,-.03,.298);[[0,.068,.17,.016],[0,-.068,.17,.016],[-.077,0,.016,.152],[.077,0,.016,.152]].forEach(([x2,y2,w2,h2])=>B(fr,w2,h2,.014,'#131118',x2,y2,0,.005,{r:.3}));const tp=B(head,.008,.008,.24,'#131118',s*.2,-.01,.17,.003);tp.rotation.y=-s*.18});
 tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
 /* hair: one sculpted shell — middle part, forehead open, straight lengths to the shoulders */
 {const hg=sculpt(new THREE.SphereGeometry(.322,72,56),v=>{v.y*=1.07;v.y+=.02;if(v.y<-.02&&v.z<.12){const t=(-.02-v.y);v.y=-.02-t*2.7;v.x*=1+t*.25;v.z=v.z*(1-t*.3)-t*.12}});
@@ -902,39 +905,72 @@ tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
  hair.customDepthMaterial=undefined;
  const clip=K(head,.012,.06,'#d5d8df',.17,.17,.24,SILVER);clip.rotation.set(-.3,0,-.9)}
 
-/* ---------- cats: Null (round) and Void (slim) ---------- */
+const EYE={x:0,y:0,sx:0,sy:0};
+/* ---------- cats: Null (round, lazy) and Void (slim, curious) ---------- */
+/* a smooth tapered tail whose shape is rebuilt every frame */
+function makeTail(parent,ck,r0){const S=18,R=8,pos=new Float32Array((S+1)*R*3),idx=[];
+ for(let i=0;i<S;i++)for(let j=0;j<R;j++){const a=i*R+j,b=i*R+(j+1)%R,c=(i+1)*R+j,d=(i+1)*R+(j+1)%R;idx.push(a,c,b,b,c,d)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);
+ const m=new THREE.Mesh(g,mat(ck,{r:.75}));m.castShadow=true;m.frustumCulled=false;parent.add(m);const tip=S2(parent,r0*.42,ck);
+ function S2(p,r,c){const s=new THREE.Mesh(SPH,mat(c,{r:.75}));s.scale.setScalar(r);p.add(s);return s}
+ const P=[],T=new THREE.Vector3(),N=new THREE.Vector3(),Bn=new THREE.Vector3(),ref=new THREE.Vector3(1,0,0);for(let i=0;i<=S;i++)P.push(new THREE.Vector3());
+ return {update(fn){for(let i=0;i<=S;i++)fn(i/S,P[i]);
+  for(let i=0;i<=S;i++){T.subVectors(P[Math.min(S,i+1)],P[Math.max(0,i-1)]).normalize();N.crossVectors(T,ref);if(N.lengthSq()<1e-4)N.set(0,1,0);N.normalize();Bn.crossVectors(T,N);
+   const r=r0*(1-.55*i/S);for(let j=0;j<R;j++){const a=j/R*Math.PI*2,k=(i*R+j)*3;pos[k]=P[i].x+(N.x*Math.cos(a)+Bn.x*Math.sin(a))*r;pos[k+1]=P[i].y+(N.y*Math.cos(a)+Bn.y*Math.sin(a))*r;pos[k+2]=P[i].z+(N.z*Math.cos(a)+Bn.z*Math.sin(a))*r}}
+  g.attributes.position.needsUpdate=true;g.computeVertexNormals();tip.position.copy(P[S])}}}
 function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0,0,0);const ck='#151418';
  const bw=fat?1.35:.85,bh=fat?1.0:.9;
- const torso=E(body,.22,bw,bh,1.55,ck,0,.32,-.02,{r:.75});const chest=E(body,.17,bw*.95,1.15,.9,ck,0,.4,.17,{r:.75});
+ const torso=E(body,.22,bw,bh,1.55,ck,0,.32,-.02,{r:.75});E(body,.17,bw*.95,1.15,.9,ck,0,.4,.17,{r:.75});
  if(fat)E(body,.12,1.1,.8,.5,'#f1ede6',0,.33,.27,{r:.8});
  const legs=[[-1,.18],[1,.18],[-1,-.2],[1,-.2]].map(([s,z])=>{const L=grp(body,s*.09*bw,.24,z);K(L,.045,.16,ck,0,-.12,0,{r:.75});E(L,.05,1,.6,1.25,fat?'#f1ede6':ck,0,-.22,.02,{r:.8});return L});
  const head=grp(body,0,.6,.28);E(head,.16,fat?1.12:1,.92,.95,ck,0,0,0,{r:.7});E(head,.09,1.4,.7,.8,ck,0,-.05,.08,{r:.7});
- [-1,1].forEach(s=>{const e=add(head,new THREE.ConeGeometry(.06,.13,4),ck,s*.095,.13,-.01,{r:.7});e.rotation.set(0,Math.PI/4,-s*.3);const ie=add(head,new THREE.ConeGeometry(.032,.07,4),'#ff9cae',s*.092,.125,.015);ie.rotation.set(0,Math.PI/4,-s*.3)});
+ const ears=[-1,1].map(s=>{const eg=grp(head,s*.095,.11,-.01);const e=add(eg,new THREE.ConeGeometry(.06,.13,4),ck,0,.02,0,{r:.7});e.rotation.set(0,Math.PI/4,-s*.3);const ie=add(eg,new THREE.ConeGeometry(.032,.07,4),'#ff9cae',-s*.003,.015,.025);ie.rotation.set(0,Math.PI/4,-s*.3);return eg});
  const lids=[];[-1,1].forEach(s=>{const ew=E(head,.045,1,1.05,.5,eye,s*.06,.01,.13,{e:eye,ei:.35});const p=E(head,.018,.55,1.35,.4,'#050505',s*.06,.01,.152);S(head,.008,'#fff',s*.06+.012,.03,.158);lids.push(ew,p)});
  E(head,.014,1.3,.9,.7,'#ff8fae',0,-.04,.15);
  [-1,1].forEach(s=>[-.012,.014].forEach(dy=>{const w=C(head,.0022,.0022,.17,'#eeeae2',s*.12,-.05+dy,.11,{},3);w.rotation.z=Math.PI/2+s*dy*5;w.rotation.y=-s*.25}));
  T(body,.1,.016,'#d9402b',0,.47,.2,Math.PI*2).rotation.x=Math.PI/2.4;const tag=C(body,.025,.025,.008,'#ffd84d',0,.4,.29,{m:.6,r:.3});tag.rotation.x=Math.PI/2;
- const tail=[];let parent=grp(body,0,.3,-.33);for(let i=0;i<7;i++){const seg=grp(parent,0,0,i?-.07:0);S(seg,.035-i*.002,ck,0,0,0,{r:.75});tail.push(seg);parent=seg}
- root.userData={name,fat,body,head,legs,tail,lids,torso,pos:new THREE.Vector3(),tgt:new THREE.Vector3(),yaw:0,tyaw:0,walk:0,ph:Math.random()*6};return root}
+ const tail=makeTail(body,ck,fat?.042:.034);
+ root.userData={name,fat,body,head,ears,legs,tail,lids,torso,pos:new THREE.Vector3(),tgt:new THREE.Vector3(),yaw:0,tyaw:0,walk:0,pose:0,ph:Math.random()*6,wander:0};return root}
 const cats=[makeCat('null',true,'#9fd36a'),makeCat('void',false,'#ffd23f')];const cat=cats[0];
-const CATSPOT={home:[[-1.45,2.05,.55],[1.05,1.55,-.9]],about:[[.55,-4.05,Math.PI+.25],[1.72,-4.0,Math.PI-.2]]};
+/* home: Null loafs by the beanbag, Void wanders near the rug. Mirror: both sit to her right so the reflection shows them */
+const CATSPOT={home:[[-1.45,2.05,.55],[1.05,1.55,-.9]],about:[[1.32,-4.0,Math.PI+.15],[1.58,-4.32,Math.PI-.15]]};
+const VOIDWANDER=[[1.05,1.55,-.9],[1.7,1.1,-1.6],[.7,1.0,-.3]];
 cats.forEach((c,i)=>{const [x,z,y]=CATSPOT.home[i];c.position.set(x,0,z);c.userData.tgt.set(x,0,z);c.rotation.y=c.userData.yaw=c.userData.tyaw=y});
 const catLab=cats.map(c=>{const d=document.createElement('div');d.className='catlab';d.textContent=c.userData.name;document.body.append(d);return d});
-function tickCats(t,dt,id){const spot=id==='about'?CATSPOT.about:CATSPOT.home;
- cats.forEach((c,i)=>{const u=c.userData;const [x,z,y]=spot[i];u.tgt.set(x,0,z);
-  const d=new THREE.Vector3().subVectors(u.tgt,c.position);d.y=0;const dist=d.length();const moving=dist>.04;
-  if(moving&&(u.pet||0)<.2){const sp=(u.fat?.9:1.3)*dt;c.position.addScaledVector(d.normalize(),Math.min(sp,dist));u.tyaw=Math.atan2(d.x,d.z)}else u.tyaw=y;
+function tickCats(t,dt,id){const about=id==='about';
+ cats.forEach((c,i)=>{const u=c.userData;let [x,z,y]=about?CATSPOT.about[i]:CATSPOT.home[i];
+  if(!u.fat&&!about){const k=Math.floor((t+3)/7)%VOIDWANDER.length;[x,z,y]=VOIDWANDER[k]}
+  u.tgt.set(x,0,z);
+  const d=new THREE.Vector3().subVectors(u.tgt,c.position);d.y=0;const dist=d.length();const moving=dist>.04&&(u.pet||0)<.2;
+  u.pose+=((!moving&&u.fat&&!about?1:0)-u.pose)*Math.min(1,dt*(moving?6:1.5));const lie=u.pose*u.pose*(3-2*u.pose);
+  if(moving&&lie<.3){const sp=(u.fat?.85:1.35)*dt;c.position.addScaledVector(d.normalize(),Math.min(sp,dist));u.tyaw=Math.atan2(d.x,d.z)}else if(!moving)u.tyaw=y;
   let dy=u.tyaw-c.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.rotation.y+=dy*Math.min(1,dt*6);
-  u.walk+=((moving?1:0)-u.walk)*Math.min(1,dt*6);const wp=t*(u.fat?9:11)+u.ph;
-  u.legs.forEach((L,k)=>L.rotation.x=Math.sin(wp+(k===0||k===3?0:Math.PI))*.55*u.walk);
-  u.body.position.y=Math.abs(Math.sin(wp))*.025*u.walk;
-  const br=1+Math.sin(t*(u.fat?1.6:2.2)+u.ph)*.025*(1-u.walk);u.torso.scale.y=u.torso.userData.sy||(u.torso.userData.sy=u.torso.scale.y);u.torso.scale.set(u.torso.scale.x,u.torso.userData.sy*br,u.torso.scale.z);
-  u.tail.forEach((s,k)=>{s.rotation.y=Math.sin(t*(moving?5:1.8)+u.ph-k*.55)*(.18+k*.02);s.rotation.x=k===0?-.9+Math.sin(t*.7+u.ph)*.15:.12});
-  u.head.rotation.y=moving?0:Math.sin(t*.45+u.ph)*.35;u.head.rotation.z=moving?0:Math.sin(t*.3+u.ph*2)*.12;
-  const bl=((t+u.ph)%(u.fat?4.3:3.4))<.13?.12:1;u.lids.forEach(m=>{if(m.userData.sy===undefined)m.userData.sy=m.scale.y;m.scale.y=m.userData.sy*bl});
+  u.walk+=((moving?1:0)-u.walk)*Math.min(1,dt*6);const wp=t*(u.fat?8:12)+u.ph;
+  /* legs: walk cycle, or tucked under when Null loafs */
+  u.legs.forEach((L,k)=>{const walkA=Math.sin(wp+(k===0||k===3?0:Math.PI))*.55*u.walk;L.rotation.x=walkA*(1-lie)+(k<2?-1.35:1.35)*lie;L.position.y=.24-.06*lie});
+  u.body.position.y=Math.abs(Math.sin(wp))*.025*u.walk-.15*lie;
+  /* breathing: Null slow and deep, Void quick */
+  const br=1+Math.sin(t*(u.fat?1.3:2.4)+u.ph)*(u.fat?.04:.02)*(1-u.walk);u.torso.userData.sy=u.torso.userData.sy||u.torso.scale.y;u.torso.scale.y=u.torso.userData.sy*br;
+  /* head: Null nods off and yawns now and then; Void follows your cursor and twitches an ear */
+  const yawnT=(t+u.ph)%9,yawn=u.fat&&!moving&&yawnT<1.4?Math.sin(yawnT/1.4*Math.PI):0;
+  if(u.fat){u.head.rotation.y=moving?0:Math.sin(t*.25+u.ph)*.18;u.head.rotation.x=-.55*yawn+.12*lie*(1-yawn)+Math.sin(t*.4)*.03;u.head.rotation.z=moving?0:.1*lie}
+  else{u.head.rotation.y+=((moving?0:EYE.sx*.7)-u.head.rotation.y)*Math.min(1,dt*4);u.head.rotation.x+=((moving?0:EYE.sy*.25)-u.head.rotation.x)*Math.min(1,dt*4);u.head.rotation.z=moving?0:Math.sin(t*.7+u.ph)*.08}
+  u.head.position.y=.6-.06*lie;
+  const tw=!u.fat&&((t+u.ph*3)%5)<.18;u.ears.forEach((e,k)=>{e.rotation.z=(k===1&&tw?-.5:0)+(u.fat?-.15*lie*(k?1:-1):0)});
+  const bl=((t+u.ph)%(u.fat?4.3:3.4))<.13||yawn>.2?.12:(u.fat&&lie>.8?.55:1);u.lids.forEach(m=>{if(m.userData.sy===undefined)m.userData.sy=m.scale.y;m.scale.y=m.userData.sy*bl});
+  /* tail: Null's curls on the floor and thumps slowly; Void's stands up with a hooked tip and sways */
+  const pe=u.petE||0;
+  u.tail.update((s,P)=>{const base=new THREE.Vector3(0,.3-.1*lie,-.33);
+   if(u.fat){const ang=s*Math.PI*.95;const curl=new THREE.Vector3(Math.sin(ang)*.34,0,-Math.sin(ang*.5)*.12-.3*s+(1-Math.cos(ang))*.0);
+    const up=new THREE.Vector3(Math.sin(t*1.1+u.ph-s*2)*.12*s,.55*s*Math.pow(1-s*.25,1),-.28*s);
+    P.copy(base).add(curl.multiplyScalar(lie).add(up.multiplyScalar(1-lie)));P.y=Math.max(P.y,.05);P.y+=Math.max(0,Math.sin(t*1.7+u.ph))*.06*s*lie;P.x+=Math.sin(t*1.2-s*2)*.03*s*(1-lie)}
+   else{const sw=Math.sin(t*(moving?4:1.6)+u.ph-s*2.2)*(.16+.1*pe)*s;
+    P.set(sw+.1*Math.pow(s,4)*(1-pe),.3+.62*Math.pow(s,.9)+.06*pe*s,-.33-.22*s+.18*Math.pow(s,3)*(1-pe*.5));}
+   if(pe>0){P.y+=Math.sin(t*14+s*8)*.006*pe*s}});
   if(u.hop){u.hop+=dt*1.6;const hh=u.hop-1;c.position.y=Math.sin(Math.min(hh,1)*Math.PI)*.55;if(hh>=1){u.hop=0;c.position.y=0}}
-  const show=Math.max(W.hero||0,W.about||0,W.outro||0);const p=c.position.clone();p.y+=u.fat?1.0:.95;p.project(camera);const el=catLab[i];
-  el.style.opacity=show>.6&&p.z<1?1:0;el.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`})}
+  /* name tag only while your cursor is on the cat */
+  const p=c.position.clone();p.y+=u.fat?1.0-.15*lie:.95;p.project(camera);const el=catLab[i];
+  el.style.opacity=(window.__petCat===c||(u.pet||0)>.15)&&p.z<1?1:0;el.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`})}
 
 /* ---------- camera stops ---------- */
 const secs=[...document.querySelectorAll('.st')];
@@ -1016,7 +1052,7 @@ const bokeh=new BokehPass(scene,camera,{focus:5,aperture:0,maxblur:.012});compos
 const DOF={a:0};const sizeFX=()=>{composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight)};addEventListener('resize',sizeFX);sizeFX();
 const W={};hot.forEach(g=>W[g.userData.id]=0);W.outro=0;W.about=0;
 scene.updateMatrixWorld(true);{const ws=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.getWorldScale(ws);if(o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z)<.14)o.castShadow=false})}
-let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';const EYE={x:0,y:0,sx:0,sy:0};addEventListener('pointermove',e=>{EYE.x=e.clientX/innerWidth*2-1;EYE.y=e.clientY/innerHeight*2-1});
+let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';addEventListener('pointermove',e=>{EYE.x=e.clientX/innerWidth*2-1;EYE.y=e.clientY/innerHeight*2-1});
 
 /* ---------- pet the cats: press and stroke; they purr, squint, lean in and send hearts ---------- */
 {const pr=new THREE.Raycaster(),pp=new THREE.Vector2();let petting=null,last=null,AC=null,purr=null;
@@ -1025,7 +1061,7 @@ let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';const EYE={x:0,y:0,s
   const src=AC.createBufferSource();src.buffer=buf;src.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const am=AC.createGain();am.gain.value=.5;const lfo=AC.createOscillator();lfo.frequency.value=25;const lg=AC.createGain();lg.gain.value=.5;lfo.connect(lg);lg.connect(am.gain);
   const out=AC.createGain();out.gain.value=0;src.connect(lp);lp.connect(am);am.connect(out);out.connect(AC.destination);src.start();lfo.start();purr={out,lfo}}catch(err){AC=null}}
  cnv.addEventListener('pointerdown',e=>{const c=hitCat(e);if(!c)return;e.stopImmediatePropagation();dragged=true;petting=c;last={x:e.clientX,y:e.clientY};c.userData.pet=Math.max(c.userData.pet||0,.6);ensureAudio();if(AC&&AC.state==='suspended')AC.resume();try{cnv.setPointerCapture(e.pointerId)}catch(err){}},{capture:true});
- cnv.addEventListener('pointermove',e=>{const c=petting||hitCat(e);window.__petHover=!!c;cnv.style.cursor=c?'pointer':(drag?'grabbing':'grab');if(!petting)return;e.stopImmediatePropagation();
+ cnv.addEventListener('pointermove',e=>{const c=petting||hitCat(e);window.__petHover=!!c;window.__petCat=c;cnv.style.cursor=c?'pointer':(drag?'grabbing':'grab');if(!petting)return;e.stopImmediatePropagation();
   const dd=Math.hypot(e.clientX-last.x,e.clientY-last.y);last={x:e.clientX,y:e.clientY};petting.userData.pet=Math.min(1,(petting.userData.pet||0)+dd*.006);petting.userData.stroke=(petting.userData.stroke||0)+dd*.02},{capture:true});
  addEventListener('pointerup',()=>{if(petting){setTimeout(()=>dragged=false,0)}petting=null});
  const hearts=[];window.__petTick=(t,dt)=>{let lvl=0;cats.forEach(c=>{const u=c.userData;const held=petting===c;u.pet=Math.max(0,(u.pet||0)-dt*(held?.08:.35));lvl=Math.max(lvl,u.pet);
@@ -1033,7 +1069,6 @@ let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';const EYE={x:0,y:0,s
    u.head.rotation.x=-.35*e+u.head.rotation.x*(1-e);u.head.rotation.z+=Math.sin((u.stroke||0)*1.3)*.18*e;
    u.body.rotation.x=-.08*e;u.body.position.x=Math.sin(t*60)*.003*e;u.body.position.y+=Math.sin(t*50)*.002*e;
    u.lids.forEach((m,k)=>{if(k%2===0)m.scale.y=m.userData.sy*(1-.82*e);else m.visible=e<.45});
-   u.tail.forEach((s,k)=>{s.rotation.x=s.rotation.x*(1-e)+(k===0?-1.45:.02+Math.sin(t*9+k)*.06)*e;s.rotation.y*=1-e*.8});
    u.legs.forEach((L,k)=>{if(k<2)L.rotation.x+=Math.max(0,Math.sin(t*5+k*Math.PI))*.35*e*(u.fat?1:.8)});
    if(e>.35&&Math.random()<dt*4){const pos=c.position.clone();pos.y+=1.0;pos.project(camera);const d=document.createElement('i');d.className='heart';d.textContent='♥';d.style.left=((pos.x*.5+.5)*innerWidth+(Math.random()-.5)*40)+'px';d.style.top=((-pos.y*.5+.5)*innerHeight)+'px';document.body.append(d);setTimeout(()=>d.remove(),1400)}});
   if(purr){purr.out.gain.setTargetAtTime(Math.min(.55,lvl*.6),AC.currentTime,.15);purr.lfo.frequency.setTargetAtTime(23+lvl*5,AC.currentTime,.2)}}}
@@ -1048,7 +1083,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const off=s.pos.clone().sub(s.tgt),sp=new THREE.Spherical().setFromVector3(off);sp.theta+=yawC;sp.phi=Math.max(.2,Math.min(1.5,sp.phi+pitchC));s.pos=s.tgt.clone().add(new THREE.Vector3().setFromSpherical(sp))}
  camera.position.lerp(s.pos.add(new THREE.Vector3(mx*.4,-my*.3,0)),k);camT.lerp(s.tgt,k);camera.lookAt(camT);
  /* character */
- {const mw=W.about,e=mw*mw*(3-2*mw);ch.position.set(.92*e,Math.sin(t*2.2)*.015+Math.abs(Math.sin(t*9))*.04*Math.sin(e*Math.PI),.75+(-3.6-.75)*e);ch.rotation.y=Math.PI/4+(Math.PI*.75)*e}
+ {const mw=W.about,e=mw*mw*(3-2*mw);ch.position.set(.74*e,Math.sin(t*2.2)*.015+Math.abs(Math.sin(t*9))*.04*Math.sin(e*Math.PI),.75+(-3.6-.75)*e);ch.rotation.y=Math.PI/4+(Math.PI*.75)*e}
  if((id==='hero'||id==='outro')&&waveId!==id){waveId=id;waveT=t}if(id!=='hero'&&id!=='outro')waveId='';const wv=Math.min(1,W.hero+W.outro)*Math.max(0,Math.min(1,1-(t-waveT-3.2)/.8));armR.rotation.z=.14*(1-wv)+(2.05+Math.sin(t*7)*.22)*wv;armR.rotation.x=-.35*wv;armR.userData.el.rotation.z=(.35+Math.sin(t*7)*.15)*wv;
  let yaw=0;if(id!=='hero'&&id!=='outro'&&id!=='about'&&views[id]){const c=views[id].tgt,dx=c.x-ch.position.x,dz=c.z-ch.position.z;yaw=Math.atan2(dx,dz)-ch.rotation.y;yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));yaw=Math.max(-1.1,Math.min(1.1,yaw))}
  EYE.sx+=(EYE.x-EYE.sx)*Math.min(1,dt*10);EYE.sy+=(EYE.y-EYE.sy)*Math.min(1,dt*10);LOOKP.forEach(p=>{p.m.position.set(p.b.x+EYE.sx*.022*p.k,p.b.y-EYE.sy*.016*p.k,p.b.z)});
@@ -1059,7 +1094,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
 {const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}
  A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*4);
-  const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.55,2.05,-3.2),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.85*o);
+  const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.55,2.05,-3.2),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.5*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
  A.lens.rotation.z=t*W.film;[0,1,2].forEach(i=>A['vhs'+i].position.x=-.5+Math.sin(t*3+i)*.05*W.film);
  if(W.computer>.05){A.scr.userData.f(A.scr.userData.x,320,240,Math.floor((t*18)%90));A.scr.needsUpdate=true}
