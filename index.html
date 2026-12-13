@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v24)
+  Last updated: 2026-12-13 (v25)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -66,6 +66,7 @@
     2026-12-13 — v23: Cursor no longer inverts colours; it is drawn in plain ink with a light edge.
     2026-12-13 — v24: Cursor inverts (ring + dot) only over the 3D room; over text and menus it is a plain dot. Cat legs grow
                  smoothly out of the body (no shoulder balls, slimmer haunches, flatter paws).
+    2026-12-13 — v25: Menu bars, name and day/night switch stay still (no pull toward the cursor).
 -->
 <html lang="en">
 <head>
@@ -1181,7 +1182,7 @@ $('#load').classList.add('done');
  const label=t=>{if(t){lab.textContent=t;ring.classList.add('big')}else ring.classList.remove('big')};
  document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-cur],a,button,summary,.rw,.pi');if(el){label(el.dataset.cur||(el.matches('a')?'go':el.matches('.rw')?'':'open'));if(el.matches('.rw'))ring.classList.remove('big')}else{const tip=$('#tip');label(e.target===renderer.domElement&&tip&&tip.style.display==='block'?'open':'')}});
  renderer.domElement.addEventListener('pointermove',()=>{const tip=$('#tip');const on=tip&&tip.style.display==='block';label(window.__petHover?'pet':on?'open':'')});
- const mags=()=>document.querySelectorAll('.btn,#home,.navl,#lights');
+ const mags=()=>document.querySelectorAll('.btn');
  (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;
   mags().forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy),R=Math.max(r.width,r.height)*.75;const k=d<R?(1-d/R):0;m.style.translate=`${dx*k*.18}px ${dy*k*.25}px`});
   requestAnimationFrame(loop)})()})();
