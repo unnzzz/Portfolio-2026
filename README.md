@@ -42,3 +42,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-12 | v17: depth of field on object stops; face refined, no bangs (open forehead, middle part), eyebrows |
 | 2026-12-13 | v18: side-swept hair from Unnati's sketch; depth-of-field blur removed |
 | 2026-12-13 | v19: full sleeves, square glasses, smooth cat tails, Null and Void animate differently, cat names on hover only, cats visible in the mirror, smaller project folder |
+| 2026-12-13 | v20: remodelled cats with sitting and loafing poses, room tour flows one way round the room, slower folder opening, working camera flash |

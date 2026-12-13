@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v19)
+  Last updated: 2026-12-13 (v20)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -50,6 +50,11 @@
     2026-12-13 — v19: Full sleeves. Square glasses. Smooth tapered cat tails. Null loafs, yawns and thumps its tail; Void
                  wanders, follows the cursor and twitches an ear. Cat names show only on hover or while petting. Cats sit
                  to her right at the mirror so both show in the reflection. Open project folder made smaller.
+    2026-12-13 — v20: Cats remodelled with proper anatomy (haunches, cheeks, muzzle, almond eyes, slit pupils) and real poses:
+                 Void sits, Null loafs and yawns, tails wrap round their paws. Wider mirror and spaced-out cat spots so
+                 nobody overlaps. Room tour now moves one way round the room: mirror, ID cards (moved over the desk),
+                 folders, trophies (moved over the desk), computer, bookshelf, calendar, posters, camera (moved by the
+                 beanbag), phone (moved onto the bed), idea tower, turntable, arcade. Folder opens slowly. Camera flash works.
 -->
 <html lang="en">
 <head>
@@ -104,7 +109,7 @@ nav a.on{color:var(--ink);background:var(--chip)}
 <div id="gl"></div>
 <nav><span id="home" role="button" tabindex="0" title="Back to the start">unnati<i>.</i></span><span class="navl"><a href="#s-about">About</a><a href="#s-experience">Work</a><a href="#s-projects">Projects</a><a href="#s-achievements">Achievements</a><a href="#s-computer">Writing</a><a href="#s-film">More</a></span></nav>
 <div id="dots"></div>
-<div id="tip"></div>
+<div id="tip"></div><div id="flashfx" aria-hidden="true"></div>
 <div id="lights" role="group" aria-label="Day or night"><span id="modes"><button data-m="auto" title="Follows your local time">Auto</button><button data-m="day">Day</button><button data-m="night">Night</button></span><span id="ledrow" hidden><small>LED</small><span id="sws"></span></span></div>
 
 <style>
@@ -288,6 +293,7 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 .wr::before{display:none}.wr:hover b{transform:none}.wr:hover .n,.wr:hover b,.wr:hover small{color:inherit!important}.wr:hover .ar{color:var(--ink)!important}
 .wr:hover{background:var(--chip)}
 .heart{position:fixed;z-index:6;pointer-events:none;font-style:normal;color:#ff5a8a;font-size:18px;text-shadow:0 1px 0 #fff;animation:hup 1.4s ease-out forwards}@keyframes hup{from{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1}to{opacity:0;transform:translate(-50%,-70px) scale(1.2)}}
+#flashfx{position:fixed;inset:0;z-index:30;pointer-events:none;background:#fff;opacity:0}#flashfx.go{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0}6%{opacity:.95}100%{opacity:0}}
 .catlab{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:600 11px/1 var(--mono);letter-spacing:.06em;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:999px;padding:4px 8px;transition:opacity .4s;opacity:0}
 .catlab::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;background:var(--card);border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
 </style>
@@ -313,8 +319,11 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
  </div></section>
 
  <section class="st" data-stop="projects" data-proj="0" id="s-projects"><div class="card pc" id="pc0"></div></section>
+
  <section class="st" data-stop="projects" data-proj="1" id="s-proj-2"><div class="card pc" id="pc1"></div></section>
+
  <section class="st" data-stop="projects" data-proj="2" id="s-proj-3"><div class="card pc" id="pc2"></div></section>
+
  <section class="st" data-stop="projects" data-proj="all" id="s-projects-all"><div class="card">
   <p class="k">All projects</p><h2>Everything in the folders</h2><p>Hover a project for the details, or open its page.</p><div class="plist" id="pall"></div>
  </div></section>
@@ -328,32 +337,24 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
   <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div>
  </div></section>
 
- <section class="st" data-stop="film" id="s-film"><div class="card">
-  <p class="k">More about me · Films</p><h2>Films and stage</h2><p>Short films I've made and theatre I've directed.</p><p class="note">Reels to add.</p>
- </div></section>
-
- <section class="st" data-stop="movies" id="s-movies"><div class="card">
-  <p class="k">Films I love</p><h2>The poster wall</h2><div class="rows two" id="mov"></div><p class="note">Poster designs are my own title cards, not the official artwork.</p>
- </div></section>
-
- <section class="st" data-stop="music" id="s-music"><div class="card">
-  <p class="k">Music</p><h2>On repeat</h2><p>Pick a playlist and the record spins.</p><div class="rows" id="pl"></div><p class="note">Sample playlist names.</p>
- </div></section>
-
- <section class="st" data-stop="hobbies" id="s-hobbies"><div class="card">
-  <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my desk is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button><div class="rows" id="hob"></div>
+ <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
+  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf. Everything I read this year below it.</p><p class="note">Entries and titles to add.</p>
  </div></section>
 
  <section class="st" data-stop="photos" id="s-photos"><div class="card">
   <p class="k">Photos</p><h2>A photo a month</h2><p>Polaroids and one favourite picture from each month.</p><p class="note">Photos to add.</p>
  </div></section>
 
- <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
-  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf. Everything I read this year below it.</p><p class="note">Entries and titles to add.</p>
+ <section class="st" data-stop="movies" id="s-movies"><div class="card">
+  <p class="k">Films I love</p><h2>The poster wall</h2><div class="rows two" id="mov"></div><p class="note">Poster designs are my own title cards, not the official artwork.</p>
  </div></section>
 
- <section class="st" data-stop="games" id="s-games"><div class="card">
-  <p class="k">The arcade</p><h2>Games</h2><p>Small games live here. The first one is the planter in the corner.</p>
+ <section class="st" data-stop="film" id="s-film"><div class="card">
+  <p class="k">More about me · Films</p><h2>Films and stage</h2><p>Short films I've made and theatre I've directed.</p><p class="note">Click the camera to take a photo. Reels to add.</p>
+ </div></section>
+
+ <section class="st" data-stop="hobbies" id="s-hobbies"><div class="card">
+  <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my bed is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button><div class="rows" id="hob"></div>
  </div></section>
 
  <section class="st" data-stop="garden" id="s-garden"><div class="card">
@@ -363,6 +364,14 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
    <form id="ideaForm"><label>Your idea<textarea name="t" maxlength="160" required rows="2"></textarea></label><label>Your name<input name="by" maxlength="40"></label><label>Email or link, so I can reach you<input name="c" maxlength="120"></label><button class="btn" type="submit">Plant it</button><p class="note">Only I can see your contact details.</p></form>
   </details>
   <p class="note" id="ideaNote"></p>
+ </div></section>
+
+ <section class="st" data-stop="music" id="s-music"><div class="card">
+  <p class="k">Music</p><h2>On repeat</h2><p>Pick a playlist and the record spins.</p><div class="rows" id="pl"></div><p class="note">Sample playlist names.</p>
+ </div></section>
+
+ <section class="st" data-stop="games" id="s-games"><div class="card">
+  <p class="k">The arcade</p><h2>Games</h2><p>Small games live here. The first one is the planter in the corner.</p>
  </div></section>
 
  <section class="st" data-stop="outro" id="s-outro"><div class="card">
@@ -517,15 +526,13 @@ const neon=grp(room,-3.9,3.75,-4.86);
 A0.neon=add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.028,12,true),new THREE.MeshBasicMaterial({color:'#ffd8f7'}));
 add(neon,new THREE.TubeGeometry(curve(nPts,true,'catmullrom'),200,.06,12,true),new THREE.MeshBasicMaterial({color:'#ff6ad5',transparent:true,opacity:.35,depthWrite:false})).castShadow=false;
 const neonL=new THREE.PointLight('#ff6ad5',2.2,3.2);neonL.position.set(-3.9,3.7,-4.4);room.add(neonL);A0.neonL=neonL;
-const ws=grp(room,-2.35,3.0,-4.74);B(ws,1.7,.07,.36,'#ffbf1f',0,0,0,.02);[-.6,.6].forEach(x=>B(ws,.05,.2,.25,'#f0a500',x,-.11,-.04,.015));
-{let x=-.75;['#1f1d22','#d9402b','#2b2a2f','#ffbf1f','#1f5cff','#1f1d22','#f3efe8'].forEach((c,i)=>{const h=.34+(i*37%4)*.04,w=.07+(i*13%3)*.02;B(ws,w,h,.26,c,x+w/2,h/2+.035,0,.012);x+=w+.012});plant(ws,.5,.035,0,.62,true)}
-poster(room,-.15,3.35,-4.88,0,.62,.82,(x,w,h)=>{x.fillStyle='#17151c';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.ellipse(w/2,h*.58,70,58,0,0,7);x.stroke();x.beginPath();x.moveTo(w/2-62,h*.5);x.lineTo(w/2-58,h*.3);x.lineTo(w/2-28,h*.43);x.moveTo(w/2+62,h*.5);x.lineTo(w/2+58,h*.3);x.lineTo(w/2+28,h*.43);x.stroke();x.beginPath();x.arc(w/2-24,h*.58,10,0,Math.PI);x.arc(w/2+24,h*.58,10,0,Math.PI);x.stroke();[[40,50,10],[210,70,8],[60,290,7],[200,300,11]].forEach(([a,b,r])=>starC(x,a,b,r,'#1f5cff'))});
-poster(room,.65,3.55,-4.88,0,.5,.66,(x,w,h)=>{x.fillStyle='#2b2556';x.fillRect(0,0,w,h);for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.3+rnd()*.7)+')';x.fillRect(rnd()*w,rnd()*h,2,2)}x.fillStyle='#a48cff';x.beginPath();x.arc(w/2,h/2,56,0,7);x.fill();x.strokeStyle='#1f5cff';x.lineWidth=7;x.beginPath();x.ellipse(w/2,h/2,100,24,-.3,0,7);x.stroke();starC(x,50,60,12,'#1f5cff')});
+poster(room,-.15,3.08,-4.88,0,.62,.82,(x,w,h)=>{x.fillStyle='#17151c';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.ellipse(w/2,h*.58,70,58,0,0,7);x.stroke();x.beginPath();x.moveTo(w/2-62,h*.5);x.lineTo(w/2-58,h*.3);x.lineTo(w/2-28,h*.43);x.moveTo(w/2+62,h*.5);x.lineTo(w/2+58,h*.3);x.lineTo(w/2+28,h*.43);x.stroke();x.beginPath();x.arc(w/2-24,h*.58,10,0,Math.PI);x.arc(w/2+24,h*.58,10,0,Math.PI);x.stroke();[[40,50,10],[210,70,8],[60,290,7],[200,300,11]].forEach(([a,b,r])=>starC(x,a,b,r,'#1f5cff'))});
+poster(room,.65,3.15,-4.88,0,.5,.66,(x,w,h)=>{x.fillStyle='#2b2556';x.fillRect(0,0,w,h);for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.3+rnd()*.7)+')';x.fillRect(rnd()*w,rnd()*h,2,2)}x.fillStyle='#a48cff';x.beginPath();x.arc(w/2,h/2,56,0,7);x.fill();x.strokeStyle='#1f5cff';x.lineWidth=7;x.beginPath();x.ellipse(w/2,h/2,100,24,-.3,0,7);x.stroke();starC(x,50,60,12,'#1f5cff')});
 {const v=grp(room,.6,2.55,-4.88);C(v,.25,.25,.015,'#141418',0,0,0,{r:.25}).rotation.x=Math.PI/2;C(v,.08,.08,.02,'#d9402b',0,0,0).rotation.x=Math.PI/2;}
 [[-.75,2.7,.06,'#d9402b'],[-.45,2.6,-.1,'#ffbf1f']].forEach(([x,y,r,c])=>polaroid(room,x,y,-4.88,0,r,c,.9));
 let MIRROR=null;
 /* mirror leaning on the wall */
-{const m=grp(room,1.25,0,-4.68);m.rotation.x=-.1;add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:768,textureHeight:1536,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
+{const m=grp(room,1.3,0,-4.68);m.rotation.x=-.1;m.scale.x=1.6;add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:768,textureHeight:1536,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
 
 /* ---------- desk set ---------- */
 const desk=grp(room,-1.6,0,-4.1);
@@ -553,8 +560,8 @@ function strip(pts,k){const cv=curve(pts);room.add(new THREE.Mesh(new THREE.Tube
 const ledL=[[-2.4,5,-4.3,0],[2.6,5,-4.3,0],[-4.3,5,-1.4,1],[-4.3,5,3,1]].map(([x,y,z,k])=>{const l=new THREE.PointLight('#fff',0,8);l.position.set(x,y,z);l.userData.k=k;room.add(l);return l});
 /* fairy lights over the desk */
 const fairyM=new THREE.MeshBasicMaterial({color:'#ffe2a8'});const fairyL=[];
-{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([-4.7+t*4.6,4.55-Math.sin(t*Math.PI*3)**2*.28,-4.84])}tube(room,pts,.006,'#3a383f');const cv=curve(pts);for(let i=0;i<18;i++){const p=cv.getPointAt((i+.5)/18);const b=new THREE.Mesh(SPH,fairyM);b.scale.setScalar(.035);b.position.copy(p);b.position.z+=.02;room.add(b)}
- [-3.6,-1.2].forEach(x=>{const l=new THREE.PointLight('#ffcf8a',0,4);l.position.set(x,4.3,-4.4);room.add(l);fairyL.push(l)})}
+{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([-4.7+t*2.3,4.55-Math.sin(t*Math.PI*2)**2*.28,-4.84])}tube(room,pts,.006,'#3a383f');const cv=curve(pts);for(let i=0;i<18;i++){const p=cv.getPointAt((i+.5)/18);const b=new THREE.Mesh(SPH,fairyM);b.scale.setScalar(.035);b.position.copy(p);b.position.z+=.02;room.add(b)}
+ [-4.0,-2.9].forEach(x=>{const l=new THREE.PointLight('#ffcf8a',0,4);l.position.set(x,4.3,-4.4);room.add(l);fairyL.push(l)})}
 /* practical lights */
 const screenL=new THREE.PointLight('#7fd8ff',0,3.6);screenL.position.set(-2.75,2.05,-3.75);room.add(screenL);
 const lavaL=new THREE.PointLight('#ff7ad9',0,3);lavaL.position.set(-4.3,3.85,-2.15);room.add(lavaL);
@@ -603,6 +610,7 @@ setInterval(()=>{if(LS.mode==='auto'&&resolveMode()!==MODE)applyMode()},60000);
 /* ---------- hotspots ---------- */
 const hot=[],H={},A={};
 function hotspot(id,label,n,build,dist){const g=new THREE.Group();g.userData={id,label,n:new THREE.Vector3(...n).normalize(),dist};build(g);scene.add(g);hot.push(g);H[id]=g;return g}
+function relocate(g,from,to,ry=0,n){const piv=new THREE.Group(),inner=new THREE.Group();piv.position.set(...to);piv.rotation.y=ry;inner.position.set(-from[0],-from[1],-from[2]);[...g.children].forEach(c=>inner.add(c));piv.add(inner);g.add(piv);if(n)g.userData.n=new THREE.Vector3(...n).normalize()}
 
 hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
  const c=grp(g,-2.75,1.46,-4.4);const cr='#efe8da',cd='#dcd2c0';
@@ -677,10 +685,11 @@ hotspot('film','Camera + VHS · films',[.35,.5,1],g=>{
  const fl=new THREE.PointLight('#fff3c4',0,3);fl.position.set(.2,1.9,-3.7);g.add(fl);A.flash=fl;
  for(let i=0;i<3;i++){const v=grp(g,-.55,1.51+i*.105,-4.62,i*.06-.05);B(v,.56,.1,.34,'#1c1b20',0,0,0,.02);B(v,.32,.012,.2,i===1?'#d9402b':'#f3efe8',.02,.052,0,.004);B(v,.12,.012,.06,'#3a383f',-.18,.052,.1,.004);A['vhs'+i]=v}
 },2.4);
+relocate(H.film,[-.15,1.46,-4.35],[-1.95,0,2.55],.5,[.3,.45,1]);
 
 hotspot('experience','ID cards · experience',[0,0,1],g=>{
- const s=C(g,.018,.018,3.2,'#1f1d22',2.35,4.62,-4.85,{},8);s.rotation.z=Math.PI/2;[.75,3.95].forEach(x=>S(g,.04,'#c9cbd1',x,4.62,-4.86,SILVER));
- A.cards=EXP.map((e,i)=>{const pv=grp(g,1.05+i*.52,4.59,-4.82);
+ const s=C(g,.018,.018,3.2,'#1f1d22',-.55,4.62,-4.85,{},8);s.rotation.z=Math.PI/2;[-2.15,1.05].forEach(x=>S(g,.04,'#c9cbd1',x,4.62,-4.86,SILVER));
+ A.cards=EXP.map((e,i)=>{const pv=grp(g,-1.85+i*.52,4.59,-4.82);
   B(pv,.05,.32,.01,e.c,0,-.16,0,.004);T(pv,.025,.007,'#c9cbd1',0,-.33,0,Math.PI*2,SILVER);B(pv,.06,.05,.02,'#c9cbd1',0,-.38,.005,.008,SILVER);
   B(pv,.42,.58,.03,'#f3efe8',0,-.7,0,.04);
   pl(pv,.38,.54,tex(200,284,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle=e.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 26px "Inter Tight"';x.fillText(e.org,14,46);x.fillStyle='#ece9f5';x.beginPath();x.arc(w/2,140,46,0,7);x.fill();catSil(x,w/2,148,40,'#141418');x.fillStyle='#d9d6e3';x.fillRect(24,214,w-48,10);x.fillRect(24,234,w-88,10)}),0,-.7,.017);
@@ -721,6 +730,7 @@ hotspot('achievements','Trophy shelf · achievements',[1,.2,.1],g=>{
   B(t,.26,.1,.26,'#1f1d22',0,.05,0,.02);lathe(t,prof,col,0,.1,0,GOLD).scale.setScalar(.8);[-1,1].forEach(s=>T(t,.07,.014,col,s*.15,.42,0,Math.PI,GOLD).rotation.z=s>0?-Math.PI/2:Math.PI/2);
   star(t,.05,'#f3efe8',-.03,.18,.105,{},.01);return t});
 },2.6);
+relocate(H.achievements,[-4.65,2.35,3.35],[-2.35,2.98,-4.62],-Math.PI/2,[0,.15,1]);
 
 hotspot('games','Arcade · games',[-.35,.3,1],g=>{
  const a=grp(g,4.05,0,-4.05,-Math.PI/5);const pu='#efe8da',pk='#d9402b';
@@ -760,6 +770,7 @@ hotspot('hobbies','Rotary phone · hobbies',[.25,.55,1],g=>{
  const hs=grp(ph,0,.37,-.12);K(hs,.055,.4,red,0,0,0).rotation.z=Math.PI/2;[-1,1].forEach(s=>{const e=C(hs,.085,.07,.07,red,s*.24,-.03,0);E(hs,.07,1,.2,1,rd,s*.24,-.065,0)});A.hand=hs;
  const pts=[];for(let i=0;i<=80;i++){const t=i/80,a=t*Math.PI*18;pts.push([-.3-t*.2+Math.cos(a)*.03,.08+Math.sin(a)*.03,-.05+t*.25])}tube(ph,pts,.01,red);
 },2.2);
+relocate(H.hobbies,[-.62,1.46,-3.72],[-3.45,.71,2.95],.9,[.45,.6,1]);
 
 /* movie poster wall: original title-card designs */
 function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.strokeStyle=fg;
@@ -852,7 +863,7 @@ warmLight(2.3,2.4,-4.5,'#ffb347',1.8,3);warmLight(-1.9,.5,3.9,'#ffb347',1.4,2.4)
 plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.45,0,.4,2.6,false,'#1f5cff');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,true,'#f3efe8');
 plant(room,-1.1,0,-3.45,1.2,false,'#1f5cff');
 plant(room,2.15,2.06,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');plant(room,-4.6,2.42,4.4,.6,true,'#1f5cff');
-{const hp=grp(room,-.9,4.7,-4.7);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
+{const hp=grp(room,2.3,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
 
 /* beanbag */
 {const bb=grp(room,-2.6,0,1.35);const b=E(bb,.55,1,.62,1,'#d9402b',0,.32,0,{r:.8});E(bb,.4,1,.35,.9,'#c4361f',.05,.55,-.05,{r:.8})}
@@ -906,70 +917,81 @@ tube(head,[[-.022,-.012,.3],[0,.0,.306],[.022,-.012,.3]],.006,'#131118');
  const clip=K(head,.012,.06,'#d5d8df',.17,.17,.24,SILVER);clip.rotation.set(-.3,0,-.9)}
 
 const EYE={x:0,y:0,sx:0,sy:0};
-/* ---------- cats: Null (round, lazy) and Void (slim, curious) ---------- */
-/* a smooth tapered tail whose shape is rebuilt every frame */
-function makeTail(parent,ck,r0){const S=18,R=8,pos=new Float32Array((S+1)*R*3),idx=[];
+/* ---------- cats: Null (round, lazy) and Void (slim, curious) — posed bodies: stand, sit, loaf ---------- */
+function makeTail(parent,ck,r0){const S=20,R=10,pos=new Float32Array((S+1)*R*3),idx=[];
  for(let i=0;i<S;i++)for(let j=0;j<R;j++){const a=i*R+j,b=i*R+(j+1)%R,c=(i+1)*R+j,d=(i+1)*R+(j+1)%R;idx.push(a,c,b,b,c,d)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);
- const m=new THREE.Mesh(g,mat(ck,{r:.75}));m.castShadow=true;m.frustumCulled=false;parent.add(m);const tip=S2(parent,r0*.42,ck);
- function S2(p,r,c){const s=new THREE.Mesh(SPH,mat(c,{r:.75}));s.scale.setScalar(r);p.add(s);return s}
+ const m=new THREE.Mesh(g,mat(ck,{r:.7}));m.castShadow=true;m.frustumCulled=false;parent.add(m);const tip=new THREE.Mesh(SPH,mat(ck,{r:.7}));tip.scale.setScalar(r0*.5);parent.add(tip);
  const P=[],T=new THREE.Vector3(),N=new THREE.Vector3(),Bn=new THREE.Vector3(),ref=new THREE.Vector3(1,0,0);for(let i=0;i<=S;i++)P.push(new THREE.Vector3());
  return {update(fn){for(let i=0;i<=S;i++)fn(i/S,P[i]);
   for(let i=0;i<=S;i++){T.subVectors(P[Math.min(S,i+1)],P[Math.max(0,i-1)]).normalize();N.crossVectors(T,ref);if(N.lengthSq()<1e-4)N.set(0,1,0);N.normalize();Bn.crossVectors(T,N);
-   const r=r0*(1-.55*i/S);for(let j=0;j<R;j++){const a=j/R*Math.PI*2,k=(i*R+j)*3;pos[k]=P[i].x+(N.x*Math.cos(a)+Bn.x*Math.sin(a))*r;pos[k+1]=P[i].y+(N.y*Math.cos(a)+Bn.y*Math.sin(a))*r;pos[k+2]=P[i].z+(N.z*Math.cos(a)+Bn.z*Math.sin(a))*r}}
+   const r=r0*(1-.5*Math.pow(i/S,1.4));for(let j=0;j<R;j++){const a=j/R*Math.PI*2,k=(i*R+j)*3,ca=Math.cos(a),sa=Math.sin(a);pos[k]=P[i].x+(N.x*ca+Bn.x*sa)*r;pos[k+1]=P[i].y+(N.y*ca+Bn.y*sa)*r;pos[k+2]=P[i].z+(N.z*ca+Bn.z*sa)*r}}
   g.attributes.position.needsUpdate=true;g.computeVertexNormals();tip.position.copy(P[S])}}}
-function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0,0,0);const ck='#151418';
- const bw=fat?1.35:.85,bh=fat?1.0:.9;
- const torso=E(body,.22,bw,bh,1.55,ck,0,.32,-.02,{r:.75});E(body,.17,bw*.95,1.15,.9,ck,0,.4,.17,{r:.75});
- if(fat)E(body,.12,1.1,.8,.5,'#f1ede6',0,.33,.27,{r:.8});
- const legs=[[-1,.18],[1,.18],[-1,-.2],[1,-.2]].map(([s,z])=>{const L=grp(body,s*.09*bw,.24,z);K(L,.045,.16,ck,0,-.12,0,{r:.75});E(L,.05,1,.6,1.25,fat?'#f1ede6':ck,0,-.22,.02,{r:.8});return L});
- const head=grp(body,0,.6,.28);E(head,.16,fat?1.12:1,.92,.95,ck,0,0,0,{r:.7});E(head,.09,1.4,.7,.8,ck,0,-.05,.08,{r:.7});
- const ears=[-1,1].map(s=>{const eg=grp(head,s*.095,.11,-.01);const e=add(eg,new THREE.ConeGeometry(.06,.13,4),ck,0,.02,0,{r:.7});e.rotation.set(0,Math.PI/4,-s*.3);const ie=add(eg,new THREE.ConeGeometry(.032,.07,4),'#ff9cae',-s*.003,.015,.025);ie.rotation.set(0,Math.PI/4,-s*.3);return eg});
- const lids=[];[-1,1].forEach(s=>{const ew=E(head,.045,1,1.05,.5,eye,s*.06,.01,.13,{e:eye,ei:.35});const p=E(head,.018,.55,1.35,.4,'#050505',s*.06,.01,.152);S(head,.008,'#fff',s*.06+.012,.03,.158);lids.push(ew,p)});
- E(head,.014,1.3,.9,.7,'#ff8fae',0,-.04,.15);
- [-1,1].forEach(s=>[-.012,.014].forEach(dy=>{const w=C(head,.0022,.0022,.17,'#eeeae2',s*.12,-.05+dy,.11,{},3);w.rotation.z=Math.PI/2+s*dy*5;w.rotation.y=-s*.25}));
- T(body,.1,.016,'#d9402b',0,.47,.2,Math.PI*2).rotation.x=Math.PI/2.4;const tag=C(body,.025,.025,.008,'#ffd84d',0,.4,.29,{m:.6,r:.3});tag.rotation.x=Math.PI/2;
- const tail=makeTail(body,ck,fat?.042:.034);
- root.userData={name,fat,body,head,ears,legs,tail,lids,torso,pos:new THREE.Vector3(),tgt:new THREE.Vector3(),yaw:0,tyaw:0,walk:0,pose:0,ph:Math.random()*6,wander:0};return root}
+function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0,0,0);const ck='#161519',ck2='#232128',wh='#f1ede6';const bw=fat?1.32:.9;
+ /* hips are the pivot: sitting tips the whole front of the body up */
+ const hip=grp(body,0,.24,-.14);
+ const torso=E(hip,.2,bw,.92,1.5,ck,0,.03,.16,{r:.7});
+ const belly=E(hip,.17,bw*.98,.8,1.2,ck,0,-.02,.18,{r:.75});
+ const chest=E(hip,.15,bw*.92,1.05,.95,ck,0,.06,.34,{r:.7});
+ if(fat)E(hip,.1,1.15,1.1,.55,wh,0,.03,.46,{r:.85});
+ const haunch=[-1,1].map(s=>E(hip,.1,.8*bw,1.15,1.35,ck,s*.11*bw,-.03,-.02,{r:.7}));
+ const legF=[-1,1].map(s=>{const L=grp(hip,s*.075*bw,-.02,.38);K(L,.034,.17,ck,0,-.11,0,{r:.7});E(L,.042,1,.62,1.3,fat?wh:ck2,0,-.215,.025,{r:.8});return L});
+ const legB=[-1,1].map(s=>{const L=grp(hip,s*.11*bw,-.06,-.02);K(L,.034,.13,ck,0,-.09,.02,{r:.7});E(L,.044,1,.6,1.45,fat?wh:ck2,0,-.17,.05,{r:.8});return L});
+ const neck=grp(hip,0,.12,.42);
+ const head=grp(neck,0,.12,.05);
+ E(head,.13,fat?1.12:1.02,.9,.92,ck,0,0,0,{r:.65});
+ [-1,1].forEach(s=>E(head,.065,1,.85,.9,ck,s*.07,-.045,.045,{r:.65}));
+ E(head,.045,1.3,.72,.9,ck2,0,-.055,.095,{r:.7});
+ const nose=add(head,new THREE.ConeGeometry(.016,.018,3),'#e98a9e',0,-.03,.132);nose.rotation.x=Math.PI;nose.rotation.y=Math.PI;
+ add(head,new THREE.TorusGeometry(.012,.0028,6,12,Math.PI),'#0d0c10',-.012,-.062,.128).rotation.z=Math.PI;add(head,new THREE.TorusGeometry(.012,.0028,6,12,Math.PI),'#0d0c10',.012,-.062,.128).rotation.z=Math.PI;
+ const ears=[-1,1].map(s=>{const eg=grp(head,s*.075,.095,-.01);eg.rotation.z=-s*.28;const e=add(eg,new THREE.ConeGeometry(.048,.1,12),ck,0,.045,0,{r:.65});e.scale.z=.55;const ie=add(eg,new THREE.ConeGeometry(.03,.07,12),'#f0a3b3',0,.035,.012,{r:.8});ie.scale.z=.35;return eg});
+ const lids=[];[-1,1].forEach(s=>{const eg=grp(head,s*.052,.005,.105);eg.rotation.y=s*.32;eg.rotation.z=s*.12;
+  const ew=E(eg,.032,1.15,.82,.45,eye,0,0,0,{e:eye,ei:.3,r:.15});const p=E(eg,.022,.28,1.05,.4,'#050507',0,0,.008,{r:.1});S(eg,.0065,'#ffffff',.009,.01,.016);lids.push(ew,p)});
+ [-1,1].forEach(s=>[-.01,.008].forEach(dy=>{const w=C(head,.0016,.0016,.16,'#ece8df',s*.085,-.06+dy,.085,{},3);w.rotation.z=Math.PI/2+s*dy*6;w.rotation.y=-s*.3}));
+ const collar=T(neck,.075*bw,.012,'#d9402b',0,0,.0,Math.PI*2);collar.rotation.x=Math.PI/2.6;const tag=C(neck,.02,.02,.006,'#ffd84d',0,-.06,.075,{m:.6,r:.3});tag.rotation.x=Math.PI/2.4;
+ const tail=makeTail(hip,ck,fat?.04:.032);
+ root.userData={name,fat,body,hip,head,neck,ears,legF,legB,haunch,tail,lids,torso,pos:new THREE.Vector3(),tgt:new THREE.Vector3(),yaw:0,tyaw:0,walk:0,sit:0,loaf:0,ph:Math.random()*6};return root}
 const cats=[makeCat('null',true,'#9fd36a'),makeCat('void',false,'#ffd23f')];const cat=cats[0];
-/* home: Null loafs by the beanbag, Void wanders near the rug. Mirror: both sit to her right so the reflection shows them */
-const CATSPOT={home:[[-1.45,2.05,.55],[1.05,1.55,-.9]],about:[[1.32,-4.0,Math.PI+.15],[1.58,-4.32,Math.PI-.15]]};
-const VOIDWANDER=[[1.05,1.55,-.9],[1.7,1.1,-1.6],[.7,1.0,-.3]];
+/* home spots, and at the mirror both sit to her right, apart, facing the glass */
+const CATSPOT={home:[[-1.2,1.0,.7],[1.05,1.55,-.9]],about:[[1.3,-3.92,Math.PI+.12],[1.72,-4.33,Math.PI-.12]]};
+const VOIDWANDER=[[1.05,1.55,-.9],[1.6,1.0,-1.9],[.75,.9,-.2]];
 cats.forEach((c,i)=>{const [x,z,y]=CATSPOT.home[i];c.position.set(x,0,z);c.userData.tgt.set(x,0,z);c.rotation.y=c.userData.yaw=c.userData.tyaw=y});
 const catLab=cats.map(c=>{const d=document.createElement('div');d.className='catlab';d.textContent=c.userData.name;document.body.append(d);return d});
+const sm=v=>v*v*(3-2*v);
 function tickCats(t,dt,id){const about=id==='about';
  cats.forEach((c,i)=>{const u=c.userData;let [x,z,y]=about?CATSPOT.about[i]:CATSPOT.home[i];
-  if(!u.fat&&!about){const k=Math.floor((t+3)/7)%VOIDWANDER.length;[x,z,y]=VOIDWANDER[k]}
-  u.tgt.set(x,0,z);
-  const d=new THREE.Vector3().subVectors(u.tgt,c.position);d.y=0;const dist=d.length();const moving=dist>.04&&(u.pet||0)<.2;
-  u.pose+=((!moving&&u.fat&&!about?1:0)-u.pose)*Math.min(1,dt*(moving?6:1.5));const lie=u.pose*u.pose*(3-2*u.pose);
-  if(moving&&lie<.3){const sp=(u.fat?.85:1.35)*dt;c.position.addScaledVector(d.normalize(),Math.min(sp,dist));u.tyaw=Math.atan2(d.x,d.z)}else if(!moving)u.tyaw=y;
-  let dy=u.tyaw-c.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.rotation.y+=dy*Math.min(1,dt*6);
-  u.walk+=((moving?1:0)-u.walk)*Math.min(1,dt*6);const wp=t*(u.fat?8:12)+u.ph;
-  /* legs: walk cycle, or tucked under when Null loafs */
-  u.legs.forEach((L,k)=>{const walkA=Math.sin(wp+(k===0||k===3?0:Math.PI))*.55*u.walk;L.rotation.x=walkA*(1-lie)+(k<2?-1.35:1.35)*lie;L.position.y=.24-.06*lie});
-  u.body.position.y=Math.abs(Math.sin(wp))*.025*u.walk-.15*lie;
-  /* breathing: Null slow and deep, Void quick */
-  const br=1+Math.sin(t*(u.fat?1.3:2.4)+u.ph)*(u.fat?.04:.02)*(1-u.walk);u.torso.userData.sy=u.torso.userData.sy||u.torso.scale.y;u.torso.scale.y=u.torso.userData.sy*br;
-  /* head: Null nods off and yawns now and then; Void follows your cursor and twitches an ear */
-  const yawnT=(t+u.ph)%9,yawn=u.fat&&!moving&&yawnT<1.4?Math.sin(yawnT/1.4*Math.PI):0;
-  if(u.fat){u.head.rotation.y=moving?0:Math.sin(t*.25+u.ph)*.18;u.head.rotation.x=-.55*yawn+.12*lie*(1-yawn)+Math.sin(t*.4)*.03;u.head.rotation.z=moving?0:.1*lie}
-  else{u.head.rotation.y+=((moving?0:EYE.sx*.7)-u.head.rotation.y)*Math.min(1,dt*4);u.head.rotation.x+=((moving?0:EYE.sy*.25)-u.head.rotation.x)*Math.min(1,dt*4);u.head.rotation.z=moving?0:Math.sin(t*.7+u.ph)*.08}
-  u.head.position.y=.6-.06*lie;
-  const tw=!u.fat&&((t+u.ph*3)%5)<.18;u.ears.forEach((e,k)=>{e.rotation.z=(k===1&&tw?-.5:0)+(u.fat?-.15*lie*(k?1:-1):0)});
-  const bl=((t+u.ph)%(u.fat?4.3:3.4))<.13||yawn>.2?.12:(u.fat&&lie>.8?.55:1);u.lids.forEach(m=>{if(m.userData.sy===undefined)m.userData.sy=m.scale.y;m.scale.y=m.userData.sy*bl});
-  /* tail: Null's curls on the floor and thumps slowly; Void's stands up with a hooked tip and sways */
-  const pe=u.petE||0;
-  u.tail.update((s,P)=>{const base=new THREE.Vector3(0,.3-.1*lie,-.33);
-   if(u.fat){const ang=s*Math.PI*.95;const curl=new THREE.Vector3(Math.sin(ang)*.34,0,-Math.sin(ang*.5)*.12-.3*s+(1-Math.cos(ang))*.0);
-    const up=new THREE.Vector3(Math.sin(t*1.1+u.ph-s*2)*.12*s,.55*s*Math.pow(1-s*.25,1),-.28*s);
-    P.copy(base).add(curl.multiplyScalar(lie).add(up.multiplyScalar(1-lie)));P.y=Math.max(P.y,.05);P.y+=Math.max(0,Math.sin(t*1.7+u.ph))*.06*s*lie;P.x+=Math.sin(t*1.2-s*2)*.03*s*(1-lie)}
-   else{const sw=Math.sin(t*(moving?4:1.6)+u.ph-s*2.2)*(.16+.1*pe)*s;
-    P.set(sw+.1*Math.pow(s,4)*(1-pe),.3+.62*Math.pow(s,.9)+.06*pe*s,-.33-.22*s+.18*Math.pow(s,3)*(1-pe*.5));}
-   if(pe>0){P.y+=Math.sin(t*14+s*8)*.006*pe*s}});
-  if(u.hop){u.hop+=dt*1.6;const hh=u.hop-1;c.position.y=Math.sin(Math.min(hh,1)*Math.PI)*.55;if(hh>=1){u.hop=0;c.position.y=0}}
-  /* name tag only while your cursor is on the cat */
-  const p=c.position.clone();p.y+=u.fat?1.0-.15*lie:.95;p.project(camera);const el=catLab[i];
+  if(!u.fat&&!about){const k=Math.floor((t+3)/8)%VOIDWANDER.length;[x,z,y]=VOIDWANDER[k]}
+  u.tgt.set(x,0,z);const d=new THREE.Vector3().subVectors(u.tgt,c.position);d.y=0;const dist=d.length();
+  const wantMove=dist>.04&&(u.pet||0)<.2;const ready=u.sit<.15&&u.loaf<.15;const moving=wantMove&&ready;
+  /* pose targets: Null loafs at home, sits at the mirror; Void sits whenever it stops */
+  const tSit=!wantMove&&(!u.fat||about)?1:0,tLoaf=!wantMove&&u.fat&&!about?1:0;
+  u.sit+=(tSit-u.sit)*Math.min(1,dt*(wantMove?5:2));u.loaf+=(tLoaf-u.loaf)*Math.min(1,dt*(wantMove?5:1.4));const S=sm(u.sit),L=sm(u.loaf);
+  if(moving){const sp=(u.fat?.8:1.3)*dt;c.position.addScaledVector(d.normalize(),Math.min(sp,dist));u.tyaw=Math.atan2(d.x,d.z)}else if(!wantMove)u.tyaw=y;
+  let dy=u.tyaw-c.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.rotation.y+=dy*Math.min(1,dt*5);
+  u.walk+=((moving?1:0)-u.walk)*Math.min(1,dt*6);const wp=t*(u.fat?8:11)+u.ph;
+  /* body pose */
+  u.hip.rotation.x=-.95*S;u.hip.position.y=.24-.07*S-.1*L+Math.abs(Math.sin(wp))*.018*u.walk;u.hip.position.z=-.14-.03*S;
+  u.legF.forEach((Lg,k)=>{const w=Math.sin(wp+(k?Math.PI:0))*.5*u.walk;Lg.rotation.x=w*(1-S-L)+.95*S-1.45*L;Lg.scale.y=1+.5*S-.35*L});
+  u.legB.forEach((Lg,k)=>{const w=Math.sin(wp+(k?0:Math.PI))*.5*u.walk;Lg.rotation.x=w*(1-S-L)+1.5*S+1.2*L;Lg.position.y=-.06+.02*S});
+  u.haunch.forEach(h=>h.scale.y=h.userData.sy0||(h.userData.sy0=h.scale.y));
+  u.neck.rotation.x=.95*S-.25*L;u.neck.position.y=.12-.04*L;
+  /* breathing */
+  const br=1+Math.sin(t*(u.fat?1.25:2.3)+u.ph)*(u.fat?.045:.022)*(1-u.walk);u.torso.userData.sy=u.torso.userData.sy||u.torso.scale.y;u.torso.scale.y=u.torso.userData.sy*br;
+  /* head: Null dozes and yawns, Void watches your cursor and flicks an ear */
+  const yawnT=(t+u.ph)%10,yawn=u.fat&&!wantMove&&yawnT<1.5?Math.sin(yawnT/1.5*Math.PI):0;
+  if(u.fat){u.head.rotation.y=wantMove?0:Math.sin(t*.22+u.ph)*.2;u.head.rotation.x=-.5*yawn+.18*L*(1-yawn);u.head.rotation.z=.12*L*(1-yawn)}
+  else{u.head.rotation.y+=((wantMove?0:EYE.sx*.75)-u.head.rotation.y)*Math.min(1,dt*4);u.head.rotation.x+=((wantMove?0:EYE.sy*.3)-u.head.rotation.x)*Math.min(1,dt*4);u.head.rotation.z=wantMove?0:Math.sin(t*.6+u.ph)*.07}
+  const tw=!u.fat&&((t+u.ph*3)%5)<.16;u.ears.forEach((e,k)=>{e.rotation.x=(k===1&&tw?-.45:0)-.2*L;});
+  const bl=((t+u.ph)%(u.fat?4.3:3.4))<.12||yawn>.25?.1:(L>.8?.45:1);u.lids.forEach(m=>{if(m.userData.sy===undefined)m.userData.sy=m.scale.y;m.scale.y=m.userData.sy*bl});
+  /* tail in hip space: wraps round the paws when sitting or loafing, swings when walking, stands up with a hooked tip when Void is petted */
+  const pe=u.petE||0,still=S+L;
+  u.tail.update((s,P)=>{const sway=Math.sin(t*(moving?4.5:1.5)+u.ph-s*2.4);
+   const walkT=new THREE.Vector3(sway*.15*s,.02+.42*Math.pow(s,.85),-.04-.3*s+.12*Math.pow(s,3));
+   const a=s*Math.PI*1.05,side=u.fat?1:-1;const wrap=new THREE.Vector3(side*Math.sin(a)*.26*(u.fat?1.32:.9),-.2+.03*Math.sin(s*Math.PI)+(u.fat?Math.max(0,Math.sin(t*1.6+u.ph))*.05*s:0),-.05+(1-Math.cos(a))*.2);
+   if(S>0){wrap.applyAxisAngle(new THREE.Vector3(1,0,0),.95*S);}
+   P.copy(walkT).lerp(wrap,Math.min(1,still)*(1-pe));if(pe>0){P.lerp(new THREE.Vector3(Math.sin(t*12+s*9)*.01*s,.02+.5*s,-.05-.12*s+.08*s*s),pe)}});
+  if(u.hop){u.hop+=dt*1.6;const hh=u.hop-1;c.position.y=Math.sin(Math.min(hh,1)*Math.PI)*.5;if(hh>=1){u.hop=0;c.position.y=0}}
+  const p=c.position.clone();p.y+=u.fat?.85:.95;p.project(camera);const el=catLab[i];
   el.style.opacity=(window.__petCat===c||(u.pet||0)>.15)&&p.z<1?1:0;el.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`})}
 
 /* ---------- camera stops ---------- */
@@ -1034,7 +1056,7 @@ renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;m
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
  fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
  tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=pHover>=0?MOV[pHover][0]:g.userData.label}renderer.domElement.style.cursor=g?'pointer':'default'});
-renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);const s=document.getElementById('s-'+id);if(s)s.scrollIntoView({behavior:'smooth'});if(id==='hero')cat.userData.hop=1});
+renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s)s.scrollIntoView({behavior:'smooth'});if(id==='hero')cat.userData.hop=1});
 
 /* ---------- scroll + loop ---------- */
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
@@ -1067,11 +1089,14 @@ let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';addEventListener('po
  const hearts=[];window.__petTick=(t,dt)=>{let lvl=0;cats.forEach(c=>{const u=c.userData;const held=petting===c;u.pet=Math.max(0,(u.pet||0)-dt*(held?.08:.35));lvl=Math.max(lvl,u.pet);
    const p=u.pet,e=p*p*(3-2*p);u.petE=e;
    u.head.rotation.x=-.35*e+u.head.rotation.x*(1-e);u.head.rotation.z+=Math.sin((u.stroke||0)*1.3)*.18*e;
-   u.body.rotation.x=-.08*e;u.body.position.x=Math.sin(t*60)*.003*e;u.body.position.y+=Math.sin(t*50)*.002*e;
+   u.body.rotation.x=-.05*e;u.body.position.x=Math.sin(t*60)*.003*e;u.body.position.y+=Math.sin(t*50)*.002*e;
    u.lids.forEach((m,k)=>{if(k%2===0)m.scale.y=m.userData.sy*(1-.82*e);else m.visible=e<.45});
-   u.legs.forEach((L,k)=>{if(k<2)L.rotation.x+=Math.max(0,Math.sin(t*5+k*Math.PI))*.35*e*(u.fat?1:.8)});
+   u.legF.forEach((L,k)=>{L.rotation.x+=Math.max(0,Math.sin(t*5+k*Math.PI))*.3*e});
    if(e>.35&&Math.random()<dt*4){const pos=c.position.clone();pos.y+=1.0;pos.project(camera);const d=document.createElement('i');d.className='heart';d.textContent='♥';d.style.left=((pos.x*.5+.5)*innerWidth+(Math.random()-.5)*40)+'px';d.style.top=((-pos.y*.5+.5)*innerHeight)+'px';document.body.append(d);setTimeout(()=>d.remove(),1400)}});
   if(purr){purr.out.gain.setTargetAtTime(Math.min(.55,lvl*.6),AC.currentTime,.15);purr.lfo.frequency.setTargetAtTime(23+lvl*5,AC.currentTime,.2)}}}
+/* camera flash: white burst, bulb pops, shutter click */
+let flashT=-9,FAC=null;function flashNow(){flashT=performance.now()/1000;const f=$('#flashfx');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+ try{FAC=FAC||new (window.AudioContext||window.webkitAudioContext)();const n=FAC.createBufferSource(),b=FAC.createBuffer(1,FAC.sampleRate*.12,FAC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*(i<d.length*.3||i>d.length*.55?1:.2);n.buffer=b;const g=FAC.createGain();g.gain.value=.35;n.connect(g);g.connect(FAC.destination);n.start()}catch(e){}}
 const clock=new THREE.Clock();
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  const s=scrollState();const id=secs[s.act].dataset.stop;
@@ -1093,7 +1118,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  /* objects */
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
 {const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}
- A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*4);
+ A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*1.25);
   const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.55,2.05,-3.2),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.5*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
  A.lens.rotation.z=t*W.film;[0,1,2].forEach(i=>A['vhs'+i].position.x=-.5+Math.sin(t*3+i)*.05*W.film);
