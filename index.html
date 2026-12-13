@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v32)
+  Last updated: 2026-12-13 (v33)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -83,6 +83,7 @@
                  load together with a 1.5 s cap, lighter rounded boxes, shaders compiled before the reveal.
     2026-12-13 — v32: Loader says "Welcome to my internet bedroom" with "Unlocking the door…". Faster download: minified three.js
                  and the unused blur effect removed (8 fewer files). Loader can never get stuck (timer-based reveal, 15 s safety net).
+    2026-12-13 — v33: Loader cat's tail attached to its body; welcome line set in Instrument Sans.
 -->
 <html lang="en">
 <head>
@@ -118,15 +119,15 @@ a{color:var(--cyan)}
 .ldname{font:400 54px/1 'Instrument Serif',Georgia,serif;color:var(--ink);letter-spacing:-.02em}.ldname i{color:var(--pink);font-style:normal}
 .ldtrack{position:relative;width:100%;padding-top:46px}
 .ldbar{height:6px;border-radius:9px;background:var(--chip);border:1.5px solid var(--ink);overflow:hidden}.ldbar b{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.04)}
-.ldwel{font:400 22px/1.2 'Instrument Serif',Georgia,serif;font-style:italic;color:var(--ink);margin-top:-8px;text-align:center}
+.ldwel{font:500 17px/1.3 'Instrument Sans',Inter,system-ui,sans-serif;letter-spacing:-.005em;color:var(--ink);margin-top:-6px;text-align:center}
 .ldmsg{font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--mute);transition:opacity .18s;min-height:1.2em}
 .ldcat{position:absolute;left:0;top:6px;width:52px;height:38px;animation:ldwalk 3.2s linear infinite}
-.ldcat .bd{position:absolute;left:8px;top:12px;width:34px;height:18px;border-radius:12px 14px 10px 10px;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
+.ldcat .bd{z-index:1;position:absolute;left:8px;top:12px;width:34px;height:18px;border-radius:12px 14px 10px 10px;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
 .ldcat .hd{position:absolute;left:34px;top:2px;width:18px;height:16px;border-radius:50%;background:#151418;animation:ldbob .32s ease-in-out infinite alternate}
 .ldcat .hd::before,.ldcat .hd::after{content:"";position:absolute;top:-5px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #151418}
 .ldcat .hd::before{left:1px}.ldcat .hd::after{right:1px}
 .ldcat .hd i{position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:#ffd23f}.ldcat .hd i:first-child{left:5px}.ldcat .hd i:last-child{left:11px}
-.ldcat .tail{position:absolute;left:0;top:4px;width:12px;height:18px;border:3px solid #151418;border-right:0;border-bottom:0;border-radius:12px 0 0 0;transform-origin:bottom right;animation:ldtail .6s ease-in-out infinite alternate}
+.ldcat .tail{position:absolute;left:-1px;top:1px;width:12px;height:17px;z-index:0;border:3px solid #151418;border-right:0;border-bottom:0;border-radius:12px 0 0 0;transform-origin:bottom right;animation:ldtail .6s ease-in-out infinite alternate}
 .ldcat .lg{position:absolute;top:27px;width:5px;height:11px;border-radius:3px;background:#151418;transform-origin:top center}
 .ldcat .a{left:12px;animation:ldleg .32s ease-in-out infinite alternate}.ldcat .b{left:19px;animation:ldleg .32s ease-in-out infinite alternate-reverse}
 .ldcat .c{left:30px;animation:ldleg .32s ease-in-out infinite alternate-reverse}.ldcat .d{left:37px;animation:ldleg .32s ease-in-out infinite alternate}

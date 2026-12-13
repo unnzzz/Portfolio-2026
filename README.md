@@ -55,3 +55,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v30: nothing sinks into the floor (cat poses, tails, plant vines) |
 | 2026-12-13 | v31: loading screen with a walking cat, progress bar and messages; faster start |
 | 2026-12-13 | v32: "Welcome to my internet bedroom" loader, minified three.js, unused effects removed, loader can't get stuck |
+| 2026-12-13 | v33: loader cat's tail attached, welcome line in Instrument Sans |
