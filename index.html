@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v22)
+  Last updated: 2026-12-13 (v23)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -63,6 +63,7 @@
     2026-12-13 — v22: Window moved higher. Mirror taller. ID cards pinned to a corkboard between the mirror and the desk.
                  Record cabinet turned to run along the right side facing the room, with a big orange lava lamp on it.
                  Cat legs rebuilt as tapered legs with rounded paws; gentler sitting pose.
+    2026-12-13 — v23: Cursor no longer inverts colours; it is drawn in plain ink with a light edge.
 -->
 <html lang="en">
 <head>
@@ -302,6 +303,11 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 .wr:hover{background:var(--chip)}
 .heart{position:fixed;z-index:6;pointer-events:none;font-style:normal;color:#ff5a8a;font-size:18px;text-shadow:0 1px 0 #fff;animation:hup 1.4s ease-out forwards}@keyframes hup{from{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1}to{opacity:0;transform:translate(-50%,-70px) scale(1.2)}}
 #flashfx{position:fixed;inset:0;z-index:30;pointer-events:none;background:#fff;opacity:0}#flashfx.go{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0}6%{opacity:.95}100%{opacity:0}}
+/* cursor: plain ink colours, no inverting */
+#cur,#ring{mix-blend-mode:normal!important}
+#cur{background:var(--ink)!important;box-shadow:0 0 0 1.5px var(--card)}
+#ring{border-color:var(--ink)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 60%,transparent)}
+#ring.big{background:var(--ink)!important}#ring b{color:var(--card)!important}
 .catlab{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:600 11px/1 var(--mono);letter-spacing:.06em;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:999px;padding:4px 8px;transition:opacity .4s;opacity:0}
 .catlab::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;background:var(--card);border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
 </style>
