@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v62)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v63)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -947,6 +947,7 @@ const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
 /* (v41) soft warm spotlight that follows her at night so she isn't lost in the dark */
 {const L=new THREE.SpotLight('#fff3e8',0,7,.36,.8,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__projL=L}
+/* (v63) reading light for the work corkboard at night */{const L=new THREE.SpotLight('#fff1e4',0,8,.62,1,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__expL=L}
 const chSpot=window.__chSpot=new THREE.SpotLight('#ffd6e6',MODE==='day'?0:14,9,.42,.85,1);chSpot.castShadow=false;scene.add(chSpot);scene.add(chSpot.target);const _chW=new THREE.Vector3();
 const skin='#f6d3c2',skinD='#eab9a4',hairC='#121015',pantC='#1f1d24',wht='#fbf8f4',sv='#d4d7de';
 const sculpt=(geo,f)=>{const p=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f(v);p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return geo};
@@ -1228,7 +1229,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const bl=(t%3.8)<.12?.08:1;eyes.forEach(m=>{if(m.userData.sy)m.scale.y=m.userData.sy*bl;else m.visible=bl>.5})}
  /* objects */
  A.cards.forEach((c,i)=>c.rotation.z=Math.sin(t*2.4+i)*.14*W.experience);
-{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
+{const sp=secs[s.act].dataset.proj;fSel=sp!==undefined&&sp!=='all'?+sp:-1}if(window.__expL&&views.experience){const L=__expL,v=views.experience,w=W.experience||0;L.target.position.copy(v.tgt);L.position.copy(v.tgt).addScaledVector(new THREE.Vector3().subVectors(v.pos,v.tgt).normalize(),2.2);L.position.y+=1.1;L.intensity=(MODE==='day'?0:8)*w}{const L=__projL;let mo=0,F=null;A.folders.forEach(f=>{if(f.userData.o>mo){mo=f.userData.o;F=f}});if(F){const w=F.getWorldPosition(new THREE.Vector3());L.target.position.set(w.x,w.y+.25,w.z);L.position.set(w.x+.3,w.y+1.6,w.z+2.2)}L.intensity=(MODE==='day'?0:9)*mo}
  A.folders.forEach((F,i)=>{const u=F.userData;u.h+=((fHover===i&&fSel!==i?1:0)-u.h)*Math.min(1,dt*7);u.o+=((fSel===i?1:0)-u.o)*Math.min(1,dt*1.25);
   const o=u.o*u.o*(3-2*u.o);F.position.lerpVectors(u.base,new THREE.Vector3(-1.72,2.72,-2.95),o);F.position.y+=u.h*.2+Math.sin(o*Math.PI)*.25;F.scale.setScalar(1+.36*o);
   F.rotation.x=-.12+.12*o;F.rotation.y=Math.sin(o*Math.PI)*.12;const fo=Math.max(0,Math.min(1,(o-.35)/.65));u.fr.rotation.x=(Math.PI-.18)*fo*fo*(3-2*fo);u.P.position.y=.06*o;u.it.visible=o<.5;u.it.position.y=.1*u.h;u.it.rotation.z=Math.sin(t*3)*.05*u.h;u.sh[0].rotation.z=-.05*o;u.sh[1].rotation.z=0;u.sh[1].position.y=.02*o});
@@ -1418,5 +1419,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  refreshed less often, no costly strip lights (the LED glow and under-desk glow are drawn instead),
                  the projects reading light exists from the start (no stall when you reach Projects), and the
                  automatic low-quality mode kicks in sooner on slow machines.
+    2026-12-13 — v63: A soft reading light fades in over the work corkboard at night.
 -->
 </html>

@@ -83,3 +83,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v60: smaller earrings on the earlobes (hair tucked behind the ears); thinner belt; an earlier internship removed from the site |
 | 2026-12-13 | v61: always-visible Scroll button (next stop; Back to the start on the last stop) |
 | 2026-12-13 | v62: performance — ~55% fewer triangles, half the shadow casters, shadows refreshed less often, no costly strip lights, no mid-scroll stall, no extra edge smoothing on high-res screens, faster low-quality fallback |
+| 2026-12-13 | v63: soft reading light on the work corkboard at night |
