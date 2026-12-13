@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v54)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v55)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -501,6 +501,7 @@ const curve=(pts,closed=false,type='centripetal')=>new THREE.CatmullRomCurve3(pt
 const tube=(p,pts,r,c,o,closed=false,type)=>add(p,new THREE.TubeGeometry(curve(pts,closed,type),Math.max(32,pts.length*14),r,10,closed),c,0,0,0,o);
 const lathe=(p,pts,c,x,y,z,o)=>add(p,new THREE.LatheGeometry(pts.map(([a,b])=>new THREE.Vector2(a,b)),48),c,x,y,z,o);
 const grp=(p,x=0,y=0,z=0,ry=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
+const TEXTFIX=[];
 function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.userData={x:c.getContext('2d'),f,w,h};f(t.userData.x,w,h,0);return t}
 function pl(p,w,h,t,x,y,z,ry=0,basic=false){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),basic?new THREE.MeshBasicMaterial({map:t,toneMapped:false}):new THREE.MeshStandardMaterial({map:t,roughness:.75,envMapIntensity:.3}));m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;p.add(m);return m}
 const starPts=(R,r,n=5)=>{const a=[];for(let i=0;i<n*2;i++){const rr=i%2?r:R,an=Math.PI/2+i/(n*2)*Math.PI*2;a.push([Math.cos(an)*rr,Math.sin(an)*rr])}return a};
@@ -701,8 +702,8 @@ hotspot('projects','Folders · projects',[0,.6,1],g=>{
  [-1,1].forEach(s=>B(g,.04,.62,.66,'#f0a500',ox+s*.44,1.77,-4.45,.02));
  A.folders=PROJ.map((pj,i)=>{const F=new THREE.Group();const base=new THREE.Vector3(ox,1.54+i*.1,-4.22-i*.15);F.position.copy(base);F.rotation.x=-.12;g.add(F);
   const dark=new THREE.Color(pj.c).multiplyScalar(.88).getStyle();
-  B(F,.7,.55,.014,dark,0,.275,0,.006);const tx=-.22+i*.15;B(F,.22,.1,.014,dark,tx,.59,0,.006);
-  pl(F,.2,.07,tex(512,160,(x,w,h)=>{x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);x.fillStyle='#141418';let fs=66;x.font=`600 ${fs}px "Instrument Sans", Inter`;while(x.measureText(pj.t).width>w-40&&fs>30){fs-=2;x.font=`600 ${fs}px "Instrument Sans", Inter`}x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+4)}),tx,.59,.009);
+  B(F,.7,.55,.014,dark,0,.275,0,.006);const tx=-.2+i*.14;B(F,.3,.13,.014,dark,tx,.6,0,.006);
+  {const lt=tex(640,192,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#fffdf8';x.beginPath();x.roundRect(0,0,w,h,26);x.fill();x.fillStyle='#141418';let fs=96;const Fn=z=>`700 ${z}px "Instrument Sans", Inter, sans-serif`;x.font=Fn(fs);while(x.measureText(pj.t).width>w-56&&fs>40){fs-=2;x.font=Fn(fs)}x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+4)});lt.anisotropy=8;TEXTFIX.push(lt);const lp=pl(F,.27,.085,lt,tx,.6,.009);lp.material.transparent=true}
   const P=grp(F,0,0,.015);const sh=[0,1].map(k=>{const q=grp(P);B(q,.62,.5,.004,'#ffffff',0,.25,k*.004,.002);return q});
   pl(sh[1],.58,.43,projPic(pj,0),0,.25,.008).userData.fi=i;
   const it=grp(P);const side=tx<0?1:-1;
@@ -820,7 +821,7 @@ hotspot('hobbies','Rotary phone · hobbies',[.25,.55,1],g=>{
 relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
 
 /* movie poster wall: original title-card designs */
-function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.strokeStyle=fg;
+function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{let sd=7+motif*131;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.strokeStyle=fg;
  if(motif===0){x.save();x.translate(w/2,h*.38);x.rotate(-.5);x.globalAlpha=.9;x.fillRect(-200,-16,400,32);x.restore()}
  if(motif===1){for(let i=0;i<30;i++){x.globalAlpha=.4+rnd()*.6;x.fillRect(rnd()*w,rnd()*h*.6,3,3)}x.globalAlpha=1;x.beginPath();x.arc(w*.7,h*.25,34,0,7);x.fill()}
  if(motif===2){x.lineWidth=4;for(let i=0;i<7;i++){x.beginPath();x.moveTo(30,60+i*26);x.lineTo(w-30-i*12,60+i*26);x.stroke()}}
@@ -831,12 +832,18 @@ function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{x.fillSty
  if(motif===7){for(let r=0;r<6;r++)for(let c=0;c<5;c++){x.beginPath();x.arc(30+c*50+(r%2)*25,30+r*36,8,0,7);x.fill()}}
  if(motif===8){x.lineWidth=14;for(let i=-4;i<8;i++){x.beginPath();x.moveTo(i*44,0);x.lineTo(i*44+180,h*.6);x.stroke()}}
  if(motif===9){x.fillStyle=fg;x.fillRect(0,h*.2,w,54);x.fillStyle=bg;x.fillRect(0,h*.2+22,w,10)}
- x.fillStyle=fg;x.globalAlpha=1;x.font='600 16px Inter';x.fillText(year,22,h-150);
- const words=title.toUpperCase().split(' ');let size=46;x.font=`800 ${size}px "Inter Tight", Inter, sans-serif`;while(words.some(wd=>x.measureText(wd).width>w-40)&&size>20){size-=2;x.font=`800 ${size}px "Inter Tight", Inter, sans-serif`}
- words.forEach((wd,i)=>x.fillText(wd,20,h-118+(i+1)*size*.98-(words.length-1)*size*.6))}}
+ x.globalAlpha=1;x.textAlign='left';x.textBaseline='alphabetic';
+ /* (v55) title block: words sized to fit, year sits above it with room, on a clean band so patterns never run through the text */
+ const words=title.toUpperCase().split(' '),pad=22,F=sz=>`700 ${sz}px "Inter Tight", Inter, sans-serif`;let size=42;x.font=F(size);
+ while(words.some(wd=>x.measureText(wd).width>w-pad*2)&&size>18){size-=2;x.font=F(size)}
+ const lh=Math.round(size*1.02),bottom=h-24,top=bottom-lh*words.length+Math.round(size*.18),yearY=top-14;
+ x.fillStyle=bg;x.fillRect(0,yearY-24,w,h-(yearY-24));
+ x.fillStyle=fg;x.globalAlpha=.85;x.font='600 14px "JetBrains Mono", ui-monospace, monospace';x.fillText(year,pad,yearY);x.globalAlpha=1;
+ x.font=F(size);words.forEach((wd,k)=>x.fillText(wd,pad,top+lh*(k+1)-Math.round(size*.18)))}}
+if(document.fonts)document.fonts.ready.then(()=>setTimeout(()=>TEXTFIX.forEach(t=>{const u=t.userData;u.f(u.x,u.w,u.h,0);t.needsUpdate=true}),50));
 hotspot('movies','Poster wall · films I love',[1,.12,0],g=>{
  A.posters=MOV.map((m,i)=>{const r=Math.floor(i/5),c=i%5;const pv=grp(g,-4.87,4.0-r*.98,-.85+(4-c)*.68,Math.PI/2);pv.userData.pi=i;
-  add(pv,frameGeo(.6,.84,.03,.02,.03),'#17151c',0,0,0);const pm=pl(pv,.54,.78,tex(256,364,movieArt(m)),0,0,.016);pm.userData.pi=i;
+  add(pv,frameGeo(.6,.84,.03,.02,.03),'#17151c',0,0,0);const pt=tex(512,728,(x,w,h)=>{x.save();x.scale(2,2);movieArt(m)(x,256,364);x.restore()});TEXTFIX.push(pt);const pm=pl(pv,.54,.78,pt,0,0,.016);pm.userData.pi=i;
   pv.userData.base=pv.position.clone();pv.userData.h=0;return pv});
 },3.3);
 
@@ -1354,5 +1361,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v52: Night blue is darker and richer (page, panels and night sky).
     2026-12-13 — v53: Night blue changed to a very dark, muted navy (not bright or saturated) for page, panels and sky.
     2026-12-13 — v54: Night navy given a little more blue tint.
+    2026-12-13 — v55: Movie posters: title sized to fit, year placed above it with space, on a clean band so the
+                 patterns never run through the text; sharper. Project folder tabs bigger with bold, readable names.
+                 Poster and tab text is redrawn once the site fonts finish loading.
 -->
 </html>

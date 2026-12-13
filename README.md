@@ -75,3 +75,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v52: darker, richer night blue (page, panels and sky) |
 | 2026-12-13 | v53: night blue changed to a very dark, muted navy |
 | 2026-12-13 | v54: night navy given a little more blue tint |
+| 2026-12-13 | v55: movie poster text no longer overlaps (year above title, clean band); bigger, bold folder tab names; text redrawn after fonts load |
