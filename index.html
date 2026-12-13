@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v56)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v57)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -620,7 +620,7 @@ const beamSM=new THREE.ShaderMaterial({uniforms:beamU,transparent:true,depthWrit
  vertexShader:'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform vec3 color;uniform float op,hw,hh,hl;varying vec3 vP;varying vec3 vN;void main(){vec3 n=abs(vN);float a;if(n.z>.5){a=0.;}else if(n.x>.5){a=1.-smoothstep(.15,1.,abs(vP.y)/hh);}else{a=1.-smoothstep(.15,1.,abs(vP.x)/hw);}float t=(vP.z/hl)*.5+.5;a*=smoothstep(0.,.55,t)*smoothstep(1.,.88,t);gl_FragColor=vec4(color*a*op,1.);}'});
 const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
-{const L=5.8,beam=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,L),beamSM);beam.position.copy(WIN).addScaledVector(DIR,-L/2);beam.lookAt(WIN);beam.castShadow=false;beam.receiveShadow=false;room.add(beam)}
+{const L=5.8,beam=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,L),beamSM);beam.position.copy(WIN).addScaledVector(DIR,-L/2);beam.lookAt(WIN);beam.castShadow=false;beam.receiveShadow=false;room.add(beam);window.__beam=beam}
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
@@ -943,20 +943,23 @@ const lath=(pts,seg=40)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vect
  [-1,1].forEach(q=>{const sm=B(ch,.006,.6,.006,'#3a3842',s*.125+q*.15*.97,.5,0,.002);sm.visible=false})});
 E(ch,.29,1,.4,.72,pantC,0,.88,0,{r:.85});C(ch,.2,.2,.045,'#141217',0,.95,0);B(ch,.06,.045,.02,sv,0,.95,.2,.008,SILVER);
 {const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push([.07+t*.15,.93-Math.sin(t*Math.PI)*.16,.19-t*.12])}const cv=curve(pts);for(let i=0;i<16;i++){const p=cv.getPointAt(i/15);const l=T(ch,.017,.005,sv,p.x,p.y,p.z,Math.PI*2,SILVER);l.rotation.set(i%2?Math.PI/2:0,.6,0)}}
-/* (v56) outfit: black graphic tee under a cropped rose satin bomber, open at the front, cream ribbed trims */
-const JK='#d9466f',RIB='#f1e8dc',TEE='#16141a';
-{const tor=add(ch,lath([[.19,0],[.185,.1],[.175,.2],[.19,.32],[.198,.4],[.185,.46],[0,.46]]),TEE,0,.96,0,{r:.8});tor.scale.z=.72;
- const gfx=star(ch,.055,'#ff8fb1',0,1.24,.142,{},.006);const g2=star(ch,.025,'#ffd84d',.075,1.31,.138,{},.005);
- const jl=(pts,ps,pl2)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),48,ps,pl2);
- const jk=add(ch,jl([[.224,0],[.218,.12],[.212,.24],[.226,.34],[.232,.42],[.22,.5]],.42,Math.PI*2-.84),JK,0,.95,0,{r:.32,m:.05,ds:true});jk.scale.z=.8;
- const hem=add(ch,jl([[.232,0],[.236,.035],[.232,.07]],.42,Math.PI*2-.84),RIB,0,.92,0,{r:.9,ds:true});hem.scale.z=.8;
- const sh=add(ch,lath([[.222,0],[.24,.04],[.228,.09],[.16,.13],[.09,.155],[0,.16]]),JK,0,1.42,0,{r:.32,m:.05});sh.scale.z=.78;
- const col=T(ch,.085,.028,RIB,0,1.565,0,Math.PI*2,{r:.9});col.rotation.x=Math.PI/2;col.scale.set(1.05,.82,1);
- /* zip edges down the open front */
- [-1,1].forEach(s2=>{const a=.42*s2,r=.226;const ed=B(ch,.018,.5,.012,RIB,Math.sin(a)*r,1.19,Math.cos(a)*r*.8,.004);ed.rotation.y=a});}
+/* (v57) outfit: cute pink V-neck crop top with long sleeves and a black star, a little midriff above the jeans */
+const JK='#efe4d3',JKD='#e2d4bf',TOP='#f6a5c0',TOPD='#ec8fae';
+{const jl=(pts,ps,pl2,seg=56)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg,ps,pl2);
+ /* midriff + crop top */
+ const mid=add(ch,lath([[.188,0],[.184,.08],[.178,.14],[0,.14]]),skin,0,.95,0,{r:.6});mid.scale.z=.72;
+ const top=add(ch,lath([[.18,0],[.186,.03],[.192,.14],[.2,.26],[.19,.33],[.16,.36],[0,.36]]),TOP,0,1.07,0,{r:.85});top.scale.z=.74;
+ const tsh=add(ch,lath([[.19,0],[.205,.04],[.195,.09],[.14,.13],[.075,.155],[0,.16]]),TOP,0,1.42,0,{r:.85});tsh.scale.z=.74;
+ T(ch,.186,.009,TOPD,0,1.075,0,Math.PI*2,{r:.85}).rotation.x=Math.PI/2;
+ /* the V: skin showing down the front, with a rib trim on each edge */
+ {const v=new THREE.Shape();v.moveTo(-.075,0);v.lineTo(.075,0);v.lineTo(0,-.15);v.closePath();const vm=add(ch,new THREE.ShapeGeometry(v),skin,0,1.585,.158,{r:.6});vm.rotation.x=-.3;
+  [-1,1].forEach(s2=>{tube(ch,[[s2*.078,1.585,.16],[s2*.04,1.51,.172],[0,1.44,.18]],.009,TOPD)});
+  0}
+ /* black star in the middle */
+ const bs=star(ch,.05,'#141217',0,1.27,.158,{},.008)}
 C(ch,.052,.058,.14,skin,0,1.6,0,{r:.6});
 /* arms with mitten hands */
-function arm(side){const g=grp(ch,side*.235,1.53,0);const up=K(g,.064,.22,JK,0,-.15,0,{r:.32,m:.05});const el=grp(g,0,-.29,0);K(el,.058,.2,JK,0,-.12,0,{r:.32,m:.05});const cf=C(el,.05,.05,.06,RIB,0,-.235,0,{r:.9});if(side<0){const pt=star(g,.035,'#ffd84d',0,-.13,.06,{},.006)}const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
+function arm(side){const g=grp(ch,side*.22,1.53,0);const up=K(g,.052,.22,TOP,0,-.15,0,{r:.85});const el=grp(g,0,-.29,0);K(el,.046,.2,TOP,0,-.12,0,{r:.85});T(el,.041,.011,TOPD,0,-.22,0,Math.PI*2,{r:.85}).rotation.x=Math.PI/2;const hd=E(el,.05,1,1.25,.6,skin,0,-.28,.005,{r:.6});const th=E(el,.022,1,1.4,.9,skin,-side*.035,-.255,.03,{r:.6});th.rotation.z=side*.6;g.userData.el=el;return g}
 const armL=arm(-1);armL.rotation.z=-.14;armL.userData.el.rotation.x=-.15;
 const armR=arm(1);armR.userData.el.rotation.x=-.15;
 /* head: sculpted sphere with a soft jaw */
@@ -1219,7 +1222,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  {const hv=hover===H.achievements;A.troph.forEach(p=>{if(hv)p.rotation.y+=dt*2.4;else{let r=((p.rotation.y%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(r>Math.PI)r-=2*Math.PI;p.rotation.y=r*(1-Math.min(1,dt*4))}})}
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
- if(MIRROR)MIRROR.visible=W.about>.02;
+ if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
  if(++frameN%4===0)renderer.shadowMap.needsUpdate=true;
  if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.024){lowRes=true;renderer.setPixelRatio(1);size()}slowT=slowN=0}}
   renderer.render(scene,camera)});
@@ -1376,5 +1379,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v56: New outfit: black graphic tee (pink and yellow stars) under a cropped rose satin bomber, open at
                  the front, with cream ribbed collar, hem and cuffs and a star patch on the sleeve. Cat tails can no
                  longer dip into the floor. Shelf and sill plants no longer have trailing vines poking through shelves.
+    2026-12-13 — v57: Bomber replaced by a cute pink V-neck crop top with long sleeves and a black star in the middle,
+                 a little midriff above the jeans. (A chunky puffer over it was tried and dropped.)
 -->
 </html>
