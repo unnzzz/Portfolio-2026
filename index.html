@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v69)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v70)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -495,8 +495,8 @@ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 /* (v68) quality tier: phones, tablets and laptops without a strong graphics card get the light setup */
 const GPUNAME=(()=>{try{const g=document.createElement('canvas').getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(e){return ''}})();
 const LITE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||/Intel|Mali|Adreno|PowerVR|Apple GPU|SwiftShader|llvmpipe|Mesa|Microsoft Basic/i.test(GPUNAME);
-const PRMAX=Math.min(devicePixelRatio,LITE?1.5:2),PRMIN=Math.min(devicePixelRatio,LITE?.7:1);let PR=Math.min(devicePixelRatio,LITE?1.25:1.5);
-const renderer=new THREE.WebGLRenderer({antialias:!LITE&&devicePixelRatio<1.5,powerPreference:'high-performance',stencil:false});
+const PRMAX=Math.min(devicePixelRatio,2),PRMIN=Math.min(devicePixelRatio,devicePixelRatio>=2?1.25:1);let PR=Math.min(devicePixelRatio,LITE?1.75:2);
+const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.NoToneMapping;
@@ -1298,11 +1298,13 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
  if(++frameN%(LITE||lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;
- /* (v68) keep it smooth: measure frame time and nudge the drawing resolution down or up */
- if(frameN>60&&!document.hidden){slowT+=Math.min(dt,.1);slowN++;const now=performance.now();if(slowN>=40&&now-(window.__prT||0)>1500){const avg=slowT/slowN;
-  if(avg>.0185&&PR>PRMIN){PR=Math.max(PRMIN,PR*.85);renderer.setPixelRatio(PR);size();window.__prT=now;if(avg>.03&&!lowRes){lowRes=true;if(renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=false}}}
-  else if(avg<.0125&&PR<PRMAX&&slowN>=120){PR=Math.min(PRMAX,PR*1.08);renderer.setPixelRatio(PR);size();window.__prT=now}
-  if(slowN>=120||avg>.0185){slowT=slowN=0}}}
+ /* (v70) keep it smooth without going blurry: compare frame time with the screen's own refresh rate (a 60 Hz screen always
+    shows ~16.7 ms), step down only when frames are clearly being missed, and step back up once it is smooth again */
+ if(frameN>90&&!document.hidden){const d=Math.min(dt,.1);window.__vs=Math.min(window.__vs||1,Math.max(d,.004));if(frameN%600===0)window.__vs=d;slowT+=d;slowN++;const now=performance.now();
+  if(slowN>=60&&now-(window.__prT||0)>2500){const avg=slowT/slowN,vs=Math.max(window.__vs,1/240);
+   if(avg>vs*1.6&&PR>PRMIN){PR=Math.max(PRMIN,PR-.25);renderer.setPixelRatio(PR);size();window.__prT=now}
+   else if(avg<vs*1.15&&PR<PRMAX){PR=Math.min(PRMAX,PR+.25);renderer.setPixelRatio(PR);size();window.__prT=now}
+   slowT=slowN=0}}
   renderer.render(scene,camera)});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
 /* (v68) merge everything in the room that never moves into a few big pieces (far fewer draw calls) */
@@ -1503,5 +1505,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  the thing you are looking at are the ones switched on at each stop (same number of lights, so no
                  stutter). The light setup has cheap low-res sun shadows again, so the rug no longer looks flat and
                  blown out in day mode; rug colours toned down slightly.
+    2026-12-13 — v70: Sharp again on Retina screens. The automatic resolution adjustment compared frame times with a fixed
+                 number that a normal 60 Hz screen always exceeds, so it kept lowering the resolution and never raised it.
+                 It now measures against the screen's own refresh rate, never drops below 1.25x on Retina, starts at
+                 1.75-2x, and steps back up when things are smooth.
 -->
 </html>
