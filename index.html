@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v63)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v64)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -430,6 +430,12 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 @media (max-width:760px){#scrollhint{bottom:76px}}
 @media (prefers-reduced-motion:reduce){#scrollhint .ms::after,#scrollhint .ar{animation:none}}
 </style>
+<style>
+/* (v64) back to the main screen: shows on every stop after the first */
+#backroom{position:fixed;left:20px;top:74px;z-index:11;display:none;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+#backroom.on{display:inline-flex;animation:brin .3s ease-out}@keyframes brin{from{opacity:0;transform:translateY(-6px)}}
+</style>
+<button id="backroom" type="button">← Back to the room</button>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -1111,7 +1117,7 @@ function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
 computeViews();
 $('#dots').innerHTML=secs.map((s,i)=>`<button aria-label="Go to ${s.dataset.stop}" data-i="${i}"></button>`).join('');
-$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)secs[b.dataset.i].scrollIntoView({behavior:'smooth'})});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)secs[b.dataset.i].scrollIntoView({behavior:'instant'})});
 
 /* ---------- interactions ---------- */
 const pl2=$('#pl');let cur=-1;
@@ -1161,7 +1167,7 @@ addEventListener('pointerup',()=>{drag=null;cnv.style.cursor='grab'});
 cnv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)dragged=true;if(!dragged)return;cnv.style.cursor='grabbing';tip.style.display='none';
  yawT=Math.max(-.8,Math.min(.8,drag.yaw-dx*.006));pitchT=Math.max(-.35,Math.min(.35,drag.pitch-dy*.004))});
 function goHome(){yawT=pitchT=0;window.scrollTo({top:0,behavior:'instant'})}
-$('#home').addEventListener('click',goHome);
+$('#home').addEventListener('click',goHome);$('#backroom').addEventListener('click',goHome);setInterval(()=>$('#backroom').classList.toggle('on',actIdx>0),200);
 {const sh=$('#scrollhint'),lb=sh.querySelector('.lbl');let last=-1;
  sh.addEventListener('click',()=>{if(actIdx>=secs.length-1)goHome();else secs[actIdx+1].scrollIntoView({behavior:'smooth'})});
  setInterval(()=>{if(actIdx===last)return;last=actIdx;const end=actIdx>=secs.length-1;sh.classList.toggle('up',end);lb.textContent=end?'Back to the start':'Scroll';sh.setAttribute('aria-label',end?'Back to the start':'Scroll to the next part')},250)}$('#top').addEventListener('click',goHome);$('#home').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}});
@@ -1169,7 +1175,7 @@ renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;m
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
  fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
  tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=pHover>=0?MOV[pHover][0]:g.userData.label}renderer.domElement.style.cursor=g?'pointer':'default'});
-renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s)s.scrollIntoView({behavior:'smooth'});if(id==='hero')cat.userData.hop=1});
+renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s)s.scrollIntoView({behavior:'instant'});if(id==='hero')cat.userData.hop=1});
 
 /* ---------- scroll + loop ---------- */
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
@@ -1420,5 +1426,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  the projects reading light exists from the start (no stall when you reach Projects), and the
                  automatic low-quality mode kicks in sooner on slow machines.
     2026-12-13 — v63: A soft reading light fades in over the work corkboard at night.
+    2026-12-13 — v64: Clicking an object in the room (or a side dot) jumps straight to it instead of scrolling through
+                 every stop. A "Back to the room" button (top left) jumps straight back to the main screen.
 -->
 </html>
