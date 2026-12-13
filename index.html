@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v70)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v71)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -438,6 +438,16 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 #zoomtip.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:760px){#zoomtip{bottom:128px}}
 </style>
+<style>
+/* (v71) phone stills */
+#stills{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+#stills img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transition:opacity .55s ease;animation:drift 16s ease-in-out infinite alternate}
+#stills img.on{opacity:1}
+@keyframes drift{from{transform:translate3d(-1.5%,-1%,0) scale(1.02)}to{transform:translate3d(1.5%,1%,0) scale(1.06)}}
+html.phone #gl{display:none}html.phone #ledrow{display:none!important}
+@media (prefers-reduced-motion:reduce){#stills img{animation:none}}
+body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
+</style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -494,8 +504,10 @@ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 /* ---------- renderer, light, environment ---------- */
 /* (v68) quality tier: phones, tablets and laptops without a strong graphics card get the light setup */
 const GPUNAME=(()=>{try{const g=document.createElement('canvas').getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(e){return ''}})();
-const LITE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||/Intel|Mali|Adreno|PowerVR|Apple GPU|SwiftShader|llvmpipe|Mesa|Microsoft Basic/i.test(GPUNAME);
-const PRMAX=Math.min(devicePixelRatio,2),PRMIN=Math.min(devicePixelRatio,devicePixelRatio>=2?1.25:1);let PR=Math.min(devicePixelRatio,LITE?1.75:2);
+const QS=new URLSearchParams(location.search),SHOT=QS.has('shot');if(SHOT)document.body.classList.add('shot');
+const PHONE=!SHOT&&(QS.has('phone')||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700));
+const LITE=!SHOT&&(matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||/Intel|Mali|Adreno|PowerVR|Apple GPU|SwiftShader|llvmpipe|Mesa|Microsoft Basic/i.test(GPUNAME));
+const PRMAX=Math.min(devicePixelRatio,2),PRMIN=Math.min(devicePixelRatio,devicePixelRatio>=2?1.25:1);let PR=SHOT?devicePixelRatio:PHONE?.5:Math.min(devicePixelRatio,LITE?1.75:2);
 const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -689,7 +701,7 @@ function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||
  screenL.intensity=day?.3:1.4;if(window.__chSpot)__chSpot.intensity=day?0:14;lavaL.intensity=day?0:2.4;if(A0.neon){A0.neon.material.color.set(day?'#e7d9d0':'#ffe3f6');A0.neon.parent.children[1].material.opacity=day?0:.42;if(A0.neonOut)A0.neonOut.material.opacity=day?0:.15;A0.neonL.intensity=day?0:3.15}NEONS.forEach(n=>{n.c.material.color.set(day?'#e7d9d0':n.core);n.h.material.opacity=day?0:.42;n.o.material.opacity=day?0:.15;n.L.intensity=day?0:2.8});
  document.querySelectorAll('#modes button').forEach(bt=>bt.classList.toggle('on',bt.dataset.m===LS.mode));
  $('#ledrow').hidden=day;document.querySelectorAll('.sw').forEach((s2,i)=>s2.classList.toggle('on',i===LS.p));
- budgetLights();renderer.shadowMap.needsUpdate=true;
+ budgetLights();renderer.shadowMap.needsUpdate=true;window.__applyBake&&__applyBake();
  try{localStorage.setItem('ub-mode',JSON.stringify(LS))}catch(e){}}
 /* speed: only the strongest few point lights are switched on, one shadow light at a time */
 function budgetLights(){const day=MODE==='day';sun.castShadow=day;moon.castShadow=!day;const pl=[];scene.traverse(o=>{if(o.isPointLight)pl.push(o)});
@@ -1256,15 +1268,15 @@ let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';addEventListener('po
 let flashT=-9,FAC=null;function flashNow(){flashT=performance.now()/1000;const f=$('#flashfx');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
  try{FAC=FAC||new (window.AudioContext||window.webkitAudioContext)();const n=FAC.createBufferSource(),b=FAC.createBuffer(1,FAC.sampleRate*.12,FAC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*(i<d.length*.3||i>d.length*.55?1:.2);n.buffer=b;const g=FAC.createGain();g.gain.value=.35;n.connect(g);g.connect(FAC.destination);n.start()}catch(e){}}
 const clock=new THREE.Clock();
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+renderer.setAnimationLoop(()=>{const dt=SHOT?.25:Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(PHONE&&window.__ldDone&&window.__phoneFrames>3){phoneTick();return}window.__phoneFrames=(window.__phoneFrames||0)+1;
  const s=scrollState();const id=secs[s.act].dataset.stop;
  if(s.act!==actIdx){actIdx=s.act;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act))}
  if(id!==active){active=id;yawT=pitchT=0;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id));if(id==='outro'){cats[0].userData.hop=1;setTimeout(()=>cats[1].userData.hop=1,250)}}
  for(const k in W)W[k]+=((k===id?1:0)-W[k])*Math.min(1,dt*4);
- const k=first?1:1-Math.exp(-dt*5);first=false;
+ if(SHOT&&window.__shotId!==id){window.__shotId=id;first=true}const k=first?1:1-Math.exp(-dt*5);first=false;
  yawC+=(yawT-yawC)*Math.min(1,dt*8);pitchC+=(pitchT-pitchC)*Math.min(1,dt*8);
  {const off=s.pos.clone().sub(s.tgt),sp=new THREE.Spherical().setFromVector3(off);sp.theta+=yawC;sp.phi=Math.max(.2,Math.min(1.5,sp.phi+pitchC));s.pos=s.tgt.clone().add(new THREE.Vector3().setFromSpherical(sp))}
- camera.position.lerp(s.pos.add(new THREE.Vector3(mx*.4,-my*.3,0)),k);camT.lerp(s.tgt,k);camera.lookAt(camT);
+ camera.position.lerp(s.pos.add(new THREE.Vector3(SHOT?0:mx*.4,SHOT?0:-my*.3,0)),k);camT.lerp(s.tgt,k);camera.lookAt(camT);
  /* character */
  {const mw=W.about,e=mw*mw*(3-2*mw);ch.position.set(1.44*e,Math.sin(t*2.2)*.015+Math.abs(Math.sin(t*9))*.04*Math.sin(e*Math.PI),.75+(-3.6-.75)*e);ch.rotation.y=Math.PI/4+(Math.PI*.75)*e}
  ch.getWorldPosition(_chW);chSpot.position.set(_chW.x+1.4,_chW.y+3.6,_chW.z+2.6);chSpot.target.position.set(_chW.x,_chW.y+.9,_chW.z);
@@ -1297,16 +1309,25 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
- if(++frameN%(LITE||lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;
+ if(++frameN%(SHOT?1:LITE||lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;
  /* (v70) keep it smooth without going blurry: compare frame time with the screen's own refresh rate (a 60 Hz screen always
     shows ~16.7 ms), step down only when frames are clearly being missed, and step back up once it is smooth again */
- if(frameN>90&&!document.hidden){const d=Math.min(dt,.1);window.__vs=Math.min(window.__vs||1,Math.max(d,.004));if(frameN%600===0)window.__vs=d;slowT+=d;slowN++;const now=performance.now();
+ if(frameN>90&&!document.hidden&&!SHOT&&!PHONE){const d=Math.min(dt,.1);window.__vs=Math.min(window.__vs||1,Math.max(d,.004));if(frameN%600===0)window.__vs=d;slowT+=d;slowN++;const now=performance.now();
   if(slowN>=60&&now-(window.__prT||0)>2500){const avg=slowT/slowN,vs=Math.max(window.__vs,1/240);
    if(avg>vs*1.6&&PR>PRMIN){PR=Math.max(PRMIN,PR-.25);renderer.setPixelRatio(PR);size();window.__prT=now}
    else if(avg<vs*1.15&&PR<PRMAX){PR=Math.min(PRMAX,PR+.25);renderer.setPixelRatio(PR);size();window.__prT=now}
    slowT=slowN=0}}
   renderer.render(scene,camera)});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
+/* (v71) phones: pre-rendered stills of each stop instead of drawing the room live */
+let phoneTick=()=>{};
+if(PHONE){document.documentElement.classList.add('phone');const hn=document.querySelector('.hint');if(hn)hn.textContent='Scroll to explore · tap Day or Night below';const L=document.createElement('div');L.id='stills';L.innerHTML='<img alt=""><img alt="">';document.body.prepend(L);const im=[...L.querySelectorAll('img')];let cur=0,shown='';
+ const src=(id,m)=>`stills/${id}-${m}.webp`;const pre=new Set();const preload=u=>{if(pre.has(u))return;pre.add(u);const i=new Image();i.src=u};
+ phoneTick=()=>{const s=scrollState(),id=secs[s.act].dataset.stop;if(s.act!==actIdx){actIdx=s.act;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act))}
+  if(id!==active){active=id;navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id))}
+  const u=src(id,MODE);if(u!==shown){shown=u;const nx=im[1-cur];nx.onload=()=>{nx.classList.add('on');im[cur].classList.remove('on');cur=1-cur};nx.src=u;
+   [secs[s.act+1],secs[s.act-1]].forEach(x=>x&&preload(src(x.dataset.stop,MODE)))}}}
+
 /* (v68) merge everything in the room that never moves into a few big pieces (far fewer draw calls) */
 try{const EX=new Set();const grab=(v,d)=>{if(!v||d>3)return;if(v.isObject3D){EX.add(v);return}if(Array.isArray(v))v.forEach(x=>grab(x,d+1));else if(typeof v==='object')Object.values(v).forEach(x=>grab(x,d+1))};
  grab(A,0);[ch,MIRROR,window.__beam,WXP,window.__tl].forEach(o=>o&&EX.add(o));scene.traverse(o=>{if(o.isLight)EX.add(o)});
@@ -1317,10 +1338,64 @@ try{const EX=new Set();const grab=(v,d)=>{if(!v||d>3)return;if(v.isObject3D){EX.
    const k=[m.color.getHex(),m.roughness.toFixed(2),m.metalness.toFixed(2),m.side,m.flatShading?1:0,(m.envMapIntensity||1).toFixed(2),o.castShadow?1:0,o.receiveShadow?1:0].join('|');
    if(!groups.has(k))groups.set(k,{m,list:[]});groups.get(k).list.push(o)});
   groups.forEach(({m,list})=>{if(list.length<2)return;const gs=[];list.forEach(o=>{let g=o.geometry.clone();if(g.index)g=g.toNonIndexed();Object.keys(g.attributes).forEach(n=>{if(n!=='position'&&n!=='normal')g.deleteAttribute(n)});if(!g.attributes.normal)g.computeVertexNormals();g.applyMatrix4(o.matrixWorld);if(inv)g.applyMatrix4(inv);gs.push(g)});
-   const mg=mergeGeometries(gs,false);if(!mg)return;const mesh=new THREE.Mesh(mg,m);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;(target||scene).add(mesh);list.forEach(o=>{o.visible=false;kill.push(o)});merged+=list.length})};
+   const mg=mergeGeometries(gs,false);if(!mg)return;const mesh=new THREE.Mesh(mg,m);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;(target||scene).add(mesh);(window.__mm=window.__mm||[]).push(mesh);list.forEach(o=>{o.visible=false;kill.push(o)});merged+=list.length})};
  mergeIn(room,null);hot.forEach(g=>{if(!EX.has(g))mergeIn(g,g)});
  kill.forEach(o=>o.parent&&o.parent.remove(o));window.__merged=merged}catch(e){console.warn('merge skipped',e)}
-try{renderer.compile(scene,camera)}catch(e){}
+/* (v71) baked light: light for everything that never moves is worked out ahead of time and stored per vertex
+   (sun, lamps, shadows, soft corner shading); the browser just paints it. Only she and the cats are lit live. */
+/* split big flat faces into smaller triangles so baked light can show pools and soft gradients */
+function tessMesh(m,L){const g=m.geometry;if(g.index)return;const names=Object.keys(g.attributes),src=names.map(n=>g.attributes[n]);const out=names.map(()=>[]);const n0=g.attributes.position.count;
+ const P=g.attributes.position,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+ for(let t=0;t<n0;t+=3){a.fromBufferAttribute(P,t);b.fromBufferAttribute(P,t+1);c.fromBufferAttribute(P,t+2);const e=Math.max(a.distanceTo(b),b.distanceTo(c),c.distanceTo(a));const n=Math.min(12,Math.max(1,Math.ceil(e/L)));
+  const put=(u,v)=>{const w=1-u-v;src.forEach((at,k)=>{for(let j=0;j<at.itemSize;j++)out[k].push(at.array[t*at.itemSize+j]*w+at.array[(t+1)*at.itemSize+j]*u+at.array[(t+2)*at.itemSize+j]*v)})};
+  if(n===1){put(0,0);put(1,0);put(0,1);continue}
+  for(let i=0;i<n;i++)for(let j=0;j<n-i;j++){put(i/n,j/n);put((i+1)/n,j/n);put(i/n,(j+1)/n);if(j<n-i-1){put((i+1)/n,j/n);put((i+1)/n,(j+1)/n);put(i/n,(j+1)/n)}}}
+ const ng=new THREE.BufferGeometry();names.forEach((nm,k)=>ng.setAttribute(nm,new THREE.BufferAttribute(new Float32Array(out[k]),src[k].itemSize)));
+ if(g.attributes.normal)ng.attributes.normal.array.forEach((_,i,arr)=>{if(i%3===0){const l=Math.hypot(arr[i],arr[i+1],arr[i+2])||1;arr[i]/=l;arr[i+1]/=l;arr[i+2]/=l}});
+ g.dispose();m.geometry=ng}
+if(!PHONE&&window.__mm)__mm.forEach(m=>{tessMesh(m,.45);m.geometry.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(m.geometry.attributes.position.count*3).fill(255),3,true))});
+const BAKE={ok:false,day:null,night:null};window.__BAKE=BAKE;window.__dbg={scene,camera,THREE};
+const shadowCatcher=new THREE.Mesh(new THREE.PlaneGeometry(10.4,10.4),new THREE.ShadowMaterial({opacity:.22}));shadowCatcher.rotation.x=-Math.PI/2;shadowCatcher.position.y=.034;shadowCatcher.receiveShadow=true;shadowCatcher.visible=false;room.add(shadowCatcher);
+function applyBake(){if(!BAKE.ok||!window.__mm)return;const night=MODE!=='day';
+ __mm.forEach((m,i)=>{const src=night?BAKE.night[i]:BAKE.day[i];let at=m.geometry.getAttribute('color');if(!at){at=new THREE.BufferAttribute(new Uint8Array(src.length),3,true);m.geometry.setAttribute('color',at)}at.array.set(src);at.needsUpdate=true;
+  if(!m.userData.bk){const bm=new THREE.MeshBasicMaterial({color:m.material.color,vertexColors:true,side:m.material.side});bm.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb *= vColor*vColor*4.0;')};bm.customProgramCacheKey=()=>'ubake1';m.userData.bk=bm;m.castShadow=false;m.receiveShadow=false}m.material=m.userData.bk});
+ shadowCatcher.visible=true;shadowCatcher.material.opacity=night?.12:.2}
+window.__applyBake=applyBake;
+async function loadBake(){try{const r=await fetch('bake.txt');if(!r.ok)return;const b64=(await r.text()).trim();const bin=atob(b64);let buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);buf=buf.buffer;const u8=new Uint8Array(buf,0,2);if(u8[0]===0x1f&&u8[1]===0x8b){if(!window.DecompressionStream)return;buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}const dv=new DataView(buf);if(dv.getUint32(0)!==0x55424b31)return;const n=dv.getUint32(4);if(!window.__mm||n!==__mm.length)return;
+ let off=8;const cnt=[];for(let i=0;i<n;i++){cnt.push(dv.getUint32(off));off+=4}for(let i=0;i<n;i++)if(cnt[i]!==__mm[i].geometry.attributes.position.count)return;
+ const day=[],night=[];for(let i=0;i<n;i++){day.push(new Uint8Array(buf,off,cnt[i]*3));off+=cnt[i]*3}for(let i=0;i<n;i++){night.push(new Uint8Array(buf,off,cnt[i]*3));off+=cnt[i]*3}
+ Object.assign(BAKE,{ok:true,day,night});applyBake();renderer.shadowMap.needsUpdate=true}catch(e){}}
+if(!QS.has('bake')&&!QS.has('nobake'))loadBake();
+/* bake mode (run once, offline): ?bake=1 */
+window.__runBake=async(E_DAY=1,E_NIGHT=0)=>{const {MeshBVH}=await import('/node_modules/three-mesh-bvh/build/index.module.js');
+ const skip=new Set();ch.traverse(o=>skip.add(o));cats.forEach(c=>c.traverse(o=>skip.add(o)));scene.updateMatrixWorld(true);const gs=[];
+ scene.traverse(o=>{if(!o.isMesh||skip.has(o)||o.isReflector||o===shadowCatcher)return;for(let p=o;p;p=p.parent)if(!p.visible)return;const m=o.material;if(Array.isArray(m)||(m.transparent&&m.opacity<.6)||m.blending===THREE.AdditiveBlending||m.isShadowMaterial)return;
+  let g=o.geometry.clone();if(g.index)g=g.toNonIndexed();for(const k of Object.keys(g.attributes))if(k!=='position')g.deleteAttribute(k);g.applyMatrix4(o.matrixWorld);gs.push(g)});
+ const bvh=new MeshBVH(mergeGeometries(gs));const ray=new THREE.Ray();const blocked=(p,d,max)=>{ray.origin.copy(p);ray.direction.copy(d);const h=bvh.raycastFirst(ray,THREE.DoubleSide);return !!(h&&h.distance<max)};
+ const snap=mode=>{LS.mode=mode;applyMode();const L={dir:[],pt:[],hemi:{sky:hemi.color.clone().multiplyScalar(hemi.intensity),gnd:hemi.groundColor.clone().multiplyScalar(hemi.intensity)}};
+  [sun,fill,moon].forEach(d=>{if(d.intensity>0){const v=new THREE.Vector3().subVectors(d.position,d.target.position).normalize();L.dir.push({v,c:d.color.clone().multiplyScalar(d.intensity),sh:d!==fill})}});
+  scene.traverse(o=>{if(o.isPointLight&&o!==A.flash&&o.intensity>0){const w=o.getWorldPosition(new THREE.Vector3());L.pt.push({w,c:o.color.clone().multiplyScalar(o.intensity),cut:o.distance,dec:o.decay})}});return L};
+ const LD=snap('day'),LN=snap('night');
+ const K=20,dirs=[];for(let i=0;i<K;i++){const u=(i+.5)/K,a=i*2.399963;const r=Math.sqrt(u);dirs.push([r*Math.cos(a),Math.sqrt(1-u),r*Math.sin(a)])}
+ const P=new THREE.Vector3(),N=new THREE.Vector3(),T=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3(),nm=new THREE.Matrix3(),CC=new THREE.Vector3(),Q=new THREE.Vector3();
+ const outD=[],outN=[];let total=0;
+ for(const m of __mm){m.updateWorldMatrix(true,false);nm.getNormalMatrix(m.matrixWorld);const pos=m.geometry.attributes.position,nor=m.geometry.attributes.normal,n=pos.count;const dA=new Uint8Array(n*3),nA=new Uint8Array(n*3);total+=n;
+  for(let i=0;i<n;i++){const t0=i-i%3;CC.set(0,0,0);for(let q=0;q<3;q++)CC.add(Q.fromBufferAttribute(pos,t0+q));CC.multiplyScalar(1/3);P.fromBufferAttribute(pos,i);D.subVectors(CC,P);const dl=D.length();if(dl>1e-6)P.addScaledVector(D,Math.min(.04,dl*.2)/dl);P.applyMatrix4(m.matrixWorld);N.fromBufferAttribute(nor,i).applyMatrix3(nm).normalize();P.addScaledVector(N,.006);
+   T.set(Math.abs(N.y)<.9?0:1,Math.abs(N.y)<.9?1:0,0).cross(N).normalize();B.crossVectors(N,T);
+   let open=0;for(const [x,y,z] of dirs){D.set(0,0,0).addScaledVector(T,x).addScaledVector(N,y).addScaledVector(B,z);if(!blocked(P,D,.9))open++}const ao=Math.max(.12,open/K);
+   const hw=.5*N.y+.5;
+   const shade=(L,E,isDay)=>{const c=new THREE.Color(0,0,0);c.r+=(L.hemi.gnd.r+(L.hemi.sky.r-L.hemi.gnd.r)*hw)*ao/Math.PI;c.g+=(L.hemi.gnd.g+(L.hemi.sky.g-L.hemi.gnd.g)*hw)*ao/Math.PI;c.b+=(L.hemi.gnd.b+(L.hemi.sky.b-L.hemi.gnd.b)*hw)*ao/Math.PI;
+    c.r+=E*ao;c.g+=E*ao;c.b+=E*ao;
+    for(const d of L.dir){const ndl=N.dot(d.v);if(ndl<=0)continue;const sk=(d.sh&&blocked(P,d.v,60))?.3:1;c.r+=sk*d.c.r*ndl/Math.PI;c.g+=sk*d.c.g*ndl/Math.PI;c.b+=sk*d.c.b*ndl/Math.PI}
+    for(const pt of L.pt){D.subVectors(pt.w,P);const dist=D.length();D.divideScalar(dist);const ndl=N.dot(D);if(ndl<=0)continue;if(pt.cut>0&&dist>pt.cut)continue;let f=1/Math.max(Math.pow(dist,pt.dec),.01);if(pt.cut>0){const q=Math.max(0,1-Math.pow(dist/pt.cut,4));f*=q*q}if(blocked(P,D,dist-.02))continue;c.r+=pt.c.r*f*ndl/Math.PI;c.g+=pt.c.g*f*ndl/Math.PI;c.b+=pt.c.b*f*ndl/Math.PI}
+    return c};
+   const enc=v=>Math.round(Math.sqrt(Math.min(1,Math.max(0,v/4)))*255);
+   const cd=shade(LD,E_DAY,true),cn=shade(LN,E_NIGHT,false);dA[i*3]=enc(cd.r);dA[i*3+1]=enc(cd.g);dA[i*3+2]=enc(cd.b);nA[i*3]=enc(cn.r);nA[i*3+1]=enc(cn.g);nA[i*3+2]=enc(cn.b)}
+  outD.push(dA);outN.push(nA)}
+ const hdr=new DataView(new ArrayBuffer(8+4*__mm.length));hdr.setUint32(0,0x55424b31);hdr.setUint32(4,__mm.length);__mm.forEach((m,i)=>hdr.setUint32(8+4*i,m.geometry.attributes.position.count));
+ const blob=new Blob([hdr.buffer,...outD,...outN]);const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
+ Object.assign(BAKE,{ok:true,day:outD,night:outN});LS.mode='day';applyMode();return {b64,total,meshes:__mm.length}};
+if(!PHONE)try{renderer.compile(scene,camera)}catch(e){}
 window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
 
 
@@ -1509,5 +1584,11 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  number that a normal 60 Hz screen always exceeds, so it kept lowering the resolution and never raised it.
                  It now measures against the screen's own refresh rate, never drops below 1.25x on Retina, starts at
                  1.75-2x, and steps back up when things are smooth.
+    2026-12-13 — v71: Two speed-ups. (1) Baked lighting: light, soft corner shading and shadows from the sun and every
+                 lamp are worked out once ahead of time (stored in bake.txt) and painted onto everything in the room that
+                 never moves, so the browser no longer calculates lighting for it each frame. The character and the cats
+                 are still lit live. If bake.txt fails to load, the room falls back to live lighting. (2) Phones show
+                 pre-rendered pictures of each stop (stills/ folder, day and night) with a gentle drift, instead of
+                 running the 3D room, so scrolling is completely smooth.
 -->
 </html>

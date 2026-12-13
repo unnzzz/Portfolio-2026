@@ -91,3 +91,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v68: smooth on phones and weaker computers — static objects merged, light setup for weak GPUs, self-adjusting resolution, shaders prepared before reveal |
 | 2026-12-13 | v69: character spotlight and reading lights on for all devices; lamps nearest the current stop switch on; cheap shadows on light setup fix the flat rug in day mode |
 | 2026-12-13 | v70: sharp again on Retina — resolution adjustment now measures against the screen's refresh rate and never drops below 1.25x |
+| 2026-12-13 | v71: baked lighting for everything that never moves (bake.txt), and pre-rendered pictures of each stop on phones (stills/) |
