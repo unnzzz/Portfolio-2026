@@ -59,3 +59,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v34: loading screen explains what went wrong instead of hanging |
 | 2026-12-13 | v36: fixed the room not loading (change notes at the top of index.html had pushed `<head>` past the first 8 KB; history moved to the end of the file) |
 | 2026-12-13 | v37: loading screen is a peeking black cat you can pet (hearts + purr); waits for "Come in →" once the room is ready |
+| 2026-12-13 | v38: back to the little walking cat (tail attached) on the loading screen; purr, peeking cat and Come in button removed |
