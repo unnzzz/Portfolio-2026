@@ -61,3 +61,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v37: loading screen is a peeking black cat you can pet (hearts + purr); waits for "Come in →" once the room is ready |
 | 2026-12-13 | v38: back to the little walking cat (tail attached) on the loading screen; purr, peeking cat and Come in button removed; tail redrawn as one curve starting inside the body so it never detaches |
 | 2026-12-13 | v39: removed the wavy fairy-light string and the plant under the study table; two more neon stars (amber over the bed wall, blue on the back wall) |
+| 2026-12-13 | v40: all three neon stars pink and glowing much brighter |
