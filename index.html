@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v67)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v68)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -446,6 +446,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 window.__lp&&__lp(.18);if(!window.WebGLRenderingContext){window.__ldSay&&__ldSay('This browser has 3D (WebGL) switched off, so the room can\u2019t be drawn.')}try{await Promise.race([new Promise(r=>setTimeout(r,1500)),Promise.all([document.fonts.load('600 40px Inter'),document.fonts.load('700 40px "Inter Tight"'),document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')])])}catch(e){}window.__lp&&__lp(.3);
 
 const $=s=>document.querySelector(s);
@@ -491,9 +492,13 @@ $('#pall').innerHTML=PROJ.map((p,i)=>`<div class="pi" data-i="${i}" tabindex="0"
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ---------- renderer, light, environment ---------- */
-const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
+/* (v68) quality tier: phones, tablets and laptops without a strong graphics card get the light setup */
+const GPUNAME=(()=>{try{const g=document.createElement('canvas').getContext('webgl');const e=g&&g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(e){return ''}})();
+const LITE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||/Intel|Mali|Adreno|PowerVR|Apple GPU|SwiftShader|llvmpipe|Mesa|Microsoft Basic/i.test(GPUNAME);
+const PRMAX=Math.min(devicePixelRatio,LITE?1.5:2),PRMIN=Math.min(devicePixelRatio,LITE?.7:1);let PR=Math.min(devicePixelRatio,LITE?1.25:1.5);
+const renderer=new THREE.WebGLRenderer({antialias:!LITE&&devicePixelRatio<1.5,powerPreference:'high-performance',stencil:false});
+renderer.setPixelRatio(PR);
+renderer.shadowMap.enabled=!LITE;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.NoToneMapping;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 $('#gl').appendChild(renderer.domElement);
@@ -570,7 +575,7 @@ neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
 let MIRROR=null;
 /* mirror leaning on the wall */
-{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:768,textureHeight:1536,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
+{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:LITE?320:640,textureHeight:LITE?640:1280,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
 
 /* ---------- desk set ---------- */
 const desk=grp(room,-1.6,0,-4.1);
@@ -689,7 +694,7 @@ function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||
 /* speed: only the strongest few point lights are switched on, one shadow light at a time */
 function budgetLights(){const day=MODE==='day';sun.castShadow=day;moon.castShadow=!day;const pl=[];scene.traverse(o=>{if(o.isPointLight)pl.push(o)});
  if(A.flash)A.flash.intensity=0;pl.sort((a,b)=>b.intensity*(b.distance||8)-a.intensity*(a.distance||8));
- pl.forEach((l,i)=>l.visible=l!==A.flash&&l.intensity>0&&i<(day?3:4))}
+ pl.forEach((l,i)=>l.visible=l!==A.flash&&l.intensity>0&&i<(LITE?(day?1:2):(day?3:4)))}
 $('#sws').innerHTML=PRE.map(([a,b],i)=>`<button class="sw" data-p="${i}" style="--a:${a};--b:${b}" aria-label="LED colour ${i+1}"></button>`).join('');
 $('#sws').addEventListener('click',e=>{const bt=e.target.closest('.sw');if(bt){LS.p=+bt.dataset.p;applyMode()}});
 $('#modes').addEventListener('click',e=>{const bt=e.target.closest('button');if(bt){LS.mode=bt.dataset.m;applyMode()}});
@@ -1292,10 +1297,29 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
- if(++frameN%(lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;
- if(!lowRes&&frameN>90){slowT+=dt;slowN++;if(slowN===90){if(slowT/slowN>.02){lowRes=true;renderer.setPixelRatio(Math.min(1,devicePixelRatio));size()}slowT=slowN=0}}
+ if(!LITE&&++frameN%(lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;else if(LITE)++frameN;
+ /* (v68) keep it smooth: measure frame time and nudge the drawing resolution down or up */
+ if(frameN>60&&!document.hidden){slowT+=Math.min(dt,.1);slowN++;const now=performance.now();if(slowN>=40&&now-(window.__prT||0)>1500){const avg=slowT/slowN;
+  if(avg>.0185&&PR>PRMIN){PR=Math.max(PRMIN,PR*.85);renderer.setPixelRatio(PR);size();window.__prT=now;if(avg>.03&&!lowRes){lowRes=true;if(renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=false}}}
+  else if(avg<.0125&&PR<PRMAX&&slowN>=120){PR=Math.min(PRMAX,PR*1.08);renderer.setPixelRatio(PR);size();window.__prT=now}
+  if(slowN>=120||avg>.0185){slowT=slowN=0}}}
   renderer.render(scene,camera)});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
+/* (v68) merge everything in the room that never moves into a few big pieces (far fewer draw calls) */
+try{const EX=new Set();const grab=(v,d)=>{if(!v||d>3)return;if(v.isObject3D){EX.add(v);return}if(Array.isArray(v))v.forEach(x=>grab(x,d+1));else if(typeof v==='object')Object.values(v).forEach(x=>grab(x,d+1))};
+ grab(A,0);[ch,MIRROR,window.__beam,WXP,window.__tl].forEach(o=>o&&EX.add(o));scene.traverse(o=>{if(o.isLight)EX.add(o)});
+ let merged=0;const kill=[];
+ const mergeIn=(root,target)=>{root.updateMatrixWorld(true);const inv=target?new THREE.Matrix4().copy(target.matrixWorld).invert():null;const groups=new Map();
+  root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.visible||o.isReflector)return;const m=o.material;if(!m||Array.isArray(m)||!m.isMeshStandardMaterial||m.map||m.transparent||m.alphaTest>0||(m.emissive&&m.emissive.getHex()!==0)||m.userData.dyn)return;
+   if(m.onBeforeCompile&&m.onBeforeCompile.toString().length>40)return;if(o.userData&&Object.keys(o.userData).length)return;for(let p=o;p&&p!==root;p=p.parent)if(EX.has(p)||!p.visible||(p!==o&&p.userData&&(p.userData.fi!==undefined||p.userData.pi!==undefined)))return;
+   const k=[m.color.getHex(),m.roughness.toFixed(2),m.metalness.toFixed(2),m.side,m.flatShading?1:0,(m.envMapIntensity||1).toFixed(2),o.castShadow?1:0,o.receiveShadow?1:0].join('|');
+   if(!groups.has(k))groups.set(k,{m,list:[]});groups.get(k).list.push(o)});
+  groups.forEach(({m,list})=>{if(list.length<2)return;const gs=[];list.forEach(o=>{let g=o.geometry.clone();if(g.index)g=g.toNonIndexed();Object.keys(g.attributes).forEach(n=>{if(n!=='position'&&n!=='normal')g.deleteAttribute(n)});if(!g.attributes.normal)g.computeVertexNormals();g.applyMatrix4(o.matrixWorld);if(inv)g.applyMatrix4(inv);gs.push(g)});
+   const mg=mergeGeometries(gs,false);if(!mg)return;const mesh=new THREE.Mesh(mg,m);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;(target||scene).add(mesh);list.forEach(o=>{o.visible=false;kill.push(o)});merged+=list.length})};
+ mergeIn(room,null);hot.forEach(g=>{if(!EX.has(g))mergeIn(g,g)});
+ kill.forEach(o=>o.parent&&o.parent.remove(o));window.__merged=merged}catch(e){console.warn('merge skipped',e)}
+if(LITE){[window.__chSpot,window.__projL,window.__expL].forEach(l=>l&&(l.visible=false));}
+try{renderer.compile(scene,camera)}catch(e){}
 window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
 
 
@@ -1471,5 +1495,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v67: Loading cat is orange at night (the loader knows day/night before the room loads). The weather in the
                  window follows the visitor's local weather (clear, partly cloudy, cloudy, fog, rain, snow, storm; area
                  guessed from their time zone, looked up on Open-Meteo), and the light-mode background matches it.
+    2026-12-13 — v68: Smooth on phones and weaker computers. Everything in the room that never moves is merged into a few
+                 big pieces (far fewer draw calls). Phones, tablets and laptops without a strong graphics card get a
+                 light setup: no shadows, fewer lights, no extra spotlights, a lighter mirror, no edge smoothing. The
+                 drawing resolution adjusts itself to hold a smooth frame rate, and all shaders are prepared before the
+                 room appears so there are no stalls when you reach a new stop.
 -->
 </html>
