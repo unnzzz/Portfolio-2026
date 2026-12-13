@@ -44,3 +44,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v19: full sleeves, square glasses, smooth cat tails, Null and Void animate differently, cat names on hover only, cats visible in the mirror, smaller project folder |
 | 2026-12-13 | v20: remodelled cats with sitting and loafing poses, room tour flows one way round the room, slower folder opening, working camera flash |
 | 2026-12-13 | v21: rounder cat legs and paws, cleaner wall over the desk, rounded square glasses, bigger and higher window, centred project folder, bedside stand for the camera, bigger bed |
+| 2026-12-13 | v22: higher window, taller mirror, ID cards on a corkboard, record cabinet along the right side with a big lava lamp, new cat legs |
