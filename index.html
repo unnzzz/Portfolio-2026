@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v26)
+  Last updated: 2026-12-13 (v27)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -69,8 +69,10 @@
     2026-12-13 — v25: Menu bars, name and day/night switch stay still (no pull toward the cursor).
     2026-12-13 — v26: Project stop: camera sits level with the open folder, looking slightly up, folder centred and sized to the
                  screen shape.
-                 Trophies restyled as chunky matte toys in yellow, blue and red; they stay still and spin only while hovered.
+                 Trophies restyled as chunky toy trophies, all silver; they stay still and spin only while hovered.
                  Calendar and polaroids moved to the wall over the bed (tour order adjusted to match).
+    2026-12-13 — v27: Calendar and polaroids moved clear of the posters. Text on the 3D project folders, pictures, ID cards and
+                 calendar now uses the site's fonts (Instrument Sans/Serif, JetBrains Mono), drawn larger so it stays sharp.
 -->
 <html lang="en">
 <head>
@@ -432,7 +434,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-try{await Promise.all([document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"')]);await document.fonts.load('600 40px Inter');await document.fonts.load('700 40px "Inter Tight"')}catch(e){}
+try{await Promise.all([document.fonts.load('400 40px "Instrument Serif"'),document.fonts.load('400 16px "Instrument Sans"'),document.fonts.load('500 16px "Instrument Sans"'),document.fonts.load('600 16px "Instrument Sans"'),document.fonts.load('700 16px "Instrument Sans"'),document.fonts.load('600 16px "JetBrains Mono"'),document.fonts.load('500 16px "JetBrains Mono"')]);await document.fonts.load('600 40px Inter');await document.fonts.load('700 40px "Inter Tight"')}catch(e){}
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -644,7 +646,7 @@ hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
 
 
 /* project pictures: drawn illustrations of each project (swap for real screenshots later) */
-function projPic(pj,k){return tex(768,560,(x,w,h)=>{const c=pj.c;x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);
+function projPic(pj,k){const T=tex(1152,840,(x,W,H)=>{x.scale(1.5,1.5);const w=768,h=560;const c=pj.c;x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);
  const r=(X,Y,W2,H2,col,rad=10)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,W2,H2,rad);x.fill()};
  const txt=(s,X,Y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,X,Y)};
  if(pj.id==='digital-gallery'){
@@ -670,7 +672,7 @@ function projPic(pj,k){return tex(768,560,(x,w,h)=>{const c=pj.c;x.fillStyle='#f
   x.strokeStyle=c;x.lineWidth=10;x.beginPath();x.moveTo(90,h-40);x.lineTo(240,250);x.lineTo(520,330);x.lineTo(w-60,60);x.stroke();
   [[240,250,'Coffee'],[520,330,'Bookstore']].forEach(([X,Y,s])=>{x.fillStyle='#d9402b';x.beginPath();x.arc(X,Y-26,18,0,7);x.fill();x.beginPath();x.moveTo(X-14,Y-16);x.lineTo(X,Y);x.lineTo(X+14,Y-16);x.fill();r(X+24,Y-50,s.length*12+24,34,'#fff',8);txt(s,X+36,Y-26,'600 18px "Instrument Sans", Inter','#141418')});
   r(30,30,300,54,'#fff',27);txt(k===0?'Stops on the way →':'+6 min · worth it',52,66,'600 20px "Instrument Sans", Inter','#141418')}
- x.fillStyle='rgba(20,18,23,.55)';x.font='600 13px "JetBrains Mono", monospace';x.fillText('ILLUSTRATION',w-140,h-14)})}
+ x.fillStyle='rgba(20,18,23,.55)';x.font='600 13px "JetBrains Mono", monospace';x.fillText('ILLUSTRATION',w-140,h-14)});T.anisotropy=8;return T}
 /* folders in a wooden organizer */
 hotspot('projects','Folders · projects',[0,.6,1],g=>{
  const ox=-1.65;for(let k=0;k<4;k++)B(g,.88,.08+k*.1,.16,'#ffbf1f',ox,1.46+(.08+k*.1)/2,-4.22-k*.15,.02);
@@ -678,7 +680,7 @@ hotspot('projects','Folders · projects',[0,.6,1],g=>{
  A.folders=PROJ.map((pj,i)=>{const F=new THREE.Group();const base=new THREE.Vector3(ox,1.54+i*.1,-4.22-i*.15);F.position.copy(base);F.rotation.x=-.12;g.add(F);
   const dark=new THREE.Color(pj.c).multiplyScalar(.88).getStyle();
   B(F,.7,.55,.014,dark,0,.275,0,.006);const tx=-.22+i*.15;B(F,.22,.1,.014,dark,tx,.59,0,.006);
-  pl(F,.2,.07,tex(256,80,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#141418';x.font='600 30px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+2)}),tx,.59,.009);
+  pl(F,.2,.07,tex(512,160,(x,w,h)=>{x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);x.fillStyle='#141418';let fs=66;x.font=`600 ${fs}px "Instrument Sans", Inter`;while(x.measureText(pj.t).width>w-40&&fs>30){fs-=2;x.font=`600 ${fs}px "Instrument Sans", Inter`}x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+4)}),tx,.59,.009);
   const P=grp(F,0,0,.015);const sh=[0,1].map(k=>{const q=grp(P);B(q,.62,.5,.004,'#ffffff',0,.25,k*.004,.002);return q});
   pl(sh[1],.58,.43,projPic(pj,0),0,.25,.008).userData.fi=i;
   const it=grp(P);const side=tx<0?1:-1;
@@ -710,7 +712,7 @@ hotspot('experience','ID cards · experience',[0,0,1],g=>{
  A.cards=EXP.map((e,i)=>{const pv=grp(g,-.72+(i%3)*.57,4.14-Math.floor(i/3)*1.0,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
   B(pv,.05,.32,.01,e.c,0,-.16,0,.004);T(pv,.025,.007,'#c9cbd1',0,-.33,0,Math.PI*2,SILVER);B(pv,.06,.05,.02,'#c9cbd1',0,-.38,.005,.008,SILVER);
   B(pv,.42,.58,.03,'#f3efe8',0,-.7,0,.04);
-  pl(pv,.38,.54,tex(200,284,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle=e.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 26px "Inter Tight"';x.fillText(e.org,14,46);x.fillStyle='#ece9f5';x.beginPath();x.arc(w/2,140,46,0,7);x.fill();catSil(x,w/2,148,40,'#141418');x.fillStyle='#d9d6e3';x.fillRect(24,214,w-48,10);x.fillRect(24,234,w-88,10)}),0,-.7,.017);
+  pl(pv,.38,.54,tex(200,284,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle=e.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 26px "Instrument Sans", Inter';x.fillText(e.org,14,46);x.fillStyle='#ece9f5';x.beginPath();x.arc(w/2,140,46,0,7);x.fill();catSil(x,w/2,148,40,'#141418');x.fillStyle='#d9d6e3';x.fillRect(24,214,w-48,10);x.fillRect(24,234,w-88,10)}),0,-.7,.017);
   return pv});
 },3.8);
 
@@ -724,13 +726,13 @@ hotspot('shelf','Bookshelf · journal + books',[1,.25,.15],g=>{
 },2.8);
 
 hotspot('photos','Calendar + polaroids · photos',[1,.1,0],g=>{
- const t=tex(256,320,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle='#efe8da';x.fillRect(0,0,w,58);x.fillStyle='#fff';x.font='700 38px "Inter Tight"';x.textAlign='center';x.fillText('DEC',w/2,44);x.fillStyle='#2b2556';x.fillRect(20,72,w-40,100);catSil(x,w/2,128,40,'#141418');starC(x,50,100,10,'#1f5cff');starC(x,206,150,8,'#1f5cff');x.fillStyle='#141418';x.font='500 18px Inter';for(let d=0;d<31;d++){if(d===11){x.fillStyle='#d9402b';x.beginPath();x.arc(30+(d%7)*32,200+Math.floor(d/7)*24,12,0,7);x.fill();x.fillStyle='#fff'}x.fillText(d+1,30+(d%7)*32,206+Math.floor(d/7)*24);x.fillStyle='#141418'}});
+ const t=tex(256,320,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle='#efe8da';x.fillRect(0,0,w,58);x.fillStyle='#fff';x.font='700 38px "Instrument Sans", Inter';x.textAlign='center';x.fillText('DEC',w/2,44);x.fillStyle='#2b2556';x.fillRect(20,72,w-40,100);catSil(x,w/2,128,40,'#141418');starC(x,50,100,10,'#1f5cff');starC(x,206,150,8,'#1f5cff');x.fillStyle='#141418';x.font='500 18px Inter';for(let d=0;d<31;d++){if(d===11){x.fillStyle='#d9402b';x.beginPath();x.arc(30+(d%7)*32,200+Math.floor(d/7)*24,12,0,7);x.fill();x.fillStyle='#fff'}x.fillText(d+1,30+(d%7)*32,206+Math.floor(d/7)*24);x.fillStyle='#141418'}});
  B(g,.05,1.42,1.12,'#f3efe8',-4.86,1.85,-.5,.03);pl(g,1.04,1.32,t,-4.83,1.85,-.5,Math.PI/2);S(g,.035,'#d9402b',-4.82,2.58,-.5);
  const s=C(g,.008,.008,1.9,'#1f1d22',-4.84,2.25,1.05,{},6);s.rotation.x=Math.PI/2;
  A.pol=[.4,1.05,1.7].map((z,i)=>{const pv=grp(g,-4.82,2.25,z);B(pv,.04,.06,.03,'#1f5cff',0,-.02,0,.008);const q=polaroid(pv,0,-.26,0,Math.PI/2,0,['#d9402b','#ffbf1f','#1f5cff'][i],1.3);return pv});
 
 },2.8);
-relocate(H.photos,[-4.86,1.85,.6],[-4.86,2.35,3.5],0,[1,.1,0]);
+relocate(H.photos,[-4.86,1.85,.6],[-4.86,2.3,3.78],0,[1,.1,0],.85);
 
 /* bed against the left wall, with the trophy shelf above */
 {const bd=grp(room,-3.42,0,3.35,Math.PI/2);bd.scale.set(1.3,1.12,1.3);const k='#1f1d22';
@@ -746,7 +748,7 @@ hotspot('achievements','Trophy shelf · achievements',[1,.2,.1],g=>{
  B(g,.5,.08,2,'#ffbf1f',-4.65,2.35,3.35,.03);[-.7,.7].forEach(z=>B(g,.3,.16,.05,'#f0a500',-4.75,2.25,3.35+z,.015));
  const prof=[[0,0],[.13,0],[.13,.06],[.05,.08],[.035,.2],[.07,.24],[.17,.36],[.18,.5],[.16,.5],[.06,.28],[0,.27]];
  /* chunky toy trophies in the room's colours: cream base, matte cup, star badge facing the room */
- A.troph=[2.75,3.35,3.95].map((z,i)=>{const t=grp(g,-4.6,2.39,z);const col=['#ffbf1f','#1f5cff','#d9402b'][i],M={r:.45,m:0,env:.3};
+ A.troph=[2.75,3.35,3.95].map((z,i)=>{const t=grp(g,-4.6,2.39,z);const col='#cfd3da',M={r:.28,m:.75,env:1.1};
   B(t,.28,.09,.28,'#fbf8f4',0,.045,0,.03);B(t,.29,.025,.29,col,0,.075,0,.01,M);C(t,.035,.05,.1,col,0,.14,0,M);
   lathe(t,[[0,0],[.06,0],[.11,.03],[.15,.12],[.165,.24],[.15,.25],[0,.25]],col,0,.19,0,M).scale.set(.95,1,.95);T(t,.15,.016,'#fbf8f4',0,.44,0,Math.PI*2,{r:.5}).rotation.x=Math.PI/2;
   [-1,1].forEach(s=>{const hd=T(t,.055,.022,col,0,.33,s*.16,Math.PI*2,M);hd.rotation.y=Math.PI/2});

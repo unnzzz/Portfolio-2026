@@ -49,3 +49,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v24: inverting cursor only over the room, plain dot elsewhere; cat legs blend into the body |
 | 2026-12-13 | v25: menu bars stay still |
 | 2026-12-13 | v26: level, centred view of the open project folder; toy-style trophies that spin only on hover; calendar and polaroids over the bed |
+| 2026-12-13 | v27: calendar clear of the posters, site fonts on all 3D text, silver trophies |
