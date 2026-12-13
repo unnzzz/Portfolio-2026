@@ -52,3 +52,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v27: calendar clear of the posters, site fonts on all 3D text, silver trophies |
 | 2026-12-13 | v28: rounder, cuter face with full hair on top, baggy chunky jeans, idea tower next to the record cabinet |
 | 2026-12-13 | v29: soft matte hair, no shiny spots |
+| 2026-12-13 | v30: nothing sinks into the floor (cat poses, tails, plant vines) |

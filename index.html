@@ -3,7 +3,7 @@
   Unnati Bukhariya — portfolio (3D scroll room)
   Author: Unnati Bukhariya
   Created: 2026-12-11
-  Last updated: 2026-12-13 (v29)
+  Last updated: 2026-12-13 (v30)
   Change history:
     2026-12-11 — v1: 3D retro room (three.js) + intro page
     2026-12-11 — v2: Clean white scrolling page, flat Duolingo-like character style
@@ -77,6 +77,8 @@
                  eyes, rosier cheeks, tiny smile.
                  Baggy, chunky black jeans pooling over the sneakers. Idea tower moved next to the record cabinet.
     2026-12-13 — v29: Hair made soft and matte (no shiny light spots).
+    2026-12-13 — v30: Nothing sinks into the floor: Null's loaf pose and both tails sit on the floor, cats lift themselves if any
+                 part would dip below it, and the floor plant's trailing vines were removed.
 -->
 <html lang="en">
 <head>
@@ -890,7 +892,7 @@ warmLight(2.3,3.1,-4.5,'#ffb347',1.8,3);warmLight(-1.45,.5,3.95,'#ffb347',1.4,2.
  const sh=grp(fl,1.1,2.2,.55);add(sh,new THREE.SphereGeometry(.22,32,16,0,Math.PI*2,0,Math.PI/2),'#ffbf1f',0,0,0,{ds:true});const fb=S(sh,.07,'#fff3d0',0,-.02,0,{e:'#ffd27a',ei:0});A0.floorBulb=fb;
  warmLight(-2.5,2.0,1.6,'#ffc27a',5,6)}
 /* plants everywhere */
-plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.5,0,2.3,2.6,false,'#1f5cff');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,true,'#f3efe8');
+plant(room,-4.35,0,.45,2.3,false,'#f3efe8');plant(room,4.5,0,2.3,2.6,false,'#1f5cff');plant(room,3.95,0,-3.05,1.8,false,'#ffbf1f');plant(room,3.0,0,-4.55,1.4,false,'#f3efe8');
 plant(room,-1.1,0,-3.45,1.2,false,'#1f5cff');
 plant(room,2.1,2.74,-4.86,.45,true,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,true,'#f3efe8');
 {const hp=grp(room,3.65,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
@@ -1005,7 +1007,7 @@ function tickCats(t,dt,id){const about=id==='about';
   let dy=u.tyaw-c.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.rotation.y+=dy*Math.min(1,dt*5);
   u.walk+=((moving?1:0)-u.walk)*Math.min(1,dt*6);const wp=t*(u.fat?8:11)+u.ph;
   /* body pose */
-  u.hip.rotation.x=-.6*S;u.hip.position.y=.24-.07*S-.1*L+Math.abs(Math.sin(wp))*.018*u.walk;u.hip.position.z=-.14-.03*S;
+  u.hip.rotation.x=-.6*S;u.hip.position.y=.24-.07*S-.045*L+Math.abs(Math.sin(wp))*.018*u.walk;u.hip.position.z=-.14-.03*S;
   u.legF.forEach((Lg,k)=>{const w=Math.sin(wp+(k?Math.PI:0))*.45*u.walk;Lg.rotation.x=w*(1-S)+.6*S;const k2=Math.max(.001,1-L);Lg.scale.set((1+.12*S)*k2,Math.max(.001,(1+.5*S)*k2),(1+.12*S)*k2)});
   u.legB.forEach((Lg,k)=>{const w=Math.sin(wp+(k?0:Math.PI))*.45*u.walk;Lg.rotation.x=w;Lg.scale.setScalar(Math.max(.001,1-Math.min(1,S+L)))});
   u.pawB.forEach(p=>{const k=.001+.038*Math.min(1,S+L);p.scale.set(k,k*.5,k*1.4)});u.pawF.forEach(p=>{const k=Math.max(.001,L*.036);p.scale.set(k,k*.5,k*1.25)});
@@ -1023,9 +1025,10 @@ function tickCats(t,dt,id){const about=id==='about';
   const pe=u.petE||0,still=S+L;
   u.tail.update((s,P)=>{const sway=Math.sin(t*(moving?4.5:1.5)+u.ph-s*2.4);
    const walkT=new THREE.Vector3(sway*.15*s,.02+.42*Math.pow(s,.85),-.04-.3*s+.12*Math.pow(s,3));
-   const a=s*Math.PI*1.05,side=u.fat?1:-1;const wrap=new THREE.Vector3(side*Math.sin(a)*.26*(u.fat?1.32:.9),-.2+.03*Math.sin(s*Math.PI)+(u.fat?Math.max(0,Math.sin(t*1.6+u.ph))*.05*s:0),-.05+(1-Math.cos(a))*.2);
+   const a=s*Math.PI*1.05,side=u.fat?1:-1;const wrap=new THREE.Vector3(side*Math.sin(a)*.26*(u.fat?1.32:.9),-u.hip.position.y+.045+.03*Math.sin(s*Math.PI)+(u.fat?Math.max(0,Math.sin(t*1.6+u.ph))*.05*s:0),-.05+(1-Math.cos(a))*.2);
    if(S>0){wrap.applyAxisAngle(new THREE.Vector3(1,0,0),.6*S);}
    P.copy(walkT).lerp(wrap,Math.min(1,still)*(1-pe));if(pe>0){P.lerp(new THREE.Vector3(Math.sin(t*12+s*9)*.01*s,.02+.5*s,-.05-.12*s+.08*s*s),pe)}});
+  c.updateMatrixWorld(true);{let mn=9;u.body.traverse(m=>{if(m.isMesh&&m.visible&&m.scale.x>.01){if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const wp2=m.getWorldPosition(new THREE.Vector3());const sc=m.getWorldScale(new THREE.Vector3());mn=Math.min(mn,wp2.y-m.geometry.boundingSphere.radius*Math.min(sc.x,sc.y,sc.z)*.6)}});u.lift=(u.lift||0)+((mn<0?-mn:0)-(u.lift||0))*.3;u.body.position.y+=u.lift}
   if(u.hop){u.hop+=dt*1.6;const hh=u.hop-1;c.position.y=Math.sin(Math.min(hh,1)*Math.PI)*.5;if(hh>=1){u.hop=0;c.position.y=0}}
   const p=c.position.clone();p.y+=u.fat?.85:.95;p.project(camera);const el=catLab[i];
   el.style.opacity=(window.__petCat===c||(u.pet||0)>.15)&&p.z<1?1:0;el.style.transform=`translate(${(p.x*.5+.5)*innerWidth}px,${(-p.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`})}
