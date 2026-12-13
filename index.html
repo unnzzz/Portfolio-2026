@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v49)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v51)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -409,6 +409,15 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 </style>
 <div id="case" role="dialog" aria-modal="true" aria-label="Project"></div>
 
+<style>
+/* (v51) hand-drawn underline under headings: a wobbly double brush stroke that draws in when the stop is reached */
+.card h2,:root[data-mode=night] .card h2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M3 10.5C30 6 58 12.5 92 8.5S160 5 196 9.5 228 8 237 7' fill='none' stroke='%23ffd84d' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M10 14.5C52 11.5 96 15.5 140 12.5S204 11 232 13' fill='none' stroke='%23ffd84d' stroke-width='2.6' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") left bottom/0% 13px no-repeat!important;padding-bottom:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .9s cubic-bezier(.6,.05,.25,1) .25s}
+:root[data-mode=night] .card h2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M3 10.5C30 6 58 12.5 92 8.5S160 5 196 9.5 228 8 237 7' fill='none' stroke='%23ffad5c' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M10 14.5C52 11.5 96 15.5 140 12.5S204 11 232 13' fill='none' stroke='%23ffad5c' stroke-width='2.6' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E")!important}
+.st.on .card h2,#case h2{background-size:100% 13px!important}
+@media (prefers-reduced-motion:reduce){.card h2{transition:none}}
+/* (v51) night: deep blue page that matches the night sky */
+:root[data-mode=night]{--bg:#0a0f2c;--panel:#121a3c;--card:#121a3c;--chip:rgba(214,224,255,.07);--line:rgba(214,224,255,.14)}
+</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 window.__modStarted=true;
@@ -592,7 +601,7 @@ const lavaL=new THREE.PointLight('#ff7ad9',0,3);lavaL.position.set(-4.3,3.85,-2.
 /* window: sky behind the opening, curtains, sill; light pours through it */
 const WIN=new THREE.Vector3(2.3,3.6,-5.05);
 const skyDay=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7fc3ff');g.addColorStop(1,'#dff1ff');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.95)';[[60,60,26],[86,52,30],[112,64,22],[180,120,20],[200,112,24]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});x.fillStyle='#fff6c9';x.beginPath();x.arc(210,40,22,0,7);x.fill()});
-const skyNight=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#2a2160');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+rnd()*.6})`;x.fillRect(rnd()*w,rnd()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle='#0d1234';x.beginPath();x.arc(200,52,22,0,7);x.fill()});
+const skyNight=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#040822');g.addColorStop(1,'#0f1846');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+rnd()*.6})`;x.fillRect(rnd()*w,rnd()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle='#050a26';x.beginPath();x.arc(200,52,22,0,7);x.fill()});
 const skyM=new THREE.MeshBasicMaterial({map:skyDay});
 {const sky=new THREE.Mesh(new THREE.PlaneGeometry(3,2.6),skyM);sky.position.set(2.3,3.6,-5.75);room.add(sky);
  const w=grp(room,2.3,3.6,-5.05,0);add(w,frameGeo(1.6,1.7,.07,.03,.32),'#f3efe8',0,0,-.16);B(w,.05,1.6,.06,'#f3efe8',0,0,0,.01);B(w,1.5,.05,.06,'#f3efe8',0,0,0,.01);B(w,1.8,.06,.3,'#f3efe8',0,-.86,.14,.02);
@@ -614,7 +623,7 @@ const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
- scene.background.set(day?'#ffffff':'#1c1319');scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
+ scene.background.set(day?'#ffffff':'#0a0f2c');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
@@ -844,7 +853,11 @@ hotspot('garden','Idea tower · plant an idea',[-.5,.5,1],g=>{towerG=grp(g,TW.x,
  C(t,.15,.15,2.5,'#ffffff',0,1.75,0);C(t,.19,.17,.1,'#ffbf1f',0,3.05,0);S(t,.07,'#ffbf1f',0,3.13,0);
  const wt=add(t,new THREE.CylinderGeometry(.152,.152,2.4,32,1,true),new THREE.MeshStandardMaterial({color:'#8fd2ff',transparent:true,opacity:.25,side:THREE.DoubleSide}),0,1.75,0);
  const gl=new THREE.PointLight('#d8b0ff',0,3);gl.position.set(0,2,.5);t.add(gl);for(let i=0;i<18;i++){const [x,y,z,a]=podPos(i);const e=grp(t,x,y,z,-a+Math.PI/2);const c=C(e,.075,.05,.1,'#ffffff',.05,0,0);c.rotation.z=-.5}
- TOWERL=gl},4.8);
+ TOWERL=gl;
+ /* (v51) tiny built-in lights spiralling up the idea tower, twinkling at night */
+ {const tl=new THREE.Group();const ms=[0,1,2].map(()=>new THREE.MeshBasicMaterial({color:'#ffe2a0',transparent:true}));const bg=new THREE.SphereGeometry(.023,8,6);
+  for(let i=0;i<34;i++){const a2=i*.62,y=.68+i*.068;const b=new THREE.Mesh(bg,ms[i%3]);b.position.set(Math.cos(a2)*.168,y,Math.sin(a2)*.168);tl.add(b)}
+  t.add(tl);tl.visible=MODE!=='day';window.__tl=tl;(function tw(){const tt=performance.now()/1000;ms.forEach((m,k)=>m.opacity=.55+.45*Math.sin(tt*2.3+k*2.1));requestAnimationFrame(tw)})()}},4.8);
 function makePod(idea,i,grow){const [x,y,z,a]=podPos(i);const p=grp(towerG,x,y,z,-a+Math.PI/2);
  const cup=C(p,.08,.055,.11,idea.mine?'#ffbf1f':'#ff7aa8',.04,0,0);cup.rotation.z=-.5;
  const lc=['#3f7a33','#64a64a','#77b85a'];for(let k=0;k<4;k++){const l=E(p,.085,1,.3,.55,lc[k%3],.11+Math.cos(k*1.6)*.04,.07+k*.02,Math.sin(k*1.6)*.05);l.rotation.set(rnd(),k*1.6,.6)}
@@ -1104,7 +1117,7 @@ cnv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag={x
 addEventListener('pointerup',()=>{drag=null;cnv.style.cursor='grab'});
 cnv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)dragged=true;if(!dragged)return;cnv.style.cursor='grabbing';tip.style.display='none';
  yawT=Math.max(-.8,Math.min(.8,drag.yaw-dx*.006));pitchT=Math.max(-.35,Math.min(.35,drag.pitch-dy*.004))});
-function goHome(){yawT=pitchT=0;secs[0].scrollIntoView({behavior:'smooth'})}
+function goHome(){yawT=pitchT=0;window.scrollTo({top:0,behavior:'instant'})}
 $('#home').addEventListener('click',goHome);$('#top').addEventListener('click',goHome);$('#home').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}});
 renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const g=pick(e);
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
@@ -1331,5 +1344,12 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-13 — v49: Projects cleaned up. Each featured project shows title, one line, tags, two short highlights and
                  "Open case study"; the open folder comes forward and fills the view, with a soft reading light on it
                  at night. "See all projects" opens a separate page with every project as a card.
+    2026-12-13 — v50: "Back to the start" (and the name at top left) jump straight to the first page instead of scrolling
+                 through every stop; the camera glides directly back to the opening view.
+    2026-12-13 — v51: Headings get a hand-drawn underline (a wobbly double brush stroke) that draws itself in when you
+                 reach a stop; yellow by day, orange at night.
+    2026-12-13 — v51: Headings get a hand-drawn underline (a wobbly double brush stroke) that draws itself in when you
+                 reach a stop. Night sky is a deeper blue and the night page background matches it. Tiny twinkling
+                 lights spiral up the idea tower at night.
 -->
 </html>
