@@ -114,3 +114,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v90: project pages rebuilt as case studies: top bar with Back + site menu, sticky contents with section count, media-first sections |
 | 2026-12-14 | v91: room goes folder to folder (6 projects, zoomed-in open folders with real screens), folder-style projects page, sticker title on project pages |
 | 2026-12-14 | v92: clean look site-wide (no outlined boxes or hard shadows); project stops open full-screen files with big product screens and demos |
+| 2026-12-14 | v93: one clean type system (Archivo headings, Instrument Sans text), contents bottom-right, Rizz & Fall gets top bar + contents |

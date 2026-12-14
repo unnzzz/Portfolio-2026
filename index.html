@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v92)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v93)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -11,7 +11,7 @@
 <title>Unnati Bukhariya</title>
 <meta name="claude:search" content="A product manager's portfolio set in a glowing 3D night bedroom with neon LED strips and lava lamps. Scrolling snaps the camera from object to object: about, work experience ID cards, featured projects pulled out of desk folders, achievements, writing, then films, a movie poster wall, music, hobbies and more. Lights can be switched on or off and the LED colour changed. Each project opens its own case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600&family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--panel:rgba(255,255,255,.9);--line:rgba(25,20,30,.1);--ink:#1d1b20;--mute:#6d6872;--pink:#1f5cff;--cyan:#f0a500;--chip:rgba(25,20,30,.06);--lede:#3b3740}
 :root[data-mode=night]{color-scheme:dark;--bg:#1c1319;--panel:rgba(40,26,34,.84);--line:rgba(255,255,255,.1);--ink:#fbf1ea;--mute:#c9b2a8;--pink:#ff8a5c;--cyan:#ffc56b;--chip:rgba(255,255,255,.07);--lede:#d9d1ea}
@@ -1020,6 +1020,37 @@ body.files-on #lights{opacity:0!important;pointer-events:none!important}
 @media(max-width:860px){.f-paper>*,.f-left>*{flex-shrink:0}.f-m.m1{display:none!important}.f-paper{overflow:hidden!important}.f-tag{max-height:3em}.f-lab{font-size:10px}}
 .ct-back:focus:not(:focus-visible),.ct button:focus:not(:focus-visible){outline:none!important}
 .hx-t em{color:color-mix(in srgb,var(--pcol) 80%,#1a1418)!important}
+
+/* ===== (v93) one clean type system: Archivo (wide) for headings, Instrument Sans for everything else ===== */
+:root,:root[data-mode],:root[data-mode=day],:root[data-mode=night]{--serif:'Archivo','Instrument Sans',system-ui,sans-serif!important;--disp:'Archivo','Instrument Sans',system-ui,sans-serif!important;--mono:'Instrument Sans',Inter,system-ui,sans-serif!important;--head:'Archivo','Instrument Sans',system-ui,sans-serif}
+h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.cs-feat b,.fl-detail b,.gl-th b,.cs-upnext b,.bl-row b,.cs-stats b,.rail-pos b,.pp-art b,#home{font-family:var(--head)!important;font-stretch:118%;font-weight:600!important;letter-spacing:-.015em!important;font-style:normal}
+.hx-t,.f-title,.pj-title,.cs-next b{font-weight:700!important;letter-spacing:-.03em!important;font-stretch:112%}
+.hx-t em,.f-title em{font-style:normal!important;font-weight:700}
+.hx-t{font-size:clamp(56px,8.4vw,124px)!important;line-height:.95!important}
+.f-title{font-size:clamp(46px,5.2vw,82px)!important;line-height:.95!important}
+.card h2{font-size:clamp(24px,2.2vw,32px)!important;line-height:1.08!important}
+#case .cs-sh h2{font-size:clamp(32px,3.8vw,48px)!important;line-height:1.05!important}
+.cs-stats b{font-size:34px!important}.fd-front h3{font-size:clamp(24px,2vw,32px)!important}.tr-copy h3{font-size:30px!important}.cs-feat b{font-size:19px!important}
+.cs-upnext b{font-size:19px!important}.gl-th b{font-size:18px!important}.fl-detail b{font-size:22px!important}
+/* long text that used the old serif goes back to the text face */
+.ci-lede,.cs-q,.cs-hl p,.gl-c:first-child p,.gl-c .gl-big,.f-tag,.cs-tag,.cs-lede{font-family:var(--sans)!important;font-stretch:100%;font-style:normal!important}
+.ci-lede{font-size:clamp(21px,1.9vw,26px)!important;line-height:1.4!important;font-weight:500;letter-spacing:-.01em}
+.cs-q{font-size:clamp(20px,2vw,26px)!important;font-weight:500;line-height:1.4!important}
+.cs-hl p{font-size:clamp(18px,1.7vw,22px)!important;font-weight:500;line-height:1.4}
+/* labels: small caps in the text face */
+.k,.gl-k,.f-lab,.f-note b,.hx-tab,.cs-n,.cs-ph,.rail-ph,.fd-n,.fd-foot,.pj-count,.ct-pi,.ct-crumb,.tr-k,.cs-upnext>span{font-family:var(--sans)!important;font-weight:600!important;letter-spacing:.08em!important}
+#home{font-style:normal!important;font-stretch:118%}
+/* the contents list: bottom right, plain text */
+@media(min-width:1101px){
+ .cs-rail .rail-in{position:fixed!important;top:auto!important;bottom:26px;right:max(24px,calc((100vw - 1320px)/2 + 40px));width:230px;padding:16px 16px 12px!important;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:18px;box-shadow:0 1px 2px rgba(17,15,22,.05),0 12px 30px rgba(17,15,22,.08);max-height:calc(100vh - 140px);overflow:auto;z-index:4}
+}
+.cs-rail button,.cs-rail button i,.rail-pos,.rail-ph,.cs-rail .gl-k{font-family:var(--sans)!important;font-stretch:100%!important;letter-spacing:0!important}
+.cs-rail button{font-size:14px!important;font-weight:450!important;padding:6px 10px!important}
+.cs-rail button.on{font-weight:600!important}
+.cs-rail button i{font-size:12px!important;font-weight:500!important;opacity:.55}
+.rail-pos b{font-family:var(--sans)!important;font-stretch:100%;font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
+.cs-rail .gl-k{text-transform:none;font-size:13px!important;font-weight:600!important;color:var(--ink)!important}
+.rail-ph{text-transform:none;font-size:12px!important;font-weight:500!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -2206,7 +2237,7 @@ function openLB(L,i){LBL=L;LBI=i;lbShow();LB.classList.add('on')}
 LB.addEventListener('click',e=>{if(e.target.closest('.lb-p')){LBI=(LBI-1+LBL.length)%LBL.length;lbShow();return}if(e.target.closest('.lb-n')){LBI=(LBI+1)%LBL.length;lbShow();return}if(e.target.closest('.lb-x')||e.target===LB||e.target.tagName==='FIGURE'){LB.classList.remove('on');const v=LB.querySelector('video');v.pause()}});
 addEventListener('keydown',e=>{if(!LB.classList.contains('on'))return;if(e.key==='Escape'){LB.classList.remove('on');LB.querySelector('video').pause();e.stopImmediatePropagation()}if(e.key==='ArrowRight'){LBI=(LBI+1)%LBL.length;lbShow()}if(e.key==='ArrowLeft'){LBI=(LBI-1+LBL.length)%LBL.length;lbShow()}},true);
 
-function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){location.href=p.story;return}if(!/^#project-/.test(location.hash))CSFROM=location.hash;location.hash='project-'+id}
+function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){try{sessionStorage.setItem('ubFrom',/^#project-/.test(location.hash)?'':location.hash)}catch(e){}location.href=p.story;return}if(!/^#project-/.test(location.hash))CSFROM=location.hash;location.hash='project-'+id}
 function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;if(i>=0&&PROJ[i].story){location.replace(PROJ[i].story);return}
  if(i<0){document.querySelectorAll('.cs-toc').forEach(x=>x.remove());if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
  caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
@@ -2796,5 +2827,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  Project stops in the room now open each project as a full-screen file (no room behind it): file number,
                  title, three tabbed notes (the problem, what I built, the result) and a big taped-and-clipped collage of
                  real product screens and demo videos. Scrolling goes file to file; the room returns at "All projects".
+    2026-12-14 — v93: One clean type system: Archivo (wide) for every heading, Instrument Sans for all other text and
+                 labels (no more serif or monospace mix). The contents list on project pages sits at the bottom right in
+                 plain text. Rizz & Fall's story page has the same top bar (Back, the menu, previous/next project) and a
+                 contents list at the bottom right.
 -->
 </html>
