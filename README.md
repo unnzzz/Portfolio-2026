@@ -110,3 +110,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v86: interactive project pages: section navigator, reading progress, zoomable images, Arc product tour, consent flow, try-the-blur demo, animated charts |
 | 2026-12-14 | v87: snow easy to see in day mode (deeper winter sky, bigger flakes with a soft shadow) |
 | 2026-12-14 | v88: realistic snow (small soft flakes in depth layers, each drifting at its own speed) |
+| 2026-12-14 | v89: smoother on built-in graphics: joins parts that move together (~45% fewer slow GPU calls), half-rate redraw when idle |

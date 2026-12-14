@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v88)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v89)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1921,7 +1921,12 @@ let frameN=0,slowT=0,slowN=0,lowRes=false,waveT=0,waveId='';addEventListener('po
 let flashT=-9,FAC=null;function flashNow(){flashT=performance.now()/1000;const f=$('#flashfx');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
  try{FAC=FAC||new (window.AudioContext||window.webkitAudioContext)();const n=FAC.createBufferSource(),b=FAC.createBuffer(1,FAC.sampleRate*.12,FAC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*(i<d.length*.3||i>d.length*.55?1:.2);n.buffer=b;const g=FAC.createGain();g.gain.value=.35;n.connect(g);g.connect(FAC.destination);n.start()}catch(e){}}
 const clock=new THREE.Clock();
-renderer.setAnimationLoop(()=>{const dt=SHOT?.25:Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(STILLS&&window.__ldDone&&window.__phoneFrames>3&&!window.EXPON){phoneTick();return}window.__phoneFrames=(window.__phoneFrames||0)+1;
+/* (v89) on built-in graphics, when nothing is moving (no scrolling, dragging or pointer movement and the camera is still)
+   the room redraws at half rate; it goes back to full rate the moment anything moves. Keeps the laptop cooler. */
+const IDLE={t:performance.now(),odd:false,cam:new Float32Array(16)};['pointermove','pointerdown','wheel','keydown','touchstart','touchmove','scroll'].forEach(ev=>addEventListener(ev,()=>{IDLE.t=performance.now()},{passive:true,capture:true}));
+const idleSkip=()=>{if(SHOT||!LITE)return false;const e=camera.matrixWorld.elements;let moved=false;for(let i=0;i<16;i++)if(Math.abs(e[i]-IDLE.cam[i])>1e-5){moved=true;break}IDLE.cam.set(e);if(moved)IDLE.t=performance.now();
+ if(performance.now()-IDLE.t<900)return false;IDLE.odd=!IDLE.odd;return IDLE.odd};
+renderer.setAnimationLoop(()=>{if(idleSkip())return;const dt=SHOT?.25:Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(STILLS&&window.__ldDone&&window.__phoneFrames>3&&!window.EXPON){phoneTick();return}window.__phoneFrames=(window.__phoneFrames||0)+1;
  const s=scrollState();const id=secs[s.act].dataset.stop;
  if(s.act!==actIdx){actIdx=s.act;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act))}
  if(id!==active){active=id;yawT=pitchT=0;ZT=1;PANT.set(0,0,0);secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id));if(id==='outro'){cats[0].userData.hop=1;setTimeout(()=>cats[1].userData.hop=1,250)}}
@@ -1971,7 +1976,7 @@ renderer.setAnimationLoop(()=>{const dt=SHOT?.25:Math.min(clock.getDelta(),.05),
    if(avg>vs*1.6&&PR>PRMIN){PR=Math.max(PRMIN,PR-.25);renderer.setPixelRatio(PR);size();window.__prT=now}
    else if(avg<vs*1.15&&PR<PRMAX){PR=Math.min(PRMAX,PR+.25);renderer.setPixelRatio(PR);size();window.__prT=now}
    slowT=slowN=0}}
-  (window.__halo&&__halo()),(window.__BAKE&&__BAKE.ok&&__syncSpots()),renderer.render(scene,camera)});
+  (!SHOT&&!QS.has('nomerge')&&__mergeLive.tick(frameN)),(window.__halo&&__halo()),(window.__BAKE&&__BAKE.ok&&__syncSpots()),renderer.render(scene,camera)});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
 /* (v71) phones: pre-rendered stills of each stop instead of drawing the room live */
 let phoneTick=()=>{};
@@ -1996,6 +2001,41 @@ try{const EX=new Set();const grab=(v,d)=>{if(!v||d>3)return;if(v.isObject3D){EX.
    const mg=mergeGeometries(gs,false);if(!mg)return;const mesh=new THREE.Mesh(mg,m);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;(target||scene).add(mesh);(window.__mm=window.__mm||[]).push(mesh);list.forEach(o=>{o.visible=false;kill.push(o)});merged+=list.length})};
  mergeIn(room,null);hot.forEach(g=>{if(!EX.has(g))mergeIn(g,g)});
  kill.forEach(o=>o.parent&&o.parent.remove(o));window.__merged=merged}catch(e){console.warn('merge skipped',e)}
+/* (v89) far fewer draw calls, so the room stays smooth on laptops with built-in graphics. For two seconds after loading the
+   page watches which parts actually move. Everything that stays still relative to a moving part (a cat's body, her hair, a
+   folder's papers) is then drawn as one piece attached to that part. The original parts stay in place, hidden from the
+   camera, and are checked every frame: if any of them is moved, hidden or recoloured on its own, that piece splits back
+   into its parts at once, and is joined again (around the newly moving part) a few seconds after things settle. */
+window.__mergeLive=(()=>{const anim=new Set(),recs=[];let snap=null,pending=null,lastSplit=0,joined=0;
+ const sn=o=>({p:o.position.clone(),q:o.quaternion.clone(),s:o.scale.clone(),v:o.visible,par:o.parent});
+ const same=(o,x)=>o.parent===x.par&&o.visible===x.v&&o.position.equals(x.p)&&o.quaternion.equals(x.q)&&o.scale.equals(x.s);
+ const isAnchor=o=>o===scene||anim.has(o)||o.isLight||o.isCamera||hot.includes(o)||(o.userData&&Object.keys(o.userData).length>0);
+ const okMesh=o=>{if(!o.isMesh||o.isInstancedMesh||o.isReflector||o.isSkinnedMesh||!o.visible||!o.parent||o.children.length||o.morphTargetInfluences||anim.has(o))return false;const m=o.material;
+  if(!m||Array.isArray(m)||m.type!=='MeshStandardMaterial'||m.map||m.transparent||m.alphaTest>0||(m.userData&&m.userData.dyn)||(m.emissive&&m.emissive.getHex()!==0)||(m.onBeforeCompile&&m.onBeforeCompile.toString().length>40))return false;
+  if(o.userData&&Object.keys(o.userData).length)return false;if(o.layers.mask!==1)return false;const g=o.geometry;return !!(g&&g.attributes.position&&g.attributes.normal&&!(g.morphAttributes&&Object.keys(g.morphAttributes).length))};
+ const inv=new THREE.Matrix4(),rel=new THREE.Matrix4();
+ const build=meshes=>{try{scene.updateMatrixWorld(true);const groups=new Map();
+  for(const o of meshes){if(!okMesh(o))continue;const chain=[o];let a=o.parent,vis=true;while(a&&!isAnchor(a)){chain.push(a);if(!a.visible)vis=false;a=a.parent}if(!a||!vis)continue;
+   const m=o.material,k=a.id+'|'+[m.roughness.toFixed(2),m.metalness.toFixed(2),m.side,m.flatShading?1:0,(m.envMapIntensity??1).toFixed(2),o.castShadow?1:0,o.receiveShadow?1:0,o.renderOrder,o.frustumCulled?1:0].join('|');
+   let g=groups.get(k);if(!g)groups.set(k,g={a,list:[]});g.list.push({o,chain})}
+  groups.forEach(({a,list})=>{if(list.length<2)return;inv.copy(a.matrixWorld).invert();
+   const gs=list.map(({o})=>{let g=o.geometry.clone();if(g.index)g=g.toNonIndexed();for(const n of Object.keys(g.attributes))if(n!=='position'&&n!=='normal')g.deleteAttribute(n);rel.multiplyMatrices(inv,o.matrixWorld);g.applyMatrix4(rel);
+    const c=o.material.color,cnt=g.attributes.position.count,col=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}g.setAttribute('color',new THREE.BufferAttribute(col,3));return g});
+   const mg=mergeGeometries(gs,false);if(!mg)return;const f=list[0].o,mm=f.material.clone();mm.vertexColors=true;mm.color.set(0xffffff);
+   const mesh=new THREE.Mesh(mg,mm);mesh.castShadow=f.castShadow;mesh.receiveShadow=f.receiveShadow;mesh.renderOrder=f.renderOrder;mesh.frustumCulled=f.frustumCulled;a.add(mesh);
+   const nodes=new Map();list.forEach(({chain})=>chain.forEach(n=>{if(!nodes.has(n))nodes.set(n,sn(n))}));
+   const mats=list.map(({o})=>{const m=o.material;return {o,m,c:m.color.getHex(),e:m.emissive.getHex(),ei:m.emissiveIntensity,op:m.opacity,rr:m.roughness,tr:m.transparent}});
+   list.forEach(({o})=>o.layers.set(31));recs.push({mesh,nodes,mats});joined+=list.length});renderer.shadowMap.needsUpdate=true}catch(e){console.warn('live merge skipped',e)}};
+ const split=(r,culprit)=>{r.dead=1;r.mats.forEach(x=>x.o.layers.set(0));r.mesh.parent&&r.mesh.parent.remove(r.mesh);r.mesh.geometry.dispose();r.mesh.material.dispose();joined-=r.mats.length;
+  if(culprit)anim.add(culprit);lastSplit=performance.now();if(!pending)pending=new Set();r.mats.forEach(x=>pending.add(x.o));renderer.shadowMap.needsUpdate=true};
+ const watch=()=>{for(const r of recs){if(r.dead)continue;let bad=null;for(const [n,x] of r.nodes)if(!same(n,x)){bad=n;break}
+   if(!bad)for(const x of r.mats){const o=x.o,m=o.material;if(m!==x.m||m.color.getHex()!==x.c||m.emissive.getHex()!==x.e||m.emissiveIntensity!==x.ei||m.opacity!==x.op||m.roughness!==x.rr||m.transparent!==x.tr||o.layers.mask!==2147483648){bad=o;break}}
+   if(bad)split(r,bad)}
+  for(let i=recs.length-1;i>=0;i--)if(recs[i].dead)recs.splice(i,1);
+  if(pending&&performance.now()-lastSplit>3000){const p=[...pending];pending=null;build(p)}};
+ return {tick(frame){if(frame===90){snap=new Map();scene.traverse(o=>{if(!o.isLight)snap.set(o,sn(o))})}
+   else if(frame===150&&snap){snap.forEach((x,o)=>{if(!same(o,x))anim.add(o)});snap=null;const ms=[];scene.traverse(o=>{if(o.isMesh)ms.push(o)});build(ms)}
+   else if(frame>150)watch()},stat:()=>({joined,pieces:recs.length,moving:anim.size})}})();
 /* (v71) baked light: light for everything that never moves is worked out ahead of time and stored per vertex
    (sun, lamps, shadows, soft corner shading); the browser just paints it. Only she and the cats are lit live. */
 /* split big flat faces into smaller triangles so baked light can show pools and soft gradients */
@@ -2077,7 +2117,7 @@ window.__runBake=async(E_DAY=1,E_NIGHT=0)=>{const {MeshBVH}=await import('/node_
   const a=h.kind===1?Math.min(1.3,h.m.emissiveIntensity/h.e0):h.m.opacity;h.sp.material.opacity=v*a*(night?(h.kind===2?.85:.95):.2)}};
  window.__haloN=H.length}
 if(!PHONE)try{renderer.compile(scene,camera)}catch(e){}
-window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
+window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTimeout(()=>{const l=$('#load');if(l)l.style.display='none'},2500);
 
 
 /* ---- v13 interactions: custom cursor, scramble text, magnetic pills, word reveals ---- */
@@ -2338,5 +2378,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-14 — v87: Snow is easy to see in day mode: a deeper winter sky, more and bigger flakes with a soft shadow.
     2026-12-14 — v88: Realistic snow: small soft-edged flakes in depth layers (many tiny far ones, a few larger soft near
                  ones), each drifting and swaying at its own speed; no outlines or shadows.
+    2026-12-14 — v89: Smoother on laptops with built-in graphics. The page learns which parts of the room move, and draws
+                 everything that stays still relative to them as one piece (far fewer draw calls, which were the slow
+                 part on Intel graphics). If any part later moves on its own it splits back at once and is joined again
+                 once things settle. When nothing is moving, the room redraws at half rate on built-in graphics (full
+                 rate again the moment you scroll, drag or move the pointer). The loading screen's animations stop.
 -->
 </html>
