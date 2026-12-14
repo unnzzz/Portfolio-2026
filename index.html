@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v87)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v88)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -935,6 +935,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
 };
  window.__starSky=()=>{const W=Math.min(2600,Math.round(innerWidth*1.5)),H=Math.min(2000,Math.round(innerHeight*1.5)),kk=W+'x'+H;if(kk!==key||!tx){key=kk;draw(W,H);if(tx)tx.dispose();tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;window.__starURL='url('+cv.toDataURL('image/jpeg',.85)+')'}return tx};
  }
+const FLAKE=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,255,255,.9)');r.addColorStop(.55,'rgba(255,255,255,.35)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32);return c})();
 /* (v75) live weather sky behind the room and the page, day and night: clouds, rain, snow, fog, storms (with lightning),
    sun or moon, and stars when the night is clear. Follows the visitor's real weather. */
 {const cv=document.createElement('canvas');cv.id='wxbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const x=cv.getContext('2d');const fv=document.createElement('canvas');fv.id='wxfx';fv.setAttribute('aria-hidden','true');document.body.append(fv);const fx=fv.getContext('2d');
@@ -956,7 +957,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   const [lt,sdw]=CLOUDTONE[mode][st],cw=Math.round(Math.max(W,H)*.24),over=st==='cloudy'||st==='rain'||st==='storm'||st==='snow';const sprites=[0,1,2,3].map(i=>cumulus(Math.round(cw*(.8+i*.3)),7+i*131,lt,sdw,false));
   if(over){bx.drawImage(cloudCanvas(W,Math.round(H*.8),4242,lt,sdw,'deck',{cloudy:.75,rain:.9,storm:1,snow:.8}[st]),0,0)}
   clouds=[];for(let i=0;i<NCL[st];i++){const sp=sprites[i%3];clouds.push({sp:sprites[i%4],x:r()*(W+sprites[i%4].width)-sprites[i%4].width,y:(over?r()*.7:r()*.42)*H-sprites[i%4].height*.3,v:(5+r()*8)*SC*(st==='storm'?2:1),a:st==='clear'?.8:.95})}
-  const np={rain:240,storm:340,snow:mode==='day'?300:200}[st]||0;drops=[];for(let i=0;i<np;i++)drops.push({x:r()*W,y:r()*H,v:st==='snow'?(28+r()*45)*SC:(700+r()*400)*SC,l:(10+r()*14)*SC,s:r()*6,rad:(st==='snow'?(1.3+Math.pow(r(),2)*3.4):(1+r()*1.8))*SC});dirty=true};
+  const np={rain:240,storm:340,snow:520}[st]||0;drops=[];for(let i=0;i<np;i++){const z=Math.pow(r(),1.8);drops.push({x:r()*W,y:r()*H,z,v:st==='snow'?(14+z*62)*SC:(700+r()*400)*SC,l:(10+r()*14)*SC,s:r()*6,sw:(4+z*18)*SC,f:.4+r()*.9,rad:(st==='snow'?(.55+z*1.9):(1+r()*1.8))*SC,a:.35+z*.55})}dirty=true};
  const size=()=>{W=Math.max(1,Math.round(innerWidth*SC));H=Math.max(1,Math.round(innerHeight*SC));cv.width=W;cv.height=H;fv.width=W;fv.height=H;bake()};
  const frame=t=>{requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.1,(t-lastT)/1000||0);const moving=clouds.length||drops.length;const fps=drops.length?30:12;
   if(!dirty&&(!moving||RM||t-lastT<1000/fps))return;lastT=t;dirty=false;x.drawImage(bgc,0,0);
@@ -964,8 +965,8 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   for(const c of clouds){if(!RM)c.x+=c.v*dt;if(c.x>W)c.x=-c.sp.width;x.globalAlpha=c.a;x.drawImage(c.sp,c.x,c.y)}x.globalAlpha=1;
   fx.clearRect(0,0,W,H);
   if(drops.length){const day=mode==='day';if(st==='snow'){
-    for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=Math.sin(t/900+d.s)*12*SC*dt}if(d.y>H){d.y=-4;d.x=Math.random()*W}
-     const g=x;if(day){g.fillStyle='rgba(45,62,92,.32)';g.beginPath();g.arc(d.x+d.rad*.35,d.y+d.rad*.45,d.rad*1.15,0,7);g.fill()}g.fillStyle=day?'#ffffff':'rgba(235,240,255,.85)';g.beginPath();g.arc(d.x,d.y,d.rad,0,7);g.fill()}}
+    for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=(Math.sin(t/1000*d.f+d.s)*d.sw+6*SC)*dt}if(d.y>H+6){d.y=-6;d.x=Math.random()*W}if(d.x>W+6)d.x=-6;
+     const R=d.rad*3;x.globalAlpha=d.a*(day?1:.85);x.drawImage(FLAKE,d.x-R,d.y-R,R*2,R*2)}x.globalAlpha=1}
    else{const back=day?'rgba(40,56,84,.55)':'rgba(170,190,230,.38)',front=day?'rgba(40,56,84,.22)':'rgba(190,205,240,.2)';
     x.strokeStyle=back;x.lineWidth=1.3*SC;x.beginPath();
     for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=d.v*.12*dt}if(d.y>H){d.y=-d.l;d.x=Math.random()*W*1.1-W*.1}const g=x;g.moveTo(d.x,d.y);g.lineTo(d.x+d.l*.12,d.y+d.l)}x.stroke()}}
@@ -1157,7 +1158,7 @@ function drawSky(x,w,h,night,st){const top={clear:night?'#050813':'#7fc3ff',part
  if(over){x.drawImage(cloudCanvas(w,Math.round(h*.85),(Math.random()*9e5)|0,lt,sd,'deck',{cloudy:.75,rain:.9,storm:1,snow:.8}[st]),0,0);cl(2,true,false,.9)}else if(st==='partly')cl(3,false,false,.95);else if(st==='clear'&&!night)cl(1,false,false,.85);
  if(st==='fog'){for(let i=0;i<6;i++){x.fillStyle=night?'rgba(80,86,98,.35)':'rgba(255,255,255,.45)';x.fillRect(0,30+i*30,w,16)}}}
 function setWeather(st){WX.state=st;[skyDay,skyNight].forEach((t,k)=>{const u=t.userData;if(!u||!u.x)return;drawSky(u.x,u.w,u.h,k===1,st);t.needsUpdate=true});
- WXP.visible=st==='rain'||st==='snow'||st==='storm';WXP.userData.snow=st==='snow';WXP.material.size=st==='snow'?.07:.022;WXP.material.color.set(st==='snow'?'#ffffff':'#cfe0f2');
+ WXP.visible=st==='rain'||st==='snow'||st==='storm';WXP.userData.snow=st==='snow';WXP.material.size=st==='snow'?.035:.022;WXP.material.color.set(st==='snow'?'#ffffff':'#cfe0f2');
  if(typeof applyMode==='function'&&typeof MODE!=='undefined')applyMode()}
 const WXP=(()=>{const n=160,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=1.45+Math.random()*1.7;pos[i*3+1]=2.7+Math.random()*1.8;pos[i*3+2]=-5.6+Math.random()*.35}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:'#cfe0f2',size:.022,transparent:true,opacity:.85,depthWrite:false}));p.visible=false;room.add(p);
@@ -2335,5 +2336,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  frame, a step-through consent flow with a yes/no branch, a "try the consent model" demo where you
                  approve or decline each face and watch the blur, and animated findings charts.
     2026-12-14 — v87: Snow is easy to see in day mode: a deeper winter sky, more and bigger flakes with a soft shadow.
+    2026-12-14 — v88: Realistic snow: small soft-edged flakes in depth layers (many tiny far ones, a few larger soft near
+                 ones), each drifting and swaying at its own speed; no outlines or shadows.
 -->
 </html>
