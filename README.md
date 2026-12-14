@@ -105,3 +105,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v81: phone layout rebuilt (menu, short cards with More, controls row), trophy shelf off the curtain, mirror no longer black |
 | 2026-12-14 | v82: phones get the live 3D room with touch controls (turn, pinch zoom, slide, tap), stills only as a fallback |
 | 2026-12-14 | v83: smooth pinch zoom on phones (no jitter, no jump back to start, no page zoom fighting it) |
+| 2026-12-14 | v84: new projects page and project pages (Arc, Rizz & Fall, Goal-Digger, Tinder Circles, Applynk, more) |

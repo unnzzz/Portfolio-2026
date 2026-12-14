@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v83)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v84)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -507,6 +507,99 @@ body.shot #wxchip{display:none!important}
 }
 @media (max-width:380px){#wxbtn .tx{display:none}#wxbtn{padding:7px 10px}.nm{font-size:34px!important}#modes button{padding:6px 10px!important}}
 @media (max-width:760px) and (max-height:620px){.card,.card.hero{max-height:calc(60dvh - 20px)!important}}
+/* ===== (v84) projects page + project pages, matching the room: cream cards, ink outlines, hard shadows,
+   serif headings with the hand-drawn yellow underline, mono labels ===== */
+#pgrid{background:var(--bg)}
+.pj-wrap{max-width:1200px;margin:0 auto;padding:96px 28px 90px}
+.pj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.pj-title{font-family:var(--serif)!important;font-weight:400!important;font-size:clamp(56px,8vw,104px)!important;line-height:.95;letter-spacing:-.02em;margin:10px 0 6px;display:inline-block;padding-bottom:10px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M3 10.5C30 6 58 12.5 92 8.5S160 5 196 9.5 228 8 237 7' fill='none' stroke='%23ffd84d' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M10 14.5C52 11.5 96 15.5 140 12.5S204 11 232 13' fill='none' stroke='%23ffd84d' stroke-width='2.6' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") left bottom/100% 16px no-repeat}
+.pj-sub{color:var(--lede);font-size:18px;max-width:52ch;margin:6px 0 0}
+.pj-back{font:600 14px/1 var(--sans);color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:999px;padding:11px 18px;box-shadow:3px 3px 0 var(--hard);cursor:pointer;min-height:44px;transition:transform .15s,box-shadow .15s}
+.pj-back:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard)}
+.pj-filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 34px}
+.pj-f{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:999px;padding:9px 14px;box-shadow:2px 2px 0 var(--hard);cursor:pointer;min-height:38px}
+.pj-f.on{background:var(--edge);color:var(--card)}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:40px 30px}
+.pj-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--edge);border-radius:20px;box-shadow:5px 5px 0 var(--hard);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;margin-top:14px;outline:none}
+.pj-card:hover,.pj-card:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--hard)}
+.pj-card[hidden]{display:none}
+@media(min-width:980px){.pj-card.big{grid-column:span 2}.pj-card.big .pj-cover{aspect-ratio:21/10}.pj-card.big h3{font-size:44px}}
+.pj-tab{position:absolute;top:-16px;left:18px;font:600 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#141418;background:var(--pcol);border:2px solid var(--edge);border-bottom:0;border-radius:10px 10px 0 0;padding:6px 12px 7px;max-width:calc(100% - 36px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj-cover{position:relative;margin:12px 12px 0;border:2px solid var(--edge);border-radius:14px;aspect-ratio:16/10;overflow:hidden;background:color-mix(in srgb,var(--pcol) 22%,var(--card))}
+.pj-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pj-card:hover .pj-cover img{transform:scale(1.035)}
+.pj-play{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--edge);font-size:13px;color:var(--ink)}
+.pj-art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--pcol) 60%,#fff) 0 18%,transparent 19%),radial-gradient(circle at 78% 72%,color-mix(in srgb,var(--pcol) 45%,#fff) 0 22%,transparent 23%),color-mix(in srgb,var(--pcol) 30%,var(--card))}
+.pj-art b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,54px);color:#141418;background:#fffaf0;border:2px solid #141418;border-radius:14px;padding:6px 18px;box-shadow:4px 4px 0 #141418;transform:rotate(-3deg)}
+.pj-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pj-body h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:0;letter-spacing:-.01em}
+.pj-body p{margin:0;color:var(--lede);font-size:15.5px;line-height:1.5}
+.pj-chips,.cs-skills{display:flex;flex-wrap:wrap;gap:6px}
+.pj-chips span,.cs-skills span{font:500 11.5px/1 var(--mono);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--edge) 55%,transparent);border-radius:999px;padding:6px 10px;background:var(--chip)}
+.pj-foot{margin-top:auto;padding-top:10px;border-top:2px dashed color-mix(in srgb,var(--edge) 25%,transparent);display:flex;justify-content:space-between;gap:10px;font:500 12px/1.3 var(--mono);color:var(--mute)}
+.pj-foot b{color:var(--ink);font-weight:700;white-space:nowrap}
+/* project page */
+#case.cs2{background:radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--pc) 30%,transparent),transparent 65%),var(--bg)}
+.cs-wrap{max-width:1080px;margin:0 auto;padding:16px 28px 90px}
+.cs-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;background:linear-gradient(var(--bg) 72%,transparent)}
+.cs-count{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--mute)}
+.cs-nav{display:flex;gap:8px}.cs-nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--card);color:var(--ink);box-shadow:2px 2px 0 var(--hard);font-size:16px;cursor:pointer}
+.cs-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:end;padding:44px 0 30px}
+.cs-hero .k{color:var(--ink)}
+#case.cs2 h1{font-family:var(--serif)!important;font-weight:400!important;font-size:clamp(56px,8.5vw,112px)!important;line-height:.92!important;letter-spacing:-.025em!important;margin:12px 0 14px;display:inline-block;padding-bottom:12px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M3 10.5C30 6 58 12.5 92 8.5S160 5 196 9.5 228 8 237 7' fill='none' stroke='%23ffd84d' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M10 14.5C52 11.5 96 15.5 140 12.5S204 11 232 13' fill='none' stroke='%23ffd84d' stroke-width='2.6' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") left bottom/100% 18px no-repeat!important}
+.cs-tag{font-size:21px;line-height:1.45;color:var(--lede);max-width:44ch;margin:0}
+.cs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cs-btn{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 var(--sans);color:var(--ink);text-decoration:none;background:var(--card);border:2px solid var(--edge);border-radius:999px;padding:12px 18px;box-shadow:3px 3px 0 var(--hard);transition:transform .15s,box-shadow .15s;min-height:44px}
+.cs-btn.pri{background:var(--hl,#ffd23f);color:#141418}
+.cs-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--hard)}
+.cs-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cs-meta div{background:var(--card);border:2px solid var(--edge);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 var(--hard)}
+.cs-meta b{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pc);filter:saturate(1.2) brightness(.85);margin-bottom:7px}
+:root[data-mode=night] .cs-meta b{filter:none}
+.cs-meta span{font-size:15px;line-height:1.35;color:var(--ink)}
+.cs-cover{border:2px solid var(--edge);border-radius:22px;overflow:hidden;box-shadow:7px 7px 0 var(--hard);background:color-mix(in srgb,var(--pc) 22%,var(--card));margin:6px 0 20px;aspect-ratio:16/9}
+.cs-cover img,.cs-cover video{width:100%;height:100%;object-fit:cover;display:block}
+.cs-skills{margin:18px 0 8px}
+.cs-sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;padding:46px 0;border-top:2px dashed color-mix(in srgb,var(--edge) 22%,transparent)}
+.cs-sh{position:sticky;top:84px;align-self:start}
+.cs-n{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.08em;color:#141418;background:var(--pc);border:2px solid var(--edge);border-radius:999px;padding:6px 10px}
+.cs-sh h2{font-family:var(--serif)!important;font-weight:400!important;font-size:38px!important;line-height:1.02;margin:12px 0 0;letter-spacing:-.01em;background:none!important;padding:0!important}
+.cs-sb{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cs-sb>p{font-size:18px;line-height:1.65;color:var(--lede);margin:0;max-width:66ch}
+.cs-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cs-list li{position:relative;padding-left:28px;font-size:17px;line-height:1.55;color:var(--lede)}
+.cs-list li::before{content:"";position:absolute;left:4px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--pc);border:1.5px solid var(--edge);transform:rotate(45deg)}
+.cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cs-stats div{background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--hard)}
+.cs-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;color:var(--ink);margin-bottom:8px;text-decoration:underline;text-decoration-color:var(--pc);text-decoration-thickness:5px;text-underline-offset:6px}
+.cs-stats span{font-size:14px;line-height:1.4;color:var(--lede)}
+.cs-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cs-feat div{background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--hard);border-top:8px solid var(--pc)}
+.cs-feat b{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.1;display:block;margin-bottom:8px}
+.cs-feat p{margin:0;font-size:15px;line-height:1.55;color:var(--lede)}
+.cs-gal{display:grid;gap:16px}.cs-gal.n2{grid-template-columns:1fr 1fr}.cs-gal.n3{grid-template-columns:repeat(3,1fr)}
+.cs-fig{margin:0;background:var(--card);border:2px solid var(--edge);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--hard);display:flex;flex-direction:column}
+.cs-fig img,.cs-fig video{width:100%;height:auto;display:block;background:color-mix(in srgb,var(--pc) 12%,var(--card))}
+.cs-fig video{aspect-ratio:16/10;object-fit:cover}
+.cs-fig figcaption{font:500 12px/1.3 var(--mono);color:var(--mute);padding:10px 12px;border-top:2px solid var(--edge)}
+.cs-yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer}
+.cs-yt img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.cs-yt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--hl,#ffd23f);color:#141418;border:2px solid #141418;box-shadow:4px 4px 0 #141418;font-size:22px;padding-left:4px}
+.cs-fig iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.cs-q{margin:4px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.2;color:var(--ink);padding:18px 22px;border-left:8px solid var(--pc);background:var(--card);border-radius:0 16px 16px 0;box-shadow:4px 4px 0 var(--hard);border-top:2px solid var(--edge);border-right:2px solid var(--edge);border-bottom:2px solid var(--edge)}
+.cs-embed{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cs-embed iframe{width:100%;height:min(78vh,720px);border:2px solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--hard);background:#fff}
+.cs-next{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 20px;width:100%;text-align:left;margin-top:56px;background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:22px;padding:30px 28px;box-shadow:6px 6px 0 var(--hard);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cs-next:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--hard)}
+.cs-next b{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1}
+.cs-next>span:not(.pj-tab){grid-column:1;color:var(--lede);font-size:16px}
+.cs-next i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:34px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--pcol);border:2px solid var(--edge);color:#141418}
+@media(max-width:860px){.cs-hero{grid-template-columns:1fr;gap:22px;padding:22px 0 18px}.cs-sec{grid-template-columns:1fr;gap:16px;padding:32px 0}.cs-sh{position:static}.cs-sh h2{font-size:32px!important}.cs-gal.n3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pj-wrap{padding:76px 14px 60px!important}.pj-grid{grid-template-columns:1fr!important;gap:34px}.pj-body h3{font-size:30px}.cs-wrap{padding:8px 14px 60px}.cs-meta{grid-template-columns:1fr 1fr;gap:8px}.cs-meta div{padding:10px}.cs-meta span{font-size:13.5px}
+ .cs-gal.n2,.cs-gal.n3{grid-template-columns:1fr}.cs-sb>p{font-size:16.5px}.cs-stats{grid-template-columns:1fr 1fr}.cs-stats b{font-size:32px}.cs-embed iframe{height:70vh}#case.cs2 h1{font-size:54px!important}.cs-tag{font-size:18px}.cs-next{padding:22px 18px}.cs-next i{width:48px;height:48px;font-size:24px}}
+
 body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
@@ -530,27 +623,152 @@ const EXP=[
  {org:'Tinder',role:'Product · Astrology Mode',when:'',c:'#ffbf1f'},
  {org:'NC State',role:'Hiring manager, Campus Enterprises',when:'During my MS',c:'#d9402b'},
  {org:'IIT Roorkee',role:'Research intern · AR tool for dementia patients',when:'Mar – Aug 2022',c:'#ffbf1f'}];
+/* (v84) projects: content moved over from Unnati's Readymag portfolio, plus Rizz & Fall and WRTH work.
+   Images and videos are served from Readymag's public CDN (RMI = picture, RMV = video id). */
+const RMI=(n,w=1400)=>`https://i-p.rmcdn.net/688a7e81e8c7bb876f833a20/5721270/${n}?w=${w}&e=webp&nll=true`;
+const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/playlist.m3u8`,poster:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/poster.jpg`});
 const PROJ=[
- {id:'digital-gallery',hi:["Built on WRTH's existing modules for gallery owners, artists and buyers", 'Public gallery pages, NFC item pages and a 3D floor plan for Miami Art Week'],t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',
+ {id:'digital-gallery',t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',cat:['Product'],
+  hi:["Built on WRTH's existing modules for gallery owners, artists and buyers",'Public gallery pages, NFC item pages and a 3D floor plan for Miami Art Week'],
   tag:"A digital gallery for the Art Basel show at Miami Art Week, built on WRTH's event platform.",
   problem:'Galleries and artists at a live art show needed a way for visitors to explore and buy work online, without new tools for organizers or a complicated checkout.',
+  meta:[['Timeline','2026'],['Role','Founding PM'],['Discipline','Marketplace · NFC · 3D web'],['Type','0→1 product at WRTH']],
+  skills:['Product strategy','Marketplaces','NFC','3D web','Scoping','Front end'],
   did:["Defined how the gallery is built on WRTH's existing modules for three roles: gallery owners, artists and buyers.",'Designed public gallery pages and NFC item pages, with a provenance tab that artists fill in (date, genre, story).',"Turned each organizer's 2D floor map into an interactive 3D floor plan on the public site, and owned the gallery site's front end.",'Scoped the December release: all-digital payments, items simply sold or not, and artists handling shipping with a flat fee and tracking.'],
-  outcome:null,tools:['Product strategy','Marketplaces','NFC','3D web','Scoping','Front end']},
- {id:'arc',hi:['Independent research under Prof. Anupam Das at NC State', 'A streaming approach that blurs bystanders in smart-glasses video'],t:'Arc',org:'NC State · independent research',year:'During my MS',role:'Researcher',type:'Privacy research · wearables',status:'Research project',c:'#1f5cff',
-  tag:'Blurring bystanders in smart-glasses live streams, so people who never agreed to be filmed stay private.',
-  problem:'Smart glasses can stream everyone around the wearer, and bystanders have no say in being recorded and shared.',
-  did:["Ran Arc as an independent research project under Prof. Anupam Das, who teaches NC State's Digital Privacy course.",'Built a streaming approach that blurs bystanders in smart-glasses video.'],
-  outcome:null,tools:['Privacy','Computer vision','Wearables','Research']},
- {id:'goal-digger',hi:['Gemini turns any learning goal into a roadmap of daily quests', 'Shipped end to end, then sunset it on unit economics'],t:'Goal-Digger',org:'Personal project',year:'Shipped, now sunset',role:'Founder and builder',type:'AI · gamified learning',status:'Sunset (API costs)',c:'#ffbf1f',
-  tag:'An app that uses Gemini to turn any learning goal into daily side-quests.',
-  problem:'Big learning goals stall without small daily next steps and a reason to come back.',
-  did:['Built it on Gemini: each goal becomes a roadmap of daily quests to learn, practise, reflect and quiz.','Added game loops: coins, an avatar room and progress stats.','Shipped it, then sunset the web app when API costs outgrew it.'],
-  outcome:'Shipped an AI product end to end, and made the call to sunset it on unit economics.',tools:['Gemini API','AI product','Gamification','Shipping']},
- {id:'rerouted',hi:['Designed for both phone and in-car screens', 'Accessible, uncluttered interface with colourful 3D onboarding'],t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',
+  secs:[{h:'The problem',p:['Galleries and artists at a live art show needed a way for visitors to explore and buy work online, without new tools for organizers or a complicated checkout.']},
+   {h:'What I did',list:["Defined how the gallery is built on WRTH's existing modules for three roles: gallery owners, artists and buyers.",'Designed public gallery pages and NFC item pages, with a provenance tab that artists fill in (date, genre, story).',"Turned each organizer's 2D floor map into an interactive 3D floor plan on the public site, and owned the gallery site's front end.",'Scoped the December release: all-digital payments, items simply sold or not, and artists handling shipping with a flat fee and tracking.']},
+   {h:'Launch',p:['Going live for Miami Art Week, December 2026. Screens and results to add after the show.']}]},
+
+ {id:'arc',t:'Arc',full:'Arc (AR Connect) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Software developer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Engineering'],
+  hi:['Independent research under Dr. Anupam Das at NC State','Real-time face recognition that blurs anyone who hasn\'t consented'],
+  tag:'A face-recognition consent platform for ethical sharing from AR devices like Meta Ray-Ban or Microsoft HoloLens.',
+  problem:'Smart glasses and phones record bystanders without their knowledge, and most platforms give people no control over their likeness once it is recorded.',
+  cover:RMV('689a6b81e4aecf6b2b150b70/bRyVkfXPzDUns9uYhhwLr'),
+  meta:[['Timeline','Jan – May 2025'],['Role','Researcher, software developer'],['Discipline','Face recognition, AR web platform'],['Type','Academic project under Dr. Anupam Das']],
+  links:[['Git repository','https://github.com/unnzzz/Privacy_Social_media'],['Read the paper (PDF)','https://github.com/unnzzz/Privacy_Social_media/blob/main/Independent_study_report%20(1).pdf']],
+  skills:['Software development','System design','User research','Prototyping'],
+  did:['Built the full stack: HoloLens 2 capture, a Flask backend, MTCNN face detection and FaceNet recognition.','Designed the consent workflow: friends unblurred live, strangers blurred, and explicit consent before anything is shared.'],
+  secs:[
+   {h:'Overview',p:['Arc is a face-recognition-based consent platform for ethical media sharing using AR devices. I did this research with Dr. Anupam Das, Assistant Professor of Computer Science at NC State, whose work centers on security and privacy and on designing privacy-preserving technologies.','Arc combines real-time face recognition, secure handling of biometric data and a consent pipeline to protect bystanders in live recordings, applying privacy-by-design to AR media sharing.'],media:[{img:'image-8ff99e55-0013-4a2a-be15-0b226af1de91.png',cap:'Arc at a glance'}]},
+   {h:'The problem',media:[{yt:'zKVXNVnPCrQ',cap:'Two Harvard students showed how Meta Ray-Ban glasses can pull up strangers\' personal details'}],
+    p:['An investigation by two Harvard students went viral when they used Meta\'s Ray-Ban smart glasses to find the personal information of people on campus, including name, age, home address and phone number.','Phones, wearable cameras and live streaming make it easy to record bystanders without their knowledge. The backlash against Google Glass showed how uncomfortable people are with being filmed, and newer, discreet devices like Snap Spectacles and Ray-Ban Stories raise the stakes. Yet most social and streaming platforms offer no real way for people to control their likeness once it is recorded.','Arc detects faces in real time while recording, asks each identified person for approval, and blocks sharing until every required consent is in.']},
+   {h:'Research method',p:['I worked in short, iterative cycles: requirements and design, backend and frontend, consent logic, then scenario-based evaluation.'],
+    feat:[['Requirements & design','The system must detect faces in real time, match them to registered users, get consent and only then allow sharing. A client–server setup: the HoloLens streams video, the server handles recognition, consent and storage.'],['Backend','Flask with ORM models for users, videos and consent. MTCNN finds faces; FaceNet embeddings are matched against stored users with a distance threshold. Frame sampling, face tracking and cached embeddings keep it near real time.'],['Frontend','Flask-served HTML, CSS and JS: sign-in, dashboard, live view and recording management.'],['Integration','When a recording ends, recognised users get a PENDING consent request. Unknown faces are always blurred before sharing.'],['Evaluation','Realistic scenarios like meetings with mixed participants and campus walks past strangers, to check accuracy, consent handling and speed.']],
+    media:[{img:'image-920b5319-1b17-48c8-9722-7f23264153b4.png',cap:'Process'}]},
+   {h:'Hardware',p:['Microsoft HoloLens 2 is the capture device: hands-free, a wide 8 MP camera (1080p at 30 fps) and built-in Wi-Fi for streaming. Its see-through visor keeps the wearer socially aware while the camera sees roughly what they see.','The headset streams compressed frames to a base-station PC running the Flask backend. Face detection and recognition run on the server, so the headset stays a light capture-and-display device.'],
+    media:[{img:'image-fe6ea90d-b6cc-4131-b3bf-ac462de87cbd.webp',cap:'HoloLens 2 setup'},{img:'image-0afca167-543b-4224-802f-db6c35ca9ef4.png',cap:'System architecture'}]},
+   {h:'What Arc does',
+    feat:[['Sign up & face enrolment','Users add clear face photos; FaceNet embeddings are stored for recognition. Updating or deleting your face data is one tap, and deleted users become "unknown" in future recordings.'],['Friends','Friends are recognised and left unblurred while streaming. When a recording is shared, they still get an explicit consent request.'],['Private live view','The live stream is a private feed for the person recording, so people outside the network are never exposed, even live.'],['Detection & consent','Non-friends are blurred in real time. Identified people get consent requests by dashboard and email, with a preview, and can approve or decline.'],['Secure storage','Videos stay private until consent is resolved. Videos with only the recorder in them are auto-approved.'],['Publishing','Only consent-approved videos can be posted, with a description, tags and an audience.']],
+    media:[{img:'image-42a7952e-8bf9-4077-9715-be39d420e808.png'},{img:'image-72ab293d-e1e4-462d-96c4-16ea5df88815.png'},{img:'image-feb91575-83b0-4308-819a-4084623d5d1b.png'},{img:'image-98b06dea-6b6c-495c-923a-f5cd5f35da5c.png'},{img:'image-428e87ab-7426-4bd4-ba61-d3906c6c45a0.png'},{vid:RMV('689a9733ff0cf874f05a56f5/GsoChOGNWY0y4GCXV-rAz')},{img:'image-468a02ca-572c-4f3a-853e-d4a3938c6662.png'},{img:'image-c331a143-58f5-4654-ad12-4bd5a6e19e05.png'},{img:'image-453b5e69-fdb4-4429-a89a-95318aa1b497.png'},{img:'image-22d57b4b-d83d-496e-b482-f872c11c3e21.png'},{img:'image-540e1260-2310-4d8c-8952-d41593f2694c.png'},{vid:RMV('689a9cc6c2fd075c3ef570f9/erwN5mL-O3O_vrSiQuWZW')},{img:'image-0873b3c8-0f95-4479-901b-8fb9328cda29.png'}]},
+   {h:'Findings',p:['Controlled tests and pilots looked at speed, accuracy, the consent workflow and what people thought of it.'],
+    stats:[['~95%','correct identification in normal conditions'],['15–20 fps','at 720p on a 2015 MacBook Pro'],['100%','of consent requests answered within 4 hours (80% within 1)'],['7 / 3','approvals and declines across 10 requests']],
+    feat:[['Robustness','Worked at many angles and distances (faces from 50×50 px). Struggled with motion blur, extreme angles and low light; no false positives in normal settings.'],['Consent','4 videos, 6 students, 10 requests. Declined videos were not shared, and participants valued that control.'],['Usability','Clear dashboard and notifications; thumbnails in requests built trust. People asked for auto-consent within trusted groups.'],['Limitations','Unregistered people cannot consent after the fact, low light hurts detection, and a missed face means no request (that person is effectively anonymised).']],
+    media:[{img:'image-11e41d5f-8cf3-47c0-9b15-99bfb9137728.png'}]},
+   {h:'What\'s next',p:['Arc could scale to concerts, festivals and stadiums, where people pre-enrol and set their visibility. Next steps: recognition across thousands of faces, group or blanket consent, consent checks inside social apps before posting, anti-spoofing, liveness detection and federated learning.','The goal is to make permission a normal part of sharing, and to shape the norms of AR recording before privacy-invasive habits set in.'],quote:'To a new social media.'}]},
+
+ {id:'rizz-and-fall',t:'Rizz & Fall',full:'Rizz & Fall · where Gen Z slang comes from',org:'Visual data story',year:'Dec 2026',role:'Research · data · design · code',type:'Exploratory visual data story',status:'Live story',c:'#ff6fb5',cat:['Data story','Research'],
+  hi:['336 US slang words followed through 3.1 million songs and 100,000 scripts','Where words are born, where they blow up and whether they live'],
+  tag:'An exploratory visual data story following 336 US slang words through songs, screens and the internet: where each was born, where it blew up and whether it lived.',
+  problem:'How does a word like "six seven" make it to the mainstream, and can you follow its whole journey across songs, screens and the internet?',
+  story:'projects/rizz-and-fall.html',
+  meta:[['Published','December 2026'],['Role','Research, data, design and code'],['Data','Songs, scripts, YouTube, Google, Wikipedia'],['Type','Interactive scrolling story']],
+  links:[['Open the interactive story','projects/rizz-and-fall.html']],
+  skills:['Data analysis','Visual storytelling','Data viz','Research','Front end'],
+  did:['Followed 336 words through 3.1 million songs, 100,000 movie and TV scripts, YouTube comments, Google searches and Wikipedia lookups.','Built an interactive scrolling story with word search, a Slay Score for invented words and a slang time machine.'],
+  secs:[
+   {h:'Why I made it',p:['1 a.m., doomscrolling reels, and every friend I have is reposting people yelling "six seven" and doing the little hand thing. I didn\'t get it. A few weeks later I still couldn\'t let it go: how does a word like that make it to the mainstream? Could I follow a word\'s whole journey across songs, screens and the internet, and could I invent a few of my own?'],quote:'Kids today don\'t even speak English. — every adult, every generation'},
+   {h:'The data',stats:[['336','US slang words'],['3.1M','songs'],['100K','movie and TV scripts'],['132M','messages']],p:['Each word was traced through song lyrics, film and TV scripts, YouTube comments, Google searches and Wikipedia lookups, to see where it was born, where it blew up and whether it lived.']},
+   {h:'Four factors',feat:[['Where it came from','Nearly half the words come from Black and queer communities: Black American English and hip-hop, Black Twitter and ballroom.'],['Where it travelled','Wherever they start, they surface in songs. They arrive in clusters, not a steady drip.'],['Who carries it','Within songs, rap gets there first, even for words born online.'],['How far it gets','Songs first, then screens, then the comment section, sometimes years later.']]},
+   {h:'What I found',p:['Where a word comes from decides who gets the credit. It doesn\'t decide the word\'s fate. The thing that does travel with use is breadth.','I went looking for where words come from. I found out who gets paid attention instead.']},
+   {h:'Play with it',feat:[['Find your word','Search any of the words and see its whole journey.'],['Slay Score','Invent a word and get a score for how likely it is to catch on.'],['Slang Time Machine','See what people were saying in another year.']]},
+   {h:'How I did it',list:['Collected and matched lyrics, scripts, comments, searches and page views for every word.','Checked each match in context before plotting, and documented where lyric matching went wrong and how I fixed it.','Defined what "took off" means, and wrote up what the data can\'t show.','Every notebook and source is listed at the end of the story.']},
+   {h:'The story',embed:'projects/rizz-and-fall.html'}]},
+
+ {id:'goal-digger',t:'Goal-Digger',full:'Goal-Digger · your AI-driven path to any goal',org:'Personal project',year:'Feb – Jun 2025',role:'Founder · designer · developer · PM',type:'AI productivity app',status:'Launched on Product Hunt',c:'#ffbf1f',cat:['Product','Design','Side project'],
+  hi:['Gemini turns any goal into a roadmap of daily quests','#60 Product of the Day on Product Hunt, 70% day-one quest completion'],
+  tag:'An AI-powered productivity app that cuts screen time and helps you reach your goals, whatever they are.',
+  problem:'Millions of people spend hours on their phones without intention. What if just 30 to 60 minutes a day went to goals they actually care about?',
+  cover:{img:'image-c8023ccf-b33b-4f53-bba1-7ea4142e7c29.png'},
+  meta:[['Timeline','Feb – Jun 2025'],['Role','Founder, designer, developer, product manager'],['Discipline','AI productivity app'],['Type','Personal project']],
+  links:[['Use it on the web','https://goal-digger-tau.vercel.app/'],['Product Hunt','https://www.producthunt.com/products/goal-digger?launch=goal-digger'],['Case study doc','https://docs.google.com/document/d/1MssO8Loh9I-rQx8yt61JQDEXO8nEtvS8MoUY6FT-_9o/edit?tab=t.4ghugubeoncx']],
+  skills:['UI/UX design','User research','User flows','Prototyping','Gemini AI'],
+  did:['Built it in a month of vibecoding with Cursor: React and Tailwind, Node and Express, Prisma, Python scrapers and Gemini.','Launched on Product Hunt: #60 Product of the Day, 70+ day-one signups and a 70% day-one quest completion rate.'],
+  secs:[
+   {h:'Overview',p:['Goal-Digger turns any ambition, like learning a language, mastering a skill or finishing a creative project, into a personalised, gamified journey. AI scrapes the best free resources on the internet and hands them to you in one place, so the time you would spend scrolling goes into your goals.'],media:[{img:'image-bcbfc09e-fa97-492f-9095-8e66012acddb.png'},{yt:'KV2TJIA9RD4',cap:'Goal-Digger walkthrough'}]},
+   {h:'Tech stack',p:['I built Goal-Digger by vibecoding for a month in Cursor, around 800 prompts. React with Tailwind CSS on the front end; Node.js with Express and Prisma on the back end; designs in Figma; custom Python scrapers for goal resources; and Gemini as the LLM behind the smart features.']},
+   {h:'Launch day',stats:[['#60','Product of the Day'],['3,000+','LinkedIn impressions'],['70+','new sign-ups on day one'],['70%','quest completion on day one']],p:['We launched on Product Hunt on 16 September 2025 to build in public and see if people cared. We didn\'t crack the top 10, but users didn\'t just sign up: they created 100+ roadmaps and followed through. Ranking is nice; engagement matters more.']},
+   {h:'Mobile vs web',p:['The mobile app was built around screen-time rewards: unlock distracting apps only after finishing key tasks. iOS restrictions made that impossible, so it became a game instead: finish tasks, earn gold, spend it in a shop to dress up your avatar. The web app is built for focus: no avatar, no shop, just clean goal planning, weekly reviews and longer work sessions.'],media:[{img:'image-a2b2416f-6378-406d-b8c2-26ec1b606aab.png',cap:'Mobile app'}]},
+   {h:'The problem',p:['Reclaiming purposeful time in a distracted world.'],stats:[['2h 24m','average daily time on social media'],['5h+','for many students and young professionals'],['87%','of Gen Z and Millennials wish they used their phones more productively'],['$14.4B','productivity app market expected by 2026']]},
+   {h:'Understanding users',p:['I interviewed 20 people about how they set and organise goals, find and judge free learning resources, feel about reminders and mascots, and what rewards keep them going.'],media:[{vid:RMV('6897bacc415047208d9f8ef4/MfpIxL3aCFwCVRkiIZzzd'),cap:'Interview results'}],
+    feat:[['Goal-setting gaps','People set skill or creative goals but struggle with structure, time estimates and sticking to plans; most apps feel rigid.'],['Free-resource frustration','YouTube dominates, but quality is uncertain, links go stale and there is too much choice. Ratings and recency build trust.'],['Nudges','Friendly, timely reminders with snooze are welcome; loud or frequent alerts are not. A casual, empathetic mascot works.'],['Rewards','Visual milestones, screen-time credits and unlockables motivate most.']]},
+   {h:'Affinity mapping',media:[{img:'image-f949f8c4-b705-489a-b3f6-eba32aec2d75.jpg'},{img:'image-a3d56f13-1374-4619-94d7-788ea8ac2440.jpg'},{img:'image-a5dbef26-d4b1-49e3-a095-a9ce7da7c078.jpg'},{img:'image-07deae5f-46a4-4097-8384-db57586bf0f6.jpg'},{img:'image-4f73f8e1-b52a-46b0-8292-427d17e5e410.jpg'}],
+    list:['Users want low-effort, high-guidance structure: set a goal and be led gently.','Gamification works best when it is tangible and useful, like screen-time credits.','AI-generated, customisable short-term quests beat static task lists.','Resource overwhelm is real, so curation is a big value-add.','The companion should feel like a supportive friend, not a digital boss.']},
+   {h:'Personas & market',media:[{img:'image-3d718482-c0aa-47e6-863e-461ed2270550.png',cap:'User personas'},{img:'image-470c1f02-d360-4292-abeb-602ef62d49db.png'},{img:'image-dc6d5e02-4736-4dac-bb05-59c75b996f65.png',cap:'Five productivity apps compared'}]},
+   {h:'Flows & wireframes',media:[{img:'image-eae450d9-d6aa-4f89-a542-11d037d2071c.png'},{img:'image-57904ff6-af35-4514-abab-72a83e3f26ba.png'},{img:'image-6f5b3ba8-a7d1-49ef-b836-49e62bdcf53a.png'}],
+    list:['Sign up, pick an avatar, meet your buddy','Set screen time (social apps are monitored)','Enter a goal: the AI clarifies it and builds a roadmap','Complete quests, earn gold, spend it on rewards','Permissions: screen time, activity, and the buddy on the Dynamic Island']},
+   {h:'Visual design',media:[{img:'image-a08ed2b0-eb6b-4b0b-8fc5-11e12e3567e6.png',cap:'Moodboard and style board'},{img:'image-3bcd6373-79a8-4af8-85e5-92c8760a8c12.png',cap:'Typography'},{img:'image-8a87a36d-0dc0-4cff-afd7-aedc8466ef95.png',cap:'Colour palette'},{img:'image-93123b89-d8f5-4216-86d2-ceccc8ec3f30.png',cap:'Initial iterations'}]},
+   {h:'Final screens',
+    feat:[['Onboarding','Explains how the app works and asks for permissions, one step at a time.'],['AI goal clarifier','Type a goal in plain English; the AI turns it into a SMART objective.'],['App flow','An AI scraper pulls top-rated free tutorials into quests. Each morning brings 1–3 micro-quests; gold buys screen-time credits.'],['Edit quests','Skip AI tasks, add your own with links to free resources, or delete them.'],['Daily quests','Videos, links, blogs, podcasts and e-books; finishing them earns gold.'],['Dynamic Island buddy','A draggable mascot nudges you; nudges get rarer as you finish quests and more frequent if you over-scroll.']],
+    media:[{vid:RMV('6898063cbd06bc7bb3bc7015/L7QihuuDCQAJ61E2X4O-g'),cap:'Onboarding'},{vid:RMV('68980909de2705e7a5bc1c99/rSpiFdAv31IsaZ7faKQTT'),cap:'AI goal addition'},{vid:RMV('689813b81253d6c327965f5d/Nz8YDCFKC102LhMWYjiah'),cap:'App flow'},{vid:RMV('68981a72bd06bc7bb3bdf2cc/xq0Mweuxbv6ZA7wee3dIf'),cap:'Edit quests'},{vid:RMV('68981d5f341255e9aa1b6f09/9w5v9-ORAzxR_VT784F0a'),cap:'Daily quests'},{vid:RMV('68981f221c754e9432d26abe/i15B_9fY3QBjU7gBZb-lH'),cap:'Dynamic Island buddy'}]},
+   {h:'Light mode',media:[{img:'image-ddd0a1de-8ef0-47b7-adbf-0e1d406aa662.png'},{img:'image-34386032-7be0-4054-bcd0-44ccaa2e9c88.png'}],quote:'The mobile app is still in development.'}]},
+
+ {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · a feature',org:'Tinder · hackathon winner',year:'Jul 2024',role:'UI/UX designer · user researcher · PM',type:'Dating app feature',status:'Hackathon winner (team of 4)',c:'#ff5864',cat:['Product','Design','Hackathon'],
+  hi:['Won the 2024 Tindership hackathon with a team of 4','In-person dating through interest-based events for Gen Z'],
+  tag:'In-person dating reimagined for Gen Z through interest-based events. A hackathon winner during my Tinder internship.',
+  problem:'Gen Z is drifting away from dating apps: swipe fatigue, stigma and a wish to meet people in real life.',
+  cover:RMV('689b9f1ed01bf0e6869e0564/-ZMwVeHKsNXRFSU_T_xhg'),
+  meta:[['Timeline','Jul 2024 · 3 days'],['Role','UI/UX designer, user researcher, product manager'],['Discipline','Dating app feature'],['Type','Hackathon winner (team of 4)']],
+  skills:['UI/UX design','User research','Prototyping','Product vision'],
+  did:['Scraped 10+ subreddits and surveyed 100+ Gen Z users to understand dating fatigue.','Designed Circles: interest-based events, pre-event chats and post-event matching, with safety and success metrics.'],
+  secs:[
+   {h:'Overview',p:['The 2024 Tindership hackathon gave birth to Tinder Circles, a feature that moves beyond the swipe. Circles invites people to real-world events and activities that match their interests, so they can find love and build connections while swiping right on moments.'],media:[{img:'image-72338bd2-f66d-4e61-8192-4b25c43c398a.png'},{img:'image-f33e57d7-35a5-4944-bba0-90c40e4ed732.png'}]},
+   {h:'The problem',p:['Despite being digital natives, Gen Z is disengaging from traditional dating apps, driven by fatigue, stigma and a desire for authenticity. Tinder, Hinge and Bumble have all seen users drop off. Gen Z users often feel awkward stating serious intentions online, and half would rather meet someone while shopping than swipe on an app.'],media:[{img:'image-cb1fa12c-172b-4490-bdbd-bacdc8a85a41.png'}]},
+   {h:'Understanding users',p:['My team built a Reddit scraper across 10+ subreddits, ran sentiment analysis, clustered the patterns, and surveyed 100+ Gen Z participants.'],
+    stats:[['52.2%','feel there is a lack of genuine connection on the apps'],['71.5%','have experienced swipe fatigue'],['67.8%','agree dating apps feed hookup culture'],['80.5%','struggle to turn matches into real dates'],['72.8%','think organised events would lead to more meaningful connections'],['85.4%','prefer meeting people through friends, events or parties']],
+    media:[{img:'image-6ad961bf-216c-4674-a79c-93c66820c3c0.png'}],quote:'Gen Z\'s focus is self-improvement, and they want to meet people while doing the things they love.'},
+   {h:'Wireframes',p:['With three days, we moved fast and wireframed everything on a whiteboard.'],media:[{vid:RMV('689ba91109ec572503119816/iuEtxmxGRiEz8xOyK91er'),cap:'User flow and low-fidelity wireframes'}]},
+   {h:'The vision',p:['Circles breaks the cycle of superficial swiping, hookup fatigue and endless chatting with curated, interest-based events that create natural, in-person meet-cutes.'],
+    feat:[['Interest-based events','Pick circles like indie music nights, hiking, cooking classes, book swaps or board games. Events are personalised from swipes, bios, Spotify and interest tags.'],['Discovery & RSVP','A swipeable feed of event cards: theme, verified host, size, distance, and a preview of who is going.'],['Safety first','Every attendee is ID-verified before an RSVP is confirmed, with an optional friend check. Hosts get extra verification.'],['Group chats','A temporary event chat opens 48 hours before, with polls, icebreakers and AI moderation.'],['No profile superficiality','Bios and photos stay hidden until after the event. Afterwards you can "Reveal & Match" with people you clicked with.'],['In and after the event','Hosts run activities in Circle Mode; QR check-in earns Circle Points; a recap and a mutual "Circle Match" follow.']],
+    media:[{vid:RMV('689baaf1a83bfc0692b02f9b/rze4m4_YR8QYdtprejiGa'),cap:'High-fidelity flow'}]},
+   {h:'Success metrics',stats:[['20%+','event discovery → RSVP'],['80%+','RSVP → attendance'],['40%+','post-event match rate'],['+15%','day-30 retention lift']],
+    list:['Adoption: 30%+ of active users try it within 90 days; interest circles grow 10% a month.','Engagement: 25%+ repeat attendance; 8+ messages per attendee; 60%+ join icebreakers.','Connections: 50%+ still messaging after a week; 20%+ meet again offline.','Trust: event satisfaction 8/10+, NPS 50+, incident rate under 0.5%.','Business: +10% subscription revenue.'],media:[{vid:RMV('689bb23017f6607e7f80fed1/KJ5v_Ah_c2TsJFgMpgw5K')}]},
+   {h:'Revenue',feat:[['Event partners','Partner with platforms like Eventbrite or Meetup.'],['Paid events','Premium speed-dating nights, mixers or travel events bundled with Tinder Gold or Platinum.'],['Venues','Venues pay for featured placement, or Tinder curates premium listings behind a paywall.']],media:[{vid:RMV('689bb1c2d40908fb1b0638d2/75ndZ2zbRKS9DLIH3VNGt'),cap:'Prototype'}]}]},
+
+ {id:'applynk',t:'Applynk',full:'Applynk · my personal job application tracker',org:'Personal project',year:'2025',role:'Researcher · developer',type:'Productivity app',status:'Not live yet',c:'#f6a5c0',cat:['Side project','Engineering'],
+  hi:['Vibecoded in 30 minutes with Next.js, TypeScript and Gemini','Reads Gmail to track applications, and rewards goals with fun facts'],
+  tag:'My personal job-application tracker, with a gamified fun-fact garden to keep the hunt motivating.',
+  problem:'Job hunting is messy: lost track of applications, duplicates, copy-pasting into Notion, no idea which resume works, and zero reward along the way.',
+  cover:RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy'),
+  meta:[['Timeline','Vibecoded in 30 minutes'],['Role','Researcher, software developer'],['Discipline','Application tracker'],['Type','Productivity app']],
+  skills:['Vibecoding','Next.js','Gemini AI','Product design'],
+  did:['Connected Gmail to pull in application emails automatically, with no duplicates.','Built goals that unlock confetti and random fun facts, and planned resume A/B testing.'],
+  secs:[
+   {h:'Overview',p:['Applynk is my personal app (not live yet) that I vibecoded in 30 minutes to make the job hunt more motivating, and honestly more fun. It connects to Gmail, pulls in application emails and turns them into a clean, calm dashboard.','Hit your daily goal and Applynk celebrates with confetti and a random fun fact: space one day, history the next, cats the day after. Progress is rewarded with curiosity, not just metrics.'],media:[{vid:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y')}]},
+   {h:'The problem',p:['It started with my own late-night rants with friends about job hunting:'],list:['constantly losing track of applications','applying twice to the same job','copy-pasting details into a Notion board every time','not knowing which resume version was working','burning out because there was no reward in the process'],quote:'Something that feels like a coach cheering me on, not another to-do list.'},
+   {h:'Tech stack',p:['Built with Next.js and TypeScript in Cursor, powered by Gemini, and connected to Gmail to pull in job application emails automatically.']},
+   {h:'Core features',feat:[['Gmail parsing','Detects application emails and extracts company, role, date and status. Follow-ups update the existing entry, so there are no duplicates.'],['Goals & fun facts','Daily or weekly goals with shimmering progress bars, confetti, AI compliments and a fun fact for every goal met.'],['Calm UI','Soft, floral-inspired design with smooth animations: Today\'s list, a calendar view and a searchable master list, with emoji statuses 🌱📞🎤❌🎉.']],
+    media:[{vid:RMV('68d63d240667d865a2395100/KmXFjyH2ckZikzUxdWYJ8')},{img:'image-69539bb9-ecd4-4075-9c9f-bfe6a6c7ea80.png'},{vid:RMV('68d63e5b0667d865a2398f89/y5UTlPovdCelAKSssLEFB')}]},
+   {h:'Roadmap',feat:[['Phase 1 · The fun-fact garden','Gmail sync, dashboard, daily goals and resume A/B testing. Facts grow like flowers in a personal garden every time you hit a goal.'],['Phase 2 · The knowledge quest','Facts link into mini quests, rare "golden facts", and resumes that race each other for callbacks.'],['Phase 3 · The curiosity club','Trade facts with friends who are also job hunting, and keep a personal Factbook of everything you learned along the way.']]},
+   {h:'Risks',list:['Trusting Gmail access → clear, privacy-first messaging','Parsing errors → manual editing as a fallback','Adoption → quick, rewarding onboarding','Competition → design and gamification as the difference']}]},
+
+ {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design','Side project'],
+  hi:['Designed for both phone and in-car screens','Accessible, uncluttered interface with colourful 3D onboarding'],
   tag:'A map app for discovering stops along your route, designed for phone and car.',
   problem:'Navigation gets you there fast, but finding good stops on the way is hard.',
+  meta:[['Timeline','In progress'],['Role','Product designer'],['Discipline','Mobile and in-car UX'],['Type','Personal project']],
+  skills:['UX design','Maps','Automotive','Accessibility'],
   did:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.'],
-  outcome:null,tools:['UX design','Maps','Automotive','Accessibility']}];
+  secs:[{h:'The problem',p:['Navigation gets you there fast, but finding good stops on the way is hard.']},{h:'What I\'m doing',list:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.']},{h:'Coming up',p:['Screens and prototypes to add as the design comes together.']}]},
+
+ {id:'imprint',t:'Imprint',org:'Personal project',year:'Coming up',role:'UI/UX designer · researcher',type:'Sustainability social media',status:'Coming up',c:'#3fae6a',cat:['Design'],
+  hi:['Inspired by the UN\'s 17 sustainable development goals','UI/UX, user research, flows and prototyping'],
+  tag:'A sustainability-driven social media website, inspired by the 17 sustainable development goals set by the United Nations.',
+  problem:'Coming up.',
+  meta:[['Timeline','Coming up'],['Role','UI/UX designer, researcher'],['Discipline','Social media'],['Type','Personal project']],
+  skills:['UI/UX design','User research','User flows','Prototyping'],
+  did:['Coming up.'],secs:[{h:'Coming up',p:['A sustainability-driven social media website, inspired by the 17 sustainable development goals set by the United Nations. The case study is on its way.']}]}
+];
+
 const ART=[{t:'Gen Z slang',d:'Where ~300 US words from 2010–2026 came from, and why some catch on.'},{t:'News, politics and the movies',d:'How national mood and the news shape what films get made and watched.'},{t:'Jobs and political events',d:'Job descriptions, layoffs and LinkedIn posting after the news. In progress.'}];
 const HOB=[['Filmmaking','Making short films.'],['Directing theatre','Staging plays.'],['My two cats','Life with two cats.'],['Movie nights','Rewatching everything on the poster wall.']];
 const MOV=[['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9]];
@@ -935,7 +1153,7 @@ function projPic(pj,k){const T=tex(1152,840,(x,W,H)=>{x.scale(1.5,1.5);const w=7
 hotspot('projects','Folders · projects',[0,.6,1],g=>{
  const ox=-1.65;for(let k=0;k<4;k++)B(g,.88,.08+k*.1,.16,'#ffbf1f',ox,1.46+(.08+k*.1)/2,-4.22-k*.15,.02);
  [-1,1].forEach(s=>B(g,.04,.62,.66,'#f0a500',ox+s*.44,1.77,-4.45,.02));
- A.folders=PROJ.map((pj,i)=>{const F=new THREE.Group();const base=new THREE.Vector3(ox,1.54+i*.1,-4.22-i*.15);F.position.copy(base);F.rotation.x=-.12;g.add(F);
+ A.folders=PROJ.slice(0,4).map((pj,i)=>{const F=new THREE.Group();const base=new THREE.Vector3(ox,1.54+i*.1,-4.22-i*.15);F.position.copy(base);F.rotation.x=-.12;g.add(F);
   const dark=new THREE.Color(pj.c).multiplyScalar(.88).getStyle();
   B(F,.7,.55,.014,dark,0,.275,0,.006);const tx=-.2+i*.14;B(F,.3,.13,.014,dark,tx,.6,0,.006);
   {const lt=tex(640,192,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#fffdf8';x.beginPath();x.roundRect(0,0,w,h,26);x.fill();x.fillStyle='#141418';let fs=96;const Fn=z=>`700 ${z}px "Instrument Sans", Inter, sans-serif`;x.font=Fn(fs);while(x.measureText(pj.t).width>w-56&&fs>40){fs-=2;x.font=Fn(fs)}x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+4)});lt.anisotropy=8;TEXTFIX.push(lt);const lp=pl(F,.27,.085,lt,tx,.6,.009);lp.material.transparent=true}
@@ -1355,25 +1573,59 @@ pallEl.addEventListener('pointerover',e=>{const b=e.target.closest('.pi');fHover
 pallEl.addEventListener('focusin',e=>{const b=e.target.closest('.pi');if(b)fHover=+b.dataset.i});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openCase(o.dataset.open)});
 /* all projects on one clean page (opens from the last projects stop or "See all projects") */
-$('#pg').innerHTML=PROJ.map(p=>`<article class="pcard"><div class="ph" style="--pcol:${p.c}">${esc(p.t)}</div><div class="bd"><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.status)}</span></div><ul>${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">Open case study →</button></div></article>`).join('');
 const pgrid=$('#pgrid');const openGrid=()=>{pgrid.classList.add('on');pgrid.scrollTop=0;pgrid.querySelector('[data-gclose]').focus({preventScroll:true})};
 document.addEventListener('click',e=>{if(e.target.closest('[data-grid]'))openGrid();if(e.target.closest('[data-gclose]'))pgrid.classList.remove('on')},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pgrid.classList.contains('on')&&!caseEl.classList.contains('open'))pgrid.classList.remove('on')});
 /* project pages */
 const caseEl=$('#case');
-const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length];return `<div class="wrap"><div class="bar"><button data-close>← Back to portfolio</button><span style="color:var(--mute);font-size:13px">Project ${i+1} of ${PROJ.length}</span></div>
-<div class="hero"><p class="k">${esc(p.org)}</p><h1>${esc(p.t)}</h1><p class="tag">${esc(p.tag)}</p>
-<div class="grid"><div><b>Role</b>${esc(p.role)}</div><div><b>When</b>${esc(p.year)}</div><div><b>Type</b>${esc(p.type)}</div><div><b>Status</b>${esc(p.status)}</div></div></div>
-<section><h2>The problem</h2><p>${esc(p.problem)}</p></section>
-<section><h2>What I did</h2><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></section>
-<section><h2>Outcome</h2><p class="${p.outcome?'':'todo'}">${esc(p.outcome||'Results, metrics and visuals to add.')}</p></section>
-<section><h2>Skills</h2><div class="chips">${p.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div></section>
-<div class="next"><button class="btn ghost" data-close>Back to all projects</button><button class="btn" data-go="${esc(nx.id)}">Next: ${esc(nx.t)} →</button></div>
-<p class="note">Draft copy from my notes.</p></div>`};
+/* (v84) projects page + project pages, in the room's toy-box look */
+const PJCATS=['All',...new Set(PROJ.flatMap(p=>p.cat||[]))];
+const pjMedia=(m,big)=>{if(!m)return '';
+ if(m.img)return `<img loading="lazy" decoding="async" src="${RMI(m.img,big?1800:1200)}" alt="${esc(m.cap||'')}">`;
+ const v=m.vid||(m.hls?m:null);if(v)return `<video muted loop playsinline preload="none" poster="${v.poster}" data-hls="${v.hls}"></video>`;
+ if(m.yt)return `<button class="cs-yt" data-yt="${m.yt}" aria-label="Play video"><img loading="lazy" src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button>`;return ''};
+const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" decoding="async" src="${RMI(c.img,big?1600:900)}" alt="">`;if(c&&c.hls)return `<img loading="lazy" decoding="async" src="${c.poster}" alt=""><span class="pj-play" aria-hidden="true">▶</span>`;
+ return `<span class="pj-art" aria-hidden="true"><b>${esc(p.t)}</b><i></i><i></i><i></i></span>`};
+const pjCard=(p,i)=>`<article class="pj-card${i===0?' big':''}" style="--pcol:${p.c}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
+ <span class="pj-tab">${String(i+1).padStart(2,'0')} · ${esc(p.type)}</span>
+ <div class="pj-cover">${pjCover(p,i===0)}</div>
+ <div class="pj-body"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p><div class="pj-chips">${(p.skills||[]).slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+ <div class="pj-foot"><span>${esc(p.year)} · ${esc(p.status)}</span><b>Open →</b></div></div></article>`;
+$('#pgrid').innerHTML=`<div class="pj-wrap"><div class="pj-head"><div><p class="k">The folders</p><h2 class="pj-title">Projects</h2><p class="pj-sub">Things I've built, researched and designed: products, research, data stories and side projects.</p></div><button class="pj-back" data-gclose>← Back to the room</button></div>
+ <div class="pj-filters" role="group" aria-label="Filter projects">${PJCATS.map((c,i)=>`<button class="pj-f${i?'':' on'}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="pj-grid" id="pg">${PROJ.map(pjCard).join('')}</div></div>`;
+$('#pgrid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(!f)return;$('#pgrid').querySelectorAll('.pj-f').forEach(b=>b.classList.toggle('on',b===f));const k=f.dataset.f;
+ $('#pgrid').querySelectorAll('.pj-card').forEach(c=>c.hidden=!(k==='All'||c.dataset.cat.split('|').includes(k)))});
+$('#pgrid').addEventListener('keydown',e=>{const c=e.target.closest('.pj-card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCase(c.dataset.open)}});
+const pjSec=(s,k)=>`<section class="cs-sec"><div class="cs-sh"><span class="cs-n">${String(k+1).padStart(2,'0')}</span><h2>${esc(s.h)}</h2></div><div class="cs-sb">
+ ${(s.p||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
+ ${s.stats?`<div class="cs-stats">${s.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
+ ${s.list?`<ul class="cs-list">${s.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+ ${s.feat?`<div class="cs-feat">${s.feat.map(([h,t])=>`<div><b>${esc(h)}</b><p>${esc(t)}</p></div>`).join('')}</div>`:''}
+ ${s.media?`<div class="cs-gal n${Math.min(s.media.length,3)}">${s.media.map(m=>`<figure class="cs-fig">${pjMedia(m,s.media.length===1)}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div>`:''}
+ ${s.embed?`<div class="cs-embed"><iframe loading="lazy" src="${s.embed}" title="Interactive story"></iframe><a class="cs-btn pri" href="${s.embed}" target="_blank" rel="noopener">Open full screen ↗</a></div>`:''}
+ ${s.quote?`<blockquote class="cs-q">${esc(s.quote)}</blockquote>`:''}</div></section>`;
+const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length],pv=PROJ[(i+PROJ.length-1)%PROJ.length];return `<div class="cs-wrap">
+ <div class="cs-bar"><button class="pj-back" data-close>← All projects</button><span class="cs-count">${String(i+1).padStart(2,'0')} / ${String(PROJ.length).padStart(2,'0')}</span><span class="cs-nav"><button data-go="${pv.id}" aria-label="Previous project">←</button><button data-go="${nx.id}" aria-label="Next project">→</button></span></div>
+ <header class="cs-hero"><div><p class="k">${esc(p.org)}</p><h1>${esc(p.t)}</h1><p class="cs-tag">${esc(p.tag)}</p>
+  ${p.links?`<div class="cs-links">${p.links.map(([t,u],k)=>`<a class="cs-btn${k?'':' pri'}" href="${u}" ${/^https?:/.test(u)||u.endsWith('.html')?'target="_blank" rel="noopener"':''}>${esc(t)} ${/^https?:|\.html$/.test(u)?'↗':'→'}</a>`).join('')}</div>`:''}</div>
+  <div class="cs-meta">${(p.meta||[]).map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div></header>
+ ${p.cover?`<div class="cs-cover">${p.cover.hls?pjMedia({vid:p.cover},true):pjMedia(p.cover,true)}</div>`:''}
+ ${p.skills?`<div class="cs-skills">${p.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+ ${(p.secs||[]).map(pjSec).join('')}
+ <button class="cs-next" data-go="${nx.id}" style="--pcol:${nx.c}"><span class="pj-tab">Next project</span><b>${esc(nx.t)}</b><span>${esc(nx.tag)}</span><i>→</i></button></div>`};
+/* videos: HLS from Readymag (native on Safari, hls.js elsewhere), played only while on screen */
+let HLSP=null;const needHls=()=>HLSP||(HLSP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=()=>res(window.Hls);s.onerror=rej;document.head.appendChild(s)}));
+const vio=new IntersectionObserver(es=>es.forEach(async en=>{const v=en.target;if(en.isIntersecting){if(!v.dataset.ready){v.dataset.ready=1;const u=v.dataset.hls;
+  if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=u;else{try{const H=await needHls();if(H&&H.isSupported()){const h=new H({maxBufferLength:12});h.loadSource(u);h.attachMedia(v);v._h=h}}catch(e){}}}
+  v.play&&v.play().catch(()=>{})}else v.pause&&v.pause()}),{rootMargin:'120px'});
+const wireMedia=root=>{root.querySelectorAll('video[data-hls]').forEach(v=>vio.observe(v));
+ root.querySelectorAll('.cs-yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)},{once:true}))};
+
 function openCase(id){location.hash='project-'+id}
 function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;
  if(i<0){if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
- caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
+ caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
 addEventListener('hashchange',route);
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){location.hash='s-projects-all';return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open'))location.hash='s-projects-all'});
@@ -1875,5 +2127,11 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  phone; only if a phone really can't keep up does it switch itself to the still pictures.    2026-12-14 — v83: Smoother pinch-zoom on phones: zoom follows your fingers without jitter, no more jumping back to the
                  start when pinching out, no accidental turning right after a pinch, and the browser's own page zoom no
                  longer fights the room's zoom.
+    2026-12-14 — v84: New projects page and project pages in the room's look (cream cards, ink outlines, hard shadows,
+                 serif headings with the yellow underline, mono labels, coloured folder tabs). Content brought over from
+                 the Readymag portfolio: Arc, Goal-Digger, Tinder Circles and Applynk, with their text, images, videos,
+                 YouTube demos and links. Rizz & Fall added as a project with the full interactive story at
+                 projects/rizz-and-fall.html. Filters by type, next/previous project, videos play only on screen.
+                 Images and videos are served from Readymag's public CDN.
 -->
 </html>
