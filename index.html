@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v80)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v81)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -462,6 +462,49 @@ body.shot,html:has(body.shot){background:transparent!important}body.shot #wxbg{d
 #wxmenu button[data-wx=live]{border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;margin-bottom:4px}
 @media (max-width:760px){#wxchip{left:12px;bottom:auto;top:64px}#wxmenu{bottom:auto;top:calc(100% + 8px)}}
 body.shot #wxchip{display:none!important}
+/* ===== (v81) phone layout, rebuilt: top bar (name · weather · Menu), room picture up top, card as a bottom sheet,
+   controls in one bottom row that never covers the card ===== */
+#menubtn{display:none}
+@media (max-width:760px){
+ nav{padding:10px 12px!important;gap:8px;overflow:visible!important;align-items:center}
+ #home{font-size:18px!important;padding:5px 12px!important}
+ #menubtn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;pointer-events:auto;background:var(--card);color:var(--ink);border:2px solid var(--edge);box-shadow:3px 3px 0 var(--hard);border-radius:999px;padding:7px 14px;font:600 14px/1 var(--sans,Inter),system-ui,sans-serif;min-height:40px}
+ .navl{display:none!important}
+ nav.open .navl{display:flex!important;flex-direction:column;position:fixed;top:62px;right:12px;left:auto;min-width:210px;padding:8px!important;border-radius:18px!important;gap:2px;pointer-events:auto;z-index:40}
+ nav.open .navl a{padding:12px 16px!important;border-radius:12px;font-size:16px}
+ #wxchip{top:12px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%);z-index:12}
+ #wxbtn{padding:7px 11px;min-height:40px;max-width:44vw}#wxbtn .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #wxmenu{left:50%!important;transform:translateX(-50%);top:calc(100% + 8px)!important;bottom:auto!important}
+ .st{align-items:flex-end!important;padding:64px 12px 70px!important}
+ .card,.card.hero{width:100%!important;max-height:calc(54dvh - 20px)!important;padding:18px 18px 16px!important;border-radius:20px!important;box-shadow:3px 3px 0 var(--hard)!important}
+ .card h2{font-size:26px!important;line-height:1.1}.card p,.card li,.rows>div,.rows>button{font-size:15px}.lede{font-size:16px!important}
+ .nm{font-size:38px!important;line-height:.98!important}
+ .card .k{font-size:11px}
+ #lights{left:12px!important;bottom:12px!important;padding:4px!important;gap:4px}#ledrow{display:none!important}
+ #modes button{padding:6px 12px!important;min-height:36px;font-size:13px}
+ #scrollhint{left:auto!important;right:12px!important;bottom:12px!important;transform:none!important;min-height:44px;padding:8px 14px 8px 12px}
+ #dots,#zoombtns,#zoomtip{display:none!important}
+ #pgrid .wrap{padding:76px 14px 40px!important}#pgrid .top{flex-wrap:wrap}#pgrid .g{grid-template-columns:1fr!important;gap:14px}
+ #case .wrap{padding:12px 16px 60px!important}#case h1{font-size:34px!important;line-height:1.05}
+ #tip{display:none!important}
+}
+/* phones: each card shows a short version; "More" opens the full text */
+.card>.more{display:none}
+@media (max-width:760px){
+ .card{position:relative}
+ .card>.more{display:inline-flex;position:absolute;top:12px;right:12px;z-index:2;align-items:center;gap:4px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12px/1 var(--sans,Inter),system-ui,sans-serif;min-height:30px}
+ .card:not(.open){max-height:40dvh!important;overflow:hidden!important}
+ .card.open{max-height:calc(100dvh - 150px)!important;overflow:auto!important}
+ .card:not(.open) .facts,.card:not(.open) .hint,.card:not(.open) .note,.card:not(.open) ul,.card:not(.open) .meta,.card:not(.open) .cap,.card:not(.open) details.plantit form{display:none!important}
+ .card:not(.open)>p:not(.k):not(.roles2):not(.cap){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
+ .card:not(.open)>p:not(.k):not(.roles2):not(.cap)~p:not(.k){display:none!important}
+ .card:not(.open) .rows>:nth-child(n+4){display:none}.card:not(.open) .rows.two>:nth-child(n+5){display:none}.card:not(.open) .rows.two>:nth-child(n+3){}
+ .card:not(.open) #ideas>:nth-child(n+2){display:none}
+ .card:not(.open) .rows small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ .card h2{padding-right:70px}.card .k{max-width:calc(100% - 80px)}
+}
+@media (max-width:380px){#wxbtn .tx{display:none}#wxbtn{padding:7px 10px}.nm{font-size:34px!important}#modes button{padding:6px 10px!important}}
+@media (max-width:760px) and (max-height:620px){.card,.card.hero{max-height:calc(60dvh - 20px)!important}}
 body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
@@ -677,7 +720,9 @@ neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
 let MIRROR=null;
 /* mirror leaning on the wall */
-{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:LITE?320:640,textureHeight:LITE?640:1280,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl}
+{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:LITE?320:640,textureHeight:LITE?640:1280,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl;
+ /* (v81) the reflection needs a sky behind it now that the 3D view is see-through (otherwise it shows black) */
+ {const ob=gl.onBeforeRender;gl.onBeforeRender=function(...a){const prev=scene.background;scene.background=window.__mirrorBG||null;try{ob.apply(this,a)}finally{scene.background=prev}}}}
 
 /* ---------- desk set ---------- */
 const desk=grp(room,-1.6,0,-4.1);
@@ -771,7 +816,7 @@ function setWeather(st){WX.state=st;[skyDay,skyNight].forEach((t,k)=>{const u=t.
 const WXP=(()=>{const n=160,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=1.45+Math.random()*1.7;pos[i*3+1]=2.7+Math.random()*1.8;pos[i*3+2]=-5.6+Math.random()*.35}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:'#cfe0f2',size:.022,transparent:true,opacity:.85,depthWrite:false}));p.visible=false;room.add(p);
  p.userData.tick=dt=>{if(!p.visible)return;const a=g.attributes.position.array,sn=p.userData.snow;for(let i=0;i<n;i++){a[i*3+1]-=dt*(sn?.35:3.2);if(sn)a[i*3]+=Math.sin(performance.now()/700+i)*dt*.08;if(a[i*3+1]<2.75)a[i*3+1]=4.5}g.attributes.position.needsUpdate=true};return p})();
-window.__setWeather=s=>setWeather(s);
+window.__setWeather=s=>setWeather(s);[skyDay,skyNight].forEach((t,k)=>{const u=t.userData;if(u&&u.x){drawSky(u.x,u.w,u.h,k===1,WX.state);t.needsUpdate=true}});
 (async()=>{try{const TZ={'America/New_York':[40.7,-74],'America/Detroit':[42.3,-83.1],'America/Chicago':[41.9,-87.6],'America/Denver':[39.7,-105],'America/Los_Angeles':[34.1,-118.2],'America/Phoenix':[33.4,-112.1],'America/Toronto':[43.7,-79.4],'America/Vancouver':[49.3,-123.1],'America/Mexico_City':[19.4,-99.1],'America/Sao_Paulo':[-23.5,-46.6],'America/Bogota':[4.7,-74.1],'America/Lima':[-12,-77],'America/Santiago':[-33.4,-70.6],'America/Argentina/Buenos_Aires':[-34.6,-58.4],'America/Halifax':[44.6,-63.6],'America/Anchorage':[61.2,-149.9],'Pacific/Honolulu':[21.3,-157.9],'America/Indiana/Indianapolis':[39.8,-86.2],
   'Europe/London':[51.5,-.1],'Europe/Dublin':[53.3,-6.3],'Europe/Lisbon':[38.7,-9.1],'Europe/Paris':[48.9,2.35],'Europe/Berlin':[52.5,13.4],'Europe/Madrid':[40.4,-3.7],'Europe/Rome':[41.9,12.5],'Europe/Amsterdam':[52.4,4.9],'Europe/Zurich':[47.4,8.5],'Europe/Stockholm':[59.3,18.1],'Europe/Warsaw':[52.2,21],'Europe/Athens':[38,23.7],'Europe/Istanbul':[41,29],'Europe/Moscow':[55.8,37.6],
   'Asia/Dubai':[25.2,55.3],'Asia/Karachi':[24.9,67],'Asia/Kolkata':[28.6,77.2],'Asia/Calcutta':[28.6,77.2],'Asia/Dhaka':[23.8,90.4],'Asia/Bangkok':[13.75,100.5],'Asia/Singapore':[1.35,103.8],'Asia/Jakarta':[-6.2,106.8],'Asia/Hong_Kong':[22.3,114.2],'Asia/Shanghai':[31.2,121.5],'Asia/Manila':[14.6,121],'Asia/Seoul':[37.6,127],'Asia/Tokyo':[35.7,139.7],
@@ -812,7 +857,7 @@ const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
- BGC.set(day?(WX.bg[WX.state]||'#ffffff'):'#0a0e1f');scene.background=null;window.__wxL&&__wxL(MODE,WX.state);document.documentElement.style.setProperty('--wxbg',WX.bg[WX.state]||'#ffffff');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
+ BGC.set(day?(WX.bg[WX.state]||'#ffffff'):'#0a0e1f');scene.background=null;window.__mirrorBG=BGC;window.__wxL&&__wxL(MODE,WX.state);document.documentElement.style.setProperty('--wxbg',WX.bg[WX.state]||'#ffffff');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
@@ -965,7 +1010,7 @@ hotspot('achievements','Trophy shelf · achievements',[1,.2,.1],g=>{
   [-1,1].forEach(s=>{const hd=T(t,.055,.022,col,0,.33,s*.16,Math.PI*2,M);hd.rotation.y=Math.PI/2});
   const st=star(t,.05,'#fbf8f4',.15,.3,0,{},.015);st.rotation.y=Math.PI/2;return t});
 },2.6);
-relocate(H.achievements,[-4.65,2.35,3.35],[4.05,3.12,-4.62],-Math.PI/2,[0,.15,1],.85);
+relocate(H.achievements,[-4.65,2.35,3.35],[4.38,3.12,-4.62],-Math.PI/2,[0,.15,1],.62);
 
 hotspot('games','Arcade · games',[-.35,.3,1],g=>{
  const a=grp(g,4.05,0,-4.05,-Math.PI/5);const pu='#efe8da',pk='#d9402b';
@@ -1283,7 +1328,7 @@ const views={};
 function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
  views.hero={pos:new THREE.Vector3(11.5,9,11.5).multiplyScalar(k),tgt:new THREE.Vector3(0,1.5,0)};
  views.outro={pos:new THREE.Vector3(6,11,15).multiplyScalar(k),tgt:new THREE.Vector3(0,1,0)};
- views.about={pos:new THREE.Vector3(2.45,2.1,-1.0),tgt:new THREE.Vector3(1.85,1.35,-4.4)};
+ views.about={pos:new THREE.Vector3(2.45,2.1,-1.0),tgt:new THREE.Vector3(1.85,1.35,-4.4)};if(nar){const v=views.about;v.pos.sub(v.tgt).multiplyScalar(1.3).add(v.tgt)}
  {const fd=(nar?1.25:1.08)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projects={pos:new THREE.Vector3(-1.55,2.0,-3.2+fd),tgt:new THREE.Vector3(-1.55,2.22,-3.2)}}
  hot.forEach(g=>{const id=g.userData.id;if(id==='hero')return;const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
@@ -1343,6 +1388,14 @@ cnv.addEventListener('contextmenu',e=>e.preventDefault());
 cnv.addEventListener('dblclick',()=>{yawT=pitchT=0;ZT=1;PANT.set(0,0,0)});
 function goHome(){yawT=pitchT=0;ZT=1;PANT.set(0,0,0);window.scrollTo({top:0,behavior:'instant'})}
 $('#home').addEventListener('click',goHome);
+/* (v81) phones: More / Less on each card */
+document.querySelectorAll('main .card').forEach(c=>{const b=document.createElement('button');b.type='button';b.className='more';b.setAttribute('aria-expanded','false');b.textContent='More +';c.prepend(b);
+ b.addEventListener('click',e=>{e.stopPropagation();const o=!c.classList.contains('open');c.classList.toggle('open',o);b.textContent=o?'Less −':'More +';b.setAttribute('aria-expanded',String(o));if(!o)c.scrollTop=0})});
+/* (v81) phones: the section links fold into a Menu button */
+{const nav=document.querySelector('nav'),mb=document.createElement('button');mb.id='menubtn';mb.type='button';mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open the menu');mb.innerHTML='<span aria-hidden="true">☰</span> Menu';nav.appendChild(mb);
+ const close=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.innerHTML='<span aria-hidden="true">☰</span> Menu'};
+ mb.addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));mb.innerHTML=o?'<span aria-hidden="true">✕</span> Close':'<span aria-hidden="true">☰</span> Menu'});
+ nav.querySelector('.navl').addEventListener('click',e=>{if(e.target.closest('a'))close()});addEventListener('pointerdown',e=>{if(!nav.contains(e.target))close()})}
 
 /* (v65) zoom out to go back to the room: trackpad pinch-out / ctrl+scroll out, two-finger pinch on touch, or Esc */
 {const ZMIN=.28,ZMAX=1.7;let acc=0,accT=0;const zray=new THREE.Raycaster(),zp=new THREE.Vector2(),zpl=new THREE.Plane(),zhit=new THREE.Vector3();
@@ -1379,7 +1432,7 @@ function scrollState(){const y=scrollY+innerHeight/2;const c=secs.map(s=>s.offse
  return {pos:a.pos.clone().lerp(b.pos,e),tgt:a.tgt.clone().lerp(b.tgt,e),act:t<.5?i:Math.min(i+1,secs.length-1)}}
 let first=true;const camT=new THREE.Vector3();
 function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<h?50:34;
- if(window.EXPON)camera.clearViewOffset();else if(w>=760)camera.setViewOffset(w,h,-w*.2,0,w,h);else camera.setViewOffset(w,h,0,h*.2,w,h);camera.updateProjectionMatrix();computeViews()}
+ if(window.EXPON)camera.clearViewOffset();else if(w>=760)camera.setViewOffset(w,h,-w*.2,0,w,h);else camera.setViewOffset(w,h,0,h*.25,w,h);camera.updateProjectionMatrix();computeViews()}
 addEventListener('resize',size);size();
 /* depth of field: whatever the camera is looking at stays sharp, the rest of the room softly blurs */
 
@@ -1794,5 +1847,12 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-14 — v80: Trophy shelf moved up above the arcade machine, so the wall over the desk and projects is clear.
                  Clouds redrawn to look natural (soft wisps, lit tops, shaded undersides, a layered deck when overcast),
                  both in the sky behind the room and through the window.
+    2026-12-14 — v81: Phone layout rebuilt: slim top bar (name, weather, Menu button that opens the section links),
+                 the room picture in the top part of the screen, each card as a bottom sheet, and the Day/Night switch
+                 and Scroll button in one row along the bottom so nothing covers the text. Bigger tap targets, a
+                 one-column projects page, tighter project pages. Trophy shelf shortened and moved right so it no
+                 longer overlaps the window curtain. On phones each card shows a short version (heading, a line or
+                 two, the first few items) with a More button for the full text, so the room stays visible. The
+                 mirror no longer shows a black background behind the reflection.
 -->
 </html>
