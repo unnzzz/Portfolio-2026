@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v85)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v86)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -600,6 +600,117 @@ body.shot #wxchip{display:none!important}
 @media(max-width:560px){.pj-wrap{padding:76px 14px 60px!important}.pj-grid{grid-template-columns:1fr!important;gap:34px}.pj-body h3{font-size:30px}.cs-wrap{padding:8px 14px 60px}.cs-meta{grid-template-columns:1fr 1fr;gap:8px}.cs-meta div{padding:10px}.cs-meta span{font-size:13.5px}
  .cs-gal.n2,.cs-gal.n3{grid-template-columns:1fr}.cs-sb>p{font-size:16.5px}.cs-stats{grid-template-columns:1fr 1fr}.cs-stats b{font-size:32px}.cs-embed iframe{height:70vh}#case.cs2 h1{font-size:54px!important}.cs-tag{font-size:18px}.cs-next{padding:22px 18px}.cs-next i{width:48px;height:48px;font-size:24px}}
 
+/* ===== (v86) interactive case-study pieces ===== */
+.cs-prog{position:absolute;left:0;right:0;bottom:6px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--edge) 12%,transparent);overflow:hidden}
+.cs-prog i{display:block;height:100%;width:0;background:var(--pc);border-radius:4px;transition:width .12s linear}
+.cs-bar{position:sticky}
+.cs-toc{position:fixed;right:22px;top:50%;transform:translate(24px,-50%);opacity:0;pointer-events:none;z-index:46;display:flex;flex-direction:column;gap:6px;transition:opacity .3s,transform .3s}
+.cs-toc.show{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.cs-toc button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:0;padding:3px 0;cursor:pointer;color:var(--ink);font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.cs-toc button span{opacity:0;transform:translateX(6px);transition:.2s;background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:5px 9px;box-shadow:2px 2px 0 var(--hard)}
+.cs-toc:hover button span,.cs-toc button.on span{opacity:1;transform:none}
+.cs-toc:not(:hover) button:not(.on) span{opacity:0}
+.cs-toc button i{order:2;width:10px;height:10px;border-radius:50%;border:2px solid var(--edge);background:var(--card);transition:.2s}
+.cs-toc button.on i{background:var(--pc);transform:scale(1.35)}
+@media(max-width:1180px){.cs-toc{display:none}}
+.cs-sec,.cs-cover{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.cs-sec.in,.cs-cover.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.cs-sec,.cs-cover{opacity:1;transform:none;transition:none}}
+.cs-fig img,.tr-shots img{cursor:zoom-in}
+.cs-gal:not(.n2):not(.n3) .cs-fig img{max-height:72vh;object-fit:contain;background:#fff}
+/* product tour */
+.cs-tour{background:var(--card);border:2px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--hard);overflow:hidden}
+.tr-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px;border-bottom:2px solid var(--edge);background:color-mix(in srgb,var(--pc) 10%,var(--card));scrollbar-width:none}
+.tr-tabs::-webkit-scrollbar{display:none}
+.tr-tabs button{flex:none;display:flex;align-items:center;gap:7px;font:600 13px/1 var(--sans);color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:999px;padding:8px 14px 8px 8px;cursor:pointer;min-height:40px;transition:transform .15s}
+.tr-tabs button i{font:700 10px/1 var(--mono);font-style:normal;background:color-mix(in srgb,var(--edge) 10%,transparent);border-radius:999px;padding:5px 6px}
+.tr-tabs button.on{background:var(--edge);color:var(--card)}.tr-tabs button.on i{background:var(--pc);color:#141418}
+.tr-tabs button:hover{transform:translateY(-1px)}
+.tr-stage{position:relative}
+.tr-pane{display:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;padding:20px;align-items:start}
+.tr-pane.on{display:grid;animation:trIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes trIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.tr-win{border:2px solid var(--edge);border-radius:14px;overflow:hidden;background:#f6f7fb;box-shadow:4px 4px 0 var(--hard)}
+.tr-chrome{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:2px solid var(--edge);background:#fffaf0}
+.tr-chrome i{width:10px;height:10px;border-radius:50%;background:#ff5f57;border:1px solid #141418}.tr-chrome i:nth-child(2){background:#febc2e}.tr-chrome i:nth-child(3){background:#28c840}
+.tr-chrome span{margin-left:8px;font:500 11.5px/1 var(--mono);color:#5b5f6b;background:#fff;border:1.5px solid #d9dbe3;border-radius:999px;padding:5px 10px;flex:1;max-width:280px}
+.tr-shots{max-height:460px;overflow:auto;display:flex;flex-direction:column;gap:2px;background:#e9ebf2}
+.tr-shots img{width:100%;display:block}
+.tr-copy{display:flex;flex-direction:column;gap:10px;padding:6px 4px}
+.tr-k{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tr-copy h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;margin:0}
+.tr-copy p{margin:0;font-size:16.5px;line-height:1.55;color:var(--lede)}
+.tr-copy ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tr-copy li{font-size:14.5px;padding:8px 12px;border:1.5px solid color-mix(in srgb,var(--edge) 40%,transparent);border-radius:12px;background:var(--chip)}
+.tr-copy li::before{content:"✓ ";color:var(--pc);font-weight:700}
+.tr-nav{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.tr-nav button{font:600 13px/1 var(--sans);color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:999px;padding:10px 14px;box-shadow:2px 2px 0 var(--hard);cursor:pointer;min-height:42px}
+.tr-nav button:last-child{background:var(--hl,#ffd23f);color:#141418}
+/* consent flow */
+.cs-flow{background:var(--card);border:2px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--hard);padding:18px}
+.fl-track{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px}
+.fl-node{display:flex;align-items:center;gap:8px;font:600 13px/1.15 var(--sans);color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;text-align:left;max-width:190px}
+.fl-node:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--hard)}
+.fl-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--chip);font-size:16px;flex:none}
+.fl-node.done{background:color-mix(in srgb,var(--pc) 14%,var(--card))}
+.fl-node.on{background:var(--pc);color:#fff;box-shadow:3px 3px 0 var(--hard);transform:translateY(-2px)}
+.fl-node.on .fl-ic{background:rgba(255,255,255,.25)}
+.fl-arr{width:18px;height:2px;background:var(--edge);position:relative;flex:none}.fl-arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--edge);border-right:0}
+.fl-q{display:flex;align-items:center;gap:10px;background:#fff3b0;color:#141418;border:2px dashed var(--edge);border-radius:14px;padding:8px 10px}
+.fl-q b{font-size:13.5px}
+.fl-yn{display:flex;border:2px solid #141418;border-radius:999px;overflow:hidden}
+.fl-yn button{border:0;background:#fffaf0;color:#141418;font:700 12px/1 var(--sans);padding:7px 12px;cursor:pointer}
+.fl-yn button.on{background:#141418;color:#fffaf0}
+.cs-flow .fl-no{display:none}.cs-flow.ans-no .fl-no{display:flex}.cs-flow.ans-no .fl-yes{display:none}
+.fl-detail{display:flex;gap:16px;align-items:center;margin-top:16px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--pc) 9%,var(--card));border:2px solid var(--edge);min-height:92px;animation:trIn .35s}
+.fl-big{font-size:40px;width:64px;height:64px;display:grid;place-items:center;border-radius:16px;background:var(--card);border:2px solid var(--edge);flex:none}
+.fl-detail b{font-family:var(--serif);font-weight:400;font-size:28px;display:block;line-height:1.05}
+.fl-detail p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:var(--lede)}
+.fl-ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.fl-ctl button{font:600 13px/1 var(--sans);background:var(--hl,#ffd23f);color:#141418;border:2px solid var(--edge);border-radius:999px;padding:10px 16px;box-shadow:2px 2px 0 var(--hard);cursor:pointer;min-height:42px}
+.fl-pos{font:600 12px/1 var(--mono);color:var(--mute)}
+/* consent blur demo */
+.cs-blur{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.bl-img{position:relative;border:2px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--hard);background:#ddd}
+.bl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bl-face{position:absolute;border-radius:12px;transition:backdrop-filter .45s,background .45s,box-shadow .3s;outline:3px solid transparent}
+.bl-face.pend,.bl-face.no{backdrop-filter:blur(16px) saturate(.8);-webkit-backdrop-filter:blur(16px) saturate(.8);background:rgba(255,255,255,.06)}
+.bl-face.pend{outline-color:#ffd23f;outline-style:dashed}.bl-face.no{outline-color:#ff4d4d}.bl-face.yes{outline-color:#28c840}
+.bl-face span{position:absolute;left:0;top:-30px;font:700 12px/1 var(--mono);background:#141418;color:#fffaf0;border-radius:8px;padding:6px 8px;white-space:nowrap}
+.bl-face.yes span::after{content:" ✓"}.bl-face.no span::after{content:" ✕"}.bl-face.pend span::after{content:" …"}
+.bl-stamp{position:absolute;right:12px;bottom:12px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#141418;color:#fffaf0;border-radius:999px;padding:8px 12px;border:2px solid #fffaf0}
+.bl-stamp.ok{background:#28c840;color:#141418;border-color:#141418}
+.bl-side{display:flex;flex-direction:column;gap:12px}
+.bl-row{background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:12px;box-shadow:3px 3px 0 var(--hard)}
+.bl-row b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;margin-bottom:8px}
+.bl-seg{display:flex;border:2px solid var(--edge);border-radius:999px;overflow:hidden}
+.bl-seg button{flex:1;border:0;background:var(--card);color:var(--ink);font:600 12.5px/1 var(--sans);padding:10px 6px;cursor:pointer;min-height:40px}
+.bl-seg button+button{border-left:2px solid var(--edge)}
+.bl-seg button.on[data-v=yes]{background:#28c840;color:#141418}.bl-seg button.on[data-v=no]{background:#ff4d4d;color:#141418}.bl-seg button.on[data-v=pend]{background:#ffd23f;color:#141418}
+.bl-status{font-size:15px;line-height:1.5;color:var(--lede);padding:12px 14px;border-radius:14px;border:2px dashed color-mix(in srgb,var(--edge) 35%,transparent)}
+.bl-status b{color:var(--ink)}
+.bl-reset{align-self:flex-start;font:600 12px/1 var(--mono);background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:4px 0}
+/* charts */
+.cs-chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ch-card{background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--hard);display:flex;flex-direction:column;gap:12px}
+.ch-card>b{font:600 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ch-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.ch-row span{font-size:14px;color:var(--ink)}
+.ch-row em{font-style:normal;font-family:var(--serif);font-size:26px;line-height:1;grid-row:1/3;grid-column:2;align-self:end}
+.ch-bar{height:14px;border:2px solid var(--edge);border-radius:999px;overflow:hidden;background:var(--chip)}
+.ch-bar i{display:block;height:100%;width:0;background:var(--pc);border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.cs-sec.in .ch-bar i{width:var(--w)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;gap:14px;background:rgba(12,12,18,.86);backdrop-filter:blur(6px);padding:24px}
+.lb.on{display:flex;animation:trIn .25s}
+.lb figure{margin:0;max-width:min(1400px,88vw);max-height:88vh;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb img{max-width:100%;max-height:80vh;border-radius:12px;border:2px solid #fffaf0;background:#fff;object-fit:contain}
+.lb figcaption{font:500 12.5px/1.4 var(--mono);color:#e9e4da;text-align:center}
+.lb button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #fffaf0;background:#141418;color:#fffaf0;font-size:18px;cursor:pointer}
+.lb .lb-x{position:absolute;top:18px;right:18px}
+@media(max-width:860px){.tr-pane{grid-template-columns:1fr;padding:14px}.tr-copy h3{font-size:32px}.tr-shots{max-height:340px}.cs-blur{grid-template-columns:1fr}.fl-node{max-width:none}.fl-arr{display:none}.fl-track{gap:6px}
+ .lb{padding:10px;gap:6px}.lb .lb-p,.lb .lb-n{position:absolute;bottom:18px}.lb .lb-p{left:calc(50% - 60px)}.lb .lb-n{right:calc(50% - 60px)}.lb figure{max-width:96vw}}
+
 body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
@@ -640,32 +751,46 @@ const PROJ=[
    {h:'What I did',list:["Defined how the gallery is built on WRTH's existing modules for three roles: gallery owners, artists and buyers.",'Designed public gallery pages and NFC item pages, with a provenance tab that artists fill in (date, genre, story).',"Turned each organizer's 2D floor map into an interactive 3D floor plan on the public site, and owned the gallery site's front end.",'Scoped the December release: all-digital payments, items simply sold or not, and artists handling shipping with a flat fee and tracking.']},
    {h:'Launch',p:['Going live for Miami Art Week, December 2026. Screens and results to add after the show.']}]},
 
- {id:'arc',t:'Arc',full:'Arc (AR Connect) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Software developer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Engineering'],
+ {id:'arc',t:'Arc',full:'Arc (AR Connect) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Software developer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Engineering','Product'],
   hi:['Independent research under Dr. Anupam Das at NC State','Real-time face recognition that blurs anyone who hasn\'t consented'],
-  tag:'A face-recognition consent platform for ethical sharing from AR devices like Meta Ray-Ban or Microsoft HoloLens.',
+  tag:'A face-recognition consent platform for ethical sharing from AR devices like Meta Ray-Ban or Microsoft HoloLens. "Tag" becomes "Ask."',
   problem:'Smart glasses and phones record bystanders without their knowledge, and most platforms give people no control over their likeness once it is recorded.',
   cover:LV('arc-cover'),
   meta:[['Timeline','Jan – May 2025'],['Role','Researcher, software developer'],['Discipline','Face recognition, AR web platform'],['Type','Academic project under Dr. Anupam Das']],
   links:[['Git repository','https://github.com/unnzzz/Privacy_Social_media'],['Read the paper (PDF)','https://github.com/unnzzz/Privacy_Social_media/blob/main/Independent_study_report%20(1).pdf']],
-  skills:['Software development','System design','User research','Prototyping'],
+  skills:['Software development','System design','User research','Prototyping','Flask','FaceNet · MTCNN','HoloLens 2'],
   did:['Built the full stack: HoloLens 2 capture, a Flask backend, MTCNN face detection and FaceNet recognition.','Designed the consent workflow: friends unblurred live, strangers blurred, and explicit consent before anything is shared.'],
   secs:[
-   {h:'Overview',p:['Arc is a face-recognition-based consent platform for ethical media sharing using AR devices. I did this research with Dr. Anupam Das, Assistant Professor of Computer Science at NC State, whose work centers on security and privacy and on designing privacy-preserving technologies.','Arc combines real-time face recognition, secure handling of biometric data and a consent pipeline to protect bystanders in live recordings, applying privacy-by-design to AR media sharing.'],media:[{img:'image-8ff99e55-0013-4a2a-be15-0b226af1de91.png',cap:'Arc at a glance'}]},
-   {h:'The problem',media:[{yt:'zKVXNVnPCrQ',cap:'Two Harvard students showed how Meta Ray-Ban glasses can pull up strangers\' personal details'}],
-    p:['An investigation by two Harvard students went viral when they used Meta\'s Ray-Ban smart glasses to find the personal information of people on campus, including name, age, home address and phone number.','Phones, wearable cameras and live streaming make it easy to record bystanders without their knowledge. The backlash against Google Glass showed how uncomfortable people are with being filmed, and newer, discreet devices like Snap Spectacles and Ray-Ban Stories raise the stakes. Yet most social and streaming platforms offer no real way for people to control their likeness once it is recorded.','Arc detects faces in real time while recording, asks each identified person for approval, and blocks sharing until every required consent is in.']},
-   {h:'Research method',p:['I worked in short, iterative cycles: requirements and design, backend and frontend, consent logic, then scenario-based evaluation.'],
-    feat:[['Requirements & design','The system must detect faces in real time, match them to registered users, get consent and only then allow sharing. A client–server setup: the HoloLens streams video, the server handles recognition, consent and storage.'],['Backend','Flask with ORM models for users, videos and consent. MTCNN finds faces; FaceNet embeddings are matched against stored users with a distance threshold. Frame sampling, face tracking and cached embeddings keep it near real time.'],['Frontend','Flask-served HTML, CSS and JS: sign-in, dashboard, live view and recording management.'],['Integration','When a recording ends, recognised users get a PENDING consent request. Unknown faces are always blurred before sharing.'],['Evaluation','Realistic scenarios like meetings with mixed participants and campus walks past strangers, to check accuracy, consent handling and speed.']],
-    media:[{img:'image-920b5319-1b17-48c8-9722-7f23264153b4.png',cap:'Process'}]},
-   {h:'Hardware',p:['Microsoft HoloLens 2 is the capture device: hands-free, a wide 8 MP camera (1080p at 30 fps) and built-in Wi-Fi for streaming. Its see-through visor keeps the wearer socially aware while the camera sees roughly what they see.','The headset streams compressed frames to a base-station PC running the Flask backend. Face detection and recognition run on the server, so the headset stays a light capture-and-display device.'],
-    media:[{img:'image-fe6ea90d-b6cc-4131-b3bf-ac462de87cbd.webp',cap:'HoloLens 2 setup'},{img:'image-0afca167-543b-4224-802f-db6c35ca9ef4.png',cap:'System architecture'}]},
-   {h:'What Arc does',
-    feat:[['Sign up & face enrolment','Users add clear face photos; FaceNet embeddings are stored for recognition. Updating or deleting your face data is one tap, and deleted users become "unknown" in future recordings.'],['Friends','Friends are recognised and left unblurred while streaming. When a recording is shared, they still get an explicit consent request.'],['Private live view','The live stream is a private feed for the person recording, so people outside the network are never exposed, even live.'],['Detection & consent','Non-friends are blurred in real time. Identified people get consent requests by dashboard and email, with a preview, and can approve or decline.'],['Secure storage','Videos stay private until consent is resolved. Videos with only the recorder in them are auto-approved.'],['Publishing','Only consent-approved videos can be posted, with a description, tags and an audience.']],
-    media:[{img:'image-42a7952e-8bf9-4077-9715-be39d420e808.png'},{img:'image-72ab293d-e1e4-462d-96c4-16ea5df88815.png'},{img:'image-feb91575-83b0-4308-819a-4084623d5d1b.png'},{img:'image-98b06dea-6b6c-495c-923a-f5cd5f35da5c.png'},{img:'image-428e87ab-7426-4bd4-ba61-d3906c6c45a0.png'},{vid:LV('arc-live')},{img:'image-468a02ca-572c-4f3a-853e-d4a3938c6662.png'},{img:'image-c331a143-58f5-4654-ad12-4bd5a6e19e05.png'},{img:'image-453b5e69-fdb4-4429-a89a-95318aa1b497.png'},{img:'image-22d57b4b-d83d-496e-b482-f872c11c3e21.png'},{img:'image-540e1260-2310-4d8c-8952-d41593f2694c.png'},{vid:LV('arc-consent')},{img:'image-0873b3c8-0f95-4479-901b-8fb9328cda29.png'}]},
-   {h:'Findings',p:['Controlled tests and pilots looked at speed, accuracy, the consent workflow and what people thought of it.'],
-    stats:[['~95%','correct identification in normal conditions'],['15–20 fps','at 720p on a 2015 MacBook Pro'],['100%','of consent requests answered within 4 hours (80% within 1)'],['7 / 3','approvals and declines across 10 requests']],
-    feat:[['Robustness','Worked at many angles and distances (faces from 50×50 px). Struggled with motion blur, extreme angles and low light; no false positives in normal settings.'],['Consent','4 videos, 6 students, 10 requests. Declined videos were not shared, and participants valued that control.'],['Usability','Clear dashboard and notifications; thumbnails in requests built trust. People asked for auto-consent within trusted groups.'],['Limitations','Unregistered people cannot consent after the fact, low light hurts detection, and a missed face means no request (that person is effectively anonymised).']],
-    media:[{img:'image-11e41d5f-8cf3-47c0-9b15-99bfb9137728.png'}]},
-   {h:'What\'s next',p:['Arc could scale to concerts, festivals and stadiums, where people pre-enrol and set their visibility. Next steps: recognition across thousands of faces, group or blanket consent, consent checks inside social apps before posting, anti-spoofing, liveness detection and federated learning.','The goal is to make permission a normal part of sharing, and to shape the norms of AR recording before privacy-invasive habits set in.'],quote:'To a new social media.'}]},
+   {h:'Overview',nav:'Overview',p:['Arc is a face-recognition-based consent platform for ethical media sharing from AR devices. I built it as independent research with Dr. Anupam Das, Assistant Professor of Computer Science at NC State, whose work centers on security, privacy and privacy-preserving technology.','Arc combines real-time face recognition, careful handling of biometric data and a consent pipeline, so the people caught in a recording get a say before it is shared. Record now, regret later becomes ask first.'],
+    stats:[['~95%','recognition accuracy in normal conditions'],['15–20','frames per second at 720p'],['10','consent requests in the pilot'],['100%','answered within 4 hours']]},
+   {h:'The problem',nav:'Problem',media:[{yt:'zKVXNVnPCrQ',cap:'Two Harvard students showed how Meta Ray-Ban glasses can pull up strangers\' personal details'}],
+    p:['Two Harvard students went viral when they used Meta\'s Ray-Ban smart glasses to look up the people around them on campus: name, age, home address and phone number.','Phones, wearable cameras and live streaming make it easy to record bystanders without their knowledge. Google Glass faced a backlash for exactly this, and newer, more discreet devices like Snap Spectacles and Ray-Ban Stories raise the stakes. Yet most social and streaming platforms give people no real control over their likeness once it is recorded.'],
+    quote:'Being seen is not the same as choosing to be seen.'},
+   {h:'Try the consent model',nav:'Try it',p:['This is a real post from Arc\'s feed. Every recognised face needs its own yes before it can appear. Change each person\'s answer and watch what gets published.'],
+    blur:{img:'assets/img/arc/feed.webp',ratio:1592/1161,faces:[{n:'Kaanch',x:19.7,y:67.4,w:17.5,h:26.2},{n:'Unnati',x:52.3,y:53.8,w:26.4,h:42.1}]}},
+   {h:'How consent flows',nav:'Flow',p:['Tap through the journey, from signing up to a post going live. At the decision point, choose what the person says.'],
+    flow:{steps:[['📱','Open Arc','Download the app and create an account.'],['🙂','Enrol your face','Upload or capture 2–5 clear photos. Arc stores face embeddings (numbers), not your photos, and you can delete them any time.'],['🤝','Add friends','Friends form your trusted network: they stay unblurred in your private live view.'],['🥽','Sync to HoloLens 2','The consent database is pushed to the headset before recording.'],['⏺','Start recording','The HoloLens streams frames to the Flask server for detection and recognition.'],['🔔','Notify people','Everyone Arc recognises gets a consent request by dashboard and email, with a preview.'],['🌫','Blur by default','Strangers and pending faces are blurred in real time and in storage.']],
+     q:'Does the person consent?',yes:['✅','Unblurred & shareable','Their face appears in the post. Once every required consent is in, the recording can be published to the feed.'],no:['🚫','Stays blurred','Their face stays blurred anywhere the recording appears. The rest of the video can still be shared.'],
+     after:['🔁','Renew & sync','Consents can be revisited later, and the database syncs back to the headset.']},
+    media:[{img:'assets/img/arc/flow.webp',cap:'The original flow diagram'}]},
+   {h:'Product tour',nav:'Product',p:['Click through the real screens of the web app I built.'],
+    tour:[
+     {t:'Sign up',u:'arc.app/signup',img:['assets/img/arc/signup.webp','assets/img/arc/signup-webcam.webp'],d:'Create an account and add 2–5 clear face photos, by upload or webcam. Arc keeps face embeddings, not photos, and says so right on the form.',b:['Public or private account','Upload or capture from webcam','Plain-language privacy note']},
+     {t:'Face photos',u:'arc.app/face-photos',img:['assets/img/arc/face-photos.webp'],d:'Review and update the photos used to recognise you, for example after a haircut or new glasses. Deleting them makes you "unknown" in future recordings.',b:['Update after appearance changes','Delete removes all biometric data']},
+     {t:'Dashboard',u:'arc.app/dashboard',img:['assets/img/arc/dashboard.webp'],d:'Everything in one place: go live, manage recordings, browse the feed, manage friends and answer consent requests.',b:['Quick actions for every task','Consent requests one tap away']},
+     {t:'Friends',u:'arc.app/friends',img:['assets/img/arc/friends.webp','assets/img/arc/friend-request.webp'],d:'Your trusted network. Friends stay unblurred in your private live view, but still get asked before anything is shared.',b:['Send and accept requests','Implicit trust live, explicit consent to share']},
+     {t:'Recordings',u:'arc.app/recordings',img:['assets/img/arc/recordings.webp'],d:'Every recording is private until consent is resolved. Status chips show what is pending and what has been shared.',b:['Pending vs shared status','Recognised faces labelled with confidence']},
+     {t:'Consent request',u:'arc.app/consent',img:['assets/img/arc/consent-list.webp','assets/img/arc/consent-request.webp','assets/img/arc/consent-choice.webp'],d:'People see who is asking, preview the clip, and choose. A note can explain why. The answer applies to that one recording only.',b:['Preview before deciding','I consent / I do not consent','Optional note to the requester']},
+     {t:'Feed',u:'arc.app/feed',img:['assets/img/arc/feed.webp'],d:'Only consent-approved posts appear, from the public or just your friends.',b:['Public and Friends tabs','Nothing posts without every yes']}]},
+   {h:'How I built it',nav:'Build',p:['I worked in short, iterative cycles: requirements and design, backend and frontend, consent logic, then scenario-based evaluation.'],
+    feat:[['Requirements & design','Detect faces in real time, match them to registered users, get consent, then allow sharing. A client–server setup: the headset streams, the server handles recognition, consent and storage.'],['Backend','Flask with ORM models for users, videos and consent. MTCNN finds faces; FaceNet embeddings are matched to stored users by distance. Frame sampling, face tracking and cached embeddings keep it near real time.'],['Frontend','Flask-served HTML, CSS and JS: sign-in, dashboard, live view, recordings, consent and feed.'],['Integration','When a recording ends, recognised people get a PENDING request. Unknown faces are always blurred before sharing.'],['Evaluation','Realistic scenarios, like meetings with mixed participants and campus walks past strangers, to tune thresholds, speed and consent handling.']],
+    media:[{img:'assets/img/arc/terminal.webp',cap:'Recognition logs: face regions and embedding distances per frame'},{vid:LV('arc-live'),cap:'Live view with friends recognised'}]},
+   {h:'Hardware',nav:'Hardware',p:['Microsoft HoloLens 2 is the capture device: hands-free, an 8 MP camera (1080p at 30 fps) and built-in Wi-Fi. Its see-through visor keeps the wearer socially aware, and the camera sees roughly what they see.','The headset streams compressed frames to a base-station PC running the Flask backend. Detection and recognition run on the server, so the headset stays a light capture-and-display device.'],
+    media:[{img:'assets/img/arc/hololens.webp',cap:'Microsoft HoloLens 2'},{vid:LV('arc-consent'),cap:'Consent and blurring in a recording'}]},
+   {h:'Findings',nav:'Findings',p:['Controlled tests and a pilot looked at speed, accuracy, the consent workflow and what people thought.'],
+    chart:[{t:'Face recognition',bars:[['Accuracy',95,100,'%'],['Speed (fps)',18,30,'']]},{t:'Consent outcomes (10 requests)',bars:[['Approved',7,10,''],['Declined',3,10,'']]},{t:'Response time',bars:[['Within 1 hour',80,100,'%'],['Within 4 hours',100,100,'%']]},{t:'Change in recording behaviour',bars:[['More mindful recording',60,100,'%'],['Asked for consent out loud',40,100,'%']]}],
+    feat:[['Robustness','Worked at many angles and distances (faces from 50×50 px). Struggled with motion blur, extreme angles and low light. No false positives in normal settings.'],['Consent','4 videos, 6 students, 10 requests. The 3 declines were about appearance, and those faces were never shared. People valued the control.'],['Usability','Clear dashboard and notifications. Thumbnails in requests built trust. People asked for auto-consent within trusted groups.'],['Limitations','Unregistered people cannot consent after the fact, low light hurts detection, and a missed face means no request (that person is effectively anonymised).']]},
+   {h:'What\'s next',nav:'Next',p:['Arc could scale to concerts, festivals and stadiums, where people pre-enrol and set their visibility. Next steps: recognition across thousands of faces, group or blanket consent, consent checks inside social apps before posting, anti-spoofing, liveness detection and federated learning, and working with policymakers on standards for ethical recording.'],quote:'Technology is good at speed. Consent asks for pause. Arc lives in that pause.'}]},
 
  {id:'rizz-and-fall',t:'Rizz & Fall',full:'Rizz & Fall · where Gen Z slang comes from',org:'Visual data story',year:'Dec 2026',role:'Research · data · design · code',type:'Exploratory visual data story',status:'Live story',c:'#ff6fb5',cat:['Data story','Research'],
   hi:['336 US slang words followed through 3.1 million songs and 100,000 scripts','Where words are born, where they blow up and whether they live'],
@@ -1582,7 +1707,7 @@ const caseEl=$('#case');
 /* (v84) projects page + project pages, in the room's toy-box look */
 const PJCATS=['All',...new Set(PROJ.flatMap(p=>p.cat||[]))];
 const pjMedia=(m,big)=>{if(!m)return '';
- if(m.img)return `<img loading="lazy" decoding="async" src="${RMI(m.img,big?1800:1200)}" alt="${esc(m.cap||'')}">`;
+ if(m.img)return `<img loading="lazy" decoding="async" src="${m.img.includes('/')?m.img:RMI(m.img,big?1800:1200)}" alt="${esc(m.cap||'')}">`;
  const v=m.vid||(m.hls||m.mp4?m:null);if(v)return v.mp4?`<video muted loop playsinline preload="none" poster="${v.poster}" data-mp4="${v.mp4}"></video>`:`<video muted loop playsinline preload="none" poster="${v.poster}" data-hls="${v.hls}"></video>`;
  if(m.yt)return `<button class="cs-yt" data-yt="${m.yt}" aria-label="Play video"><img loading="lazy" src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button>`;return ''};
 const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" decoding="async" src="${RMI(c.img,big?1600:900)}" alt="">`;if(c&&(c.hls||c.mp4))return `<img loading="lazy" decoding="async" src="${c.poster}" alt=""><span class="pj-play" aria-hidden="true">▶</span>`;
@@ -1598,16 +1723,17 @@ $('#pgrid').innerHTML=`<div class="pj-wrap"><div class="pj-head"><div><p class="
 $('#pgrid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(!f)return;$('#pgrid').querySelectorAll('.pj-f').forEach(b=>b.classList.toggle('on',b===f));const k=f.dataset.f;
  $('#pgrid').querySelectorAll('.pj-card').forEach(c=>c.hidden=!(k==='All'||c.dataset.cat.split('|').includes(k)))});
 $('#pgrid').addEventListener('keydown',e=>{const c=e.target.closest('.pj-card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCase(c.dataset.open)}});
-const pjSec=(s,k)=>`<section class="cs-sec"><div class="cs-sh"><span class="cs-n">${String(k+1).padStart(2,'0')}</span><h2>${esc(s.h)}</h2></div><div class="cs-sb">
+const pjSec=(s,k)=>`<section class="cs-sec" data-nav="${esc(s.nav||s.h)}"><div class="cs-sh"><span class="cs-n">${String(k+1).padStart(2,'0')}</span><h2>${esc(s.h)}</h2></div><div class="cs-sb">
  ${(s.p||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
  ${s.stats?`<div class="cs-stats">${s.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
  ${s.list?`<ul class="cs-list">${s.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
  ${s.feat?`<div class="cs-feat">${s.feat.map(([h,t])=>`<div><b>${esc(h)}</b><p>${esc(t)}</p></div>`).join('')}</div>`:''}
+ ${s.blur?pjBlur(s.blur):''}${s.flow?pjFlow(s.flow):''}${s.tour?pjTour(s.tour):''}${s.chart?pjChart(s.chart):''}
  ${s.media?`<div class="cs-gal n${Math.min(s.media.length,3)}">${s.media.map(m=>`<figure class="cs-fig">${pjMedia(m,s.media.length===1)}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div>`:''}
  ${s.embed?`<div class="cs-embed"><iframe loading="lazy" src="${s.embed}" title="Interactive story"></iframe><a class="cs-btn pri" href="${s.embed}" target="_blank" rel="noopener">Open full screen ↗</a></div>`:''}
  ${s.quote?`<blockquote class="cs-q">${esc(s.quote)}</blockquote>`:''}</div></section>`;
 const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length],pv=PROJ[(i+PROJ.length-1)%PROJ.length];return `<div class="cs-wrap">
- <div class="cs-bar"><button class="pj-back" data-close>← All projects</button><span class="cs-count">${String(i+1).padStart(2,'0')} / ${String(PROJ.length).padStart(2,'0')}</span><span class="cs-nav"><button data-go="${pv.id}" aria-label="Previous project">←</button><button data-go="${nx.id}" aria-label="Next project">→</button></span></div>
+ <div class="cs-bar"><div class="cs-prog" aria-hidden="true"><i></i></div><button class="pj-back" data-close>← All projects</button><span class="cs-count">${String(i+1).padStart(2,'0')} / ${String(PROJ.length).padStart(2,'0')}</span><span class="cs-nav"><button data-go="${pv.id}" aria-label="Previous project">←</button><button data-go="${nx.id}" aria-label="Next project">→</button></span></div>
  <header class="cs-hero"><div><p class="k">${esc(p.org)}</p><h1>${esc(p.t)}</h1><p class="cs-tag">${esc(p.tag)}</p>
   ${p.links?`<div class="cs-links">${p.links.map(([t,u],k)=>`<a class="cs-btn${k?'':' pri'}" href="${u}" ${/^https?:/.test(u)||u.endsWith('.html')?'target="_blank" rel="noopener"':''}>${esc(t)} ${/^https?:|\.html$/.test(u)?'↗':'→'}</a>`).join('')}</div>`:''}</div>
   <div class="cs-meta">${(p.meta||[]).map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div></header>
@@ -1623,10 +1749,76 @@ const vio=new IntersectionObserver(es=>es.forEach(async en=>{const v=en.target;i
 const wireMedia=root=>{root.querySelectorAll('video[data-hls],video[data-mp4]').forEach(v=>vio.observe(v));
  root.querySelectorAll('.cs-yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)},{once:true}))};
 
+/* (v86) interactive case-study pieces: product tour, consent flow, consent blur demo, animated charts,
+   plus a reading-progress bar, section navigator, image lightbox, count-up stats and scroll reveals */
+const IMGSRC=s=>s.includes('/')?s:RMI(s,1600);
+const pjTour=(T)=>`<div class="cs-tour" data-tour><div class="tr-tabs" role="tablist" aria-label="Screens">${T.map((s,k)=>`<button role="tab" aria-selected="${!k}" data-k="${k}"><i>${String(k+1).padStart(2,'0')}</i>${esc(s.t)}</button>`).join('')}</div>
+ <div class="tr-stage">${T.map((s,k)=>`<div class="tr-pane${k?'':' on'}" data-k="${k}"><div class="tr-win"><div class="tr-chrome"><i></i><i></i><i></i><span>${esc(s.u)}</span></div><div class="tr-shots">${s.img.map(u=>`<img loading="lazy" src="${IMGSRC(u)}" alt="${esc(s.t)} screen" data-zoom>`).join('')}</div></div>
+  <div class="tr-copy"><span class="tr-k">Screen ${k+1} of ${T.length}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.b?`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="tr-nav"><button data-tr="-1" aria-label="Previous screen">←</button><button data-tr="1" aria-label="Next screen">Next screen →</button></div></div></div>`).join('')}</div></div>`;
+const pjFlow=(F)=>{const node=(s,k,cls='')=>`<button class="fl-node ${cls}" data-fk="${k}"><span class="fl-ic">${s[0]}</span><b>${esc(s[1])}</b></button>`;
+ return `<div class="cs-flow" data-flow><div class="fl-track">${F.steps.map((s,k)=>node(s,k)).join('<span class="fl-arr" aria-hidden="true"></span>')}<span class="fl-arr" aria-hidden="true"></span>
+  <div class="fl-q"><b>${esc(F.q)}</b><div class="fl-yn"><button data-yn="yes" class="on">Yes</button><button data-yn="no">No</button></div></div><span class="fl-arr" aria-hidden="true"></span>${node(F.yes,'yes','fl-yes')}${node(F.no,'no','fl-no')}<span class="fl-arr" aria-hidden="true"></span>${node(F.after,'after')}</div>
+  <div class="fl-detail" aria-live="polite"></div><div class="fl-ctl"><button data-fplay>▶ Play the flow</button><span class="fl-pos"></span></div></div>`};
+const pjBlur=(B)=>`<div class="cs-blur" data-blur><div class="bl-img" style="aspect-ratio:${B.ratio}"><img loading="lazy" src="${B.img}" alt="A post in Arc's feed with two people">
+ ${B.faces.map((f,k)=>`<div class="bl-face pend" data-face="${k}" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%"><span>${esc(f.n)}</span></div>`).join('')}<div class="bl-stamp"></div></div>
+ <div class="bl-side">${B.faces.map((f,k)=>`<div class="bl-row" data-row="${k}"><b>${esc(f.n)}</b><div class="bl-seg" role="radiogroup" aria-label="${esc(f.n)}'s answer"><button data-v="yes">I consent</button><button data-v="pend" class="on">Pending</button><button data-v="no">I don't</button></div></div>`).join('')}
+ <div class="bl-status"></div><button class="bl-reset" data-breset>Reset</button></div></div>`;
+const pjChart=(C)=>`<div class="cs-chart">${C.map(g=>`<div class="ch-card"><b>${esc(g.t)}</b>${g.bars.map(([l,v,m,u])=>`<div class="ch-row"><span>${esc(l)}</span><div class="ch-bar"><i style="--w:${(v/m*100).toFixed(1)}%"></i></div><em data-count="${v}" data-unit="${u}">0${u}</em></div>`).join('')}</div>`).join('')}</div>`;
+
+function wireCase(root,p){
+ /* section navigator + reading progress */
+ const secs=[...root.querySelectorAll('.cs-sec')];const bar=root.querySelector('.cs-prog i');
+ const nav=document.createElement('nav');nav.className='cs-toc';nav.setAttribute('aria-label','Sections');
+ nav.innerHTML=secs.map((s,k)=>`<button data-to="${k}"><i></i><span>${esc(s.dataset.nav||s.querySelector('h2').textContent)}</span></button>`).join('');document.querySelectorAll('.cs-toc').forEach(x=>x.remove());document.body.appendChild(nav);
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){const s=secs[+b.dataset.to];root.scrollTo({top:s.offsetTop-70,behavior:'smooth'})}});
+ const onScroll=()=>{const st=root.scrollTop,mx=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(mx>0?st/mx*100:0)+'%';let cur=-1;secs.forEach((s,k)=>{if(s.offsetTop-160<=st)cur=k});nav.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===cur));nav.classList.toggle('show',st>innerHeight*.5)};
+ root.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ /* reveal + count-up */
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(c=>countUp(c,+c.dataset.count,c.dataset.unit||''));
+  el.querySelectorAll('.cs-stats b').forEach(b=>{const m=b.textContent.match(/^([^\d]*)([\d,.]+)(.*)$/);if(!m||b.dataset.done)return;b.dataset.done=1;const n=parseFloat(m[2].replace(/,/g,''));if(!isFinite(n)||n>100000)return;const dec=(m[2].split('.')[1]||'').length;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);b.textContent=m[1]+(n*e).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3];if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{root,threshold:.18});
+ root.querySelectorAll('.cs-sec,.cs-cover').forEach(s=>io.observe(s));
+ /* tour */
+ root.querySelectorAll('[data-tour]').forEach(T=>{const tabs=[...T.querySelectorAll('[role=tab]')],panes=[...T.querySelectorAll('.tr-pane')];let k=0;
+  const go=n=>{k=(n+tabs.length)%tabs.length;tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===k);t.classList.toggle('on',i===k)});panes.forEach((p,i)=>p.classList.toggle('on',i===k));tabs[k].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};
+  T.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)go(+t.dataset.k);const n=e.target.closest('[data-tr]');if(n)go(k+ +n.dataset.tr)});
+  T.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(k+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(k-1);e.preventDefault()}});go(0)});
+ /* flow */
+ root.querySelectorAll('[data-flow]').forEach(Fl=>{const F=p.secs.find(s=>s.flow).flow;const det=Fl.querySelector('.fl-detail'),pos=Fl.querySelector('.fl-pos');let ans='yes',timer=null;
+  const order=()=>[...F.steps.map((s,k)=>k),ans,'after'];
+  const show=key=>{const s=key==='yes'?F.yes:key==='no'?F.no:key==='after'?F.after:F.steps[key];Fl.querySelectorAll('.fl-node').forEach(n=>n.classList.toggle('on',n.dataset.fk===String(key)));
+   const o=order(),i=o.indexOf(key);Fl.querySelectorAll('.fl-node').forEach(n=>{const j=o.indexOf(n.dataset.fk==='yes'||n.dataset.fk==='no'||n.dataset.fk==='after'?n.dataset.fk:+n.dataset.fk);n.classList.toggle('done',j>=0&&j<i)});
+   det.innerHTML=`<span class="fl-big">${s[0]}</span><div><b>${esc(s[1])}</b><p>${esc(s[2])}</p></div>`;pos.textContent=`Step ${i+1} of ${o.length}`};
+  const setAns=a=>{ans=a;Fl.querySelectorAll('[data-yn]').forEach(b=>b.classList.toggle('on',b.dataset.yn===a));Fl.classList.toggle('ans-no',a==='no')};
+  Fl.addEventListener('click',e=>{const n=e.target.closest('.fl-node');if(n){stop();const k=n.dataset.fk;if(k==='yes'||k==='no')setAns(k);show(isNaN(+k)?k:+k)}
+   const yn=e.target.closest('[data-yn]');if(yn){stop();setAns(yn.dataset.yn);show(yn.dataset.yn)}if(e.target.closest('[data-fplay]'))play()});
+  const stop=()=>{clearInterval(timer);timer=null;Fl.querySelector('[data-fplay]').textContent='▶ Play the flow'};
+  const play=()=>{if(timer){stop();return}const o=order();let i=0;show(o[0]);Fl.querySelector('[data-fplay]').textContent='❚❚ Pause';timer=setInterval(()=>{i++;if(i>=o.length){stop();return}show(o[i])},1700)};
+  setAns('yes');show(0)});
+ /* consent blur demo */
+ root.querySelectorAll('[data-blur]').forEach(B=>{const st=B.querySelector('.bl-status'),stamp=B.querySelector('.bl-stamp');const val=[];
+  const upd=()=>{const faces=[...B.querySelectorAll('.bl-face')];faces.forEach((f,k)=>{f.className='bl-face '+(val[k]||'pend')});
+   const all=faces.every((f,k)=>(val[k]||'pend')!=='pend'),yes=faces.filter((f,k)=>val[k]==='yes').length;
+   st.innerHTML=all?`<b>Ready to publish.</b> ${yes===faces.length?'Everyone said yes, so the post goes out unblurred.':yes?'Faces that said no stay blurred; the rest of the post can go out.':'Both faces stay blurred in the published post.'}`:`<b>Waiting for consent.</b> Pending faces stay blurred, and the post can't be published yet.`;
+   stamp.textContent=all?'Published':'Private · pending';stamp.classList.toggle('ok',all)};
+  B.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){const r=b.closest('[data-row]'),k=+r.dataset.row;val[k]=b.dataset.v;r.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));upd()}
+   if(e.target.closest('[data-breset]')){val.length=0;B.querySelectorAll('.bl-seg').forEach(s=>s.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='pend')));upd()}});upd()});
+ /* lightbox for every image in the case */
+ const imgs=()=>[...root.querySelectorAll('.cs-fig img,.tr-pane.on .tr-shots img,.cs-gal img')].filter(i=>!i.closest('.cs-yt'));
+ root.addEventListener('click',e=>{const im=e.target.closest('.cs-fig img,.tr-shots img');if(!im||im.closest('.cs-yt'))return;const L=imgs();openLB(L,Math.max(0,L.indexOf(im)))});
+}
+function countUp(el,to,unit){const t0=performance.now(),dec=String(to).includes('.')?1:0;const tick=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+unit;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+const LB=document.createElement('div');LB.className='lb';LB.setAttribute('role','dialog');LB.setAttribute('aria-label','Image viewer');LB.innerHTML='<button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Next">→</button>';document.body.appendChild(LB);
+let LBL=[],LBI=0;const lbShow=()=>{const im=LBL[LBI];LB.querySelector('img').src=im.currentSrc||im.src;LB.querySelector('figcaption').textContent=(im.closest('figure')?.querySelector('figcaption')?.textContent||im.alt||'')+`  ·  ${LBI+1} / ${LBL.length}`};
+function openLB(L,i){LBL=L;LBI=i;lbShow();LB.classList.add('on')}
+LB.addEventListener('click',e=>{if(e.target.closest('.lb-p')){LBI=(LBI-1+LBL.length)%LBL.length;lbShow();return}if(e.target.closest('.lb-n')){LBI=(LBI+1)%LBL.length;lbShow();return}if(e.target.closest('.lb-x')||e.target===LB||e.target.tagName==='FIGURE')LB.classList.remove('on')});
+addEventListener('keydown',e=>{if(!LB.classList.contains('on'))return;if(e.key==='Escape'){LB.classList.remove('on');e.stopImmediatePropagation()}if(e.key==='ArrowRight'){LBI=(LBI+1)%LBL.length;lbShow()}if(e.key==='ArrowLeft'){LBI=(LBI-1+LBL.length)%LBL.length;lbShow()}},true);
+
 function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){location.href=p.story;return}location.hash='project-'+id}
 function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;if(i>=0&&PROJ[i].story){location.replace(PROJ[i].story);return}
- if(i<0){if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
- caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
+ if(i<0){document.querySelectorAll('.cs-toc').forEach(x=>x.remove());if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
+ caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
 addEventListener('hashchange',route);
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){location.hash='s-projects-all';return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open'))location.hash='s-projects-all'});
@@ -2137,5 +2329,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-14 — v85: Project videos now come from Unnati's own files (assets/video, converted to small MP4s): Arc,
                  Goal-Digger and Tinder Circles. A few without a local copy still stream from Readymag. Rizz & Fall now
                  opens the interactive story itself instead of a project page.
+    2026-12-14 — v86: Project pages are interactive: reading-progress bar, a section navigator on the right, click-to-zoom
+                 image viewer (arrow keys to browse), numbers that count up and sections that fade in. Arc rebuilt as an
+                 interactive case study with its real screens (assets/img/arc): a clickable product tour in a browser
+                 frame, a step-through consent flow with a yes/no branch, a "try the consent model" demo where you
+                 approve or decline each face and watch the blur, and animated findings charts.
 -->
 </html>
