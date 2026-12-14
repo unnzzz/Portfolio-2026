@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v77)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v78)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -450,6 +450,7 @@ html.phone #gl{display:none}html.phone #ledrow{display:none!important}
 #zoombtns button{width:38px;height:36px;border:0;background:transparent;color:var(--ink);font:500 20px/1 Inter,system-ui,sans-serif;cursor:pointer}#zoombtns button+button{border-top:1px solid var(--line)}#zoombtns button:hover{background:var(--chip)}
 html.phone #zoombtns{display:none}
 #wxbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+#wxfx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}body.shot #wxfx{display:none!important}
 #stills{background:transparent!important}
 body.shot,html:has(body.shot){background:transparent!important}body.shot #wxbg{display:none!important}
 #wxchip{position:fixed;left:20px;bottom:74px;z-index:12;font:500 12.5px/1.2 Inter,system-ui,sans-serif}
@@ -547,18 +548,18 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
  }
 /* (v75) live weather sky behind the room and the page, day and night: clouds, rain, snow, fog, storms (with lightning),
    sun or moon, and stars when the night is clear. Follows the visitor's real weather. */
-{const cv=document.createElement('canvas');cv.id='wxbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const x=cv.getContext('2d');
+{const cv=document.createElement('canvas');cv.id='wxbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const x=cv.getContext('2d');const fv=document.createElement('canvas');fv.id='wxfx';fv.setAttribute('aria-hidden','true');document.body.append(fv);const fx=fv.getContext('2d');
  const bgc=document.createElement('canvas'),bx=bgc.getContext('2d');let W=0,H=0,SC=.75,mode='day',st='clear',clouds=[],drops=[],flash=0,nextFlash=6,lastT=0,dirty=true;
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const PAL={day:{clear:['#8fcaff','#eaf5ff'],partly:['#a5cff3','#edf4fb'],cloudy:['#b9c3cf','#e8ecf0'],fog:['#cfd5db','#eef0f2'],rain:['#93a1b2','#d8dee5'],snow:['#bcc8d5','#eef2f6'],storm:['#5f6a7b','#a8b1bd']},
+ const PAL={day:{clear:['#6fb8fb','#e2f1ff'],partly:['#7db6ea','#e0edf9'],cloudy:['#8e9cad','#d6dde5'],fog:['#aeb6bf','#e2e6ea'],rain:['#62728a','#aab6c4'],snow:['#93a4b8','#dfe6ee'],storm:['#3e4859','#7d8898']},
   night:{clear:['#050813','#141c36'],partly:['#070b18','#151c33'],cloudy:['#0b0f19','#191f2d'],fog:['#10131a','#1d2129'],rain:['#080b13','#151a26'],snow:['#121826','#232b3a'],storm:['#05070d','#121621']}};
- const CC={day:{clear:'rgba(255,255,255,.85)',partly:'rgba(255,255,255,.92)',cloudy:'rgba(236,240,245,.95)',fog:'rgba(240,242,245,.6)',rain:'rgba(190,200,212,.95)',snow:'rgba(246,248,252,.95)',storm:'rgba(118,128,145,.97)'},
+ const CC={day:{clear:'rgba(255,255,255,.85)',partly:'rgba(255,255,255,.92)',cloudy:'rgba(244,246,249,.97)',fog:'rgba(240,242,245,.6)',rain:'rgba(150,162,178,.97)',snow:'rgba(250,251,253,.97)',storm:'rgba(92,102,120,.98)'},
   night:{clear:'rgba(40,52,84,.5)',partly:'rgba(38,48,76,.85)',cloudy:'rgba(36,44,64,.92)',fog:'rgba(48,54,68,.55)',rain:'rgba(30,37,54,.95)',snow:'rgba(52,62,84,.9)',storm:'rgba(22,27,40,.97)'}};
  const NCL={clear:3,partly:8,cloudy:15,fog:0,rain:13,snow:11,storm:15};
  const puff=(w,col,seed)=>{const c=document.createElement('canvas');c.width=w;c.height=w*.55;const g=c.getContext('2d');let sd=seed;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   g.fillStyle=col;g.shadowColor=col;g.shadowBlur=w*.06;const n=7;for(let i=0;i<n;i++){const px=w*(.18+.64*i/(n-1))+(r()-.5)*w*.06,rad=w*(.1+r()*.1)*(1-Math.abs(i/(n-1)-.5)*.9),py=c.height*.68-rad*.55;g.beginPath();g.arc(px,py,rad,0,7);g.fill()}
   g.beginPath();g.ellipse(w*.5,c.height*.72,w*.36,c.height*.14,0,0,7);g.fill();return c};
- const bake=()=>{bgc.width=W;bgc.height=H;const [t,b]=PAL[mode][st];const g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,t);g.addColorStop(1,b);bx.fillStyle=g;bx.fillRect(0,0,W,H);
+ const bake=()=>{fx&&fx.clearRect(0,0,fv.width,fv.height);bgc.width=W;bgc.height=H;const [t,b]=PAL[mode][st];const g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,t);g.addColorStop(1,b);bx.fillStyle=g;bx.fillRect(0,0,W,H);
   const k=Math.max(W,H)/1100;let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   if(mode==='night'){const dens={clear:1,partly:.55,cloudy:.12,fog:.05,rain:.08,snow:.15,storm:.04}[st];const n=Math.round(W*H/1500*dens);
    for(let i=0;i<n;i++){const px=r()*W,py=r()*H,bb=r();bx.globalAlpha=(.25+bb*.55)*(.55+.45*(1-py/H));bx.fillStyle=bb>.93?'#fff3d6':bb>.85?'#cfe0ff':'#ffffff';bx.beginPath();bx.arc(px,py,(bb>.97?1.3:bb>.8?.9:.55)*k,0,7);bx.fill()}bx.globalAlpha=1;
@@ -566,15 +567,19 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   const col=CC[mode][st],cw=Math.max(W,H)*.2;const sprites=[0,1,2].map(i=>puff(cw*(1+i*.25),col,7+i*13));
   clouds=[];for(let i=0;i<NCL[st];i++){const sp=sprites[i%3];clouds.push({sp,x:r()*(W+sp.width)-sp.width,y:(st==='cloudy'||st==='storm'||st==='rain'?r()*.75:r()*.45)*H-sp.height*.3,v:(6+r()*10)*SC*(st==='storm'?2.2:1),a:st==='clear'?.55:.9})}
   const np={rain:240,storm:340,snow:170}[st]||0;drops=[];for(let i=0;i<np;i++)drops.push({x:r()*W,y:r()*H,v:st==='snow'?(28+r()*45)*SC:(700+r()*400)*SC,l:(10+r()*14)*SC,s:r()*6,rad:(1+r()*1.8)*SC});dirty=true};
- const size=()=>{W=Math.max(1,Math.round(innerWidth*SC));H=Math.max(1,Math.round(innerHeight*SC));cv.width=W;cv.height=H;bake()};
+ const size=()=>{W=Math.max(1,Math.round(innerWidth*SC));H=Math.max(1,Math.round(innerHeight*SC));cv.width=W;cv.height=H;fv.width=W;fv.height=H;bake()};
  const frame=t=>{requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.1,(t-lastT)/1000||0);const moving=clouds.length||drops.length;const fps=drops.length?30:12;
   if(!dirty&&(!moving||RM||t-lastT<1000/fps))return;lastT=t;dirty=false;x.drawImage(bgc,0,0);
   if(st==='fog'){for(let i=0;i<5;i++){const yy=H*(.2+i*.17),ox=((t/1000*8*SC*(i%2?1:-1))%W+W)%W;const g=x.createLinearGradient(0,yy-H*.08,0,yy+H*.08);const c=mode==='day'?'255,255,255':'60,66,82';g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.5,`rgba(${c},${mode==='day'?.45:.35})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,yy-H*.08,W,H*.16)}}
   for(const c of clouds){if(!RM)c.x+=c.v*dt;if(c.x>W)c.x=-c.sp.width;x.globalAlpha=c.a;x.drawImage(c.sp,c.x,c.y)}x.globalAlpha=1;
-  if(drops.length){if(st==='snow'){x.fillStyle=mode==='day'?'rgba(255,255,255,.95)':'rgba(235,240,255,.85)';x.strokeStyle='rgba(120,138,165,.35)';x.lineWidth=.6;
-    for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=Math.sin(t/900+d.s)*12*SC*dt}if(d.y>H){d.y=-4;d.x=Math.random()*W}x.beginPath();x.arc(d.x,d.y,d.rad,0,7);x.fill();if(mode==='day')x.stroke()}}
-   else{x.strokeStyle=mode==='day'?'rgba(70,90,120,.38)':'rgba(170,190,230,.32)';x.lineWidth=1.1*SC;x.beginPath();for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=d.v*.12*dt}if(d.y>H){d.y=-d.l;d.x=Math.random()*W*1.1-W*.1}x.moveTo(d.x,d.y);x.lineTo(d.x+d.l*.12,d.y+d.l)}x.stroke()}}
-  if(st==='storm'&&!RM){nextFlash-=dt;if(nextFlash<=0){flash=1;nextFlash=6+Math.random()*8}if(flash>0){x.fillStyle=`rgba(235,240,255,${(flash>.7?.55:flash*.35).toFixed(3)})`;x.fillRect(0,0,W,H);flash-=dt*2.6;if(flash<.5&&flash>.45)flash=.8}}};
+  fx.clearRect(0,0,W,H);
+  if(drops.length){const day=mode==='day';if(st==='snow'){
+    for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=Math.sin(t/900+d.s)*12*SC*dt}if(d.y>H){d.y=-4;d.x=Math.random()*W}
+     const g=d.s>3?fx:x;g.fillStyle=day?'rgba(255,255,255,.97)':'rgba(235,240,255,.85)';g.beginPath();g.arc(d.x,d.y,d.rad*(d.s>3?1.25:1),0,7);g.fill();if(day){g.strokeStyle='rgba(80,100,135,.45)';g.lineWidth=.8;g.stroke()}}}
+   else{const back=day?'rgba(40,56,84,.55)':'rgba(170,190,230,.38)',front=day?'rgba(40,56,84,.22)':'rgba(190,205,240,.2)';
+    x.strokeStyle=back;x.lineWidth=1.3*SC;x.beginPath();fx.strokeStyle=front;fx.lineWidth=1.1*SC;fx.beginPath();
+    for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=d.v*.12*dt}if(d.y>H){d.y=-d.l;d.x=Math.random()*W*1.1-W*.1}const g=d.s>3.6?fx:x;g.moveTo(d.x,d.y);g.lineTo(d.x+d.l*.12,d.y+d.l)}x.stroke();fx.stroke()}}
+  if(st==='storm'&&!RM){nextFlash-=dt;if(nextFlash<=0){flash=1;nextFlash=6+Math.random()*8}if(flash>0){const a=(flash>.7?.55:flash*.35);x.fillStyle=`rgba(255,238,170,${a.toFixed(3)})`;x.fillRect(0,0,W,H);fx.fillStyle=`rgba(255,236,160,${(a*.45).toFixed(3)})`;fx.fillRect(0,0,W,H);flash-=dt*2.6;if(flash<.5&&flash>.45)flash=.8}}};
  window.__wxL=(m,s)=>{if(m===mode&&s===st&&W)return;mode=m;st=s;if(!W)size();else bake()};
  addEventListener('resize',()=>{clearTimeout(window.__wxrt);window.__wxrt=setTimeout(size,200)});requestAnimationFrame(frame);
  window.__wxTest=(s,m)=>{WX.state=s;if(m){LS.mode=m}applyMode()}}
@@ -1760,5 +1765,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-14 — v77: Weather chip above the Day/Night switch: says the sky is the live weather where the visitor is
                  (city from their time zone, plus the temperature), and opens a menu to try Clear, Rain, Snow,
                  Thunderstorm, Fog or Cloudy, with "Back to live weather".
+    2026-12-14 — v78: Lightning flashes have a soft yellow tint. Weather is easier to see in light mode: stronger
+                 daytime sky colours and clouds, darker rain, outlined snow, and some rain, snow and lightning now fall
+                 in front of the room too (lightly), not only behind it.
 -->
 </html>
