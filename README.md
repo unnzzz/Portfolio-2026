@@ -117,3 +117,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v93: one clean type system (Archivo headings, Instrument Sans text), contents bottom-right, Rizz & Fall gets top bar + contents |
 | 2026-12-14 | v94: Inter Tight headings, plain-text contents list, no emojis in projects |
 | 2026-12-14 | v95: headings back to Instrument Serif with italic accents |
+| 2026-12-14 | v96: no Up next, contents on the left, Arc flow reel + full product tour, Rizz & Fall consistent, folder opens before the file |

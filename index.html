@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v95)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v96)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1092,6 +1092,28 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 #home{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:0!important;font-size:21px!important}
 .ct-brand{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic;font-weight:400!important;font-size:22px!important;letter-spacing:0}
 #modes button,#wxchip,#wxchip *,#wxmenu,#wxmenu *{font-family:var(--sans)!important;font-style:normal!important}
+
+/* ===== (v96) no "Up next"; contents list on the left as plain text; Arc's flow reel and full product tour ===== */
+.cs-upnext{display:none!important}
+.cs-rail button i,.ct-chips button i{display:none!important}
+@media(min-width:1101px){.cs-rail .rail-in{left:30px!important;right:auto!important;top:118px!important;bottom:auto!important;width:210px!important}}
+/* product tour: every screen, one after another */
+.cs-tour2{display:flex;flex-direction:column;gap:64px;margin:8px 0}
+.tv{margin:0;display:flex;flex-direction:column;gap:18px}
+.tv figcaption h3{margin:0 0 6px;font-size:30px!important}
+.tv figcaption p{margin:0;max-width:62ch;font-size:16.5px;line-height:1.6;color:var(--lede)}
+.tv-shots{display:grid;gap:16px}.tv-shots.two{grid-template-columns:1fr 1fr}
+.tv-shots img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:var(--soft);cursor:zoom-in;background:#fff}
+/* consent flow: a reel you scroll through */
+.cs-reel{position:relative;margin:4px 0}
+.rl-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.rl-item{flex:0 0 min(78%,640px);scroll-snap-align:start;margin:0;position:relative}
+.rl-item img,.rl-item video{width:100%;height:clamp(240px,34vw,420px);object-fit:contain;display:block;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,var(--card));box-shadow:var(--soft);cursor:zoom-in}
+.rl-item figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--lede);max-width:54ch}
+.rl-ctl{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.rl-b{width:42px;height:42px;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}.rl-b:hover{background:var(--chip)}
+@media(max-width:860px){.rl-item{flex-basis:86%}.tv-shots.two{grid-template-columns:1fr}.cs-tour2{gap:44px}}
+.tv-shots.two{grid-template-columns:1fr!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1149,12 +1171,9 @@ const PROJ=[
     quote:'Being seen is not the same as choosing to be seen.'},
    {h:'Try the consent model',nav:'Try it',p:['This is a real post from Arc\'s feed. Every recognised face needs its own yes before it can appear. Change each person\'s answer and watch what gets published.'],
     blur:{img:'assets/img/arc/feed.webp',ratio:1592/1161,faces:[{n:'Kaanch',x:19.7,y:67.4,w:17.5,h:26.2},{n:'Unnati',x:52.3,y:53.8,w:26.4,h:42.1}]}},
-   {h:'How consent flows',nav:'Flow',p:['Tap through the journey, from signing up to a post going live. At the decision point, choose what the person says.'],
-    flow:{steps:[['01','Open Arc','Download the app and create an account.'],['02','Enrol your face','Upload or capture 2–5 clear photos. Arc stores face embeddings (numbers), not your photos, and you can delete them any time.'],['03','Add friends','Friends form your trusted network: they stay unblurred in your private live view.'],['04','Sync to HoloLens 2','The consent database is pushed to the headset before recording.'],['05','Start recording','The HoloLens streams frames to the Flask server for detection and recognition.'],['06','Notify people','Everyone Arc recognises gets a consent request by dashboard and email, with a preview.'],['07','Blur by default','Strangers and pending faces are blurred in real time and in storage.']],
-     q:'Does the person consent?',yes:['08','Unblurred & shareable','Their face appears in the post. Once every required consent is in, the recording can be published to the feed.'],no:['08','Stays blurred','Their face stays blurred anywhere the recording appears. The rest of the video can still be shared.'],
-     after:['09','Renew & sync','Consents can be revisited later, and the database syncs back to the headset.']},
-    media:[{img:'assets/img/arc/flow.webp',cap:'The original flow diagram'}]},
-   {h:'Product tour',nav:'Product',p:['Click through the real screens of the web app I built.'],
+   {h:'How consent flows',nav:'Flow',p:['Scroll through the flow as it really happens: recording live, asking everyone in the video, and only then publishing.'],
+     reel:[{vid:LV('arc-live'),cap:'Live view: anyone outside your network is blurred while you record.'},{img:'assets/img/arc/consent-request.webp',cap:'Everyone recognised gets a consent request by dashboard and email, with a preview.'},{img:'assets/img/arc/consent-choice.webp',cap:'Each person chooses: share their face, or stay blurred.'},{vid:LV('arc-consent'),cap:'Consent being given in real time.'},{img:'assets/img/arc/consent-list.webp',cap:'Every request in one list, with its status.'},{img:'assets/img/arc/feed.webp',cap:'Once everyone has answered, the post goes live on the feed.'},{img:'assets/img/arc/flow.webp',cap:'The whole flow, end to end.'}]},
+   {h:'Product tour',nav:'Product',p:['Every screen of the web app I built, in the order you would use it.'],
     tour:[
      {t:'Sign up',u:'arc.app/signup',img:['assets/img/arc/signup.webp','assets/img/arc/signup-webcam.webp'],d:'Create an account and add 2–5 clear face photos, by upload or webcam. Arc keeps face embeddings, not photos, and says so right on the form.',b:['Public or private account','Upload or capture from webcam','Plain-language privacy note']},
      {t:'Face photos',u:'arc.app/face-photos',img:['assets/img/arc/face-photos.webp'],d:'Review and update the photos used to recognise you, for example after a haircut or new glasses. Deleting them makes you "unknown" in future recordings.',b:['Update after appearance changes','Delete removes all biometric data']},
@@ -2114,9 +2133,9 @@ const ctTop=(mode,p,i)=>{const N=PROJ.length,secs=(p&&p.secs)||[];const nx=p&&PR
 const isVid=m=>!!(m.vid||m.hls||m.mp4||m.yt);
 const pjGal=M=>{const n=M.length,cls=n===1?'g1':n===2?'g2':n===4?'g4':'gN';
  return `<div class="cs-gal2 ${cls}">${M.map((m,j)=>`<figure class="cs-fig${(cls==='gN')&&j===0?' wide':''}${isVid(m)?' is-vid':''}">${pjMedia(m,n<=2||j===0)}${(m.vid&&m.vid.mp4)||m.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div>`};
-const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s.tour||s.chart,nxt=all[k+1];
+const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s.tour||s.chart||s.reel,nxt=all[k+1];
  const media=s.media&&s.media.length?pjGal(s.media):'';
- const mods=`${s.blur?pjBlur(s.blur):''}${s.flow?pjFlow(s.flow):''}${s.tour?pjTour(s.tour):''}${s.chart?pjChart(s.chart):''}`;
+ const mods=`${s.blur?pjBlur(s.blur):''}${s.flow?pjFlow(s.flow):''}${s.reel?pjReel(s.reel):''}${s.tour?pjTour(s.tour):''}${s.chart?pjChart(s.chart):''}`;
  return `<section class="cs-sec" id="cs-s${k}" data-nav="${esc(s.nav||s.h)}" data-ph="${esc(ph)}" aria-labelledby="cs-h${k}">
  <header class="cs-sh"><div class="cs-kick"><span class="cs-n">${pad(k+1)}<i> / ${pad(n)}</i></span><span class="cs-ph">${esc(ph)}</span></div><h2 id="cs-h${k}">${esc(s.h)}</h2>${s.p&&s.p[0]?`<p class="cs-lede">${esc(s.p[0])}</p>`:''}</header>
  ${inter?mods:media}
@@ -2205,7 +2224,11 @@ filesEl.innerHTML=PROJ.slice(0,SHOWN).map((p,i)=>{let M=FILEMEDIA[p.id];if(!M){t
    <div class="f-cta"><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="btn ghost" data-grid>All projects</button></div></div>
   <div class="f-col">${M.slice(0,3).map((m,k)=>`<figure class="f-m m${k}" data-open="${p.id}">${k===0?'<i class="f-tape" aria-hidden="true"></i>':k===1?'<i class="f-clip" aria-hidden="true"></i>':'<i class="f-tape t2" aria-hidden="true"></i>'}${fMed(m,k)}</figure>`).join('')}</div></div></article>`}).join('');
 let fCur=-1;window.__filesHold=0;
-const fShow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.toggle('on',i>=0);filesEl.setAttribute('aria-hidden',i<0);document.body.classList.toggle('files-on',i>=0);
+/* (v96) entering a project: hide the file, let the folder open on the desk, then bring in the full-screen file */
+let fTimer=0,fWant=-1;const fShow=i=>{if(i===fWant)return;fWant=i;clearTimeout(fTimer);
+ if(i<0){fShowNow(-1);return}
+ fShowNow(-1);fTimer=setTimeout(()=>{if(fWant===i)fShowNow(i)},1250)};
+const fShowNow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.toggle('on',i>=0);filesEl.setAttribute('aria-hidden',i<0);document.body.classList.toggle('files-on',i>=0);
  window.__filesHold=i>=0?performance.now():0;
  filesEl.querySelectorAll('.file').forEach((f,k)=>{f.classList.toggle('on',k===i);f.classList.toggle('up',k<i);f.classList.toggle('down',k>i);
   f.querySelectorAll('video').forEach(async v=>{if(k===i){if(!v.dataset.ready){v.dataset.ready=1;if(v.dataset.fmp4)v.src=v.dataset.fmp4;else if(v.dataset.fhls){const u=v.dataset.fhls;if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=u;else{try{const H=await needHls();if(H&&H.isSupported()){const h=new H({maxBufferLength:10});h.loadSource(u);h.attachMedia(v)}}catch(e){}}}}v.play&&v.play().catch(()=>{})}else v.pause&&v.pause()})})};
@@ -2213,10 +2236,9 @@ const fShow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.togg
 /* (v86) interactive case-study pieces: product tour, consent flow, consent blur demo, animated charts,
    plus a reading-progress bar, section navigator, image lightbox, count-up stats and scroll reveals */
 const IMGSRC=s=>s.includes('/')?s:RMI(s,1600);
-const pjTour=(T)=>`<div class="cs-tour" data-tour><div class="tr-tabs" role="tablist" aria-label="Screens">${T.map((s,k)=>`<button role="tab" aria-selected="${!k}" data-k="${k}"><i>${String(k+1).padStart(2,'0')}</i>${esc(s.t)}</button>`).join('')}</div>
- <div class="tr-stage">${T.map((s,k)=>`<div class="tr-pane${k?'':' on'}" data-k="${k}"><div class="tr-win"><div class="tr-chrome"><i></i><i></i><i></i><span>${esc(s.u)}</span></div><div class="tr-shots">${s.img.map(u=>`<img loading="lazy" src="${IMGSRC(u)}" alt="${esc(s.t)} screen" data-zoom>`).join('')}</div></div>
-  <div class="tr-copy"><span class="tr-k">Screen ${k+1} of ${T.length}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.b?`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <div class="tr-nav"><button data-tr="-1" aria-label="Previous screen">←</button><button data-tr="1" aria-label="Next screen">Next screen →</button></div></div></div>`).join('')}</div></div>`;
+const pjTour=(T)=>`<div class="cs-tour2">${T.map(t=>`<figure class="tv"><figcaption><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></figcaption><div class="tv-shots${t.img.length>1?' two':''}">${t.img.map(u=>`<img loading="lazy" decoding="async" src="${IMGSRC(u)}" alt="${esc(t.t)} screen">`).join('')}</div></figure>`).join('')}</div>`;
+const pjReel=(L)=>`<div class="cs-reel"><div class="rl-track" tabindex="0" aria-label="Scroll sideways through the flow">${L.map(m=>`<figure class="rl-item${m.vid?' is-vid':''}">${pjMedia(m,true)}${m.vid&&m.vid.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}<figcaption>${esc(m.cap||'')}</figcaption></figure>`).join('')}</div>
+ <div class="rl-ctl"><button class="rl-b" data-rl="-1" aria-label="Previous">←</button><button class="rl-b" data-rl="1" aria-label="Next">→</button></div></div>`;
 const pjFlow=(F)=>{const node=(s,k,cls='')=>`<button class="fl-node ${cls}" data-fk="${k}"><span class="fl-ic">${s[0]}</span><b>${esc(s[1])}</b></button>`;
  return `<div class="cs-flow" data-flow><div class="fl-track">${F.steps.map((s,k)=>node(s,k)).join('<span class="fl-arr" aria-hidden="true"></span>')}<span class="fl-arr" aria-hidden="true"></span>
   <div class="fl-q"><b>${esc(F.q)}</b><div class="fl-yn"><button data-yn="yes" class="on">Yes</button><button data-yn="no">No</button></div></div><span class="fl-arr" aria-hidden="true"></span>${node(F.yes,'yes','fl-yes')}${node(F.no,'no','fl-no')}<span class="fl-arr" aria-hidden="true"></span>${node(F.after,'after')}</div>
@@ -2228,6 +2250,7 @@ const pjBlur=(B)=>`<div class="cs-blur" data-blur><div class="bl-img" style="asp
 const pjChart=(C)=>`<div class="cs-chart">${C.map(g=>`<div class="ch-card"><b>${esc(g.t)}</b>${g.bars.map(([l,v,m,u])=>`<div class="ch-row"><span>${esc(l)}</span><div class="ch-bar"><i style="--w:${(v/m*100).toFixed(1)}%"></i></div><em data-count="${v}" data-unit="${u}">0${u}</em></div>`).join('')}</div>`).join('')}</div>`;
 
 function wireCase(root,p){
+ root.querySelectorAll('.cs-reel').forEach(r=>{const t=r.querySelector('.rl-track');r.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(!b)return;const it=t.querySelector('.rl-item');t.scrollBy({left:(+b.dataset.rl)*((it?it.offsetWidth:400)+18),behavior:'smooth'})})});
  /* chapter strip + reading progress */
  const secs=[...root.querySelectorAll('.cs-sec')],bar=root.querySelector('.cs-prog i'),chips=[...root.querySelectorAll('.ct-chips [data-to]')],rail=[...root.querySelectorAll('.cs-rail [data-to]')],rpos=root.querySelector('.rail-pos b'),rbar=root.querySelector('.rail-bar i'),rph=root.querySelector('.rail-ph'),now=root.querySelector('.ct-now'),top=root.querySelector('.ct');
  const go=k=>{const s=secs[k];if(s)root.scrollTo({top:s.offsetTop-(top?top.offsetHeight:0)-8,behavior:'smooth'})};
@@ -2268,8 +2291,8 @@ function wireCase(root,p){
   B.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){const r=b.closest('[data-row]'),k=+r.dataset.row;val[k]=b.dataset.v;r.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));upd()}
    if(e.target.closest('[data-breset]')){val.length=0;B.querySelectorAll('.bl-seg').forEach(s=>s.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='pend')));upd()}});upd()});
  /* viewer for every image and video in the case */
- const items=()=>[...root.querySelectorAll('.cs-cover img,.cs-cover video,.cs-fig img,.cs-fig video,.tr-pane.on .tr-shots img')].filter(x=>!x.closest('.cs-yt')&&(x.tagName!=='VIDEO'||x.dataset.mp4));
- root.addEventListener('click',e=>{const ex=e.target.closest('.cs-exp');const m=ex?ex.parentElement.querySelector('video'):e.target.closest('.cs-fig img,.tr-shots img,.cs-cover img,.cs-fig video[data-mp4],.cs-cover video[data-mp4]');if(!m||m.closest('.cs-yt'))return;const L=items();openLB(L,Math.max(0,L.indexOf(m)))});
+ const items=()=>[...root.querySelectorAll('.cs-cover img,.cs-cover video,.cs-fig img,.cs-fig video,.tv-shots img,.rl-item img,.rl-item video')].filter(x=>!x.closest('.cs-yt')&&(x.tagName!=='VIDEO'||x.dataset.mp4));
+ root.addEventListener('click',e=>{const ex=e.target.closest('.cs-exp');const m=ex?ex.parentElement.querySelector('video'):e.target.closest('.cs-fig img,.tv-shots img,.rl-item img,.cs-cover img,.cs-fig video[data-mp4],.cs-cover video[data-mp4],.rl-item video[data-mp4]');if(!m||m.closest('.cs-yt'))return;const L=items();openLB(L,Math.max(0,L.indexOf(m)))});
 }
 function countUp(el,to,unit){const t0=performance.now(),dec=String(to).includes('.')?1:0;const tick=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+unit;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 const LB=document.createElement('div');LB.className='lb';LB.setAttribute('role','dialog');LB.setAttribute('aria-label','Image viewer');LB.innerHTML='<button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous">←</button><figure><img alt=""><video controls playsinline loop></video><figcaption></figcaption></figure><button class="lb-n" aria-label="Next">→</button>';document.body.appendChild(LB);
@@ -2877,5 +2900,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  (no panel, no lines). Emojis removed from all projects (Arc's consent flow uses step numbers).
     2026-12-14 — v95: Headings back to the elegant serif (Instrument Serif) with italic accents; all other text stays in
                  the clean sans.
+    2026-12-14 — v96: "Up next" removed. The contents list sits on the left, plain text, no numbers. Arc's consent flow is a
+                 reel of real videos and screens you scroll through; its product tour shows every screen one after another.
+                 Rizz & Fall matches the other projects: centred, serif headings, contents on the left. Scrolling to a project
+                 first shows its folder opening on the desk, then the full-screen file.
 -->
 </html>
