@@ -2917,14 +2917,14 @@ Object.entries(RAW).forEach(([k,txt])=>{ds[k]=d3.csvParse(txt);});
 window.__ready=true; Object.keys(draws).forEach(redraw); window.__done=true;
 </script>
 <!-- (v93) portfolio top bar and contents, added by the portfolio. Back returns to where you came from. -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 body{padding-top:64px!important}
 .ubx-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:10px;padding:10px 22px;background:rgba(251,244,226,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(27,27,27,.1);font-family:'Instrument Sans',Inter,system-ui,sans-serif}
 .ubx-bar a,.ubx-bar button{font:inherit;text-decoration:none;color:#1b1b1b}
 .ubx-back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:999px;border:0;background:rgba(27,27,27,.07);font-weight:600!important;font-size:14px!important;cursor:pointer}
 .ubx-back:hover{background:rgba(27,27,27,.12)}
-.ubx-brand{font-family:'Inter Tight','Instrument Sans',sans-serif!important;letter-spacing:-.03em;font-weight:700!important;font-size:19px!important;margin:0 6px}
+.ubx-brand{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic;font-weight:400!important;font-size:22px!important;letter-spacing:0;font-weight:700!important;font-size:19px!important;margin:0 6px}
 .ubx-brand i{font-style:normal;color:#d6247a}
 .ubx-menu{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06)}
 .ubx-menu a{padding:8px 12px;border-radius:999px;font-size:13.5px!important;font-weight:500;opacity:.7}
