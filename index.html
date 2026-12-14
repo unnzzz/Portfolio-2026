@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v82)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v83)
   Full change history is at the end of this file.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Unnati Bukhariya</title>
 <meta name="claude:search" content="A product manager's portfolio set in a glowing 3D night bedroom with neon LED strips and lava lamps. Scrolling snaps the camera from object to object: about, work experience ID cards, featured projects pulled out of desk folders, achievements, writing, then films, a movie poster wall, music, hobbies and more. Lights can be switched on or off and the LED colour changed. Each project opens its own case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,7 @@ a{color:var(--cyan)}
 <style>
 #gl{position:fixed;inset:0;z-index:0}
 #gl canvas{display:block;touch-action:pan-y}
+@media (pointer:coarse){html,body{touch-action:pan-x pan-y}}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:30;font-weight:500;color:var(--mute);transition:opacity .5s}
 #load.done{opacity:0;pointer-events:none}
 .ld{display:grid;justify-items:center;gap:18px;width:min(320px,80vw)}
@@ -1380,7 +1381,7 @@ const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=
 function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;while(o&&!o.userData.id){if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
-cnv.addEventListener('pointerdown',e=>{if(window.EXPON||(e.pointerType==='touch'&&window.__touches>1))return;drag={x:e.clientX,y:e.clientY,yaw:yawT,pitch:pitchT,pan:e.button===2||e.shiftKey,p0:PANT.clone(),touch:e.pointerType==='touch'};dragged=false;cnv.setPointerCapture(e.pointerId)});
+cnv.addEventListener('pointerdown',e=>{if(window.EXPON||(e.pointerType==='touch'&&(window.__touches>1||window.__pinchLock)))return;drag={x:e.clientX,y:e.clientY,yaw:yawT,pitch:pitchT,pan:e.button===2||e.shiftKey,p0:PANT.clone(),touch:e.pointerType==='touch'};dragged=false;cnv.setPointerCapture(e.pointerId)});
 addEventListener('pointerup',()=>{drag=null;cnv.style.cursor='grab'});
 cnv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)dragged=true;if(!dragged)return;cnv.style.cursor='grabbing';tip.style.display='none';
  if(drag.pan){const kk=.0016*camera.position.distanceTo(camT),r=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);PANT.copy(drag.p0).addScaledVector(r,-dx*kk).addScaledVector(u,dy*kk);if(PANT.length()>3.5)PANT.setLength(3.5);return}
@@ -1410,10 +1411,17 @@ document.querySelectorAll('main .card').forEach(c=>{const b=document.createEleme
  const outMore=amt=>{const t=performance.now();if(t-accT>500)acc=0;accT=t;acc+=amt;if(acc>220&&actIdx>0){acc=0;goHome()}};
  addEventListener('wheel',e=>{if(!e.ctrlKey)return;if(e.target.closest&&e.target.closest('.card,#case,#pgrid'))return;e.preventDefault();const f=Math.exp(e.deltaY*.012);if(!zoomBy(f,e.clientX,e.clientY)&&f>1)outMore(e.deltaY)},{passive:false});
  let d0=0,z0=1;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
- let m0=null,p0=null;const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
- cnv.addEventListener('touchstart',e=>{window.__touches=e.touches.length;if(e.touches.length===2){d0=dist(e.touches);z0=ZT;m0=mid(e.touches);p0=PANT.clone();drag=null}},{passive:true});
- addEventListener('touchend',e=>{window.__touches=e.touches.length;if(e.touches.length<2){d0=0;m0=null}},{passive:true});
- cnv.addEventListener('touchmove',e=>{if(e.touches.length===2)e.preventDefault();if(e.touches.length===2&&m0){const m=mid(e.touches),kk=.0022*camera.position.distanceTo(camT),r=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);PANT.copy(p0).addScaledVector(r,-(m[0]-m0[0])*kk).addScaledVector(u,(m[1]-m0[1])*kk);if(PANT.length()>3.5)PANT.setLength(3.5)}if(e.touches.length===2&&d0){const r=d0/dist(e.touches),mxp=(e.touches[0].clientX+e.touches[1].clientX)/2,myp=(e.touches[0].clientY+e.touches[1].clientY)/2;zoomBy(Math.max(ZMIN,Math.min(ZMAX,z0*r))/ZT,mxp,myp);if(z0*r>ZMAX*1.35&&actIdx>0){d0=0;goHome()}}},{passive:false});
+ /* (v83) touch pinch: zoom follows the fingers smoothly, two fingers slide, nothing jumps back to the start */
+ let g0=null;const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];const TZMIN=.4;
+ cnv.addEventListener('touchstart',e=>{window.__touches=e.touches.length;if(e.touches.length>=2){window.__pinchLock=true;drag=null;const t=e.touches,m=mid(t);let hit=null;
+   zp.set(m[0]/innerWidth*2-1,-(m[1]/innerHeight)*2+1);zray.setFromCamera(zp,camera);zpl.set(new THREE.Vector3(0,1,0),-camT.y);const hv=new THREE.Vector3();if(zray.ray.intersectPlane(zpl,hv))hit=hv;
+   g0={d:dist(t),m,z:ZT,p:PANT.clone(),hit,c:camT.clone(),kk:.0022*camera.position.distanceTo(camT),r:new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),u:new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1)}}},{passive:true});
+ addEventListener('touchend',e=>{window.__touches=e.touches.length;if(e.touches.length<2)g0=null;if(e.touches.length===0)window.__pinchLock=false},{passive:true});
+ addEventListener('touchcancel',e=>{window.__touches=e.touches.length;g0=null;if(e.touches.length===0)window.__pinchLock=false},{passive:true});
+ cnv.addEventListener('touchmove',e=>{if(e.touches.length<2||!g0)return;e.preventDefault();const t=e.touches,m=mid(t),d=Math.max(10,dist(t));
+  const zr=Math.max(TZMIN,Math.min(ZMAX,g0.z*g0.d/d)),f=zr/g0.z;ZT=zr;
+  const P=g0.p.clone().addScaledVector(g0.r,-(m[0]-g0.m[0])*g0.kk).addScaledVector(g0.u,(m[1]-g0.m[1])*g0.kk);
+  if(g0.hit&&f<1)P.addScaledVector(g0.hit.clone().sub(g0.c),(1-f)*.8);if(P.length()>3.5)P.setLength(3.5);PANT.copy(P)},{passive:false});
  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='+'||e.key==='=')zoomBy(.8);else if(e.key==='-'||e.key==='_'){if(!zoomBy(1.25))outMore(300)}else if(e.key==='0'){ZT=1;yawT=pitchT=0;PANT.set(0,0,0)}});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&actIdx>0&&!document.querySelector('#case.open,#pgrid.on'))goHome()});
  const zb=document.createElement('div');zb.id='zoombtns';zb.innerHTML='<button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">−</button>';document.body.append(zb);
@@ -1864,6 +1872,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
     2026-12-14 — v82: Phones run the live 3D room again (with the baked lighting it stays light), so everything moves
                  and can be touched: swipe up for the tour, swipe sideways to turn, pinch to zoom, two fingers to
                  slide, tap objects to open them, double-tap to reset, plus + and − buttons. Resolution adapts to the
-                 phone; only if a phone really can't keep up does it switch itself to the still pictures.
+                 phone; only if a phone really can't keep up does it switch itself to the still pictures.    2026-12-14 — v83: Smoother pinch-zoom on phones: zoom follows your fingers without jitter, no more jumping back to the
+                 start when pinching out, no accidental turning right after a pinch, and the browser's own page zoom no
+                 longer fights the room's zoom.
 -->
 </html>
