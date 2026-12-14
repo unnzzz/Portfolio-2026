@@ -100,3 +100,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v76: only the window shows the sun or moon |
 | 2026-12-14 | v77: live-weather chip (city + temperature) with a menu to try rain, snow, thunderstorm and more |
 | 2026-12-14 | v78: weather easy to see in light mode (rain/snow/lightning also in front of the room), yellow-tinted lightning |
+| 2026-12-14 | v79: rain and snow stay outside (no rain indoors); lightning still lights the scene |
