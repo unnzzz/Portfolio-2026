@@ -1591,7 +1591,7 @@ dash.draw('lag-n2', (el) => { const d = dash.data('lanes_fair'); el.textContent 
 <script>(function(){
 // ---------- Slang Time Machine: guess the year a word took off in songs ----------
 const GAME_ROUNDS = 10, Y0 = 2000, Y1 = 2022;
-const gameTitle = (s) => s >= 800 ? 'Certified GOAT 🐐' : s >= 550 ? 'Rizzler ✨' : s >= 300 ? 'Lowkey fluent 👀' : 'Unc 👴';
+const gameTitle = (s) => s >= 800 ? 'Certified GOAT' : s >= 550 ? 'Rizzler' : s >= 300 ? 'Lowkey fluent' : 'Unc';
 dash.draw('game', {
   mount(el) {
     const st = { pool: [], round: 0, score: 0, word: null, phase: 'intro', guess: 2012, used: new Set() };
@@ -1631,7 +1631,7 @@ dash.draw('game', {
       word.style.color = '#1b1b1b';
       word.classList.remove('rf-g-pop'); void word.offsetWidth; word.classList.add('rf-g-pop');
       msg.textContent = 'Drag the slider to the year you think this word blew up in songs.';
-      btn.textContent = 'Lock it in 🔒';
+      btn.textContent = 'Lock it in';
       ui.render();
     };
     ui.reveal = () => {
@@ -1660,7 +1660,7 @@ dash.draw('game', {
       else sc.textContent = `${st.score} pts`;
       const verdict = diff === 0 ? 'No cap, exactly right! +100' : diff === 1 ? `So close: it was ${w.lyrics}. +${pts}` : diff <= 3 ? `Not bad: it was ${w.lyrics}. +${pts}` : `It was ${w.lyrics}. You were ${diff} years off. +${pts}`;
       msg.textContent = verdict + (w.lyrics_peak ? ` It peaked in songs in ${w.lyrics_peak}.` : '');
-      btn.textContent = st.round >= GAME_ROUNDS ? 'See my score 🏆' : 'Next word →';
+      btn.textContent = st.round >= GAME_ROUNDS ? 'See my score' : 'Next word →';
       if (st.round >= GAME_ROUNDS) st.phase = 'last';
     };
     ui.finish = () => {
@@ -2917,14 +2917,14 @@ Object.entries(RAW).forEach(([k,txt])=>{ds[k]=d3.csvParse(txt);});
 window.__ready=true; Object.keys(draws).forEach(redraw); window.__done=true;
 </script>
 <!-- (v93) portfolio top bar and contents, added by the portfolio. Back returns to where you came from. -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 body{padding-top:64px!important}
 .ubx-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:10px;padding:10px 22px;background:rgba(251,244,226,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(27,27,27,.1);font-family:'Instrument Sans',Inter,system-ui,sans-serif}
 .ubx-bar a,.ubx-bar button{font:inherit;text-decoration:none;color:#1b1b1b}
 .ubx-back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:999px;border:0;background:rgba(27,27,27,.07);font-weight:600!important;font-size:14px!important;cursor:pointer}
 .ubx-back:hover{background:rgba(27,27,27,.12)}
-.ubx-brand{font-family:'Archivo','Instrument Sans',sans-serif!important;font-stretch:118%;font-weight:700!important;font-size:19px!important;margin:0 6px}
+.ubx-brand{font-family:'Inter Tight','Instrument Sans',sans-serif!important;letter-spacing:-.03em;font-weight:700!important;font-size:19px!important;margin:0 6px}
 .ubx-brand i{font-style:normal;color:#d6247a}
 .ubx-menu{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06)}
 .ubx-menu a{padding:8px 12px;border-radius:999px;font-size:13.5px!important;font-weight:500;opacity:.7}
@@ -2942,6 +2942,9 @@ body{padding-top:64px!important}
 .ubx-toc button i{font-style:normal;font-size:12px;opacity:.6}
 .ubx-toc button:hover{color:#1b1b1b}.ubx-toc button.on{color:#1b1b1b;font-weight:600;border-left-color:#d6247a}
 .ubx-tt{display:none}
+@media(min-width:861px){.ubx-toc{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;width:210px!important;text-shadow:0 0 8px #fbf4e2,0 0 3px #fbf4e2}
+ .ubx-prog{display:none!important}.ubx-toc ol{border-left:0!important}.ubx-toc button{border-left:0!important;margin:0!important;padding:4px 0!important}.ubx-th{margin:0 0 4px!important}.ubx-cur{margin:2px 0 0!important}
+ .ubx-toc:hover,.ubx-toc:focus-within{background:rgba(251,244,226,.94)!important;padding:10px 12px!important;border-radius:12px}}
 .ubx-cur{display:block;margin:2px 4px 0;font-size:14px;font-weight:600;color:#1b1b1b}
 @media(min-width:861px){.ubx-toc{width:240px;transition:box-shadow .2s}.ubx-toc:not(:hover):not(:focus-within) ol{display:none}.ubx-toc:not(:hover):not(:focus-within) .ubx-prog{margin-bottom:0}.ubx-toc:hover .ubx-cur,.ubx-toc:focus-within .ubx-cur{display:none}}
 @media(max-width:860px){.ubx-toc.open .ubx-cur{display:none}}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v93)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v94)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -11,7 +11,7 @@
 <title>Unnati Bukhariya</title>
 <meta name="claude:search" content="A product manager's portfolio set in a glowing 3D night bedroom with neon LED strips and lava lamps. Scrolling snaps the camera from object to object: about, work experience ID cards, featured projects pulled out of desk folders, achievements, writing, then films, a movie poster wall, music, hobbies and more. Lights can be switched on or off and the LED colour changed. Each project opens its own case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600&family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--panel:rgba(255,255,255,.9);--line:rgba(25,20,30,.1);--ink:#1d1b20;--mute:#6d6872;--pink:#1f5cff;--cyan:#f0a500;--chip:rgba(25,20,30,.06);--lede:#3b3740}
 :root[data-mode=night]{color-scheme:dark;--bg:#1c1319;--panel:rgba(40,26,34,.84);--line:rgba(255,255,255,.1);--ink:#fbf1ea;--mute:#c9b2a8;--pink:#ff8a5c;--cyan:#ffc56b;--chip:rgba(255,255,255,.07);--lede:#d9d1ea}
@@ -1059,6 +1059,24 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
  .cs-rail .rail-in{right:26px!important;width:236px!important}
 }
 @media(min-width:1101px) and (max-width:1300px){#case .cs-wrap.cs-grid{padding:0 276px 110px!important}}
+
+/* ===== (v94) headings in Inter Tight; the contents list is plain text ===== */
+:root,:root[data-mode],:root[data-mode=day],:root[data-mode=night]{--head:'Inter Tight','Instrument Sans',Inter,system-ui,sans-serif;--serif:'Inter Tight','Instrument Sans',Inter,system-ui,sans-serif!important;--disp:'Inter Tight','Instrument Sans',Inter,system-ui,sans-serif!important}
+h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.cs-feat b,.fl-detail b,.gl-th b,.cs-upnext b,.bl-row b,.cs-stats b,.pp-art b,#home{font-family:var(--head)!important;font-stretch:100%!important;font-weight:600!important;letter-spacing:-.025em!important}
+.hx-t,.f-title,.pj-title,.cs-next b{font-weight:600!important;letter-spacing:-.045em!important}
+.hx-t{font-size:clamp(56px,8vw,116px)!important;line-height:.95!important}
+.f-title{font-size:clamp(46px,5vw,80px)!important}
+.card h2{font-size:clamp(26px,2.3vw,34px)!important}
+#case .cs-sh h2{font-size:clamp(32px,3.6vw,46px)!important;letter-spacing:-.035em!important}
+.fl-ic,.fl-big{font:600 13px/1 var(--sans)!important;color:var(--ink)}.fl-big{font-size:20px!important}
+.fl-node.on .fl-ic{color:#fff}
+@media(min-width:1101px){.cs-rail .rail-in{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}}
+.rail-bar{display:none!important}
+.cs-rail ol{border-left:0!important;margin:6px 0 0!important}
+.cs-rail button{border-left:0!important;margin-left:0!important;padding:5px 0!important;color:var(--mute)!important}
+.cs-rail button.on{color:var(--ink)!important}
+.cs-rail button:hover{color:var(--ink)!important}
+@media(min-width:1101px){.cs-rail .rail-in{overflow:visible!important;padding:0 6px!important;right:30px!important}}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1117,9 +1135,9 @@ const PROJ=[
    {h:'Try the consent model',nav:'Try it',p:['This is a real post from Arc\'s feed. Every recognised face needs its own yes before it can appear. Change each person\'s answer and watch what gets published.'],
     blur:{img:'assets/img/arc/feed.webp',ratio:1592/1161,faces:[{n:'Kaanch',x:19.7,y:67.4,w:17.5,h:26.2},{n:'Unnati',x:52.3,y:53.8,w:26.4,h:42.1}]}},
    {h:'How consent flows',nav:'Flow',p:['Tap through the journey, from signing up to a post going live. At the decision point, choose what the person says.'],
-    flow:{steps:[['📱','Open Arc','Download the app and create an account.'],['🙂','Enrol your face','Upload or capture 2–5 clear photos. Arc stores face embeddings (numbers), not your photos, and you can delete them any time.'],['🤝','Add friends','Friends form your trusted network: they stay unblurred in your private live view.'],['🥽','Sync to HoloLens 2','The consent database is pushed to the headset before recording.'],['⏺','Start recording','The HoloLens streams frames to the Flask server for detection and recognition.'],['🔔','Notify people','Everyone Arc recognises gets a consent request by dashboard and email, with a preview.'],['🌫','Blur by default','Strangers and pending faces are blurred in real time and in storage.']],
-     q:'Does the person consent?',yes:['✅','Unblurred & shareable','Their face appears in the post. Once every required consent is in, the recording can be published to the feed.'],no:['🚫','Stays blurred','Their face stays blurred anywhere the recording appears. The rest of the video can still be shared.'],
-     after:['🔁','Renew & sync','Consents can be revisited later, and the database syncs back to the headset.']},
+    flow:{steps:[['01','Open Arc','Download the app and create an account.'],['02','Enrol your face','Upload or capture 2–5 clear photos. Arc stores face embeddings (numbers), not your photos, and you can delete them any time.'],['03','Add friends','Friends form your trusted network: they stay unblurred in your private live view.'],['04','Sync to HoloLens 2','The consent database is pushed to the headset before recording.'],['05','Start recording','The HoloLens streams frames to the Flask server for detection and recognition.'],['06','Notify people','Everyone Arc recognises gets a consent request by dashboard and email, with a preview.'],['07','Blur by default','Strangers and pending faces are blurred in real time and in storage.']],
+     q:'Does the person consent?',yes:['08','Unblurred & shareable','Their face appears in the post. Once every required consent is in, the recording can be published to the feed.'],no:['08','Stays blurred','Their face stays blurred anywhere the recording appears. The rest of the video can still be shared.'],
+     after:['09','Renew & sync','Consents can be revisited later, and the database syncs back to the headset.']},
     media:[{img:'assets/img/arc/flow.webp',cap:'The original flow diagram'}]},
    {h:'Product tour',nav:'Product',p:['Click through the real screens of the web app I built.'],
     tour:[
@@ -1220,7 +1238,7 @@ const PROJ=[
    {h:'Overview',p:['Applynk is my personal app (not live yet) that I vibecoded in 30 minutes to make the job hunt more motivating, and honestly more fun. It connects to Gmail, pulls in application emails and turns them into a clean, calm dashboard.','Hit your daily goal and Applynk celebrates with confetti and a random fun fact: space one day, history the next, cats the day after. Progress is rewarded with curiosity, not just metrics.'],media:[{vid:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y')}]},
    {h:'The problem',p:['It started with my own late-night rants with friends about job hunting:'],list:['constantly losing track of applications','applying twice to the same job','copy-pasting details into a Notion board every time','not knowing which resume version was working','burning out because there was no reward in the process'],quote:'Something that feels like a coach cheering me on, not another to-do list.'},
    {h:'Tech stack',p:['Built with Next.js and TypeScript in Cursor, powered by Gemini, and connected to Gmail to pull in job application emails automatically.']},
-   {h:'Core features',feat:[['Gmail parsing','Detects application emails and extracts company, role, date and status. Follow-ups update the existing entry, so there are no duplicates.'],['Goals & fun facts','Daily or weekly goals with shimmering progress bars, confetti, AI compliments and a fun fact for every goal met.'],['Calm UI','Soft, floral-inspired design with smooth animations: Today\'s list, a calendar view and a searchable master list, with emoji statuses 🌱📞🎤❌🎉.']],
+   {h:'Core features',feat:[['Gmail parsing','Detects application emails and extracts company, role, date and status. Follow-ups update the existing entry, so there are no duplicates.'],['Goals & fun facts','Daily or weekly goals with shimmering progress bars, confetti, AI compliments and a fun fact for every goal met.'],['Calm UI','Soft, floral-inspired design with smooth animations: Today\'s list, a calendar view and a searchable master list, with simple status tags.']],
     media:[{vid:RMV('68d63d240667d865a2395100/KmXFjyH2ckZikzUxdWYJ8')},{img:'image-69539bb9-ecd4-4075-9c9f-bfe6a6c7ea80.png'},{vid:RMV('68d63e5b0667d865a2398f89/y5UTlPovdCelAKSssLEFB')}]},
    {h:'Roadmap',feat:[['Phase 1 · The fun-fact garden','Gmail sync, dashboard, daily goals and resume A/B testing. Facts grow like flowers in a personal garden every time you hit a goal.'],['Phase 2 · The knowledge quest','Facts link into mini quests, rare "golden facts", and resumes that race each other for callbacks.'],['Phase 3 · The curiosity club','Trade facts with friends who are also job hunting, and keep a personal Factbook of everything you learned along the way.']]},
    {h:'Risks',list:['Trusting Gmail access → clear, privacy-first messaging','Parsing errors → manual editing as a fallback','Adoption → quick, rewarding onboarding','Competition → design and gamification as the difference']}]},
@@ -2075,7 +2093,7 @@ const ctTop=(mode,p,i)=>{const N=PROJ.length,secs=(p&&p.secs)||[];const nx=p&&PR
  <a class="ct-brand" href="#s-hero" data-menu aria-label="Home">unnati<i>.</i></a>
  <div class="ct-menu" role="navigation" aria-label="Site menu">${MENU.map(([t,h])=>`<a href="#${h}" data-menu${t==='Projects'?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</div>
  <span class="ct-sp">${mode==='case'?`<span class="ct-crumb"><b>${esc(p.t)}</b><span class="ct-cs"> / Intro</span></span>`:''}</span>
- ${mode==='case'?`<div class="ct-pn"><button class="ct-all" data-allp><span aria-hidden="true">▦</span><span class="ct-allt"> All projects</span></button><button data-go="${pv.id}" aria-label="Previous project: ${esc(pv.t)}" title="${esc(pv.t)}">←</button><span class="ct-pi">${pad(i+1)}<i>/${pad(N)}</i></span><button data-go="${nx.id}" aria-label="Next project: ${esc(nx.t)}" title="${esc(nx.t)}">→</button></div>`:''}
+ ${mode==='case'?`<div class="ct-pn"><button class="ct-all" data-allp><span class="ct-allt">All projects</span></button><button data-go="${pv.id}" aria-label="Previous project: ${esc(pv.t)}" title="${esc(pv.t)}">←</button><span class="ct-pi">${pad(i+1)}<i>/${pad(N)}</i></span><button data-go="${nx.id}" aria-label="Next project: ${esc(nx.t)}" title="${esc(nx.t)}">→</button></div>`:''}
  <button class="ct-burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
  ${mode==='case'&&secs.length?`<div class="ct-ch"><span class="ct-now" aria-live="polite"><b>Intro</b><span> · ${secs.length} sections</span></span><div class="ct-chips">${secs.map((s,k)=>`<button data-to="${k}"><i>${pad(k+1)}</i>${esc(s.nav||s.h)}</button>`).join('')}</div></div><div class="cs-prog" aria-hidden="true"><i></i></div>`:''}</div>`};
 const isVid=m=>!!(m.vid||m.hls||m.mp4||m.yt);
@@ -2111,9 +2129,9 @@ const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length];const S=p.secs||[];const
    ${p.did&&p.did.length?`<span class="gl-k">What I did</span><ul class="ci-did">${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
    ${p.links?`<div class="cs-links">${p.links.map(([t,u],k)=>`<a class="cs-btn${k?'':' pri'}" href="${u}" ${/^https?:/.test(u)||u.endsWith('.html')?'target="_blank" rel="noopener"':''}>${esc(t)} ${/^https?:|\.html$/.test(u)?'↗':'→'}</a>`).join('')}</div>`:''}</div>
   <dl class="ci-meta">${meta.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${p.skills?`<div><dt>Skills & tools</dt><dd class="ci-sk">${p.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</dd></div>`:''}</dl></div>
- ${p.hi&&p.hi.length?`<div class="cs-hl"><span class="gl-k">✦ Highlights</span><div>${p.hi.map(h=>`<p>${esc(h)}</p>`).join('')}</div></div>`:''}
+ ${p.hi&&p.hi.length?`<div class="cs-hl"><span class="gl-k">Highlights</span><div>${p.hi.map(h=>`<p>${esc(h)}</p>`).join('')}</div></div>`:''}
  ${S.map((s,k)=>pjSec(s,k,S)).join('')}
- <div class="cs-end"><span class="gl-k">End of ${esc(p.t)}</span><div class="cs-endb"><button class="cs-btn" data-totop>↑ Back to top</button><button class="cs-btn" data-allp>▦ All projects</button><button class="cs-btn" data-close>← Back</button></div></div>
+ <div class="cs-end"><span class="gl-k">End of ${esc(p.t)}</span><div class="cs-endb"><button class="cs-btn" data-totop>↑ Back to top</button><button class="cs-btn" data-allp>All projects</button><button class="cs-btn" data-close>← Back</button></div></div>
  <button class="cs-next" data-go="${nx.id}" style="--pcol:${nx.c}"><span class="pj-tab">Next project</span><b>${esc(nx.t)}</b><span>${esc(nx.tag)}</span><i>→</i></button></div>
  ${S.length>1?`<aside class="cs-rail" aria-label="Contents"><div class="rail-in"><div class="rail-h"><span class="gl-k">Contents</span><span class="rail-pos"><b>00</b> / ${pad(S.length)}</span></div><div class="rail-bar"><i></i></div>
   <ol>${S.map((s,k)=>`<li><button data-to="${k}"><i>${pad(k+1)}</i><span>${esc(s.nav||s.h)}</span></button></li>`).join('')}</ol>
@@ -2840,5 +2858,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  plain text. Rizz & Fall's story page has the same top bar (Back, the menu, previous/next project) and a
                  contents list at the bottom right. Project content sits in a centred column with clear margins on both
                  sides; the contents list stays in the right margin.
+    2026-12-14 — v94: Headings in Inter Tight (clean, tight) instead of the wide font. The contents list is plain text
+                 (no panel, no lines). Emojis removed from all projects (Arc's consent flow uses step numbers).
 -->
 </html>
