@@ -119,3 +119,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v95: headings back to Instrument Serif with italic accents |
 | 2026-12-14 | v96: no Up next, contents on the left, Arc flow reel + full product tour, Rizz & Fall consistent, folder opens before the file |
 | 2026-12-14 | v97: Rizz & Fall layout restored + contents button; project pages pinned contents from 900px, scroll-in motion, hover, draggable reel |
+| 2026-12-14 | v98: pictures and videos without frames/boxes; project pictures instead of cats on folders, stickers and badges |

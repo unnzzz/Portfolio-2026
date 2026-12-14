@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v97)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v98)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1137,6 +1137,28 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 .cs-cover img,.cs-cover video{will-change:transform;transition:transform .1s linear}
 .rl-track{cursor:grab}.rl-track.drag{cursor:grabbing;scroll-snap-type:none}.rl-track.drag *{pointer-events:none}
 .rl-dots{display:flex;gap:6px;align-items:center;margin-right:auto}.rl-dots i{width:7px;height:7px;border-radius:50%;background:var(--hair);transition:background .2s,width .2s}.rl-dots i.on{width:20px;border-radius:4px;background:var(--pc)}
+
+/* ===== (v98) pictures and videos sit straight on the page: no frames, boxes, padding, tints or shadows ===== */
+#case .cs-fig,#case .cs-gal2 .cs-fig,#case .cs-cover,.rl-item,.tv{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:0!important;overflow:visible!important}
+#case .cs-cover{display:block!important;max-height:none!important}
+#case .cs-fig img,#case .cs-fig video,#case .cs-cover img,#case .cs-cover video,.tv-shots img,.rl-item img,.rl-item video{background:none!important;box-shadow:none!important;border:0!important;border-radius:12px!important;outline:0!important}
+#case .cs-fig img,#case .cs-cover img,.tv-shots img{width:100%!important;height:auto!important;max-height:none!important;object-fit:initial!important}
+#case .cs-fig video,#case .cs-cover video{width:100%!important;height:auto!important;max-height:80vh!important;object-fit:contain!important}
+#case .cs-fig figcaption{padding:10px 2px 0!important}
+.cs-gal2 .cs-fig:hover,.tv-shots img:hover,.rl-item:hover img,.rl-item:hover video{box-shadow:none!important;transform:translateY(-3px)}
+.rl-item{flex:0 0 auto!important;max-width:86%}
+.rl-item img,.rl-item video{width:auto!important;max-width:100%!important;height:clamp(220px,32vw,400px)!important;object-fit:initial!important}
+.rl-item figcaption{max-width:46ch}
+.cs-yt{box-shadow:none!important;border:0!important}
+/* full-screen project files: plain pictures, no photo frames, tape or clips */
+.f-m{background:none!important;padding:0!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(17,15,22,.16)!important}
+.f-m img,.f-m video{border-radius:12px!important}
+.f-tape,.f-clip{display:none!important}
+/* projects page folders: no white frames on the peeking pictures */
+.pp{border:0!important;border-radius:8px!important;box-shadow:0 6px 16px rgba(17,15,22,.14)!important}
+.lb img,.lb video{border:0!important}
+
+.rl-item video{aspect-ratio:16/10;width:auto!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1153,6 +1175,9 @@ window.__lp&&__lp(.18);if(!window.WebGLRenderingContext){window.__ldSay&&__ldSay
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- content (draft copy from Unnati's notes) ---------- */
+/* (v98) each badge shows the work done there instead of a placeholder cat */
+const BADGEPIC={'WRTH':{src:'dg',cap:'Digital Gallery',sub:'Events platform'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
+ 'Tinder':{src:'assets/video/tc-cover.jpg',cap:'Tinder Circles',sub:'Hackathon winner'},'NC State':{src:'assets/img/arc/dashboard.webp',cap:'Arc',sub:'Consent for AR'},'IIT Roorkee':{mono:'AR',cap:'AR for dementia care',sub:'Published, IJRASET'}};
 const EXP=[
  {org:'WRTH',role:'Founding Product Manager · Events',when:'2026 –',c:'#d9402b'},
  {org:'VibeSea',role:'Role to add',when:'Aug 2025 – Apr 2026',c:'#1f5cff'},
@@ -1434,7 +1459,10 @@ function catSil(x,cx,cy,s,col){x.fillStyle=col;x.beginPath();x.ellipse(cx,cy+s*.
  x.fillStyle='#ffbf1f';x.beginPath();x.arc(cx-s*.15,cy-s*.15,s*.07,0,7);x.arc(cx+s*.15,cy-s*.15,s*.07,0,7);x.fill()}
 function starC(x,cx,cy,R,col){x.fillStyle=col;x.beginPath();starPts(R,R*.45).forEach(([a,b],i)=>i?x.lineTo(cx+a,cy-b):x.moveTo(cx+a,cy-b));x.fill()}
 const photo=(bg,col)=>tex(128,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,bg);g.addColorStop(1,'#2b1d3a');x.fillStyle=g;x.fillRect(0,0,w,h);catSil(x,w/2,h*.55,46,col||'#141418')});
-function polaroid(p,x,y,z,ry,rz,bg,s=1){const g=grp(p,x,y,z,ry);g.rotation.z=rz;g.scale.setScalar(s);B(g,.3,.36,.012,'#f3efe8',0,0,0,.006);pl(g,.25,.25,photo(bg),0,.035,.008);return g}
+function polaroid(p,x,y,z,ry,rz,bg,s=1,tx){const g=grp(p,x,y,z,ry);g.rotation.z=rz;g.scale.setScalar(s);B(g,.3,.36,.012,'#f3efe8',0,0,0,.006);pl(g,.25,.25,tx||photo(bg),0,.035,.008);return g}
+/* (v98) square picture from a project for the photos tucked into its folder */
+function projSq(pj,k){const T=tex(160,160,(x,w,h)=>{x.fillStyle=pj.c;x.fillRect(0,0,w,h)});let src=(FOLDPICS[pj.id]||[])[k];if(!src){try{src=projPic(pj,k).image.toDataURL('image/jpeg',.85)}catch(_){}}
+ if(src&&!SHOT){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const {x}=T.userData,sc=Math.max(160/im.width,160/im.height);x.drawImage(im,80-im.width*sc/2,80-im.height*sc/2,im.width*sc,im.height*sc);T.needsUpdate=true}catch(_){}};im.src=src}return T}
 
 const A0={};
 /* ---------- room shell ---------- */
@@ -1716,9 +1744,11 @@ hotspot('projects','Folders · projects',[0,.6,1],g=>{
   const P=grp(F,0,0,.015);const sh=[0,1].map(k=>{const q=grp(P);B(q,.62,.5,.004,'#ffffff',0,.25,k*.004,.002);return q});
   pl(sh[1],.58,.43,foldTex(pj,0),0,.25,.008).userData.fi=i;
   const it=grp(P);const side=tx<0?1:-1;
-  polaroid(it,side*.12,.5,.008,0,side*-.15,['#d9402b','#ffbf1f','#1f5cff','#1f5cff','#3fae6a','#d9402b'][i],.7);polaroid(it,side*.27,.47,.004,0,side*-.32,['#1f5cff','#d9402b','#ffbf1f','#1f5cff','#ffbf1f','#3fae6a'][i],.62);
+  polaroid(it,side*.12,.5,.008,0,side*-.15,'',.7,projSq(pj,1));polaroid(it,side*.27,.47,.004,0,side*-.32,'',.62,projSq(pj,0));
   const fr=grp(F,0,0,.032);B(fr,.7,.47,.014,pj.c,0,.235,0,.006);
-  const st=grp(fr,side*-.18,.2,.009);C(st,.07,.07,.006,'#f3efe8',0,0,0).rotation.x=Math.PI/2;pl(st,.11,.11,tex(64,64,(x)=>{catSil(x,32,36,30,'#141418')}),0,0,.004);
+  const st=grp(fr,side*-.18,.2,.009);C(st,.07,.07,.006,'#f3efe8',0,0,0).rotation.x=Math.PI/2;(()=>{const T=tex(128,128,(x,w,h)=>{x.fillStyle='#f3efe8';x.beginPath();x.arc(64,64,62,0,7);x.fill();x.fillStyle=pj.c;x.font='700 64px "Instrument Serif", Georgia';x.textAlign='center';x.fillText(pj.t[0],64,86)});
+ const src=(FOLDPICS[pj.id]||[])[0];if(src&&!SHOT){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const {x}=T.userData;x.save();x.beginPath();x.arc(64,64,62,0,7);x.clip();const sc=Math.max(128/im.width,128/im.height);x.drawImage(im,64-im.width*sc/2,64-im.height*sc/2,im.width*sc,im.height*sc);x.restore();T.needsUpdate=true}catch(_){}};im.src=src}
+ return pl(st,.11,.11,T,0,0,.004)})();
   {const ins=pl(fr,.64,.44,foldTex(pj,1),0,.235,-.009);ins.rotation.set(0,Math.PI,Math.PI);ins.userData.fi=i}
   F.userData={fi:i,base,fr,P,sh,it,h:0,o:0};return F});
 
@@ -1744,7 +1774,12 @@ hotspot('experience','ID cards · experience',[0,0,1],g=>{
  A.cards=EXP.map((e,i)=>{const pv=grp(g,-.72+(i%3)*.57,4.14-Math.floor(i/3)*1.0,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
   B(pv,.05,.32,.01,e.c,0,-.16,0,.004);T(pv,.025,.007,'#c9cbd1',0,-.33,0,Math.PI*2,SILVER);B(pv,.06,.05,.02,'#c9cbd1',0,-.38,.005,.008,SILVER);
   B(pv,.42,.58,.03,'#f3efe8',0,-.7,0,.04);
-  pl(pv,.38,.54,tex(200,284,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle=e.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 26px "Instrument Sans", Inter';x.fillText(e.org,14,46);x.fillStyle='#ece9f5';x.beginPath();x.arc(w/2,140,46,0,7);x.fill();catSil(x,w/2,148,40,'#141418');x.fillStyle='#d9d6e3';x.fillRect(24,214,w-48,10);x.fillRect(24,234,w-88,10)}),0,-.7,.017);
+  {const BP=BADGEPIC[e.org]||{};const T=tex(200,284,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle=e.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 26px "Instrument Sans", Inter';x.fillText(e.org,14,46);
+  x.fillStyle='#e7e3dc';x.beginPath();x.roundRect(16,84,w-32,124,10);x.fill();if(BP.mono){x.fillStyle=e.c;x.beginPath();x.roundRect(16,84,w-32,124,10);x.fill();x.fillStyle='#fff';x.font='700 44px "Instrument Sans", Inter';x.textAlign='center';x.fillText(BP.mono,w/2,162);x.textAlign='left'}
+  x.fillStyle='#141418';x.font='600 17px "Instrument Sans", Inter';x.fillText(BP.cap||'',16,236);x.fillStyle='#8b8794';x.font='500 13px "Instrument Sans", Inter';x.fillText(BP.sub||'',16,258)});
+ const src=BP.src==='dg'?(()=>{try{return projPic(PROJ[0],0).image.toDataURL('image/jpeg',.9)}catch(_){return ''}})():BP.src;
+ if(src){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const {x,w}=T.userData;x.save();x.beginPath();x.roundRect(16,84,w-32,124,10);x.clip();const bw=w-32,bh=124,sc=Math.max(bw/im.width,bh/im.height);x.drawImage(im,16+(bw-im.width*sc)/2,84+(bh-im.height*sc)/2,im.width*sc,im.height*sc);x.restore();T.needsUpdate=true}catch(_){}};im.src=src}
+ pl(pv,.38,.54,T,0,-.7,.017)}
   return pv});
 },3.8);
 
@@ -2944,5 +2979,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  the left from 900px wide, with a marker that slides to the current section; images, screens and videos
                  rise in as you reach them, the cover drifts as you scroll, screens lift on hover, and Arc's flow reel can
                  be dragged with the mouse and shows where you are.
+    2026-12-14 — v98: Photos and videos sit straight on the page: no frames, boxes, padding, tinted backgrounds or
+                 shadows, just softly rounded corners (project pages, Arc's reel and tour, the full-screen files without
+                 photo frames, tape or clips, and the projects page folders). The ID badges on the corkboard show the work
+                 done at each place (Digital Gallery, Applynk, Tinder Circles, Arc) instead of placeholder cats, and the round sticker on each project folder shows
+                 that project instead of a cat; the photos tucked into each folder are screens from that project.
 -->
 </html>
