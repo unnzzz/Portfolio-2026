@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v73)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v74)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -519,7 +519,7 @@ renderer.toneMapping=THREE.NoToneMapping;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 $('#gl').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const BGC=scene.background;
-/* (v71) night sky behind the room and the page: little stars and soft bokeh lights, drawn to fit the screen */
+/* (v71) night sky behind the room and the page: little stars, drawn to fit the screen */
 {let tx=null,cv=null,key='';const CON=[
  {x:.08,y:.1,s:.16,p:[[0,0],[.18,.05],[.33,.1],[.47,.2],[.5,.42],[.75,.45],[.8,.22]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
  {x:.8,y:.08,s:.13,p:[[0,.1],[.22,.38],[.42,.2],[.62,.42],[.85,.12]],l:[[0,1],[1,2],[2,3],[3,4]]},
@@ -530,12 +530,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;const k=Math.max(W,H)/1400;
   const n=Math.round(W*H/2600);for(let i=0;i<n;i++){const px=r()*W,py=r()*H,b=r();x.globalAlpha=.25+b*.55;x.fillStyle=b>.93?'#fff3d6':b>.85?'#cfe0ff':'#ffffff';x.beginPath();x.arc(px,py,(b>.97?1.5:b>.8?1:.6)*k,0,7);x.fill()}
   x.globalAlpha=1;const U=Math.min(W,H);
-  /* soft bokeh blobs, out-of-focus lights, kept faint */
-  x.globalCompositeOperation='lighter';const BK=['255,140,190','140,170,255','255,190,120','190,150,255','120,220,255'];
-  for(let i=0;i<22;i++){const px=r()*W,py=r()*H,rad=(22+r()*70)*k,c=BK[i%BK.length],a=.02+r()*.035;
-   const g2=x.createRadialGradient(px,py,0,px,py,rad);g2.addColorStop(0,`rgba(${c},${a*.7})`);g2.addColorStop(.82,`rgba(${c},${a})`);g2.addColorStop(.93,`rgba(${c},${a*1.15})`);g2.addColorStop(1,`rgba(${c},0)`);
-   x.fillStyle=g2;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
-  x.globalCompositeOperation='source-over'};
+};
  window.__starSky=()=>{const W=Math.min(2600,Math.round(innerWidth*1.5)),H=Math.min(2000,Math.round(innerHeight*1.5)),kk=W+'x'+H;if(kk!==key||!tx){key=kk;draw(W,H);if(tx)tx.dispose();tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;window.__starURL='url('+cv.toDataURL('image/jpeg',.85)+')'}return tx};
  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(scene.background&&scene.background.isTexture){scene.background=__starSky();document.body.style.backgroundImage=__starURL}},300)})}
 
@@ -1697,5 +1692,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  says "open". Night sky: constellations replaced by faint bokeh lights. Loading cat is always orange,
                  with black eyes. Lights glow more: soft halos around bulbs, candles, lava lamps, fairy lights and the
                  monitor, plus wider neon-star glow.
+    2026-12-13 — v74: Night sky is just little stars now (bokeh lights removed).
 -->
 </html>
