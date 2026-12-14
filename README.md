@@ -96,3 +96,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v72: "Explore the room" — move around freely (drag, zoom, slide), then back to the tour |
 | 2026-12-13 | v73: built-in zoom + look-around (no Explore button), glowier lights, bokeh night sky, orange loading cat |
 | 2026-12-13 | v74: night sky is just little stars (bokeh removed) |
+| 2026-12-14 | v75: live weather behind the room day and night, name no longer cut off, money plant moved |

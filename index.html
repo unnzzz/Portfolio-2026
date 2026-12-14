@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-13 (v74)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v75)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -254,7 +254,7 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 .nm span{display:block;overflow:hidden}
 .st .nm span{clip-path:inset(0 0 100% 0);transform:translateY(30%);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.7,0,.2,1)}
 .st.on .nm span{clip-path:inset(0 0 -10% 0);transform:none}.st.on .nm span+span{transition-delay:.12s}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
 .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
 .st.on .w>span{transform:none}
 /* writing: numbered index list */
@@ -444,11 +444,14 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 #stills img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transition:opacity .55s ease;animation:drift 16s ease-in-out infinite alternate}
 #stills img.on{opacity:1}
 @keyframes drift{from{transform:translate3d(-1.5%,-1%,0) scale(1.02)}to{transform:translate3d(1.5%,1%,0) scale(1.06)}}
-html.phone #gl{display:none}body{background-size:cover!important;background-attachment:fixed}html.phone #ledrow{display:none!important}
+html.phone #gl{display:none}html.phone #ledrow{display:none!important}
 @media (prefers-reduced-motion:reduce){#stills img{animation:none}}
 #zoombtns{position:fixed;right:18px;bottom:18px;z-index:11;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,10,30,.12)}
 #zoombtns button{width:38px;height:36px;border:0;background:transparent;color:var(--ink);font:500 20px/1 Inter,system-ui,sans-serif;cursor:pointer}#zoombtns button+button{border-top:1px solid var(--line)}#zoombtns button:hover{background:var(--chip)}
 html.phone #zoombtns{display:none}
+#wxbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+#stills{background:transparent!important}
+body.shot,html:has(body.shot){background:transparent!important}body.shot #wxbg{display:none!important}
 body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
@@ -512,7 +515,7 @@ const QS=new URLSearchParams(location.search),SHOT=QS.has('shot');if(SHOT)docume
 const PHONE=!SHOT&&(QS.has('phone')||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700));
 const LITE=!SHOT&&(matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||/Intel|Mali|Adreno|PowerVR|Apple GPU|SwiftShader|llvmpipe|Mesa|Microsoft Basic/i.test(GPUNAME));
 const PRMAX=Math.min(devicePixelRatio,2),PRMIN=Math.min(devicePixelRatio,devicePixelRatio>=2?1.25:1);let PR=SHOT?devicePixelRatio:PHONE?.5:Math.min(devicePixelRatio,LITE?1.75:2);
-const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:'high-performance',stencil:false});
+const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:'high-performance',stencil:false,alpha:true});renderer.setClearColor(0x000000,0);
 renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.NoToneMapping;
@@ -532,7 +535,41 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   x.globalAlpha=1;const U=Math.min(W,H);
 };
  window.__starSky=()=>{const W=Math.min(2600,Math.round(innerWidth*1.5)),H=Math.min(2000,Math.round(innerHeight*1.5)),kk=W+'x'+H;if(kk!==key||!tx){key=kk;draw(W,H);if(tx)tx.dispose();tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;window.__starURL='url('+cv.toDataURL('image/jpeg',.85)+')'}return tx};
- let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(scene.background&&scene.background.isTexture){scene.background=__starSky();document.body.style.backgroundImage=__starURL}},300)})}
+ }
+/* (v75) live weather sky behind the room and the page, day and night: clouds, rain, snow, fog, storms (with lightning),
+   sun or moon, and stars when the night is clear. Follows the visitor's real weather. */
+{const cv=document.createElement('canvas');cv.id='wxbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const x=cv.getContext('2d');
+ const bgc=document.createElement('canvas'),bx=bgc.getContext('2d');let W=0,H=0,SC=.75,mode='day',st='clear',clouds=[],drops=[],flash=0,nextFlash=6,lastT=0,dirty=true;
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const PAL={day:{clear:['#8fcaff','#eaf5ff'],partly:['#a5cff3','#edf4fb'],cloudy:['#b9c3cf','#e8ecf0'],fog:['#cfd5db','#eef0f2'],rain:['#93a1b2','#d8dee5'],snow:['#bcc8d5','#eef2f6'],storm:['#5f6a7b','#a8b1bd']},
+  night:{clear:['#050813','#141c36'],partly:['#070b18','#151c33'],cloudy:['#0b0f19','#191f2d'],fog:['#10131a','#1d2129'],rain:['#080b13','#151a26'],snow:['#121826','#232b3a'],storm:['#05070d','#121621']}};
+ const CC={day:{clear:'rgba(255,255,255,.85)',partly:'rgba(255,255,255,.92)',cloudy:'rgba(236,240,245,.95)',fog:'rgba(240,242,245,.6)',rain:'rgba(190,200,212,.95)',snow:'rgba(246,248,252,.95)',storm:'rgba(118,128,145,.97)'},
+  night:{clear:'rgba(40,52,84,.5)',partly:'rgba(38,48,76,.85)',cloudy:'rgba(36,44,64,.92)',fog:'rgba(48,54,68,.55)',rain:'rgba(30,37,54,.95)',snow:'rgba(52,62,84,.9)',storm:'rgba(22,27,40,.97)'}};
+ const NCL={clear:3,partly:8,cloudy:15,fog:0,rain:13,snow:11,storm:15};
+ const puff=(w,col,seed)=>{const c=document.createElement('canvas');c.width=w;c.height=w*.55;const g=c.getContext('2d');let sd=seed;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  g.fillStyle=col;g.shadowColor=col;g.shadowBlur=w*.06;const n=7;for(let i=0;i<n;i++){const px=w*(.18+.64*i/(n-1))+(r()-.5)*w*.06,rad=w*(.1+r()*.1)*(1-Math.abs(i/(n-1)-.5)*.9),py=c.height*.68-rad*.55;g.beginPath();g.arc(px,py,rad,0,7);g.fill()}
+  g.beginPath();g.ellipse(w*.5,c.height*.72,w*.36,c.height*.14,0,0,7);g.fill();return c};
+ const bake=()=>{bgc.width=W;bgc.height=H;const [t,b]=PAL[mode][st];const g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,t);g.addColorStop(1,b);bx.fillStyle=g;bx.fillRect(0,0,W,H);
+  const k=Math.max(W,H)/1100;let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  if(mode==='night'){const dens={clear:1,partly:.55,cloudy:.12,fog:.05,rain:.08,snow:.15,storm:.04}[st];const n=Math.round(W*H/1500*dens);
+   for(let i=0;i<n;i++){const px=r()*W,py=r()*H,bb=r();bx.globalAlpha=(.25+bb*.55)*(.55+.45*(1-py/H));bx.fillStyle=bb>.93?'#fff3d6':bb>.85?'#cfe0ff':'#ffffff';bx.beginPath();bx.arc(px,py,(bb>.97?1.3:bb>.8?.9:.55)*k,0,7);bx.fill()}bx.globalAlpha=1;
+   if(st==='clear'||st==='partly'){const mx=W*.86,my=H*.14,mr=Math.min(W,H)*.035;const mg=bx.createRadialGradient(mx,my,mr*.6,mx,my,mr*5);mg.addColorStop(0,'rgba(220,228,255,.22)');mg.addColorStop(1,'rgba(220,228,255,0)');bx.fillStyle=mg;bx.fillRect(mx-mr*5,my-mr*5,mr*10,mr*10);bx.fillStyle='#f3f1e6';bx.beginPath();bx.arc(mx,my,mr,0,7);bx.fill();bx.fillStyle=PAL.night[st][0];bx.beginPath();bx.arc(mx+mr*.45,my-mr*.2,mr*.92,0,7);bx.fill()}}
+  else if(st==='clear'||st==='partly'){const sx=W*.88,sy=H*.1,sr=Math.min(W,H)*.5;const sg=bx.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'rgba(255,246,214,.9)');sg.addColorStop(.12,'rgba(255,240,200,.5)');sg.addColorStop(1,'rgba(255,240,200,0)');bx.fillStyle=sg;bx.fillRect(0,0,W,H)}
+  const col=CC[mode][st],cw=Math.max(W,H)*.2;const sprites=[0,1,2].map(i=>puff(cw*(1+i*.25),col,7+i*13));
+  clouds=[];for(let i=0;i<NCL[st];i++){const sp=sprites[i%3];clouds.push({sp,x:r()*(W+sp.width)-sp.width,y:(st==='cloudy'||st==='storm'||st==='rain'?r()*.75:r()*.45)*H-sp.height*.3,v:(6+r()*10)*SC*(st==='storm'?2.2:1),a:st==='clear'?.55:.9})}
+  const np={rain:240,storm:340,snow:170}[st]||0;drops=[];for(let i=0;i<np;i++)drops.push({x:r()*W,y:r()*H,v:st==='snow'?(28+r()*45)*SC:(700+r()*400)*SC,l:(10+r()*14)*SC,s:r()*6,rad:(1+r()*1.8)*SC});dirty=true};
+ const size=()=>{W=Math.max(1,Math.round(innerWidth*SC));H=Math.max(1,Math.round(innerHeight*SC));cv.width=W;cv.height=H;bake()};
+ const frame=t=>{requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.1,(t-lastT)/1000||0);const moving=clouds.length||drops.length;const fps=drops.length?30:12;
+  if(!dirty&&(!moving||RM||t-lastT<1000/fps))return;lastT=t;dirty=false;x.drawImage(bgc,0,0);
+  if(st==='fog'){for(let i=0;i<5;i++){const yy=H*(.2+i*.17),ox=((t/1000*8*SC*(i%2?1:-1))%W+W)%W;const g=x.createLinearGradient(0,yy-H*.08,0,yy+H*.08);const c=mode==='day'?'255,255,255':'60,66,82';g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.5,`rgba(${c},${mode==='day'?.45:.35})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,yy-H*.08,W,H*.16)}}
+  for(const c of clouds){if(!RM)c.x+=c.v*dt;if(c.x>W)c.x=-c.sp.width;x.globalAlpha=c.a;x.drawImage(c.sp,c.x,c.y)}x.globalAlpha=1;
+  if(drops.length){if(st==='snow'){x.fillStyle=mode==='day'?'rgba(255,255,255,.95)':'rgba(235,240,255,.85)';x.strokeStyle='rgba(120,138,165,.35)';x.lineWidth=.6;
+    for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=Math.sin(t/900+d.s)*12*SC*dt}if(d.y>H){d.y=-4;d.x=Math.random()*W}x.beginPath();x.arc(d.x,d.y,d.rad,0,7);x.fill();if(mode==='day')x.stroke()}}
+   else{x.strokeStyle=mode==='day'?'rgba(70,90,120,.38)':'rgba(170,190,230,.32)';x.lineWidth=1.1*SC;x.beginPath();for(const d of drops){if(!RM){d.y+=d.v*dt;d.x+=d.v*.12*dt}if(d.y>H){d.y=-d.l;d.x=Math.random()*W*1.1-W*.1}x.moveTo(d.x,d.y);x.lineTo(d.x+d.l*.12,d.y+d.l)}x.stroke()}}
+  if(st==='storm'&&!RM){nextFlash-=dt;if(nextFlash<=0){flash=1;nextFlash=6+Math.random()*8}if(flash>0){x.fillStyle=`rgba(235,240,255,${(flash>.7?.55:flash*.35).toFixed(3)})`;x.fillRect(0,0,W,H);flash-=dt*2.6;if(flash<.5&&flash>.45)flash=.8}}};
+ window.__wxL=(m,s)=>{if(m===mode&&s===st&&W)return;mode=m;st=s;if(!W)size();else bake()};
+ addEventListener('resize',()=>{clearTimeout(window.__wxrt);window.__wxrt=setTimeout(size,200)});requestAnimationFrame(frame);
+ window.__wxTest=(s,m)=>{WX.state=s;if(m){LS.mode=m}applyMode()}}
 
 const pmrem=new THREE.PMREMGenerator(renderer);const ENV=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environment=ENV;
 const camera=new THREE.PerspectiveCamera(34,1,.1,100);
@@ -729,7 +766,7 @@ const beamM={color:beamU.color.value,set opacity(v){beamU.op.value=v}};
 let MODE='day';
 const resolveMode=()=>LS.mode==='auto'?((h=>h>=7&&h<19)(new Date().getHours())?'day':'night'):LS.mode;
 function applyMode(){MODE=resolveMode();const day=MODE==='day',[a,b]=PRE[LS.p]||PRE[0];document.documentElement.dataset.mode=MODE;
- BGC.set(day?(WX.bg[WX.state]||'#ffffff'):'#0a0e1f');scene.background=day?BGC:(window.__starSky?__starSky():BGC);document.body.style.backgroundImage=day?'':(window.__starURL||'');document.documentElement.style.setProperty('--wxbg',WX.bg[WX.state]||'#ffffff');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
+ BGC.set(day?(WX.bg[WX.state]||'#ffffff'):'#0a0e1f');scene.background=null;window.__wxL&&__wxL(MODE,WX.state);document.documentElement.style.setProperty('--wxbg',WX.bg[WX.state]||'#ffffff');if(window.__tl)__tl.visible=!day;scene.environment=day?ENV:null;grd.material.opacity=day?.12:.3;
  hemi.color.set(day?'#ffffff':'#ffc89a');hemi.groundColor.set(day?'#e6ecf7':'#3a2026');hemi.intensity=day?1.05:.5;
  sun.intensity=day?3.2:0;sun.color.set('#fff0d2');moon.intensity=day?0:.18;fill.intensity=day?.75:0;fill.position.set(8,9,10);
  skyM.map=day?skyDay:skyNight;skyM.needsUpdate=true;beamM.color.set(day?'#fff2c8':'#8fa8ff');beamM.opacity=day?.22:.12;
@@ -1024,7 +1061,7 @@ warmLight(2.3,3.1,-4.5,'#ffb347',1.8,3);warmLight(-1.45,.5,3.95,'#ffb347',1.4,2.
  const sh=grp(fl,1.1,2.2,.55);add(sh,new THREE.SphereGeometry(.22,32,16,0,Math.PI*2,0,Math.PI/2),'#ffbf1f',0,0,0,{ds:true});const fb=S(sh,.07,'#fff3d0',0,-.02,0,{e:'#ffd27a',ei:0});A0.floorBulb=fb;
  warmLight(-2.5,2.0,1.6,'#ffc27a',5,6)}
 /* plants everywhere */
-snakePlant(room,-4.35,0,.45,2.3,'#f3efe8');moneyPlant(room,3.95,0,-3.05,1.8,'#ffbf1f');snakePlant(room,3.0,0,-4.55,1.4,'#f3efe8');
+snakePlant(room,-4.35,0,.45,2.3,'#f3efe8');moneyPlant(room,3.55,0,-3.2,1.8,'#ffbf1f');snakePlant(room,3.0,0,-4.55,1.4,'#f3efe8');
 plant(room,2.1,2.74,-4.78,.45,false,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,false,'#f3efe8');
 {const hp=grp(room,3.65,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
 
@@ -1693,5 +1730,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  with black eyes. Lights glow more: soft halos around bulbs, candles, lava lamps, fairy lights and the
                  monitor, plus wider neon-star glow.
     2026-12-13 — v74: Night sky is just little stars now (bokeh lights removed).
+    2026-12-14 — v75: The background behind the room now shows the visitor's real weather, day and night: drifting
+                 clouds, rain, snow, fog, storms with lightning, the sun on clear days and a moon plus stars on clear
+                 nights (fewer stars when it's cloudy). Phone pictures are now see-through so the weather shows behind
+                 them too. "Unnati Bukhariya" no longer gets cut off at the bottom. The money plant moved a little away
+                 from the record cabinet.
 -->
 </html>
