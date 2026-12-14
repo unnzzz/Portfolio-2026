@@ -93,3 +93,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v70: sharp again on Retina — resolution adjustment now measures against the screen's refresh rate and never drops below 1.25x |
 | 2026-12-13 | v71: baked lighting for everything that never moves (bake.txt), and pre-rendered pictures of each stop on phones (stills/) |
 | 2026-12-13 | v71 (update): snake + money plants, hair open only around the ear, blush painted on cheeks, no hover tint on posters/calendar/photos, starry night sky, bake fixes |
+| 2026-12-13 | v72: "Explore the room" — move around freely (drag, zoom, slide), then back to the tour |
