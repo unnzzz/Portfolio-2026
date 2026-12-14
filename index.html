@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v75)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v76)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -553,8 +553,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   const k=Math.max(W,H)/1100;let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   if(mode==='night'){const dens={clear:1,partly:.55,cloudy:.12,fog:.05,rain:.08,snow:.15,storm:.04}[st];const n=Math.round(W*H/1500*dens);
    for(let i=0;i<n;i++){const px=r()*W,py=r()*H,bb=r();bx.globalAlpha=(.25+bb*.55)*(.55+.45*(1-py/H));bx.fillStyle=bb>.93?'#fff3d6':bb>.85?'#cfe0ff':'#ffffff';bx.beginPath();bx.arc(px,py,(bb>.97?1.3:bb>.8?.9:.55)*k,0,7);bx.fill()}bx.globalAlpha=1;
-   if(st==='clear'||st==='partly'){const mx=W*.86,my=H*.14,mr=Math.min(W,H)*.035;const mg=bx.createRadialGradient(mx,my,mr*.6,mx,my,mr*5);mg.addColorStop(0,'rgba(220,228,255,.22)');mg.addColorStop(1,'rgba(220,228,255,0)');bx.fillStyle=mg;bx.fillRect(mx-mr*5,my-mr*5,mr*10,mr*10);bx.fillStyle='#f3f1e6';bx.beginPath();bx.arc(mx,my,mr,0,7);bx.fill();bx.fillStyle=PAL.night[st][0];bx.beginPath();bx.arc(mx+mr*.45,my-mr*.2,mr*.92,0,7);bx.fill()}}
-  else if(st==='clear'||st==='partly'){const sx=W*.88,sy=H*.1,sr=Math.min(W,H)*.5;const sg=bx.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'rgba(255,246,214,.9)');sg.addColorStop(.12,'rgba(255,240,200,.5)');sg.addColorStop(1,'rgba(255,240,200,0)');bx.fillStyle=sg;bx.fillRect(0,0,W,H)}
+}
   const col=CC[mode][st],cw=Math.max(W,H)*.2;const sprites=[0,1,2].map(i=>puff(cw*(1+i*.25),col,7+i*13));
   clouds=[];for(let i=0;i<NCL[st];i++){const sp=sprites[i%3];clouds.push({sp,x:r()*(W+sp.width)-sp.width,y:(st==='cloudy'||st==='storm'||st==='rain'?r()*.75:r()*.45)*H-sp.height*.3,v:(6+r()*10)*SC*(st==='storm'?2.2:1),a:st==='clear'?.55:.9})}
   const np={rain:240,storm:340,snow:170}[st]||0;drops=[];for(let i=0;i<np;i++)drops.push({x:r()*W,y:r()*H,v:st==='snow'?(28+r()*45)*SC:(700+r()*400)*SC,l:(10+r()*14)*SC,s:r()*6,rad:(1+r()*1.8)*SC});dirty=true};
@@ -1735,5 +1734,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  nights (fewer stars when it's cloudy). Phone pictures are now see-through so the weather shows behind
                  them too. "Unnati Bukhariya" no longer gets cut off at the bottom. The money plant moved a little away
                  from the record cabinet.
+    2026-12-14 — v76: Only the window shows the sun or moon now; the sky behind the room keeps the weather, clouds and
+                 stars but no second sun or moon.
 -->
 </html>
