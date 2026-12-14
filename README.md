@@ -103,3 +103,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v79: rain and snow stay outside (no rain indoors); lightning still lights the scene |
 | 2026-12-14 | v80: trophies above the arcade (desk wall clear), natural-looking clouds |
 | 2026-12-14 | v81: phone layout rebuilt (menu, short cards with More, controls row), trophy shelf off the curtain, mirror no longer black |
+| 2026-12-14 | v82: phones get the live 3D room with touch controls (turn, pinch zoom, slide, tap), stills only as a fallback |
