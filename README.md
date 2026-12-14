@@ -111,3 +111,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-14 | v87: snow easy to see in day mode (deeper winter sky, bigger flakes with a soft shadow) |
 | 2026-12-14 | v88: realistic snow (small soft flakes in depth layers, each drifting at its own speed) |
 | 2026-12-14 | v89: smoother on built-in graphics: joins parts that move together (~45% fewer slow GPU calls), half-rate redraw when idle |
+| 2026-12-14 | v90: project pages rebuilt as case studies: top bar with Back + site menu, sticky contents with section count, media-first sections |
