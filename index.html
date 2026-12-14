@@ -1051,6 +1051,14 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 .rail-pos b{font-family:var(--sans)!important;font-stretch:100%;font-weight:600!important;font-size:15px!important;letter-spacing:0!important}
 .cs-rail .gl-k{text-transform:none;font-size:13px!important;font-weight:600!important;color:var(--ink)!important}
 .rail-ph{text-transform:none;font-size:12px!important;font-weight:500!important}
+
+/* (v93) project content centred, with clear margins on both sides; the contents list lives in the right margin */
+@media(min-width:1101px){
+ #case .cs-wrap.cs-grid{display:block!important;max-width:none!important;padding:0 288px 110px!important}
+ #case .cs-main{max-width:920px;margin:0 auto}
+ .cs-rail .rail-in{right:26px!important;width:236px!important}
+}
+@media(min-width:1101px) and (max-width:1300px){#case .cs-wrap.cs-grid{padding:0 276px 110px!important}}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -2830,6 +2838,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
     2026-12-14 — v93: One clean type system: Archivo (wide) for every heading, Instrument Sans for all other text and
                  labels (no more serif or monospace mix). The contents list on project pages sits at the bottom right in
                  plain text. Rizz & Fall's story page has the same top bar (Back, the menu, previous/next project) and a
-                 contents list at the bottom right.
+                 contents list at the bottom right. Project content sits in a centred column with clear margins on both
+                 sides; the contents list stays in the right margin.
 -->
 </html>
