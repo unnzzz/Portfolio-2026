@@ -2942,25 +2942,24 @@ body{padding-top:64px!important}
 .ubx-toc button i{font-style:normal;font-size:12px;opacity:.6}
 .ubx-toc button:hover{color:#1b1b1b}.ubx-toc button.on{color:#1b1b1b;font-weight:600;border-left-color:#d6247a}
 .ubx-tt{display:none}
-@media(min-width:861px){.ubx-toc{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;width:210px!important;text-shadow:0 0 8px #fbf4e2,0 0 3px #fbf4e2}
- .ubx-prog{display:none!important}.ubx-toc ol{border-left:0!important}.ubx-toc button{border-left:0!important;margin:0!important;padding:4px 0!important}.ubx-th{margin:0 0 4px!important}.ubx-cur{margin:2px 0 0!important}
- .ubx-toc:hover,.ubx-toc:focus-within{background:rgba(251,244,226,.94)!important;padding:10px 12px!important;border-radius:12px}}
-.ubx-cur{display:block;margin:2px 4px 0;font-size:14px;font-weight:600;color:#1b1b1b}
-@media(min-width:861px){.ubx-toc{width:240px;transition:box-shadow .2s}.ubx-toc:not(:hover):not(:focus-within) ol{display:none}.ubx-toc:not(:hover):not(:focus-within) .ubx-prog{margin-bottom:0}.ubx-toc:hover .ubx-cur,.ubx-toc:focus-within .ubx-cur{display:none}}
-@media(max-width:860px){.ubx-toc.open .ubx-cur{display:none}}
+#ubxPos{margin-left:8px}.ubx-cur::before{content:'· ';}
+.ubx-cur{display:inline;margin-left:6px;font-weight:500;color:#6d675c}
+/* contents: a button at the bottom left that opens the section list, so it never covers the story */
+.ubx-toc{left:20px!important;right:auto!important;bottom:20px!important;top:auto!important;width:auto!important;max-width:290px;padding:10px 14px!important;border-radius:999px!important;cursor:pointer}
+.ubx-toc ol,.ubx-toc .ubx-prog{display:none!important}
+.ubx-toc.open{border-radius:18px!important;padding:14px 16px 10px!important;width:270px!important}
+.ubx-toc.open ol{display:block!important}.ubx-toc.open .ubx-prog{display:block!important}
+.ubx-th{margin:0!important;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubx-th::after{content:"▴";margin-left:8px;font-size:11px}.ubx-toc.open .ubx-th::after{content:"▾"}
+.ubx-toc.open .ubx-th{margin-bottom:8px!important}
+.ubx-toc button i{display:none!important}
+@media(max-width:860px){.ubx-toc{left:10px!important;right:10px!important;max-width:none}.ubx-toc.open{width:auto!important}}
 @media(max-width:1180px){.ubx-sp{display:none}}
 @media(max-width:860px){.ubx-bar{padding:8px 10px}.ubx-brand{display:none}.ubx-burger{display:block}.ubx-sp{display:block;flex:1}
  .ubx-menu{display:none;position:absolute;left:10px;right:10px;top:58px;flex-direction:column;border-radius:16px;padding:8px;background:#fffdf6}.ubx-bar.open .ubx-menu{display:flex}.ubx-menu a{padding:13px 14px;font-size:16px!important}
  .ubx-pn .ubx-all{display:none}
  .ubx-toc{left:10px;right:10px;bottom:10px;width:auto;max-height:50vh;padding:10px 12px}.ubx-toc ol,.ubx-toc .ubx-prog{display:none}.ubx-toc.open ol,.ubx-toc.open .ubx-prog{display:block}.ubx-th{margin:0;cursor:pointer}.ubx-th::after{content:"▴";margin-left:8px}.ubx-toc.open .ubx-th::after{content:"▾"}}
 
-html,body{background:#fbf4e2!important}
-@media(min-width:1200px){body{padding-left:250px!important;padding-right:250px!important}
- .ubx-toc{left:28px!important;right:auto!important;top:96px!important;bottom:auto!important;width:200px!important;max-height:calc(100vh - 120px)}
- .ubx-toc ol{display:block!important}.ubx-cur{display:none!important}.ubx-toc:hover,.ubx-toc:focus-within{background:none!important;padding:0!important}}
-.ubx-toc button i{display:none!important}
-.rf h2{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important;font-size:clamp(2.2rem,4.6vw,3.2rem)!important;line-height:1.02!important}
-.rf-col p{font-family:'Instrument Sans',Inter,system-ui,sans-serif!important;font-size:17px;line-height:1.65}
 </style>
 <div class="ubx-bar" id="ubxBar"><button class="ubx-back" id="ubxBack" type="button"><span aria-hidden="true">←</span> Back</button>
  <a class="ubx-brand" href="../index.html#s-hero">unnati<i>.</i></a>
@@ -2968,7 +2967,7 @@ html,body{background:#fbf4e2!important}
  <span class="ubx-sp"><b>Rizz &amp; Fall</b> / <span id="ubxNow">Intro</span></span>
  <div class="ubx-pn"><a class="ubx-all" href="../index.html#s-projects-all">All projects</a><a href="../index.html#project-arc" aria-label="Previous project: Arc" title="Arc">←</a><a href="../index.html#project-goal-digger" aria-label="Next project: Goal-Digger" title="Goal-Digger">→</a></div>
  <button class="ubx-burger" id="ubxBurger" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
-<aside class="ubx-toc" id="ubxToc" aria-label="Contents"><div class="ubx-th" id="ubxTh">Contents <span id="ubxPos">0 / 0</span></div><span class="ubx-cur" id="ubxCur">Intro</span><div class="ubx-prog"><i id="ubxProg"></i></div><ol id="ubxList"></ol></aside>
+<aside class="ubx-toc" id="ubxToc" aria-label="Contents"><div class="ubx-th" id="ubxTh">Contents <span id="ubxPos">0 / 0</span><span class="ubx-cur" id="ubxCur">Intro</span></div><div class="ubx-prog"><i id="ubxProg"></i></div><ol id="ubxList"></ol></aside>
 <script>
 (()=>{const NAMES={point:'Why it matters',step1:'Where words come from',step2:'The relay',step3:'Rap gets there first',channels:'What decides it',chat:'132 million messages',politics:'Politics',cantsay:"What I couldn't find",end:'Who gets the credit',slay:'Slay Score',formula:"How it's scored",play:'Slang Time Machine',data:'Sources',notes:'How I did this'};
  const T=[];const h1=document.querySelector('h1');if(h1)T.push(['Intro',h1]);const st=document.querySelector('.st-h');if(st)T.push(['The story',st]);
@@ -2976,7 +2975,7 @@ html,body{background:#fbf4e2!important}
  const list=document.getElementById('ubxList'),pos=document.getElementById('ubxPos'),prog=document.getElementById('ubxProg'),now=document.getElementById('ubxNow');
  list.innerHTML=T.map(([n],k)=>`<li><button data-k="${k}"><i>${String(k+1).padStart(2,'0')}</i>${n}</button></li>`).join('');const B=[...list.querySelectorAll('button')];
  list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=T[+b.dataset.k][1];scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:'smooth'});document.getElementById('ubxToc').classList.remove('open')});
- document.getElementById('ubxTh').addEventListener('click',()=>{if(innerWidth<=860)document.getElementById('ubxToc').classList.toggle('open')});
+ document.getElementById('ubxTh').addEventListener('click',()=>document.getElementById('ubxToc').classList.toggle('open'));document.addEventListener('click',e=>{if(!e.target.closest('#ubxToc'))document.getElementById('ubxToc').classList.remove('open')});
  let last=-2;const upd=()=>{const y=scrollY+innerHeight*.35;let cur=0;T.forEach(([n,el],k)=>{if(el.getBoundingClientRect().top+scrollY<=y)cur=k});
   const mx=document.documentElement.scrollHeight-innerHeight;prog.style.width=(mx>0?scrollY/mx*100:0)+'%';if(cur===last)return;last=cur;
   B.forEach((b,k)=>b.classList.toggle('on',k===cur));pos.textContent=(cur+1)+' / '+T.length;now.textContent=T[cur][0];document.getElementById('ubxCur').textContent=T[cur][0]};

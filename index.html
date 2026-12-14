@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v96)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v97)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1114,6 +1114,29 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 .rl-b{width:42px;height:42px;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}.rl-b:hover{background:var(--chip)}
 @media(max-width:860px){.rl-item{flex-basis:86%}.tv-shots.two{grid-template-columns:1fr}.cs-tour2{gap:44px}}
 .tv-shots.two{grid-template-columns:1fr!important}
+
+/* ===== (v97) contents pinned from 900px; scroll-in motion; hover; drag the reel ===== */
+@media(min-width:900px) and (max-width:1100px){
+ .cs-rail{display:block!important}.ct-case .ct-ch{display:none!important}
+ #case .cs-wrap.cs-grid{display:block!important;padding:0 40px 90px 220px!important}
+ .cs-rail .rail-in{position:fixed!important;left:22px!important;top:118px!important;width:170px!important;background:none!important;box-shadow:none!important;padding:0!important}
+}
+@media(min-width:900px) and (max-width:1300px){#case .cs-main{max-width:820px}}
+.cs-rail ol{position:relative}
+.cs-rail .rail-mark{position:absolute;left:-12px;width:3px;border-radius:3px;background:var(--pc);transition:top .35s cubic-bezier(.2,.8,.2,1),height .35s;pointer-events:none}
+.cs-rail button{transition:color .2s,transform .2s}.cs-rail button:hover{transform:translateX(3px)}
+/* things rise in as you reach them (only once the page is ready, so nothing can get stuck hidden) */
+#case.rv-ready .rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+#case.rv-ready .rv.in{opacity:1;transform:none}
+#case.rv-ready .tv:nth-child(even) .tv-shots.rv{transform:translateX(26px)}#case.rv-ready .tv:nth-child(odd) .tv-shots.rv{transform:translateX(-26px)}
+#case.rv-ready .tv .tv-shots.rv.in{transform:none}
+@media(prefers-reduced-motion:reduce){#case.rv-ready .rv{opacity:1;transform:none;transition:none}}
+/* hover: screens lift */
+.cs-gal2 .cs-fig,.tv-shots img,.rl-item img,.rl-item video{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.cs-gal2 .cs-fig:hover,.tv-shots img:hover,.rl-item:hover img,.rl-item:hover video{transform:translateY(-4px);box-shadow:0 2px 6px rgba(17,15,22,.08),0 24px 50px rgba(17,15,22,.16)!important}
+.cs-cover img,.cs-cover video{will-change:transform;transition:transform .1s linear}
+.rl-track{cursor:grab}.rl-track.drag{cursor:grabbing;scroll-snap-type:none}.rl-track.drag *{pointer-events:none}
+.rl-dots{display:flex;gap:6px;align-items:center;margin-right:auto}.rl-dots i{width:7px;height:7px;border-radius:50%;background:var(--hair);transition:background .2s,width .2s}.rl-dots i.on{width:20px;border-radius:4px;background:var(--pc)}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -2251,6 +2274,18 @@ const pjChart=(C)=>`<div class="cs-chart">${C.map(g=>`<div class="ch-card"><b>${
 
 function wireCase(root,p){
  root.querySelectorAll('.cs-reel').forEach(r=>{const t=r.querySelector('.rl-track');r.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(!b)return;const it=t.querySelector('.rl-item');t.scrollBy({left:(+b.dataset.rl)*((it?it.offsetWidth:400)+18),behavior:'smooth'})})});
+
+ /* (v97) motion and interaction */
+ {const R=[...root.querySelectorAll('.cs-cover,.cs-gal2 .cs-fig,.tv-shots,.tv figcaption,.rl-track,.cs-sh,.cs-stats,.cs-feat,.cs-chart,.cs-blur,.cs-q,.cs-list')];R.forEach(e=>e.classList.add('rv'));root.classList.add('rv-ready');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root,threshold:.12,rootMargin:'0px 0px -6% 0px'});R.forEach(e=>io.observe(e));setTimeout(()=>R.forEach(e=>{const b=e.getBoundingClientRect();if(b.top<innerHeight)e.classList.add('in')}),120)}
+ {const ol=root.querySelector('.cs-rail ol');if(ol){const m=document.createElement('i');m.className='rail-mark';ol.appendChild(m);const place=()=>{const b=ol.querySelector('button.on')||ol.querySelector('button');if(!b)return;m.style.top=b.offsetTop+'px';m.style.height=b.offsetHeight+'px';m.style.opacity=ol.querySelector('button.on')?1:0};root.addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});setTimeout(place,500)}}
+ {const cv=root.querySelector('.cs-cover img,.cs-cover video');if(cv)root.addEventListener('scroll',()=>{const y=Math.min(root.scrollTop,900);cv.style.transform=`scale(${1+y/9000}) translateY(${y*.04}px)`},{passive:true})}
+ root.querySelectorAll('.cs-reel').forEach(rl=>{const t=rl.querySelector('.rl-track'),items=[...t.querySelectorAll('.rl-item')],ctl=rl.querySelector('.rl-ctl');const d=document.createElement('div');d.className='rl-dots';d.innerHTML=items.map(()=>'<i></i>').join('');ctl.prepend(d);const D=[...d.children];
+  const upd=()=>{let k=0,best=1e9;items.forEach((it,j)=>{const x=Math.abs(it.offsetLeft-t.scrollLeft);if(x<best){best=x;k=j}});D.forEach((x,j)=>x.classList.toggle('on',j===k))};t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+  let sx=0,sl=0,down=false,moved=false;t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;t.classList.add('drag')}t.scrollLeft=sl-dx});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){t.classList.remove('drag');const it=items[0];const w=(it?it.offsetWidth:400)+18;t.scrollTo({left:Math.round(t.scrollLeft/w)*w,behavior:'smooth'})}});
+  t.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)});
  /* chapter strip + reading progress */
  const secs=[...root.querySelectorAll('.cs-sec')],bar=root.querySelector('.cs-prog i'),chips=[...root.querySelectorAll('.ct-chips [data-to]')],rail=[...root.querySelectorAll('.cs-rail [data-to]')],rpos=root.querySelector('.rail-pos b'),rbar=root.querySelector('.rail-bar i'),rph=root.querySelector('.rail-ph'),now=root.querySelector('.ct-now'),top=root.querySelector('.ct');
  const go=k=>{const s=secs[k];if(s)root.scrollTo({top:s.offsetTop-(top?top.offsetHeight:0)-8,behavior:'smooth'})};
@@ -2904,5 +2939,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  reel of real videos and screens you scroll through; its product tour shows every screen one after another.
                  Rizz & Fall matches the other projects: centred, serif headings, contents on the left. Scrolling to a project
                  first shows its folder opening on the desk, then the full-screen file.
+    2026-12-14 — v97: Rizz & Fall back to its own layout and fonts (no squeezed margins, nothing cut off); its contents is a
+                 button at the bottom left that opens the section list. Project pages: the contents list stays pinned on
+                 the left from 900px wide, with a marker that slides to the current section; images, screens and videos
+                 rise in as you reach them, the cover drifts as you scroll, screens lift on hover, and Arc's flow reel can
+                 be dragged with the mouse and shows where you are.
 -->
 </html>
