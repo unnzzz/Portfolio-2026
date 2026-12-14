@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v79)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v80)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -555,7 +555,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   night:{clear:['#050813','#141c36'],partly:['#070b18','#151c33'],cloudy:['#0b0f19','#191f2d'],fog:['#10131a','#1d2129'],rain:['#080b13','#151a26'],snow:['#121826','#232b3a'],storm:['#05070d','#121621']}};
  const CC={day:{clear:'rgba(255,255,255,.85)',partly:'rgba(255,255,255,.92)',cloudy:'rgba(244,246,249,.97)',fog:'rgba(240,242,245,.6)',rain:'rgba(150,162,178,.97)',snow:'rgba(250,251,253,.97)',storm:'rgba(92,102,120,.98)'},
   night:{clear:'rgba(40,52,84,.5)',partly:'rgba(38,48,76,.85)',cloudy:'rgba(36,44,64,.92)',fog:'rgba(48,54,68,.55)',rain:'rgba(30,37,54,.95)',snow:'rgba(52,62,84,.9)',storm:'rgba(22,27,40,.97)'}};
- const NCL={clear:3,partly:8,cloudy:15,fog:0,rain:13,snow:11,storm:15};
+ const NCL={clear:2,partly:6,cloudy:4,fog:0,rain:3,snow:3,storm:4};
  const puff=(w,col,seed)=>{const c=document.createElement('canvas');c.width=w;c.height=w*.55;const g=c.getContext('2d');let sd=seed;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   g.fillStyle=col;g.shadowColor=col;g.shadowBlur=w*.06;const n=7;for(let i=0;i<n;i++){const px=w*(.18+.64*i/(n-1))+(r()-.5)*w*.06,rad=w*(.1+r()*.1)*(1-Math.abs(i/(n-1)-.5)*.9),py=c.height*.68-rad*.55;g.beginPath();g.arc(px,py,rad,0,7);g.fill()}
   g.beginPath();g.ellipse(w*.5,c.height*.72,w*.36,c.height*.14,0,0,7);g.fill();return c};
@@ -564,8 +564,9 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#120d1c');const 
   if(mode==='night'){const dens={clear:1,partly:.55,cloudy:.12,fog:.05,rain:.08,snow:.15,storm:.04}[st];const n=Math.round(W*H/1500*dens);
    for(let i=0;i<n;i++){const px=r()*W,py=r()*H,bb=r();bx.globalAlpha=(.25+bb*.55)*(.55+.45*(1-py/H));bx.fillStyle=bb>.93?'#fff3d6':bb>.85?'#cfe0ff':'#ffffff';bx.beginPath();bx.arc(px,py,(bb>.97?1.3:bb>.8?.9:.55)*k,0,7);bx.fill()}bx.globalAlpha=1;
 }
-  const col=CC[mode][st],cw=Math.max(W,H)*.2;const sprites=[0,1,2].map(i=>puff(cw*(1+i*.25),col,7+i*13));
-  clouds=[];for(let i=0;i<NCL[st];i++){const sp=sprites[i%3];clouds.push({sp,x:r()*(W+sp.width)-sp.width,y:(st==='cloudy'||st==='storm'||st==='rain'?r()*.75:r()*.45)*H-sp.height*.3,v:(6+r()*10)*SC*(st==='storm'?2.2:1),a:st==='clear'?.55:.9})}
+  const [lt,sdw]=CLOUDTONE[mode][st],cw=Math.round(Math.max(W,H)*.24),over=st==='cloudy'||st==='rain'||st==='storm'||st==='snow';const sprites=[0,1,2,3].map(i=>cumulus(Math.round(cw*(.8+i*.3)),7+i*131,lt,sdw,false));
+  if(over){bx.drawImage(cloudCanvas(W,Math.round(H*.8),4242,lt,sdw,'deck',{cloudy:.75,rain:.9,storm:1,snow:.8}[st]),0,0)}
+  clouds=[];for(let i=0;i<NCL[st];i++){const sp=sprites[i%3];clouds.push({sp:sprites[i%4],x:r()*(W+sprites[i%4].width)-sprites[i%4].width,y:(over?r()*.7:r()*.42)*H-sprites[i%4].height*.3,v:(5+r()*8)*SC*(st==='storm'?2:1),a:st==='clear'?.8:.95})}
   const np={rain:240,storm:340,snow:170}[st]||0;drops=[];for(let i=0;i<np;i++)drops.push({x:r()*W,y:r()*H,v:st==='snow'?(28+r()*45)*SC:(700+r()*400)*SC,l:(10+r()*14)*SC,s:r()*6,rad:(1+r()*1.8)*SC});dirty=true};
  const size=()=>{W=Math.max(1,Math.round(innerWidth*SC));H=Math.max(1,Math.round(innerHeight*SC));cv.width=W;cv.height=H;fv.width=W;fv.height=H;bake()};
  const frame=t=>{requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.1,(t-lastT)/1000||0);const moving=clouds.length||drops.length;const fps=drops.length?30:12;
@@ -735,14 +736,34 @@ const skyNight=tex(256,214,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.a
 const skyM=new THREE.MeshBasicMaterial({map:skyDay});
 /* (v67) the weather outside the window follows the visitor's local weather (area guessed from their time zone, no location prompt) */
 const WX={state:'clear',bg:{clear:'#eaf4ff',partly:'#eef3f9',cloudy:'#e7eaef',fog:'#eceeef',rain:'#dde3ea',snow:'#f2f5f9',storm:'#d3d9e2'}};
+/* (v80) natural clouds, generated from layered noise: irregular edges, bright tops, grey undersides */
+const NZ=(()=>{const P=new Uint8Array(512);let sd=1234567;for(let i=0;i<256;i++)P[i]=i;for(let i=255;i>0;i--){sd=(sd*16807)%2147483647;const j=sd%(i+1);[P[i],P[j]]=[P[j],P[i]]}for(let i=0;i<256;i++)P[i+256]=P[i];
+ const h=(x,y)=>P[P[x&255]+(y&255)]/255,f=t=>t*t*(3-2*t);
+ const n=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=f(x-xi),yf=f(y-yi),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf};
+ return (x,y,o=5)=>{let v=0,a=.5,fr=1,t=0;for(let i=0;i<o;i++){v+=a*n(x*fr,y*fr);t+=a;a*=.5;fr*=2.03}return v/t}})();
+const hex3=c=>{const v=parseInt(c.slice(1),16);return [v>>16&255,v>>8&255,v&255]};
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+/* paint a cloud field into an RGBA buffer: kind 'cu' = one puffy cloud, 'deck' = a sheet across the sky with a given coverage */
+function cloudCanvas(w,h,seed,lit,shade,kind,cover){const sc=Math.min(1,260/Math.max(w,h)),cw=Math.max(8,Math.round(w*sc)),chh=Math.max(6,Math.round(h*sc));
+ const c=document.createElement('canvas');c.width=cw;c.height=chh;const g=c.getContext('2d'),im=g.createImageData(cw,chh),D=im.data;const L=hex3(lit),S=hex3(shade);const ox=(seed%997)*3.1,oy=(seed%613)*1.7;
+ const fq=kind==='cu'?4.6:4.2,asp=cw/chh;let rs=seed%2147483646+1;const rr=()=>(rs=(rs*16807)%2147483647)/2147483647;const LB=[[.5,.56,.36,.36]];for(let i=0;i<3+(rr()*2|0);i++)LB.push([.22+rr()*.56,.42+rr()*.24,.14+rr()*.16,.18+rr()*.2]);
+ const dens=(u,v)=>{const nz=NZ(ox+u*fq*(kind==='cu'?1:asp*.5),oy+v*fq,5);let e;
+   if(kind==='cu'){e=0;for(const l of LB){const q=1-((u-l[0])/l[2])**2-((v-l[1])/l[3])**2;if(q>e)e=q}e*=1-sstep(.7,.92,v);return (nz-.5)*2.4+e*1.1-.42}
+   const band=1-sstep(.12,.88,v);return (nz-.5)*2.6+band*(cover*1.05)-.62+cover*.3};
+ for(let y=0;y<chh;y++)for(let x=0;x<cw;x++){const u=x/cw,v=y/chh,d=dens(u,v),a=sstep(kind==='cu'?-.06:0,kind==='cu'?.42:.45,d);const k=(y*cw+x)*4;if(a<=0){D[k+3]=0;continue}
+  const above=dens(u-.01,v-.04),selfsh=sstep(-.1,.3,d-above);let t=Math.min(1,(kind==='cu'?sstep(.3,.85,v):.3+.45*v)*.8+selfsh*.35);
+  D[k]=L[0]+(S[0]-L[0])*t;D[k+1]=L[1]+(S[1]-L[1])*t;D[k+2]=L[2]+(S[2]-L[2])*t;D[k+3]=255*a*(kind==='cu'?.97:.92)}
+ g.putImageData(im,0,0);const o=document.createElement('canvas');o.width=w;o.height=h;const og=o.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';try{og.filter=`blur(${Math.max(1,w/260*.9).toFixed(1)}px)`}catch(e){}og.drawImage(c,0,0,w,h);return o}
+function cumulus(w,seed,lit,shade,flat){return cloudCanvas(w,Math.round(w*(flat?.3:.55)),seed,lit,shade,'cu')}
+const CLOUDTONE={day:{clear:['#ffffff','#c9d2de'],partly:['#ffffff','#c3ccd8'],cloudy:['#eef1f5','#a7b1be'],fog:['#f2f4f6','#cfd5db'],rain:['#c6ced8','#78849a'],snow:['#f5f7fa','#bac4d0'],storm:['#98a2b0','#454e5f']},
+ night:{clear:['#3a4562','#151b2b'],partly:['#3a4562','#141a29'],cloudy:['#2b3348','#11151f'],fog:['#343a48','#1a1e27'],rain:['#252c3e','#0e121b'],snow:['#38415a','#171d2b'],storm:['#1f2534','#0a0d14']}};
 function drawSky(x,w,h,night,st){const top={clear:night?'#050813':'#7fc3ff',partly:night?'#070b18':'#9fcdf6',cloudy:night?'#0c0f18':'#b7c3d1',fog:night?'#11141b':'#d4d9de',rain:night?'#0a0d15':'#8e9bab',snow:night?'#141a26':'#c9d3de',storm:night?'#06080e':'#5d6878'}[st],bot={clear:night?'#141c36':'#dff1ff',partly:night?'#141c36':'#e6f2fd',cloudy:night?'#161b27':'#dde3ea',fog:night?'#1b1f27':'#eef0f2',rain:night?'#141925':'#c3ccd6',snow:night?'#222a38':'#eef2f6',storm:night?'#121620':'#8f99a7'}[st];
  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,w,h);
  if(night&&(st==='clear'||st==='partly')){for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.4+Math.random()*.6})`;x.fillRect(Math.random()*w,Math.random()*h*.8,2,2)}x.fillStyle='#fff4d6';x.beginPath();x.arc(190,60,24,0,7);x.fill();x.fillStyle=top;x.beginPath();x.arc(200,52,22,0,7);x.fill()}
  if(!night&&(st==='clear'||st==='partly')){x.fillStyle='#fff6c9';x.beginPath();x.arc(210,40,22,0,7);x.fill()}
- const cl=(n,col,big)=>{x.fillStyle=col;for(let i=0;i<n;i++){const cx=Math.random()*w,cy=10+Math.random()*h*.55,r=big?26+Math.random()*24:16+Math.random()*12;for(let k=0;k<4;k++){x.beginPath();x.arc(cx+k*r*.7-r,cy+(k%2?-r*.25:0),r*(k%2?1:.8),0,7);x.fill()}}};
- if(st==='clear'&&!night)cl(2,'rgba(255,255,255,.95)',false);
- if(st==='partly')cl(4,night?'rgba(60,66,84,.85)':'rgba(255,255,255,.95)',false);
- if(st==='cloudy'||st==='rain'||st==='storm'||st==='snow')cl(st==='cloudy'?7:9,night?'rgba(40,46,60,.9)':(st==='storm'?'rgba(70,78,92,.95)':st==='rain'?'rgba(150,160,174,.95)':'rgba(236,240,245,.95)'),true);
+ const [lt,sd]=CLOUDTONE[night?'night':'day'][st];const over=st==='cloudy'||st==='rain'||st==='storm'||st==='snow';
+ const cl=(n,big,flat,al)=>{for(let i=0;i<n;i++){const cw=Math.round((big?.55:.38)*w*(.75+Math.random()*.5)),sp=cumulus(cw,1+Math.random()*9e5|0,lt,sd,flat);x.globalAlpha=al;x.drawImage(sp,Math.random()*w-cw*.4,(flat?-.05+Math.random()*.45:.05+Math.random()*.4)*h);x.globalAlpha=1}};
+ if(over){x.drawImage(cloudCanvas(w,Math.round(h*.85),(Math.random()*9e5)|0,lt,sd,'deck',{cloudy:.75,rain:.9,storm:1,snow:.8}[st]),0,0);cl(2,true,false,.9)}else if(st==='partly')cl(3,false,false,.95);else if(st==='clear'&&!night)cl(1,false,false,.85);
  if(st==='fog'){for(let i=0;i<6;i++){x.fillStyle=night?'rgba(80,86,98,.35)':'rgba(255,255,255,.45)';x.fillRect(0,30+i*30,w,16)}}}
 function setWeather(st){WX.state=st;[skyDay,skyNight].forEach((t,k)=>{const u=t.userData;if(!u||!u.x)return;drawSky(u.x,u.w,u.h,k===1,st);t.needsUpdate=true});
  WXP.visible=st==='rain'||st==='snow'||st==='storm';WXP.userData.snow=st==='snow';WXP.material.size=st==='snow'?.05:.022;WXP.material.color.set(st==='snow'?'#ffffff':'#cfe0f2');
@@ -944,7 +965,7 @@ hotspot('achievements','Trophy shelf · achievements',[1,.2,.1],g=>{
   [-1,1].forEach(s=>{const hd=T(t,.055,.022,col,0,.33,s*.16,Math.PI*2,M);hd.rotation.y=Math.PI/2});
   const st=star(t,.05,'#fbf8f4',.15,.3,0,{},.015);st.rotation.y=Math.PI/2;return t});
 },2.6);
-relocate(H.achievements,[-4.65,2.35,3.35],[-2.35,2.98,-4.62],-Math.PI/2,[0,.15,1]);
+relocate(H.achievements,[-4.65,2.35,3.35],[4.05,3.12,-4.62],-Math.PI/2,[0,.15,1],.85);
 
 hotspot('games','Arcade · games',[-.35,.3,1],g=>{
  const a=grp(g,4.05,0,-4.05,-Math.PI/5);const pu='#efe8da',pk='#d9402b';
@@ -1770,5 +1791,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  in front of the room too (lightly), not only behind it.
     2026-12-14 — v79: Rain and snow stay outside again (sky behind the room and the window), no more rain indoors.
                  Only the lightning flash still lights up the whole scene.
+    2026-12-14 — v80: Trophy shelf moved up above the arcade machine, so the wall over the desk and projects is clear.
+                 Clouds redrawn to look natural (soft wisps, lit tops, shaded undersides, a layered deck when overcast),
+                 both in the sky behind the room and through the window.
 -->
 </html>
