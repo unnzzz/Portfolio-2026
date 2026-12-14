@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v90)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v91)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -334,6 +334,12 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  <section class="st" data-stop="projects" data-proj="1" id="s-proj-2"><div class="card pc" id="pc1"></div></section>
 
  <section class="st" data-stop="projects" data-proj="2" id="s-proj-3"><div class="card pc" id="pc2"></div></section>
+
+ <section class="st" data-stop="projects" data-proj="3" id="s-proj-4"><div class="card pc" id="pc3"></div></section>
+
+ <section class="st" data-stop="projects" data-proj="4" id="s-proj-5"><div class="card pc" id="pc4"></div></section>
+
+ <section class="st" data-stop="projects" data-proj="5" id="s-proj-6"><div class="card pc" id="pc5"></div></section>
 
  <section class="st" data-stop="projects" data-proj="all" id="s-projects-all"><div class="card"><p class="k">All projects</p><h2>Everything in the folders</h2><p>Every project on one clean page, with a short summary and a link to each case study.</p><button class="btn" data-grid>See all projects →</button><div class="plist" id="pall" hidden></div></div></section>
 
@@ -874,6 +880,42 @@ body.shot #wxchip{display:none!important}
 
 .ct-sp{display:flex;justify-content:center;min-width:0}.ct-crumb{font:600 13px/1.2 var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ct-crumb b{color:var(--ink)}
 @media(max-width:1180px){.ct-crumb{display:none}}
+
+/* (v91) project title on the left, sticker-style */
+#case .cs-hero.cs-hero2{text-align:left!important;align-items:flex-start!important;padding:56px 0 30px!important}
+.hx-tab{display:inline-block;font:700 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg,#141418);background:var(--pcol);border:2px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;padding:9px 16px 8px;margin-left:6px}
+.hx-t{position:relative;margin:0!important;font-family:var(--serif);font-weight:400;font-size:clamp(72px,11.5vw,168px)!important;line-height:.86!important;letter-spacing:-.035em!important;color:var(--ink);
+ padding:18px 26px 20px 22px;background:var(--card);border:2px solid var(--edge);border-radius:4px 26px 26px 26px;box-shadow:8px 8px 0 var(--pcol),8px 8px 0 2px var(--edge);transform:rotate(-1.2deg);transform-origin:left bottom}
+.hx-t::after{content:"";position:absolute;right:-14px;top:-14px;width:44px;height:44px;border-radius:50%;background:var(--pcol);border:2px solid var(--edge);box-shadow:2px 2px 0 var(--edge)}
+.hx-sub{display:flex;flex-direction:column;gap:10px;margin-top:30px;max-width:780px}
+.hx-org{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#case .cs-hero2 .cs-tag{margin:0!important;text-align:left;font-size:clamp(19px,1.8vw,24px)!important}
+@media(max-width:860px){#case .cs-hero.cs-hero2{padding:30px 0 22px!important}.hx-t{padding:12px 18px 14px;box-shadow:6px 6px 0 var(--pcol),6px 6px 0 2px var(--edge)}.hx-t::after{width:30px;height:30px;right:-10px;top:-10px}}
+/* (v91) projects page: folders with the work peeking out, on grid paper */
+#pgrid{background-color:var(--bg)!important;background-image:linear-gradient(color-mix(in srgb,var(--edge) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--edge) 7%,transparent) 1px,transparent 1px)!important;background-size:34px 34px!important}
+.pj-head{align-items:flex-end}.pj-count{font:600 15px/1 var(--sans);color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:999px;padding:12px 18px;box-shadow:3px 3px 0 var(--hard)}
+.pj-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important;gap:46px 34px!important}
+.pj-card.fold{background:none!important;border:0!important;box-shadow:none!important;aspect-ratio:1/1.02;display:block;border-radius:0;transition:transform .25s}
+.pj-card.fold.big{grid-column:auto}
+.fd-back{position:absolute;left:0;right:0;top:16%;bottom:0;background:color-mix(in srgb,var(--pcol) 78%,#000);border:2px solid var(--edge);border-radius:6px 22px 22px 22px}
+.fd-back::before{content:"";position:absolute;left:-2px;top:-11%;width:44%;height:12%;background:inherit;border:2px solid var(--edge);border-bottom:0;border-radius:16px 16px 0 0}
+.fd-papers{position:absolute;left:5%;right:5%;top:2%;height:58%}
+.pp{position:absolute;left:var(--x);top:6%;width:38%;aspect-ratio:3/4;background:#fffdf8;border:2px solid var(--edge);border-radius:8px;overflow:hidden;box-shadow:3px 3px 0 color-mix(in srgb,var(--edge) 40%,transparent);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.9,.3,1.4) var(--d,0s)}
+.pp img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-art{display:flex;align-items:center;justify-content:center;width:46%;aspect-ratio:4/3;background:color-mix(in srgb,var(--pcol) 25%,#fffdf8);padding:10px}.pp-art b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;color:#141418;text-align:center}
+.pp-note{display:flex;align-items:center;justify-content:center;text-align:center;width:36%;aspect-ratio:1;top:12%;background:#fff3b0;font:600 12px/1.25 var(--mono);color:#141418;padding:10px}
+.fd-front{position:absolute;left:0;right:0;bottom:0;height:60%;background:var(--pcol);color:var(--fg);border:2px solid var(--edge);border-radius:20px;box-shadow:5px 5px 0 var(--hard);padding:20px 22px 18px;display:flex;flex-direction:column;gap:6px;transition:transform .25s}
+.fd-n{font:700 11px/1 var(--mono);letter-spacing:.08em;opacity:.75}
+.fd-front h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.6vw,40px);line-height:1;color:inherit}
+.fd-front p{margin:0;font-size:14px;line-height:1.45;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fd-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 12px/1 var(--mono)}
+.fd-foot b{font:700 13px/1 var(--sans);background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:999px;padding:9px 13px;box-shadow:2px 2px 0 var(--edge);white-space:nowrap}
+.fd-wip{position:absolute;right:10px;top:9%;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:999px;padding:6px 9px;transform:rotate(4deg)}
+.pj-card.fold:hover,.pj-card.fold:focus-visible{transform:translateY(-4px)}
+.pj-card.fold:hover .pp,.pj-card.fold:focus-visible .pp{transform:translateY(-16%) rotate(calc(var(--r)*1.6))}
+.pj-card.fold:hover .fd-front{transform:translateY(3px)}
+@media(prefers-reduced-motion:reduce){.pp,.fd-front,.pj-card.fold{transition:none}}
+@media(max-width:560px){.pj-card.fold{aspect-ratio:1/1.08}.fd-front{padding:16px 16px 14px}}
 body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
@@ -902,6 +944,7 @@ const EXP=[
 const RMI=(n,w=1400)=>`https://i-p.rmcdn.net/688a7e81e8c7bb876f833a20/5721270/${n}?w=${w}&e=webp&nll=true`;
 const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/playlist.m3u8`,poster:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/poster.jpg`});
 const LV=n=>({mp4:`assets/video/${n}.mp4`,poster:`assets/video/${n}.jpg`});
+const SHOWN=6;/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
 const PROJ=[
  {id:'digital-gallery',t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',cat:['Product'],
   hi:["Built on WRTH's existing modules for gallery owners, artists and buyers",'Public gallery pages, NFC item pages and a 3D floor plan for Miami Art Week'],
@@ -1065,7 +1108,7 @@ const PLS=['focus mode','late-night docs','show day','sunday reset'];
 $('#exp').innerHTML=EXP.map(e=>`<div><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></div>`).join('');
 $('#art').innerHTML=ART.map((a,i)=>`<div class="wr" data-cur="read"><span class="n">0${i+1}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="ar" aria-hidden="true">↗</span></div>`).join('');
 $('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
-PROJ.slice(0,3).forEach((p,i)=>$('#pc'+i).innerHTML=`<p class="k">Featured project <span class="count">${i+1} / 3</span></p><h2>${esc(p.t)}</h2><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.org)}</span><span>${esc(p.status)}</span></div><ul class="hl">${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="lnk" data-grid>See all projects</button>`);
+PROJ.slice(0,SHOWN).forEach((p,i)=>$('#pc'+i).innerHTML=`<p class="k">Project <span class="count">${i+1} / ${SHOWN}</span></p><h2>${esc(p.t)}</h2><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.org)}</span><span>${esc(p.status)}</span></div><ul class="hl">${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="lnk" data-grid>See all projects</button>`);
 $('#pall').innerHTML=PROJ.map((p,i)=>`<div class="pi" data-i="${i}" tabindex="0"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(p.t)}</b><span class="sub">${esc(p.status)}</span></div><div class="sub">${esc(p.tag)}</div><div class="more"><p>${esc(p.problem)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.type)}</span><span>${esc(p.year)}</span></div><button class="btn" data-open="${p.id}">Open project →</button></div></div>`).join('');
 
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -1412,6 +1455,12 @@ hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
 
 
 /* project pictures: drawn illustrations of each project (swap for real screenshots later) */
+/* (v91) real screens from each project on its folder pages (the drawing shows until the image arrives) */
+const FOLDPICS={'arc':['assets/img/arc/dashboard.webp','assets/img/arc/feed.webp'],'rizz-and-fall':['assets/img/rizz/story.webp','assets/img/rizz/chart.webp'],
+ 'goal-digger':['assets/video/gd-daily-quests.jpg','assets/video/gd-app-flow.jpg'],'tinder-circles':['assets/video/tc-cover.jpg','assets/video/tc-prototype.jpg'],
+ 'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy').poster,RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster]};
+function foldTex(pj,k){const T=projPic(pj,k);const src=(FOLDPICS[pj.id]||[])[k];if(src&&!SHOT){const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
+ im.onload=()=>{try{const {x,w,h}=T.userData;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);const s2=Math.max(w/im.width,h/im.height),dw=im.width*s2,dh=im.height*s2;x.drawImage(im,(w-dw)/2,Math.min(0,(h-dh)*.15),dw,dh);T.needsUpdate=true}catch(e){}};im.src=src}return T}
 function projPic(pj,k){const T=tex(1152,840,(x,W,H)=>{x.scale(1.5,1.5);const w=768,h=560;const c=pj.c;x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);
  const r=(X,Y,W2,H2,col,rad=10)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,W2,H2,rad);x.fill()};
  const txt=(s,X,Y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,X,Y)};
@@ -1441,19 +1490,19 @@ function projPic(pj,k){const T=tex(1152,840,(x,W,H)=>{x.scale(1.5,1.5);const w=7
  x.fillStyle='rgba(20,18,23,.55)';x.font='600 13px "JetBrains Mono", monospace';x.fillText('ILLUSTRATION',w-140,h-14)});T.anisotropy=8;return T}
 /* folders in a wooden organizer */
 hotspot('projects','Folders · projects',[0,.6,1],g=>{
- const ox=-1.65;for(let k=0;k<4;k++)B(g,.88,.08+k*.1,.16,'#ffbf1f',ox,1.46+(.08+k*.1)/2,-4.22-k*.15,.02);
+ const ox=-1.65;for(let k=0;k<SHOWN;k++)B(g,.88,.08+k*.075,.11,'#ffbf1f',ox,1.46+(.08+k*.075)/2,-4.2-k*.1,.02);
  [-1,1].forEach(s=>B(g,.04,.62,.66,'#f0a500',ox+s*.44,1.77,-4.45,.02));
- A.folders=PROJ.slice(0,4).map((pj,i)=>{const F=new THREE.Group();const base=new THREE.Vector3(ox,1.54+i*.1,-4.22-i*.15);F.position.copy(base);F.rotation.x=-.12;g.add(F);
+ A.folders=PROJ.slice(0,SHOWN).map((pj,i)=>{const F=new THREE.Group();const base=new THREE.Vector3(ox,1.54+i*.075,-4.2-i*.1);F.position.copy(base);F.rotation.x=-.12;g.add(F);
   const dark=new THREE.Color(pj.c).multiplyScalar(.88).getStyle();
-  B(F,.7,.55,.014,dark,0,.275,0,.006);const tx=-.2+i*.14;B(F,.3,.13,.014,dark,tx,.6,0,.006);
-  {const lt=tex(640,192,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#fffdf8';x.beginPath();x.roundRect(0,0,w,h,26);x.fill();x.fillStyle='#141418';let fs=96;const Fn=z=>`700 ${z}px "Instrument Sans", Inter, sans-serif`;x.font=Fn(fs);while(x.measureText(pj.t).width>w-56&&fs>40){fs-=2;x.font=Fn(fs)}x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+4)});lt.anisotropy=8;TEXTFIX.push(lt);const lp=pl(F,.27,.085,lt,tx,.6,.009);lp.material.transparent=true}
+  B(F,.7,.55,.014,dark,0,.275,0,.006);const tx=-.22+i*.088;B(F,.2,.13,.014,dark,tx,.6,0,.006);
+  {const lt=tex(640,192,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#fffdf8';x.beginPath();x.roundRect(0,0,w,h,26);x.fill();x.fillStyle='#141418';let fs=96;const Fn=z=>`700 ${z}px "Instrument Sans", Inter, sans-serif`;x.font=Fn(fs);while(x.measureText(pj.t).width>w-56&&fs>40){fs-=2;x.font=Fn(fs)}x.textAlign='center';x.textBaseline='middle';x.fillText(pj.t,w/2,h/2+4)});lt.anisotropy=8;TEXTFIX.push(lt);const lp=pl(F,.19,.06,lt,tx,.6,.009);lp.material.transparent=true}
   const P=grp(F,0,0,.015);const sh=[0,1].map(k=>{const q=grp(P);B(q,.62,.5,.004,'#ffffff',0,.25,k*.004,.002);return q});
-  pl(sh[1],.58,.43,projPic(pj,0),0,.25,.008).userData.fi=i;
+  pl(sh[1],.58,.43,foldTex(pj,0),0,.25,.008).userData.fi=i;
   const it=grp(P);const side=tx<0?1:-1;
-  polaroid(it,side*.12,.5,.008,0,side*-.15,['#d9402b','#ffbf1f','#1f5cff','#1f5cff'][i],.7);polaroid(it,side*.27,.47,.004,0,side*-.32,['#1f5cff','#d9402b','#ffbf1f','#1f5cff'][i],.62);
+  polaroid(it,side*.12,.5,.008,0,side*-.15,['#d9402b','#ffbf1f','#1f5cff','#1f5cff','#3fae6a','#d9402b'][i],.7);polaroid(it,side*.27,.47,.004,0,side*-.32,['#1f5cff','#d9402b','#ffbf1f','#1f5cff','#ffbf1f','#3fae6a'][i],.62);
   const fr=grp(F,0,0,.032);B(fr,.7,.47,.014,pj.c,0,.235,0,.006);
   const st=grp(fr,side*-.18,.2,.009);C(st,.07,.07,.006,'#f3efe8',0,0,0).rotation.x=Math.PI/2;pl(st,.11,.11,tex(64,64,(x)=>{catSil(x,32,36,30,'#141418')}),0,0,.004);
-  {const ins=pl(fr,.64,.44,projPic(pj,1),0,.235,-.009);ins.rotation.set(0,Math.PI,Math.PI);ins.userData.fi=i}
+  {const ins=pl(fr,.64,.44,foldTex(pj,1),0,.235,-.009);ins.rotation.set(0,Math.PI,Math.PI);ins.userData.fi=i}
   F.userData={fi:i,base,fr,P,sh,it,h:0,o:0};return F});
 
 },2.6);
@@ -1840,6 +1889,7 @@ function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
  views.outro={pos:new THREE.Vector3(6,11,15).multiplyScalar(k),tgt:new THREE.Vector3(0,1,0)};
  views.about={pos:new THREE.Vector3(2.45,2.1,-1.0),tgt:new THREE.Vector3(1.85,1.35,-4.4)};if(nar){const v=views.about;v.pos.sub(v.tgt).multiplyScalar(1.3).add(v.tgt)}
  {const fd=(nar?1.25:1.08)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projects={pos:new THREE.Vector3(-1.55,2.0,-3.2+fd),tgt:new THREE.Vector3(-1.55,2.22,-3.2)}}
+ {const PO=window.__PO||{x:-1.7,y:2.83,yn:3.45,z:-2.95,h:.86,hn:1.28};const Y=nar?PO.yn:PO.y,fd=(nar?PO.hn:PO.h)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projOpen={pos:new THREE.Vector3(PO.x,Y-.08,PO.z+fd),tgt:new THREE.Vector3(PO.x,Y,PO.z)}}
  hot.forEach(g=>{const id=g.userData.id;if(id==='hero')return;const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
 computeViews();
@@ -1912,7 +1962,8 @@ const pjGlance=p=>{const S=p.secs||[];return `<section class="cs-glance" aria-la
   <ol>${S.map((s,k)=>`<li><button data-to="${k}"><span class="n">${pad(k+1)}</span><span class="t">${esc(s.h)}</span><span class="ph">${esc(phaseOf(s))}</span><span class="ar" aria-hidden="true">→</span></button></li>`).join('')}</ol></div>`:''}</section>`};
 const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length];const S=p.secs||[];const meta=[...(p.meta||[]),['Status',p.status]];
  return `${ctTop('case',p,i)}<div class="cs-wrap cs-grid"><div class="cs-main">
- <header class="cs-hero"><p class="k">${esc(p.org)}</p><h1>${esc(p.t)}</h1><p class="cs-tag">${esc(p.tag)}</p></header>
+ <header class="cs-hero cs-hero2" style="--pcol:${p.c}"><span class="hx-tab">Project ${pad(i+1)} / ${pad(PROJ.length)} · ${esc(p.type)}</span>
+  <h1 class="hx-t" data-t="${esc(p.t)}">${esc(p.t)}</h1><div class="hx-sub"><span class="hx-org">${esc(p.org)} · ${esc(p.year)}</span><p class="cs-tag">${esc(p.tag)}</p></div></header>
  ${p.cover?`<figure class="cs-cover${p.cover.hls||p.cover.mp4?' is-vid':''}">${p.cover.hls||p.cover.mp4?pjMedia({vid:p.cover},true):pjMedia(p.cover,true)}${p.cover.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}</figure>`:''}
  <div class="cs-intro"><div class="ci-l"><span class="gl-k">Overview</span><p class="ci-lede">${esc(p.problem||'')}</p>
    ${p.did&&p.did.length?`<span class="gl-k">What I did</span><ul class="ci-did">${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
@@ -1938,12 +1989,16 @@ const pjMedia=(m,big)=>{if(!m)return '';
  if(m.yt)return `<button class="cs-yt" data-yt="${m.yt}" aria-label="Play video"><img loading="lazy" src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button>`;return ''};
 const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" decoding="async" src="${RMI(c.img,big?1600:900)}" alt="">`;if(c&&(c.hls||c.mp4))return `<img loading="lazy" decoding="async" src="${c.poster}" alt=""><span class="pj-play" aria-hidden="true">▶</span>`;
  return `<span class="pj-art" aria-hidden="true"><b>${esc(p.t)}</b><i></i><i></i><i></i></span>`};
-const pjCard=(p,i)=>`<article class="pj-card${i===0?' big':''}" style="--pcol:${p.c}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
- <span class="pj-tab">${String(i+1).padStart(2,'0')} · ${esc(p.type)}</span>
- <div class="pj-cover">${pjCover(p,i===0)}</div>
- <div class="pj-body"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p><div class="pj-chips">${(p.skills||[]).slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
- <div class="pj-foot"><span>${esc(p.year)} · ${esc(p.status)}</span><b>Open →</b></div></div></article>`;
-$('#pgrid').innerHTML=`${ctTop('grid')}<div class="pj-wrap"><div class="pj-head"><div><p class="k">The folders</p><h2 class="pj-title">Projects</h2><p class="pj-sub">Things I've built, researched and designed: products, research, data stories and side projects. ${PROJ.length} projects, each laid out as a case study.</p></div></div>
+const pjLum=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)/255};
+const pjPapers=p=>{const L=[...(FOLDPICS[p.id]||[])];if(p.cover&&p.cover.img)L.unshift(RMI(p.cover.img,700));else if(p.cover&&p.cover.poster&&!L.includes(p.cover.poster))L.unshift(p.cover.poster);
+ const P=L.slice(0,3);if(!P.length)return `<span class="pp pp-art" style="--r:-6deg;--x:14%"><b>${esc(p.t)}</b><i></i><i></i></span><span class="pp pp-note" style="--r:5deg;--x:52%">${esc(p.status)}</span>`;
+ return P.map((u,k)=>`<span class="pp" style="--r:${[-7,4,-2][k]}deg;--x:${[6,36,62][k]}%;--d:${k*.05}s"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`).join('')};
+const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${i<SHOWN?'':' wip'}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
+ <div class="fd-back"></div><div class="fd-papers">${pjPapers(p)}</div>
+ <div class="fd-front"><span class="fd-n">${pad(i+1)}</span><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p>
+  <div class="fd-foot"><span>${esc(p.year)} · ${n>1?n+' sections':esc(p.status)}</span><b>${p.story?'Open the story':'Open'} →</b></div></div>
+ ${i<SHOWN?'':'<span class="fd-wip">In progress</span>'}</article>`};
+$('#pgrid').innerHTML=`${ctTop('grid')}<div class="pj-wrap"><div class="pj-head"><div><p class="k">The folders</p><h2 class="pj-title">Projects</h2><p class="pj-sub">Things I've built, researched and designed: products, research, data stories and side projects. Each folder opens a full case study.</p></div><span class="pj-count">${PROJ.length} folders</span></div>
  <div class="pj-filters" role="group" aria-label="Filter projects">${PJCATS.map((c,i)=>`<button class="pj-f${i?'':' on'}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="pj-grid" id="pg">${PROJ.map(pjCard).join('')}</div></div>`;
 $('#pgrid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(!f)return;$('#pgrid').querySelectorAll('.pj-f').forEach(b=>b.classList.toggle('on',b===f));const k=f.dataset.f;
@@ -2094,9 +2149,11 @@ renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;retur
 
 /* ---------- scroll + loop ---------- */
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
+/* (v91) a project stop zooms right into that project's open folder */
+const vkey=sec=>sec.dataset.proj!==undefined&&sec.dataset.proj!=='all'?'projOpen':sec.dataset.stop;
 function scrollState(){const y=scrollY+innerHeight/2;const c=secs.map(s=>s.offsetTop+s.offsetHeight/2);let i=0;while(i<c.length-1&&y>c[i+1])i++;
  let t=i<c.length-1?(y-c[i])/(c[i+1]-c[i]):0;t=Math.min(1,Math.max(0,t));const e0=Math.min(1,Math.max(0,(t-.3)/.4));const e=e0*e0*(3-2*e0);
- const a=views[secs[i].dataset.stop],b=views[secs[Math.min(i+1,secs.length-1)].dataset.stop];
+ const a=views[vkey(secs[i])],b=views[vkey(secs[Math.min(i+1,secs.length-1)])];
  return {pos:a.pos.clone().lerp(b.pos,e),tgt:a.tgt.clone().lerp(b.tgt,e),act:t<.5?i:Math.min(i+1,secs.length-1)}}
 let first=true;const camT=new THREE.Vector3();
 function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<h?50:34;
@@ -2601,5 +2658,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  did on the left; timeline, role, discipline, type, status, skills on the right) and highlights. Each
                  section: number, phase (Problem, Research, Design, Build, Results, Next), headline, short intro, then
                  the videos and images big, then the details, then "Up next". Videos open bigger with sound.
+    2026-12-14 — v91: Projects in the room go folder to folder: the six finished projects (Digital Gallery, Arc, Rizz & Fall,
+                 Goal-Digger, Tinder Circles, Applynk) each have a folder and a stop, and the camera zooms right into the
+                 open folder, whose pages now show real screens from that project. The projects page shows each project as
+                 a coloured folder with its screens peeking out (they lift on hover), on grid paper, with work in progress
+                 marked. On each project page the title sits on the left as a big tilted sticker with a coloured tab.
 -->
 </html>
