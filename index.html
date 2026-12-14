@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v76)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v77)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -452,6 +452,15 @@ html.phone #zoombtns{display:none}
 #wxbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 #stills{background:transparent!important}
 body.shot,html:has(body.shot){background:transparent!important}body.shot #wxbg{display:none!important}
+#wxchip{position:fixed;left:20px;bottom:74px;z-index:12;font:500 12.5px/1.2 Inter,system-ui,sans-serif}
+#wxbtn{display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(20,10,30,.12);cursor:pointer;font:inherit}
+#wxbtn .ic{font-size:14px}#wxbtn .tr{opacity:.55;font-size:10px}#wxchip.pv #wxbtn{border-color:var(--hl,#ffd23f)}
+#wxmenu{position:absolute;left:0;bottom:calc(100% + 8px);min-width:200px;display:flex;flex-direction:column;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(20,10,30,.18)}
+#wxmenu[hidden]{display:none}#wxmenu small{opacity:.6;padding:4px 8px 6px;font-size:11px}
+#wxmenu button{text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 10px;border-radius:9px;cursor:pointer}#wxmenu button:hover{background:var(--chip)}
+#wxmenu button[data-wx=live]{border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;margin-bottom:4px}
+@media (max-width:760px){#wxchip{left:12px;bottom:auto;top:64px}#wxmenu{bottom:auto;top:calc(100% + 8px)}}
+body.shot #wxchip{display:none!important}
 body.shot *{visibility:hidden!important;transition:none!important}body.shot canvas{visibility:visible!important}
 </style>
 <button id="scrollhint" type="button" aria-label="Scroll to the next part"><span class="ms" aria-hidden="true"></span><span class="lbl">Scroll</span><span class="ar" aria-hidden="true">↓</span></button>
@@ -742,8 +751,20 @@ window.__setWeather=s=>setWeather(s);
   'Asia/Dubai':[25.2,55.3],'Asia/Karachi':[24.9,67],'Asia/Kolkata':[28.6,77.2],'Asia/Calcutta':[28.6,77.2],'Asia/Dhaka':[23.8,90.4],'Asia/Bangkok':[13.75,100.5],'Asia/Singapore':[1.35,103.8],'Asia/Jakarta':[-6.2,106.8],'Asia/Hong_Kong':[22.3,114.2],'Asia/Shanghai':[31.2,121.5],'Asia/Manila':[14.6,121],'Asia/Seoul':[37.6,127],'Asia/Tokyo':[35.7,139.7],
   'Australia/Sydney':[-33.9,151.2],'Australia/Melbourne':[-37.8,145],'Pacific/Auckland':[-36.8,174.8],'Africa/Johannesburg':[-26.2,28],'Africa/Lagos':[6.5,3.4],'Africa/Cairo':[30,31.2],'Africa/Nairobi':[-1.3,36.8]};
  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;const [lat,lon]=TZ[tz]||[40,-new Date().getTimezoneOffset()/4];
- const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`);const c=(await r.json()).current.weather_code;
- const st=c<=1?'clear':c===2?'partly':c===3?'cloudy':c<=48?'fog':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'rain';setWeather(st)}catch(e){}})();
+ const US=/-US$/i.test(navigator.language||'');const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code,temperature_2m${US?'&temperature_unit=fahrenheit':''}`);const cur=(await r.json()).current,c=cur.weather_code;
+ const st=c<=1?'clear':c===2?'partly':c===3?'cloudy':c<=48?'fog':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'rain';
+ WX.live={st,city:TZ[tz]?tz.split('/').pop().replace(/_/g,' '):'',temp:Math.round(cur.temperature_2m),unit:US?'°F':'°C'};if(!WX.preview)setWeather(st);window.__wxChip&&__wxChip()}catch(e){}})();
+/* (v77) weather chip: says the sky is the visitor's live local weather, and lets anyone try rain, snow or a thunderstorm */
+{const NAME={clear:'Clear',partly:'Partly cloudy',cloudy:'Cloudy',fog:'Foggy',rain:'Rain',snow:'Snow',storm:'Thunderstorm'},ICON={clear:'☀',partly:'⛅',cloudy:'☁',fog:'〰',rain:'☂',snow:'❄',storm:'⚡'};
+ const el=document.createElement('div');el.id='wxchip';el.innerHTML='<button type="button" id="wxbtn" aria-expanded="false"><span class="ic" aria-hidden="true"></span><span class="tx"></span><span class="tr" aria-hidden="true">▾</span></button><div id="wxmenu" role="menu" hidden><small>Try another sky</small>'+
+  ['live','clear','rain','snow','storm','fog','cloudy'].map(k=>`<button type="button" role="menuitem" data-wx="${k}">${k==='live'?'↺ Back to live weather':ICON[k]+' '+NAME[k]}</button>`).join('')+'</div>';document.body.append(el);
+ const btn=el.querySelector('#wxbtn'),menu=el.querySelector('#wxmenu');
+ window.__wxChip=()=>{const L=WX.live,pv=WX.preview;const st=pv||(L?L.st:WX.state);el.querySelector('.ic').textContent=ICON[st]||'☁';
+  el.querySelector('.tx').textContent=pv?`Preview: ${NAME[pv]}`:L?`Live: ${NAME[L.st]}${L.city?' in '+L.city:' where you are'}${isFinite(L.temp)?' · '+L.temp+L.unit:''}`:`${NAME[WX.state]} · weather`;
+  btn.title=pv?'Showing a preview. Pick “Back to live weather” to see the real sky again.':'The sky and window follow the real weather where you are right now (from your time zone, via Open-Meteo)';el.classList.toggle('pv',!!pv)};
+ btn.addEventListener('click',()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',String(o))});
+ menu.addEventListener('click',e=>{const b=e.target.closest('[data-wx]');if(!b)return;const k=b.dataset.wx;if(k==='live'){WX.preview=null;setWeather(WX.live?WX.live.st:'clear')}else{WX.preview=k;setWeather(k)}menu.hidden=true;btn.setAttribute('aria-expanded','false');__wxChip()});
+ addEventListener('pointerdown',e=>{if(!el.contains(e.target)){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});__wxChip()}
 
 {const sky=new THREE.Mesh(new THREE.PlaneGeometry(3,2.6),skyM);sky.position.set(2.3,3.6,-5.75);room.add(sky);
  const w=grp(room,2.3,3.6,-5.05,0);add(w,frameGeo(1.6,1.7,.07,.03,.32),'#f3efe8',0,0,-.16);B(w,.05,1.6,.06,'#f3efe8',0,0,0,.01);B(w,1.5,.05,.06,'#f3efe8',0,0,0,.01);B(w,1.8,.06,.3,'#f3efe8',0,-.86,.14,.02);
@@ -1736,5 +1757,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);
                  from the record cabinet.
     2026-12-14 — v76: Only the window shows the sun or moon now; the sky behind the room keeps the weather, clouds and
                  stars but no second sun or moon.
+    2026-12-14 — v77: Weather chip above the Day/Night switch: says the sky is the live weather where the visitor is
+                 (city from their time zone, plus the temperature), and opens a menu to try Clear, Rain, Snow,
+                 Thunderstorm, Fog or Cloudy, with "Back to live weather".
 -->
 </html>

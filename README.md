@@ -98,3 +98,4 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-13 | v74: night sky is just little stars (bokeh removed) |
 | 2026-12-14 | v75: live weather behind the room day and night, name no longer cut off, money plant moved |
 | 2026-12-14 | v76: only the window shows the sun or moon |
+| 2026-12-14 | v77: live-weather chip (city + temperature) with a menu to try rain, snow, thunderstorm and more |
