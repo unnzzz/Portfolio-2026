@@ -132,4 +132,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v109 | Prototype mobile fix, scaled live demos, digital gallery section, re-shot WRTH media, centred ID cards, black movie frames, back returns to previous stop, cinema films page with showreel, Rizz & Fall video preview, full preview text |
 | 2026-12-15 | v110 | Hover an ID card to open that job's highlights in the Experience panel; roles and dates from the resume |
 | 2026-12-15 | v111 | Films & stage page in the portfolio style without the showreel; fixed the room's hover label sticking over cards |
+| 2026-12-15 | v112 | Project preview videos and pictures shown whole, not cropped |
 | 2026-12-14 | v99: letter stickers removed from the project folders |

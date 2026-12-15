@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v111)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v112)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1147,6 +1147,10 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 @keyframes dkOut{0%{transform:rotate(-2deg);z-index:3}45%{transform:translate(64%,6%) rotate(14deg);z-index:3}55%{z-index:1}100%{transform:translate(8%,-8%) rotate(5deg) scale(.95);z-index:1}}
 @keyframes dkIn{0%{transform:translate(8%,-8%) rotate(5deg) scale(.95);z-index:2}45%{transform:translate(-6%,3%) rotate(-5deg) scale(.98);z-index:2}55%{z-index:4}100%{transform:rotate(-2deg);z-index:4}}
 .f-col .f-m.dk img,.f-col .f-m.dk video{object-fit:cover;background:#fff}
+/* (v112) no cropping: each card takes the shape of its own video or picture */
+.f-col .f-m.dk{inset:auto!important;left:0!important;top:0!important;height:auto!important}
+.f-col .f-m.dk img,.f-col .f-m.dk video{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;max-height:none!important}
+.deck{aspect-ratio:16/10!important}
 @media(max-width:860px){.deck{width:100%;margin:0}.f-col .f-m.dk{position:relative}.f-col .dk.back{display:none}}
 @media(prefers-reduced-motion:reduce){.f-col .dk.go-back,.f-col .dk.go-front{animation:none}}
 /* (v107) phone shots: real phone proportions, no browser chrome */
@@ -3285,5 +3289,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v109): WRTH phone prototype fixed for small screens; live demos scaled to fit without glitches; digital gallery section rebuilt from the live gallery site; all WRTH screenshots and videos re-shot; ID cards centred; black movie frames; closing a project returns to the stop you came from; films page rebuilt as a cinema with a showreel; Rizz & Fall preview is now a data-animation video; project preview cards show category, role, what it is and status with no text cut off.
   2026-12-15 (v110): Experience details from the resume. Hovering an ID card on the board (or a row) opens that job's short highlights in the written panel. VibeSea role filled in (Founding Product Manager); dates and roles updated for every job.
   2026-12-15 (v111): Films & stage page rebuilt in the portfolio's own style (grid paper, top bar, serif title with the yellow underline, filter chips, film folders, player panel); showreel removed. The room's hover label (e.g. "Events Platform") no longer sticks over cards after the pointer leaves the room.
+  2026-12-15 (v112): Project preview cards no longer crop their videos and pictures; each card takes its own media's shape.
 -->
 </html>
