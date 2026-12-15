@@ -3025,6 +3025,15 @@ body{margin:0;box-sizing:border-box}
 @media(min-width:1400px){.st-stage{top:72px;height:calc(100dvh - 72px)}.st-rebuild{top:auto;bottom:8px}}
 @media(max-width:860px){.rf{width:100%;margin:0;padding-bottom:100px}.st-stage{top:64px}}
 @media print{.rf{width:100%;max-width:none}.ubx-toc,.ubx-bar{display:none!important}}
+
+/* Match current portfolio reading typography and quiet Back control. */
+.rf{--font-anthropic-serif:var(--ub-sans);font-family:var(--ub-sans)}
+.rf p,.rf .st-step p,.rf li{font-family:var(--ub-sans)!important}
+.ubx-back{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--ub-sans)!important;color:#1d1b20!important;background:rgba(25,20,30,.06)!important;border:0!important;box-shadow:none!important;transform:none!important;border-radius:999px;height:42px!important;padding:0 16px!important;flex:none}
+.ubx-back:hover{background:rgba(25,20,30,.12)!important;box-shadow:none!important;transform:none!important}
+.ubx-back span{font-size:17px}
+.ubx-back:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:860px){.ubx-back{height:40px!important;padding:0 13px!important}}
 </style>
 <div class="ubx-bar" id="ubxBar"><button class="ubx-back" id="ubxBack" type="button"><span aria-hidden="true">←</span> Back</button>
  <a class="ubx-brand" href="../index.html#s-hero">unnati<i>.</i></a>
