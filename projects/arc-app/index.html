@@ -99,6 +99,33 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
 .why{position:fixed;right:18px;bottom:18px;z-index:70;font:600 13px/1 var(--ui);padding:12px 16px;border-radius:99px;background:var(--ink);color:#fff;box-shadow:var(--sh2);display:flex;gap:8px;align-items:center}.why::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
 .whyp{position:fixed;right:18px;bottom:70px;z-index:70;width:min(360px,calc(100vw - 36px));padding:20px;border-radius:20px;background:#fff;box-shadow:var(--sh2);font-size:14px;color:var(--ink2)}.whyp[hidden]{display:none}.whyp b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}.whyp p{margin:0 0 8px}.whyp .k{display:block;margin-bottom:6px}
 .view:not(.on){display:none!important}
+/* ---- creative layer ---- */
+#v-app>.main{position:relative;isolation:isolate}
+#v-app>.main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 260px at 92% -4%,rgba(155,140,255,.22),transparent 70%),radial-gradient(420px 240px at 4% 102%,rgba(255,150,110,.16),transparent 70%),radial-gradient(rgba(23,21,28,.07) 1px,transparent 1.2px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000,rgba(0,0,0,.35));mask:linear-gradient(#000,rgba(0,0,0,.35))}
+.bar h1 .serif{position:relative;color:var(--violet);padding:0 .06em}
+.bar h1 .serif::after{content:"";position:absolute;left:0;right:0;bottom:-.18em;height:.32em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 20 2, 34 11, 52 6 S 86 2, 118 6' fill='none' stroke='%23ffd25e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;z-index:-1}
+.sb a.nv i{width:30px;height:30px;border-radius:10px;display:grid!important;place-items:center;transition:.2s}.sb a.nv i svg{width:18px;height:18px}
+.sb a.nv.on i{background:var(--violet);color:#fff;transform:rotate(-6deg)}
+.sb a.nv[data-nav=footprint].on i{background:var(--coral)}
+.stat{position:relative;overflow:hidden}.stat::after{content:"";position:absolute;right:-26px;bottom:-34px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.55)}
+.stat .ic{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:14px;background:#fff;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 6px 16px rgba(23,21,28,.08);z-index:1}.stat .ic svg{width:20px;height:20px}
+.chip.pill,.stk{transform:rotate(-3deg);box-shadow:0 4px 10px rgba(23,21,28,.12)}
+.fpc{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;padding:20px 22px;background:linear-gradient(120deg,#fff3ee,#fff 60%)}.fpc h3{font-size:18px;margin:4px 0}.fpc p{margin:0;color:var(--ink2);font-size:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:18px;margin-top:18px}.duo .card{margin-top:0!important}
+/* feed */
+.feed{max-width:680px}
+.ftabs{display:flex;gap:8px;margin-bottom:18px}
+.post{position:relative;border-radius:26px}
+.post .h .av{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--violet2)}
+.post .thumb{position:relative}
+.stamp{position:absolute;right:16px;top:16px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 11px/1.15 var(--ui);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-12deg);background:rgba(255,255,255,.92);border:2.5px dashed currentColor;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px}
+.stamp.g{color:#138a55}.stamp.s{color:#a06d00}.stamp.c{color:#d2462a}
+.ppl-row{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+.ppl-row .fc{width:34px;height:34px;border-radius:50%;background:var(--violet2);margin-left:-8px;box-shadow:0 0 0 3px #fff;position:relative;overflow:hidden}.ppl-row .fc:first-child{margin-left:0}
+.ppl-row .fc svg{width:100%;height:100%}.ppl-row small{color:var(--ink2);font-size:13px}
+.react{display:flex;gap:6px}.react button{height:32px;padding:0 12px;border-radius:99px;background:rgba(23,21,28,.05);font-size:13px;font-weight:600}.react button.on{background:var(--coral2);color:#b23a1f}
+@media(max-width:960px){.fpc{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.stamp{width:78px;height:78px;font-size:9.5px}}
+
 .fp-gate[hidden],.fp-scan[hidden],#fpRes[hidden]{display:none!important}
 .fp-gate{display:flex;gap:28px;align-items:center;padding:28px;max-width:860px}.fp-gate h3{font-size:24px;margin:6px 0 8px}.fp-gate p{color:var(--ink2);margin:0 0 12px}
 .fp-facts{margin:0 0 18px;padding:0;list-style:none}.fp-facts li{padding:5px 0 5px 26px;position:relative;font-size:14px;color:var(--ink2)}.fp-facts li::before{content:"";position:absolute;left:4px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--green)}
@@ -133,7 +160,7 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
 .sb .me small{display:block;color:var(--mute);font-size:12px}
 .main{padding:26px 36px 60px;max-width:1180px;width:100%}
 .bar{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.bar h1{font-size:30px}.bar .sp{flex:1}
+.bar h1{font-size:30px}.bar .sp{flex:1}.bar .btn{white-space:nowrap}
 .search{height:42px;border-radius:999px;background:#fff;box-shadow:var(--sh);display:flex;align-items:center;gap:8px;padding:0 16px;color:var(--mute);min-width:240px;font-size:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .stat{padding:20px}.stat b{display:block;font-size:34px;letter-spacing:-.03em;margin-top:6px}.stat span{color:var(--ink2);font-size:13.5px}
@@ -271,12 +298,15 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
       <div class="li"><span class="av" style="background:#2d2a35">C</span><div class="t"><b>Campus tour</b><small>3 strangers blurred</small></div><span class="pill n">Private</span></div></div></div>
    </div>
    <div class="grid3" style="margin-top:18px">
-    <div class="card stat" style="background:var(--sun2)"><span>Waiting on your answer</span><b>2</b><span class="pill s" style="margin-top:6px">Requests</span></div>
-    <div class="card stat" style="background:var(--violet2)"><span>Recordings this week</span><b>4</b><span class="pill v" style="margin-top:6px">2 ready to share</span></div>
-    <div class="card stat" style="background:var(--green2)"><span>People in your circle</span><b>6</b><span class="pill g" style="margin-top:6px">Always sharp</span></div>
+    <div class="card stat" style="background:var(--sun2)"><i class="ic" data-ill="i-inbox"></i><span>Waiting on your answer</span><b>2</b><span class="pill s" style="margin-top:6px">Requests</span></div>
+    <div class="card stat" style="background:var(--violet2)"><i class="ic" data-ill="i-film"></i><span>Recordings this week</span><b>4</b><span class="pill v" style="margin-top:6px">2 ready to share</span></div>
+    <div class="card stat" style="background:var(--green2)"><i class="ic" data-ill="i-users"></i><span>People in your circle</span><b>6</b><span class="pill g" style="margin-top:6px">Always sharp</span></div>
    </div>
 
+   <div class="duo">
    <div class="card" style="margin-top:18px;padding:22px;display:flex;gap:22px;align-items:center;background:linear-gradient(120deg,#fff,#f3f0ff)"><div data-ill="tip" style="width:120px;flex:none"></div><div><span class="k">Tip</span><h3 style="font-size:19px;margin:4px 0">Add people you trust to your circle</h3><p style="margin:0;color:var(--ink2)">They stay sharp in your recordings, and you skip the request step with them.</p></div><a class="btn soft" href="#/circle" style="margin-left:auto">Open circle</a></div>
+   <div class="card fpc"><div data-ill="globe" style="width:120px"></div><div><span class="k">Your footprint</span><h3>11 photos of you are public</h3><p>On 5 sites, 4 posted by someone else. See where, and decide what stays.</p><a class="btn pri" href="#/footprint" style="margin-top:12px">Take a look →</a></div></div>
+   </div>
   </section>
 
   <!-- live -->
@@ -306,6 +336,8 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
    <div class="recs">
     <a class="card rc" href="#/consent"><div class="thumb"><video src="assets/consent-preview.mp4" poster="assets/consent-preview.jpg" muted loop playsinline data-hover></video><span class="chip pill s">Waiting on 1</span></div><div class="b"><b>Hallway walk</b><small>2:23 · 4 faces · 3 blurred</small></div></a>
     <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Studio check-in</b><small>1:01 · 2 faces · everyone answered</small></div></a>
+    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/turns.mp4" poster="assets/turns.jpg" muted loop playsinline data-hover></video><span class="chip pill c">1 kept blurred</span></div><div class="b"><b>Looking around</b><small>0:14 · 2 faces · posted</small></div></a>
+    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/move.mp4" poster="assets/move.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Studio, take two</b><small>0:14 · 2 faces · everyone answered</small></div></a>
     <div class="card rc"><div class="thumb"><img src="assets/consent-thumb.jpg" alt=""><span class="chip pill n">Private</span></div><div class="b"><b>Campus tour</b><small>0:48 · strangers blurred, not shared</small></div></div>
    </div></section>
 
@@ -329,12 +361,8 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
 
   <!-- feed -->
   <section class="pg" id="p-feed">
-   <div class="bar"><div><span class="k">Feed</span><h1>Shared <span class="serif">with consent</span></h1></div></div>
-   <div class="feed">
-    <article class="card post"><div class="h"><span class="av" style="background:var(--violet)">U</span><div><b>Unnati</b><small>Studio check-in · 1 hour ago</small></div></div><div class="thumb"><video src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline data-hover></video></div><div class="f"><span class="pill g"><i data-ill="check" style="width:14px;height:14px"></i>Everyone in this video agreed</span><span style="color:var(--mute);font-size:13px">1 person kept blurred</span></div></article>
-    <article class="card post"><div class="h"><span class="av" style="background:var(--green)">M</span><div><b>Maya</b><small>Hallway walk · waiting</small></div></div><div class="thumb"><video src="assets/walk-known.mp4" poster="assets/consent-thumb.jpg" muted loop playsinline data-hover></video></div><div class="f"><span class="pill s">Goes live when 1 more person answers</span></div></article>
-   </div></section>
-
+   <div class="bar"><div><span class="k">Feed</span><h1>Shared <span class="serif">with consent</span></h1></div><span class="sp"></span><div class="tabs ftabs" style="margin:0"><button class="on">Everyone</button><button>Your circle</button></div></div>
+   <div class="feed" id="feedL"></div></section>
   <!-- footprint -->
   <section class="pg" id="p-footprint">
    <div class="bar"><div><span class="k">Private to you</span><h1>Your internet <span class="serif">footprint</span></h1><p style="color:var(--ink2);margin:6px 0 0;max-width:560px">Photos of you that are public on the web, and where they are. Only you can run this, and only for your own face.</p></div><span class="sp"></span><span class="pill s">Sample results</span></div>
@@ -399,6 +427,7 @@ const ILL={
  'i-inbox':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2-8h12l2 8v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>`,
  'i-users':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.2c2.8.3 5 2.6 5 5.8"/></svg>`,
  'i-grid':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>`,
+ globe:`<svg viewBox="0 0 160 120"><circle cx="80" cy="62" r="44" fill="#eeebff"/><path d="M36 62h88M80 18c16 14 16 74 0 88M80 18c-16 14-16 74 0 88" stroke="#5b4bff" stroke-width="2.5" fill="none" opacity=".5"/><g transform="translate(18,20) rotate(-10)"><rect width="46" height="38" rx="6" fill="#fff" stroke="#17151c" stroke-width="2"/><rect x="5" y="5" width="36" height="22" rx="3" fill="#ffe1d6"/><circle cx="23" cy="14" r="5" fill="#c98d68"/><path d="M13 27q10-10 20 0" fill="#ff6b4a"/></g><g transform="translate(100,52) rotate(9)"><rect width="46" height="38" rx="6" fill="#fff" stroke="#17151c" stroke-width="2"/><rect x="5" y="5" width="36" height="22" rx="3" fill="#dff3e9"/><circle cx="23" cy="14" r="5" fill="#f2c7a5"/><path d="M13 27q10-10 20 0" fill="#22a36b"/></g><circle cx="122" cy="30" r="13" fill="#ffd25e"/><path d="M117 30l4 4 7-8" stroke="#17151c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 98l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#ff6b4a"/></svg>`,
  'i-globe':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg>`,
  'i-search':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>`,
  'i-flip':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>`,
@@ -422,6 +451,21 @@ function suGo(n){document.querySelectorAll('.su').forEach((e,i)=>e.hidden=i+1!==
 let curStep=1;
 document.getElementById('startRec').addEventListener('click',()=>{document.getElementById('pre').hidden=true;document.getElementById('liveVid').play().catch(()=>{})});
 
+
+/* ---------- feed ---------- */
+const FEED=[
+ ['Unnati','var(--violet)','Studio check-in','12 min ago','assets/live-consent.mp4','assets/live-poster.jpg',['g','Everyone<br>asked<br>✓'],[[0,'ok'],[2,'blur']],'1 said yes · 1 stranger kept blurred',24],
+ ['Maya','var(--green)','Hallway walk','1 hour ago','assets/walk-known.mp4','assets/consent-thumb.jpg',['g','All<br>yes<br>✓'],[[1,'ok']],'Everyone in this video said yes',41],
+ ['Jordan','var(--coral)','Looking around','3 hours ago','assets/turns.mp4','assets/turns.jpg',['c','1 kept<br>blurred'],[[0,'ok'],[3,'blur']],'1 yes · 1 chose to stay blurred',17],
+ ['Priya','#2d2a35','Studio, take two','Yesterday','assets/move.mp4','assets/move.jpg',['g','Everyone<br>asked<br>✓'],[[0,'ok'],[2,'blur']],'1 yes · 1 stranger kept blurred',33]];
+const mini=(k,st)=>`<span class="fc"><svg viewBox="-24 -54 48 48">${person(0,0,.95,k,st)}</svg></span>`;
+document.getElementById('feedL').innerHTML=FEED.map(([n,c,t,w,v,po,[sc,sl],pp,ps,lk])=>`<article class="card post"><div class="h"><span class="av" style="background:${c}">${n[0]}</span><div><b>${n}</b><small>${t} · ${w}</small></div></div>
+ <div class="thumb"><video src="${v}" poster="${po}" muted loop playsinline preload="metadata" data-auto></video><span class="stamp ${sc}">${sl}</span></div>
+ <div class="ppl-row">${pp.map(([k,st])=>mini(k,st)).join('')}<small>${ps}</small></div>
+ <div class="f"><div class="react"><button data-like>♥ ${lk}</button><button>Comment</button></div><span style="color:var(--mute);font-size:12.5px">Real output of Arc's pipeline</span></div></article>`).join('');
+const vio2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
+document.querySelectorAll('video[data-auto]').forEach(v=>vio2.observe(v));
+document.getElementById('feedL').addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(!b)return;b.classList.toggle('on');const n=parseInt(b.textContent.replace(/\D/g,''))+(b.classList.contains('on')?1:-1);b.textContent='♥ '+n});
 /* ---------- footprint ---------- */
 const FP=[
  {d:'snapgallery.example',c:'#ff6b4a',k:'Photo sharing · public profile',who:'Posted by someone else',att:true,why:'Someone else posted these and tagged you. Anyone can see them without signing in.',m:[['Birthday dinner','Found 3 days ago',97,0],['Group photo at the lake','Found 3 days ago',94,1],['Rooftop, late night','Found last week',91,2]]},
@@ -456,13 +500,13 @@ const WHY={landing:['Landing','Lead with the outcome for the person being filmed
  'signup2':['Step 2 of 4 · Ask for the least','Only a name people recognise (so requests make sense) and an email (so requests can reach them). A magic link replaces the password: one less thing between a person and their consent inbox.'],
  'signup3':['Step 3 of 4 · Rules before data','Defaults come before face photos, so people set the rules before giving us anything biometric. Safe options are pre-set, and the core one (blur me) is locked on, because it is the product, not a preference.'],
  'signup4':['Step 4 of 4 · The biggest ask comes last, and is optional','Face photos are the most sensitive ask, so they come after trust is built. Skipping is allowed and still safe: you are simply blurred everywhere. Three photos unlock Finish, so nobody is stuck.'],
- home:['Home · What needs you comes first','A request is someone waiting on your decision about your own face, so it outranks stats. One clear card, both answers right there, with Details for anyone who wants the preview first.'],
+ home:['Home · What needs you comes first','A request is someone waiting on your decision about your own face, so it outranks stats. One clear card, both answers right there, with Details for anyone who wants the preview first. Your footprint sits beside the circle tip: consent going forward, and the photos already out there.'],
  live:['Live camera · Brief the wearer, then get out of the way','A one-time briefing tells the wearer what bystanders get. While recording, the panel names states in words (Known, Blurred) as well as colour, so it works for colour-blind users and at a glance.'],
  recordings:['Recordings · Status over content','Each recording leads with who it is waiting on. The question people have is "can I post this yet?", so that is the chip.'],
  consent:['Consent · Show, explain, then ask','Preview first, so people see exactly how they appear. Then who asked and why they were asked. Only then the choice. Nothing is pre-selected, the button says exactly what will happen, and "decide later" keeps you blurred.'],
  circle:['Circle · Trust is explicit','Joining someone\'s circle is a request you accept, never automatic, and it only changes what the wearer sees live.'],
  footprint:['Your footprint · Only you, only your face','Searching faces is powerful, so it is locked to one person: you. A fresh selfie must match your face signature before anything runs. Results lead with a summary, then sort by what needs attention (photos someone else posted), and each site says in plain words why it matters. Every photo gets three calm choices, and removal is a draft you read and send from your own email.'],
- feed:['Feed · Proof of consent on every post','Each post says that everyone agreed, and how many people stayed blurred, so viewers can trust what they see.']};
+ feed:['Feed · Proof of consent on every post','Every post carries a consent stamp and shows who was in it, as faces with a check or a blur, so viewers can trust what they see without reading a word. Videos play as you scroll, muted.']};
 function whyKey(){const h=(location.hash.replace(/^#\/?/,'')||'').split('?')[0];if(h==='signup'||h==='signin')return 'signup'+curStep;return WHY[h]?h:'landing'}
 function whyRender(){const w=WHY[whyKey()];document.getElementById('whyp').innerHTML=`<span class="k">Design note</span><b>${w[0]}</b><p>${w[1]}</p>`}
 document.getElementById('why').addEventListener('click',e=>{const p=document.getElementById('whyp');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden));whyRender()});

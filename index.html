@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v102)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v103)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1244,6 +1244,7 @@ const PROJ=[
    {h:'Designing for the person in the frame',nav:'Redesign',p:['A year on, I redesigned Arc as a product, not a research tool. The first version was built around the person holding the camera. The redesign starts from the person in the frame: they did not choose to be recorded, they have the most to lose, and they often meet Arc for the first time through a request.','So every screen had to answer two questions in order: what is about to happen to me, and what can I do about it. Below is each step, why it sits where it does, and what it shows. The same notes live inside the prototype behind its "Why" button.'],
     feat:[['Design for the bystander first','The wearer chose to record; the people around them did not. When their needs conflict, the bystander wins.'],['Safe by default, reversible always','Doing nothing keeps you blurred. Every yes is for one recording, and can be taken back.'],['One decision per screen','Each step asks one thing, and the button says exactly what will happen.'],['Words, not just colour','Known and Blurred are written out, so the state reads for colour-blind users and at a glance.']],
     stages:[
+     {k:'Visual language',t:'Warm and illustrated, never creepy',d:'A face-recognition app can easily feel like surveillance. So Arc is drawn, not photographed: illustrated people with a check or a frosted blur, sticker-like status tags, a hand-drawn underline on every page title, and soft colour. The real camera footage appears only where it has to, and always labelled.',m:[{img:'assets/img/arc/v2/home.webp'}]},
      {k:'Onboarding 1 of 4',t:'Promises before asks',d:'Why first: people are about to hand over their face, and asking for anything before explaining what happens to it breaks trust. So step one asks for nothing. It shows three plain promises and one button, with an easy way out.',m:[{img:'assets/img/arc/v2/su1.webp'}]},
      {k:'Onboarding 2 of 4',t:'Ask for the least',d:'Only a name people recognise, so requests make sense, and an email, so requests can reach them. A sign-in link replaces the password, which removes one more thing between a person and their consent inbox.',m:[{img:'assets/img/arc/v2/su2.webp'}]},
      {k:'Onboarding 3 of 4',t:'Rules before data',d:'Defaults come before face photos, so people set the rules before giving anything biometric. Safe choices are already on. "Blur me unless I say yes" is locked, because it is the product, not a preference.',m:[{img:'assets/img/arc/v2/su3.webp'}]},
@@ -1268,7 +1269,8 @@ const PROJ=[
      {k:'Step 3 · Choose',t:'Share my face, or stay blurred',d:'A preview first, then who asked and why, then the choice. The answer covers that one recording only.',m:[{img:'assets/img/arc/v2/consent.webp'}]},
      {k:'Step 4 · Watch it happen',t:'Consent, in real time',d:'From the request on Home to a sent answer in a few clicks, with a plain confirmation of what happens next.',m:[{vid:LV('arc-flow-consent')}]},
      {k:'Step 5 · Track',t:'Every recording shows who it waits on',d:'Each recording leads with its status, so nobody has to chase anyone.',m:[{img:'assets/img/arc/v2/recordings.webp'}]},
-     {k:'Step 6 · Publish',t:'Only then does it post',d:'Once everyone has answered, the post goes live, labelled with who agreed and who stayed blurred.',m:[{img:'assets/img/arc/v2/feed.webp'}]}]},
+     {k:'Step 6 · Publish',t:'Only then does it post',d:'Once everyone has answered, the post goes live with a consent stamp and the faces of everyone in it, checked or blurred. Videos play as you scroll.',m:[{vid:LV('arc-flow-feed')}]},
+     {k:'Step 7 · Look back',t:'Check your footprint',d:'Consent covers what gets recorded from now on. Your footprint covers what is already out there: from Home, one tap shows every public photo of you and where it lives.',m:[{vid:LV('arc-flow-footprint')}]}]},
    {h:'Product tour',nav:'Product',p:['Every screen of the redesigned app, in the order you would use it.'],
     stages:[
      {k:'A walk through',t:'The whole app in 20 seconds',d:'Going live, recordings that preview on hover, your circle and the consent-checked feed.',m:[{vid:LV('arc-flow-tour')}]},
@@ -1279,7 +1281,7 @@ const PROJ=[
      {k:'Recordings',t:'Status you can trust',d:'Every recording says who it is waiting on, and nothing is shared until consent is resolved.',m:[{img:'assets/img/arc/v2/recordings.webp'}]},
      {k:'Requests',t:'Answer in one step',d:'Preview, context, a clear choice, and a confirmation that says exactly what happens next.',m:[{img:'assets/img/arc/v2/consent-done.webp'}]},
      {k:'Circle',t:'Trust is explicit',d:'The short list of people who stay sharp in your live view. Joining is a request you accept, never automatic.',m:[{img:'assets/img/arc/v2/circle.webp'}]},
-     {k:'Feed',t:'Proof of consent on every post',d:'Each post says everyone agreed, and how many people stayed blurred.',m:[{img:'assets/img/arc/v2/feed.webp'}]},
+     {k:'Feed',t:'Proof of consent on every post',d:'A consent stamp on every video, the faces of everyone in it (checked or blurred), and clips that play as you scroll.',m:[{vid:LV('arc-flow-feed')}]},
      {k:'Your footprint',t:'Where your photos already are',d:'Every public photo of you on the web, grouped by site, with a one-line reason each matters and three calm choices.',m:[{img:'assets/img/arc/v2/fp-res.webp'}]}]},
    {h:'How I built it',nav:'Build',p:['I worked in short, iterative cycles: requirements and design, backend and frontend, consent logic, then scenario-based evaluation.'],
     feat:[['Requirements & design','Detect faces in real time, match them to registered users, get consent, then allow sharing. A client–server setup: the headset streams, the server handles recognition, consent and storage.'],['Backend','Flask with ORM models for users, videos and consent. MTCNN finds faces; FaceNet embeddings are matched to stored users by distance. Frame sampling, face tracking and cached embeddings keep it near real time.'],['Frontend','Flask-served HTML, CSS and JS: sign-in, dashboard, live view, recordings, consent and feed.'],['Integration','When a recording ends, recognised people get a PENDING request. Unknown faces are always blurred before sharing.'],['Evaluation','Realistic scenarios, like meetings with mixed participants and campus walks past strangers, to tune thresholds, speed and consent handling.']],
@@ -1288,6 +1290,9 @@ const PROJ=[
     stages:[
      {k:'Two people, one enrolled',t:'Known stays sharp, the stranger blurs',d:'143 s clip. The enrolled woman was labelled Known in 96.6% of frames where she was boxed. The man was never wrongly unblurred.',m:[{vid:LV('arc-test-live')}]},
      {k:'Matched in a new video',t:'Enrolled once, matched elsewhere',d:'Enrolled from the first clip, a man who appears to be the same person was matched in a different hallway video, with glasses on and different light. The match was close to the line (distance 0.51), so treat it as promising, not proven.',m:[{vid:LV('arc-test-known')}]},
+     {k:'Turning heads',t:'Holds on through movement',d:'Both people turn and tilt their heads. The enrolled woman stays Known through the whole clip, and the stranger stays blurred.',m:[{vid:LV('arc-test-turns')}]},
+     {k:'Moving around',t:'Fails safe when unsure',d:'When she looks down, her match gets weaker and she is briefly blurred too. Blurring someone who said yes is the safe way to be wrong.',m:[{vid:LV('arc-test-move')}]},
+     {k:'When detection misses',t:'The leak, on camera',d:'Here both people look down at once. The detector loses the stranger for about five seconds, and his face shows. This is the failure I would fix first.',m:[{vid:LV('arc-test-leak')}]},
      {k:'Strangers walking in',t:'Blurred up close, missed far away',d:'Up close, people walking toward the camera are boxed and blurred. Further back, the detector misses them and their faces show. This clip is the leak the numbers below describe.',m:[{vid:LV('arc-test-blur')}]}],
     stats:[['96.6%','frames the consented person was correctly Known'],['0','frames a stranger was wrongly unblurred'],['9.4%','frames the stranger slipped past detection'],['4 fps','on a plain 2-core CPU, no GPU']],
     feat:[['What worked','Recognition itself was solid: distances clearly separated the enrolled person (about 0.26) from the stranger (about 0.73).'],['What leaked','When both people tilted or looked down, detection missed the stranger for three stretches of 4 to 5 seconds, so his face showed unblurred. A missed face is a privacy leak, not a neutral miss.'],['What I would change','Fail closed: if a face was there a moment ago and the detector loses it, keep blurring that region. Swap HOG back for a stronger detector (MTCNN or RetinaFace) and keep tracks alive longer.']]},
@@ -3057,5 +3062,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  web and the site it is on, locked to your own face by a fresh selfie, with a summary first, a one-line
                  reason per site, and It's fine / Ask to remove / Not me on each photo. Sample results, drawn pictures,
                  made-up site names. Added to the prototype, the product tour and a new screen recording.
+    2026-12-15 — v103: Arc app made more playful (dotted backdrop with soft colour, hand-drawn underlines, tilted icon
+                 tiles and status stickers, a feed with consent stamps and the faces of everyone in each post, more video
+                 posts and recordings). Footprint now sits on Home and is step 7 of the consent flow. More videos: feed,
+                 footprint-from-Home, and three more face-recognition clips (turning heads, moving around, the leak).
 -->
 </html>

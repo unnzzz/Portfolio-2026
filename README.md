@@ -123,4 +123,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v100: Arc restored, then Helio-style stage media, design-decision walkthrough, live demo of the redesigned app (projects/arc-app), tested on real video |
 | 2026-12-15 | v101: every Arc picture and video shows the redesigned app; new HD screen recordings, 2x screenshots, sharper pipeline clips |
 | 2026-12-15 | v102: Arc footprint feature (your photos on the web and where) in the app and case study |
+| 2026-12-15 | v103: more playful Arc UI, footprint in the flow, feed + recognition videos |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
