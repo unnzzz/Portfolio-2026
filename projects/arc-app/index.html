@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!--
+  Arc, redesigned: clickable prototype
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+  Change history:
+    2026-12-15 — Created: illustrated, user-centric redesign of the Arc app. Onboarding is promises, account, rules,
+                 then optional face photos; recording has a briefing and a who-gets-asked summary; consent shows,
+                 explains, then asks. A "Why" button on every screen gives the design note behind it.
+                 Videos are real output of Arc's face pipeline on Intel IoT DevKit sample videos (CC BY 4.0).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc — your face, your call</title>
+<meta name="description" content="Arc blurs everyone in a recording until they say yes. A consent-first camera for smart glasses and phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!--
+  Arc prototype (redesign). Authored by Unnati Bukhariya. Originally created 2026-12-15.
+  Last updated: 2026-12-15
+  Change history:
+    2026-12-15 — Full UI/UX redesign: illustrated, warm and professional. Landing, sign-up (account, face photos,
+                 privacy defaults), home, live camera, recordings, consent request, circle and feed. The live camera
+                 and recordings play footage processed by Arc's own face pipeline (test clips: Intel IoT DevKit
+                 sample videos, CC BY 4.0). Static prototype: buttons demonstrate the flow, nothing is uploaded.
+-->
+<style>
+:root{--bg:#fbf8f3;--paper:#ffffff;--ink:#17151c;--ink2:#4a4655;--mute:#8a8595;--line:rgba(23,21,28,.08);--violet:#5b4bff;--violet2:#eeebff;--green:#22a36b;--green2:#e3f6ec;--coral:#ff6b4a;--coral2:#ffeae4;--sun:#ffd25e;--sun2:#fff4d6;--lilac:#c9bfff;
+ --r:22px;--sh:0 1px 2px rgba(23,21,28,.04),0 12px 32px rgba(23,21,28,.07);--sh2:0 2px 6px rgba(23,21,28,.06),0 24px 60px rgba(23,21,28,.12);--ui:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{box-shadow:0 8px 24px rgba(23,21,28,.25)}
+.btn.vio{background:var(--violet);color:#fff}.btn.vio:hover{box-shadow:0 8px 24px rgba(91,75,255,.35)}
+.btn.soft{background:rgba(23,21,28,.06)}.btn.soft:hover{background:rgba(23,21,28,.1)}
+.btn.green{background:var(--green);color:#fff}.btn.coral{background:var(--coral2);color:#b23a1f}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.g{background:var(--green2);color:#137a4d}.pill.c{background:var(--coral2);color:#b23a1f}.pill.v{background:var(--violet2);color:#4031d6}.pill.s{background:var(--sun2);color:#8a5d00}.pill.n{background:rgba(23,21,28,.06);color:var(--ink2)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh)}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.view{display:none}.view.on{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+#v-app.view.on{display:grid}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---------- landing ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:22px 32px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.top nav{display:flex;gap:6px;align-items:center}.top nav a{padding:10px 14px;border-radius:999px;color:var(--ink2);font-weight:500}.top nav a:hover{background:rgba(23,21,28,.05)}
+.hero{max-width:1200px;margin:0 auto;padding:40px 32px 70px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,6vw,84px);line-height:.98;letter-spacing:-.035em}
+.hero h1 .serif{font-size:1.08em;color:var(--violet)}
+.hero p.lede{font-size:19px;color:var(--ink2);max-width:30em;margin:22px 0 30px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;margin-top:30px;color:var(--mute);font-size:13px;flex-wrap:wrap}.trust span{display:flex;align-items:center;gap:7px}
+.stage{position:relative;border-radius:32px;background:linear-gradient(160deg,var(--violet2),#fff1ea);padding:28px;aspect-ratio:1/.92;display:grid;place-items:center}
+.stage .float{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--sh2);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600;animation:bob 6s ease-in-out infinite}
+.stage .float small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.stage .f1{left:-18px;top:16%}.stage .f2{right:-14px;bottom:18%;animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.steps{max-width:1200px;margin:0 auto;padding:30px 32px 90px}
+.steps h2{font-size:clamp(32px,4vw,48px);margin:10px 0 34px;max-width:16em;line-height:1.05}
+.steps .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{padding:22px;border-radius:var(--r);background:#fff;box-shadow:var(--sh);transition:transform .25s}.step:hover{transform:translateY(-4px)}
+.step .art{height:120px;border-radius:16px;margin-bottom:16px;display:grid;place-items:center}
+.step h3{font-size:17px;margin-bottom:6px}.step p{margin:0;color:var(--ink2);font-size:14px}
+.band{max-width:1200px;margin:0 auto 80px;padding:0 32px}
+.band .in{border-radius:32px;background:var(--ink);color:#fff;padding:48px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.band h2{font-size:clamp(28px,3.4vw,42px);line-height:1.05}.band p{color:rgba(255,255,255,.7);margin:10px 0 0}
+footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);font-size:12.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* ---------- sign up ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.auth .side{background:linear-gradient(165deg,#efe9ff,#fff0e8);padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.auth .side h2{font-size:40px;line-height:1.05;max-width:11em}
+.auth .main{padding:48px clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center;max-width:640px}
+.stepper{display:flex;gap:8px;margin-bottom:28px}.stepper i{height:5px;flex:1;border-radius:5px;background:rgba(23,21,28,.08);overflow:hidden;position:relative}.stepper i.on::after{content:"";position:absolute;inset:0;background:var(--violet);animation:grow .5s ease both}
+@keyframes grow{from{transform:translateX(-100%)}to{transform:none}}
+.auth h1{font-size:34px;margin:6px 0 8px}.auth .sub{color:var(--ink2);margin:0 0 26px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-size:13px;font-weight:600}
+.field input{height:48px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;font:inherit;transition:box-shadow .2s}
+.field input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--violet)}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 18px}
+.shot{aspect-ratio:3/4;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center;padding:6px;transition:.25s;position:relative;overflow:hidden}
+.shot.done{box-shadow:none;background:var(--violet2)}.shot.done::after{content:"";position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5L20 7'/></svg>") center/12px no-repeat}
+.tips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.prom{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.prom:last-of-type{border:0;margin-bottom:18px}.prom>i{flex:none;width:38px;height:38px;border-radius:12px;display:grid!important;place-items:center;background:var(--violet2);color:var(--violet)}.prom>i svg{width:19px;height:19px}.prom b{display:block}.prom span{color:var(--ink2);font-size:13.5px}
+.later{display:block;width:max-content;margin-top:14px;color:var(--ink2);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.toggle.locked{cursor:default;opacity:.85}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.pre{position:absolute;inset:0;display:grid;place-items:center;background:rgba(23,21,28,.55);backdrop-filter:blur(6px);z-index:3}.pre[hidden]{display:none}
+.pre .card{max-width:420px;padding:26px;margin:16px}.pre h3{font-size:22px;margin:4px 0 12px}.pre ul{margin:0 0 18px;padding:0;list-style:none}.pre li{display:flex;gap:10px;padding:7px 0;font-size:14.5px;color:var(--ink2)}.pre li b{color:var(--ink)}.pre li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid!important;place-items:center;color:#fff}.pre li i svg{width:13px;height:13px}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(23,21,28,.45)}.sheet[hidden]{display:none}.sheet .card{width:min(460px,92vw);padding:26px}.sheet h3{font-size:24px;margin:4px 0 6px}
+.why{position:fixed;right:18px;bottom:18px;z-index:70;font:600 13px/1 var(--ui);padding:12px 16px;border-radius:99px;background:var(--ink);color:#fff;box-shadow:var(--sh2);display:flex;gap:8px;align-items:center}.why::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.whyp{position:fixed;right:18px;bottom:70px;z-index:70;width:min(360px,calc(100vw - 36px));padding:20px;border-radius:20px;background:#fff;box-shadow:var(--sh2);font-size:14px;color:var(--ink2)}.whyp[hidden]{display:none}.whyp b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}.whyp p{margin:0 0 8px}.whyp .k{display:block;margin-bottom:6px}
+.view:not(.on){display:none!important}
+@media(max-width:960px){.why{bottom:86px;right:14px;padding:11px 13px;font-size:12px}.why span{display:none}.whyp{bottom:136px}.pre{position:fixed;z-index:80}}
+.toggle{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:#fff;box-shadow:var(--sh);margin-bottom:10px;cursor:pointer}
+.toggle b{display:block}.toggle span{color:var(--ink2);font-size:13.5px}
+.sw{flex:none;width:44px;height:26px;border-radius:99px;background:rgba(23,21,28,.15);position:relative;transition:.2s;margin-top:2px}.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on .sw{background:var(--green)}.toggle.on .sw::after{left:21px}
+/* ---------- app shell ---------- */
+.app{display:grid;grid-template-columns:244px 1fr;min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;padding:20px 14px;display:flex;flex-direction:column;gap:4px;background:#f6f2ec}
+.sb .logo{padding:6px 10px 18px}
+.sb a.nv{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:12px;color:var(--ink2);font-weight:500;transition:background .15s}
+.sb a.nv:hover{background:rgba(23,21,28,.05)}.sb a.nv.on{background:#fff;color:var(--ink);box-shadow:var(--sh);font-weight:600}
+.sb a.nv .n{margin-left:auto;background:var(--coral);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 7px}
+.sb svg{width:19px;height:19px;flex:none}
+.sb .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#fff;box-shadow:var(--sh)}
+.sb .me small{display:block;color:var(--mute);font-size:12px}
+.main{padding:26px 36px 60px;max-width:1180px;width:100%}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.bar h1{font-size:30px}.bar .sp{flex:1}
+.search{height:42px;border-radius:999px;background:#fff;box-shadow:var(--sh);display:flex;align-items:center;gap:8px;padding:0 16px;color:var(--mute);min-width:240px;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{padding:20px}.stat b{display:block;font-size:34px;letter-spacing:-.03em;margin-top:6px}.stat span{color:var(--ink2);font-size:13.5px}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:18px}
+.ask{padding:22px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.thumb{border-radius:14px;overflow:hidden;background:#ddd;aspect-ratio:16/10;position:relative}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .chip{position:absolute;left:8px;top:8px}
+.list{padding:8px}.li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;transition:background .15s}.li:hover{background:rgba(23,21,28,.03)}
+.li .t{flex:1}.li .t b{display:block;font-size:14.5px}.li .t small{color:var(--mute)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+/* live */
+.live{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.view-cam{position:relative;border-radius:26px;overflow:hidden;background:#111;aspect-ratio:16/9;box-shadow:var(--sh2)}
+.view-cam video{width:100%;height:100%;object-fit:cover;display:block}
+.view-cam .hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;gap:8px}
+.view-cam .hud .pill{background:rgba(255,255,255,.92);color:var(--ink)}
+.rec{color:#e5322d!important}.rec .dot{animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.2}}
+.view-cam .corner{position:absolute;width:26px;height:26px;border:3px solid rgba(255,255,255,.85)}
+.cbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.cbar button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(23,21,28,.06)}
+.cbar .big{width:58px;height:46px;border-radius:99px;background:#e5322d;color:#fff;font-weight:700;font-size:13px}
+.people{padding:18px}.people h3{font-size:16px;margin-bottom:10px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* recordings + feed */
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.rc{overflow:hidden;transition:transform .25s,box-shadow .25s}.rc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.rc .thumb{border-radius:0}.rc .b{padding:14px 16px}.rc .b b{display:block}.rc .b small{color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-bottom:18px}.tabs button{height:36px;padding:0 14px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--ink2)}.tabs button.on{background:var(--ink);color:#fff}
+.feed{max-width:620px;display:flex;flex-direction:column;gap:20px}
+.post{overflow:hidden}.post .h{display:flex;gap:10px;align-items:center;padding:16px}.post .h b{display:block;font-size:14.5px}.post .h small{color:var(--mute)}
+.post .thumb{border-radius:0;aspect-ratio:16/9}.post .f{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+/* consent */
+.consent{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.opt{padding:18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;transition:.2s}
+.opt b{display:block;margin:10px 0 4px}.opt span{color:var(--ink2);font-size:13.5px}
+.opt:hover{box-shadow:inset 0 0 0 1.5px rgba(23,21,28,.25)}
+.opt.sel.y{box-shadow:inset 0 0 0 2px var(--green);background:var(--green2)}.opt.sel.n{box-shadow:inset 0 0 0 2px var(--coral);background:var(--coral2)}
+.tl{margin:0;padding:0;list-style:none}.tl li{display:flex;gap:12px;padding:10px 0;color:var(--ink2);font-size:14px}.tl li i{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--lilac)}.tl li.d i{background:var(--green)}
+.done-msg{display:none;padding:16px;border-radius:16px;margin-top:6px;font-weight:600}
+/* circle */
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pc{padding:20px;text-align:center}.pc .ill{width:96px;height:96px;margin:0 auto 12px}.pc b{display:block}.pc small{color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mob{display:none}
+@media(max-width:960px){.hero,.auth,.consent,.live,.row2{grid-template-columns:1fr}.auth .side{display:none}.steps .grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.band .in{grid-template-columns:1fr;padding:32px}
+ .app{grid-template-columns:1fr}.sb{display:none}.main{padding:18px 16px 90px}.mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border-radius:22px;box-shadow:var(--sh2);padding:6px;justify-content:space-around}
+ .mob a{display:grid;place-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:14px}.mob a.on{color:var(--ink);background:var(--violet2)}.mob svg{width:20px;height:20px}
+ .ask{grid-template-columns:1fr}.top nav a.hide{display:none}.stage .f1{left:6px}.stage .f2{right:6px}.search{display:none}.shots{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<!-- ===================== LANDING ===================== -->
+<section class="view" id="v-landing">
+ <header class="top"><a class="logo" href="#/"><i data-ill="mark"></i>Arc</a>
+  <nav><a class="hide" href="#how">How it works</a><a class="hide" href="#/home">Demo</a><a href="#/signin">Sign in</a><a class="btn pri" href="#/signup">Get started</a></nav></header>
+ <div class="hero">
+  <div>
+   <span class="pill v"><span class="dot"></span> Consent-first camera for smart glasses</span>
+   <h1 style="margin-top:18px">Your face,<br><span class="serif">your call.</span></h1>
+   <p class="lede">Arc blurs everyone in a recording until they say yes. Your circle stays sharp, strangers stay private, and nothing is shared without a clear answer.</p>
+   <div class="ctas"><a class="btn pri" href="#/signup">Create your account <span aria-hidden="true">→</span></a><a class="btn soft" href="#/live">Try the live camera</a></div>
+   <div class="trust"><span><i data-ill="lock" style="width:16px;height:16px"></i>Blurred by default</span><span><i data-ill="check" style="width:16px;height:16px"></i>Asked before every share</span><span><i data-ill="glasses" style="width:18px;height:16px"></i>Works on HoloLens 2</span></div>
+  </div>
+  <div class="stage"><div data-ill="scene" style="width:100%"></div>
+   <div class="float f1"><span class="av" style="background:var(--green);width:32px;height:32px"><i data-ill="checkw" style="width:16px;height:16px"></i></span><div>Maya said yes<small>Unblurred in this video</small></div></div>
+   <div class="float f2"><span class="av" style="background:var(--coral);width:32px;height:32px"><i data-ill="blurw" style="width:16px;height:16px"></i></span><div>2 strangers blurred<small>No request needed</small></div></div>
+  </div>
+ </div>
+ <section class="steps" id="how"><span class="k">How Arc works</span><h2>Four steps from <span class="serif">recording</span> to a post everyone agreed to.</h2>
+  <div class="grid">
+   <div class="step"><div class="art" style="background:var(--violet2)" data-ill="s1"></div><h3>Record</h3><p>Point your glasses or phone. Faces are found as you film.</p></div>
+   <div class="step"><div class="art" style="background:var(--coral2)" data-ill="s2"></div><h3>Blur</h3><p>Anyone outside your circle is blurred on the spot.</p></div>
+   <div class="step"><div class="art" style="background:var(--sun2)" data-ill="s3"></div><h3>Ask</h3><p>Everyone recognised gets a request with a preview.</p></div>
+   <div class="step"><div class="art" style="background:var(--green2)" data-ill="s4"></div><h3>Share</h3><p>The post goes live only once every answer is in.</p></div>
+  </div></section>
+ <div class="band"><div class="in"><div><h2>Technology is good at speed. <span class="serif">Consent asks for pause.</span></h2><p>Arc lives in that pause.</p></div><a class="btn" style="background:#fff;color:var(--ink)" href="#/signup">Get started</a></div></div>
+ <footer class="f"><span>Arc · research prototype by Unnati Bukhariya, NC State</span><span>Demo footage: Intel IoT DevKit sample videos, CC BY 4.0, processed by Arc's face pipeline</span></footer>
+</section>
+
+<!-- ===================== SIGN UP ===================== -->
+<section class="view" id="v-signup">
+ <div class="auth">
+  <div class="side"><a class="logo" href="#/"><i data-ill="mark"></i>Arc</a><div><div data-ill="selfie" style="max-width:360px;margin-bottom:26px"></div><h2 id="sideH">First, <span class="serif">what we do with your face.</span></h2></div><span class="k">Step <b id="stepN">1</b> of 4 · about 2 minutes</span></div>
+  <div class="main">
+   <div class="stepper"><i class="on"></i><i></i><i></i><i></i></div>
+   <div class="su" id="su1"><span class="k">Before anything else</span><h1>Three promises, up front</h1><p class="sub">You're about to give us something personal. Here's exactly what happens to it.</p>
+    <div class="prom"><i data-ill="lock"></i><div><b>You're blurred by default</b><span>In anyone's recording, until you say yes.</span></div></div>
+    <div class="prom"><i data-ill="check"></i><div><b>Nothing of you is shared without asking</b><span>Every recording, every time. One answer never covers the next.</span></div></div>
+    <div class="prom"><i data-ill="i-film"></i><div><b>We keep numbers, not photos</b><span>Your photos become a face signature. Delete it and you're a stranger to Arc again.</span></div></div>
+    <button class="btn pri" data-next="2">Sounds fair, continue →</button><a class="later" href="#/">Not now</a></div>
+   <div class="su" id="su2" hidden><span class="k">Account</span><h1>Where should requests reach you?</h1><p class="sub">Just a name people will recognise and an email for consent requests. We sign you in with a link, so there's no password to remember.</p>
+    <div class="field"><label for="nm">Name people know you by</label><input id="nm" value="Unnati"></div>
+    <div class="field"><label for="em">Email for requests</label><input id="em" value="unnati@example.com"></div>
+    <button class="btn pri" data-next="3">Continue →</button></div>
+   <div class="su" id="su3" hidden><span class="k">Your rules</span><h1>How should Arc treat you?</h1><p class="sub">The safest choices are already on. Change anything now or later in Settings.</p>
+    <div class="toggle on locked"><i class="sw"></i><div><b>Blur me unless I say yes</b><span>Always on. This is what Arc is for.</span></div></div>
+    <div class="toggle on"><i class="sw"></i><div><b>Email me when I'm recorded</b><span>With a short preview, so I can decide from anywhere.</span></div></div>
+    <div class="toggle"><i class="sw"></i><div><b>Let my circle show me without asking</b><span>Off by default. Friends still see you live, but sharing asks first.</span></div></div>
+    <button class="btn pri" data-next="4" style="margin-top:8px">Continue →</button></div>
+   <div class="su" id="su4" hidden><span class="k">Face signature · optional</span><h1>Let Arc recognise you</h1><p class="sub">Five quick photos. Without them you're still protected: you'll just be blurred everywhere, and nobody can ask you.</p>
+    <div class="shots" id="shots"><div class="shot">Front</div><div class="shot">Left</div><div class="shot">Right</div><div class="shot">Up</div><div class="shot">Smile</div></div>
+    <div class="tips"><span class="pill n">Good light</span><span class="pill n">No sunglasses</span><span class="pill n">Just you in frame</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn vio" id="snap">Take photo <b id="snapN" style="opacity:.7;font-weight:500">0/5</b></button><a class="btn pri" href="#/home" id="finish" aria-disabled="true">Finish →</a></div>
+    <a class="later" href="#/home" data-toast="No photos saved. You'll stay blurred everywhere.">Skip for now, keep me fully anonymous</a></div>
+  </div></div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div class="app view" id="v-app">
+ <aside class="sb"><a class="logo" href="#/"><i data-ill="mark"></i>Arc</a>
+  <a class="nv" href="#/home" data-nav="home"><i data-ill="i-home"></i>Home</a>
+  <a class="nv" href="#/live" data-nav="live"><i data-ill="i-cam"></i>Live camera</a>
+  <a class="nv" href="#/recordings" data-nav="recordings"><i data-ill="i-film"></i>Recordings</a>
+  <a class="nv" href="#/consent" data-nav="consent"><i data-ill="i-inbox"></i>Requests<span class="n">2</span></a>
+  <a class="nv" href="#/circle" data-nav="circle"><i data-ill="i-users"></i>Circle</a>
+  <a class="nv" href="#/feed" data-nav="feed"><i data-ill="i-grid"></i>Feed</a>
+  <div class="me"><span class="av" style="background:var(--violet)">U</span><div><b>Unnati</b><small>5 face photos · protected</small></div></div>
+ </aside>
+ <main class="main">
+  <!-- home -->
+  <section class="pg" id="p-home">
+   <div class="bar"><div><span class="k">Tuesday</span><h1>Good morning, <span class="serif">Unnati</span></h1></div><span class="sp"></span><div class="search"><i data-ill="i-search" style="width:16px;height:16px"></i>Search people and recordings</div><a class="btn pri" href="#/live"><span class="dot" style="background:#ff6b4a"></span>Go live</a></div>
+   <div class="row2">
+    <div class="card ask"><div class="thumb"><img src="assets/consent-preview.jpg" alt="Frame from a recording where you appear, blurred"><span class="chip pill s">Needs you</span></div>
+     <div><span class="k">Needs you · 1 of 2</span><h3 style="font-size:21px;margin:6px 0">Maya recorded you in “Hallway walk”</h3><p style="color:var(--ink2);margin:0 0 14px">You're blurred right now. Share your face in this video?</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn green" data-toast="You said yes. Maya's video can show you.">Share my face</button><button class="btn coral" data-toast="You stay blurred in this video.">Keep me blurred</button><a class="btn soft" href="#/consent">Details</a></div></div></div>
+    <div class="card"><div style="padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:16px">Recent</h3><a href="#/recordings" style="color:var(--violet);font-weight:600;font-size:13.5px">See all</a></div>
+     <div class="list">
+      <div class="li"><span class="av" style="background:var(--coral)">H</span><div class="t"><b>Hallway walk</b><small>Waiting on 1 person</small></div><span class="pill s">Pending</span></div>
+      <div class="li"><span class="av" style="background:var(--violet)">S</span><div class="t"><b>Studio check-in</b><small>Everyone answered</small></div><span class="pill g">Ready</span></div>
+      <div class="li"><span class="av" style="background:#2d2a35">C</span><div class="t"><b>Campus tour</b><small>3 strangers blurred</small></div><span class="pill n">Private</span></div></div></div>
+   </div>
+   <div class="grid3" style="margin-top:18px">
+    <div class="card stat" style="background:var(--sun2)"><span>Waiting on your answer</span><b>2</b><span class="pill s" style="margin-top:6px">Requests</span></div>
+    <div class="card stat" style="background:var(--violet2)"><span>Recordings this week</span><b>4</b><span class="pill v" style="margin-top:6px">2 ready to share</span></div>
+    <div class="card stat" style="background:var(--green2)"><span>People in your circle</span><b>6</b><span class="pill g" style="margin-top:6px">Always sharp</span></div>
+   </div>
+
+   <div class="card" style="margin-top:18px;padding:22px;display:flex;gap:22px;align-items:center;background:linear-gradient(120deg,#fff,#f3f0ff)"><div data-ill="tip" style="width:120px;flex:none"></div><div><span class="k">Tip</span><h3 style="font-size:19px;margin:4px 0">Add people you trust to your circle</h3><p style="margin:0;color:var(--ink2)">They stay sharp in your recordings, and you skip the request step with them.</p></div><a class="btn soft" href="#/circle" style="margin-left:auto">Open circle</a></div>
+  </section>
+
+  <!-- live -->
+  <section class="pg" id="p-live">
+   <div class="bar"><div><span class="k">Live camera</span><h1>Recording with <span class="serif">care</span></h1></div><span class="sp"></span><span class="pill n">Source: HoloLens 2</span></div>
+   <div class="live">
+    <div class="view-cam"><video id="liveVid" src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline></video>
+     <div class="pre" id="pre"><div class="card"><span class="k">Before you record</span><h3>Here's what people around you get</h3>
+      <ul><li><i style="background:var(--coral)" data-ill="blurw"></i><span><b>Strangers are blurred</b> in your view and in the file, from the first frame.</span></li>
+      <li><i style="background:var(--green)" data-ill="checkw"></i><span><b>Your circle stays sharp</b> while you record. Sharing still asks them.</span></li>
+      <li><i style="background:var(--violet)" data-ill="lock"></i><span><b>The recording light stays on,</b> so people can see you're filming.</span></li></ul>
+      <button class="btn pri" id="startRec" style="width:100%;justify-content:center">Start recording</button></div></div>
+     <i class="corner" style="left:14px;bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 10px"></i><i class="corner" style="right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 10px 0"></i>
+     <div class="hud"><span class="pill rec"><span class="dot"></span>REC 00:12</span><span class="pill">2 faces · 1 consented · 1 blurred</span></div>
+     <div class="cbar"><button aria-label="Switch camera"><i data-ill="i-flip" style="width:20px;height:20px"></i></button><button class="big" id="recBtn">Stop</button><button aria-label="Mute"><i data-ill="i-mic" style="width:20px;height:20px"></i></button></div></div>
+    <div class="card people"><h3>In frame now</h3>
+     <div class="li" style="padding:10px 4px"><span class="av" style="background:var(--green)"><i data-ill="checkw" style="width:16px;height:16px"></i></span><div class="t"><b>Circle member</b><small>Enrolled and consented · sharp</small></div><span class="pill g">Known</span></div>
+     <div class="li" style="padding:10px 4px"><span class="av" style="background:var(--coral)"><i data-ill="blurw" style="width:16px;height:16px"></i></span><div class="t"><b>Not in your circle</b><small>Blurred · will be asked</small></div><span class="pill c">Blurred</span></div>
+     <div class="legend"><span class="pill g">Green box: consented</span><span class="pill c">Red box: blurred</span></div>
+     <p style="font-size:12.5px;color:var(--mute);margin:16px 0 0">This is real output from Arc's face pipeline on a test clip (Intel IoT DevKit sample video, CC BY 4.0). Labels show the face-match distance.</p></div>
+   </div></section>
+
+  <!-- recordings -->
+  <section class="pg" id="p-recordings">
+   <div class="bar"><div><span class="k">Library</span><h1>Recordings</h1></div><span class="sp"></span><a class="btn pri" href="#/live">New recording</a></div>
+   <div class="tabs"><button class="on">All</button><button>Waiting</button><button>Ready to share</button><button>Private</button></div>
+   <div class="recs">
+    <a class="card rc" href="#/consent"><div class="thumb"><video src="assets/consent-preview.mp4" poster="assets/consent-preview.jpg" muted loop playsinline data-hover></video><span class="chip pill s">Waiting on 1</span></div><div class="b"><b>Hallway walk</b><small>2:23 · 4 faces · 3 blurred</small></div></a>
+    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Studio check-in</b><small>1:01 · 2 faces · everyone answered</small></div></a>
+    <div class="card rc"><div class="thumb"><img src="assets/consent-thumb.jpg" alt=""><span class="chip pill n">Private</span></div><div class="b"><b>Campus tour</b><small>0:48 · strangers blurred, not shared</small></div></div>
+   </div></section>
+
+  <!-- consent -->
+  <section class="pg" id="p-consent">
+   <div class="bar"><div><span class="k">Request from Maya, in your circle · 2 min ago</span><h1>Can Maya <span class="serif">show you?</span></h1><p style="color:var(--ink2);margin:6px 0 0">You were recognised in a video she recorded. You decide. There is no wrong answer.</p></div></div>
+   <div class="consent">
+    <div class="card" style="overflow:hidden"><div class="thumb" style="border-radius:0;aspect-ratio:16/9"><video src="assets/consent-preview.mp4" poster="assets/consent-preview.jpg" muted loop playsinline autoplay></video><span class="chip pill c">You are blurred in this preview</span></div>
+     <div style="padding:18px"><b>Hallway walk</b><div style="color:var(--mute);font-size:13.5px">Recorded on HoloLens 2 · 2:23 · you appear for a few seconds</div></div></div>
+    <div><div class="card" style="padding:22px"><span class="k">Your answer</span>
+     <div class="choice"><button class="opt y" data-ch="y"><span class="pill g">Share</span><b>Show my face</b><span>Only in this recording.</span></button><button class="opt n" data-ch="n"><span class="pill c">Private</span><b>Keep me blurred</b><span>Maya can still post, with you blurred.</span></button></div>
+     <button class="btn pri" id="sendAns" style="width:100%;justify-content:center" aria-disabled="true">Pick an answer</button><a class="later" href="#/home" data-toast="Saved for later. You stay blurred until you answer.">Decide later (you stay blurred meanwhile)</a>
+     <div class="done-msg" id="ansMsg"></div></div>
+     <div class="card" style="padding:22px;margin-top:16px"><span class="k">What happens next</span><ul class="tl"><li class="d"><i></i>Recorded and blurred on the device</li><li class="d"><i></i>You were recognised, so you got this request</li><li><i></i>Your answer is saved for this recording only</li><li><i></i>The post goes live once everyone has answered</li></ul></div></div>
+   </div></section>
+
+  <!-- circle -->
+  <section class="pg" id="p-circle">
+   <div class="bar"><div><span class="k">Circle</span><h1>People who <span class="serif">stay sharp</span></h1></div><span class="sp"></span><button class="btn pri" data-toast="Invite link copied.">Invite someone</button></div>
+   <div class="ppl" id="ppl"></div></section>
+
+  <!-- feed -->
+  <section class="pg" id="p-feed">
+   <div class="bar"><div><span class="k">Feed</span><h1>Shared <span class="serif">with consent</span></h1></div></div>
+   <div class="feed">
+    <article class="card post"><div class="h"><span class="av" style="background:var(--violet)">U</span><div><b>Unnati</b><small>Studio check-in · 1 hour ago</small></div></div><div class="thumb"><video src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline data-hover></video></div><div class="f"><span class="pill g"><i data-ill="check" style="width:14px;height:14px"></i>Everyone in this video agreed</span><span style="color:var(--mute);font-size:13px">1 person kept blurred</span></div></article>
+    <article class="card post"><div class="h"><span class="av" style="background:var(--green)">M</span><div><b>Maya</b><small>Hallway walk · waiting</small></div></div><div class="thumb"><video src="assets/walk-known.mp4" poster="assets/consent-thumb.jpg" muted loop playsinline data-hover></video></div><div class="f"><span class="pill s">Goes live when 1 more person answers</span></div></article>
+   </div></section>
+ </main>
+ <nav class="mob"><a href="#/home" data-nav="home"><i data-ill="i-home"></i>Home</a><a href="#/live" data-nav="live"><i data-ill="i-cam"></i>Live</a><a href="#/consent" data-nav="consent"><i data-ill="i-inbox"></i>Requests</a><a href="#/circle" data-nav="circle"><i data-ill="i-users"></i>Circle</a><a href="#/feed" data-nav="feed"><i data-ill="i-grid"></i>Feed</a></nav>
+</div>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sum" hidden><div class="card"><span class="k">Saved · Studio check-in</span><h3>2 people were in this video</h3><p style="color:var(--ink2);margin:0 0 16px">Here's what happens before it can be posted.</p>
+ <div class="li" style="padding:10px 0"><span class="av" style="background:var(--green)"><i data-ill="checkw" style="width:16px;height:16px"></i></span><div class="t"><b>Circle member</b><small>Gets a request with a preview</small></div><span class="pill s">Asked</span></div>
+ <div class="li" style="padding:10px 0"><span class="av" style="background:var(--coral)"><i data-ill="blurw" style="width:16px;height:16px"></i></span><div class="t"><b>Not on Arc</b><small>Can't be asked, so stays blurred for good</small></div><span class="pill c">Blurred</span></div>
+ <div style="display:flex;gap:10px;margin-top:18px"><a class="btn pri" href="#/recordings" data-close>See in Recordings</a><button class="btn soft" data-close>Keep recording</button></div></div></div>
+<button class="why" id="why" aria-expanded="false">Why<span>&nbsp;it's designed this way</span></button>
+<div class="whyp" id="whyp" hidden></div>
+
+<script>
+/* ---------- illustrations (drawn for Arc, inline SVG) ---------- */
+const C={ink:'#17151c',v:'#5b4bff',v2:'#eeebff',g:'#22a36b',c:'#ff6b4a',s:'#ffd25e',skin:['#f2c7a5','#c98d68','#8d5a3b','#f7d9bf'],hair:['#2b1d18','#5b3a29','#17151c','#a8673c']};
+const person=(x,y,s,k,state)=>{const sk=C.skin[k%4],hr=C.hair[k%4],sh=[C.v,'#2d2a35',C.c,C.g][k%4];
+ const face=state==='blur'?`<g><ellipse cx="0" cy="-28" rx="19" ry="22" fill="#e9e4f7"/><g opacity=".9" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M-12 -38 l8 -8"/><path d="M-14 -24 l16 -16"/><path d="M-10 -12 l20 -20"/><path d="M2 -10 l12 -12"/></g><path d="M16 -50 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="${C.s}"/></g>`
+ :`<g><ellipse cx="0" cy="-28" rx="18" ry="21" fill="${sk}"/><path d="M-19 -30 q2 -26 19 -26 q18 0 19 24 q-6 -12 -19 -14 q-12 2 -19 16z" fill="${hr}"/><circle cx="-6" cy="-27" r="1.8" fill="${C.ink}"/><circle cx="6" cy="-27" r="1.8" fill="${C.ink}"/><path d="M-5 -17 q5 4 10 0" stroke="${C.ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
+ const badge=state==='ok'?`<g transform="translate(18,-46)"><circle r="9" fill="${C.g}"/><path d="M-4 0 l3 3 l5 -6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`:'';
+ return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 36 q0 -34 30 -34 q30 0 30 34z" fill="${sh}"/><rect x="-6" y="-10" width="12" height="12" fill="${sk}"/>${face}${badge}</g>`};
+const ILL={
+ mark:`<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 18 Q12 2 20 18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="#ffd25e"/></svg>`,
+ scene:`<svg viewBox="0 0 420 380" role="img" aria-label="Illustration: a phone camera view where one person who said yes is sharp and two strangers are blurred"><rect x="30" y="20" width="360" height="300" rx="34" fill="#fff"/><rect x="48" y="40" width="324" height="236" rx="20" fill="#f4f1ff"/><path d="M48 230 q80 -40 160 -10 q90 32 164 -12 v48 a20 20 0 0 1 -20 20 h-284 a20 20 0 0 1 -20 -20z" fill="#e6e0ff"/>
+  ${person(120,205,1.15,1,'blur')}${person(210,195,1.35,0,'ok')}${person(305,210,1.1,2,'blur')}
+  <g stroke="${C.g}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M172 118 v-14 h14"/><path d="M248 104 h14 v14"/></g>
+  <g fill="#fff" transform="translate(70,58)"><rect width="74" height="24" rx="12" fill="${C.ink}"/><circle cx="14" cy="12" r="4" fill="#ff5a4a"/><text x="25" y="16.5" font-family="Inter" font-size="11" font-weight="700">REC</text></g>
+  <rect x="150" y="300" width="120" height="40" rx="20" fill="${C.ink}"/><text x="210" y="325" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#fff">1 yes · 2 blurred</text></svg>`,
+ selfie:`<svg viewBox="0 0 360 260"><rect x="110" y="10" width="140" height="240" rx="28" fill="#fff"/><rect x="122" y="30" width="116" height="180" rx="16" fill="#f4f1ff"/>${person(180,170,1.5,0,'ok')}<ellipse cx="180" cy="110" rx="46" ry="56" fill="none" stroke="${C.v}" stroke-width="3" stroke-dasharray="6 7"/><circle cx="180" cy="230" r="10" fill="${C.ink}"/><path d="M60 60 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z" fill="${C.s}"/><path d="M290 150 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" fill="${C.c}"/></svg>`,
+ tip:`<svg viewBox="0 0 140 100">${person(45,78,.9,3,'ok')}${person(95,78,.9,1,'ok')}<path d="M62 30 q8 -10 16 0" stroke="${C.c}" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+ s1:`<svg viewBox="0 0 160 100" width="150"><rect x="30" y="30" width="100" height="56" rx="14" fill="${C.ink}"/><circle cx="80" cy="58" r="17" fill="#fff"/><circle cx="80" cy="58" r="9" fill="${C.v}"/><rect x="40" y="20" width="26" height="12" rx="5" fill="${C.ink}"/><circle cx="118" cy="40" r="4" fill="#ff5a4a"/></svg>`,
+ s2:`<svg viewBox="0 0 160 100" width="150">${person(55,82,.85,2,'blur')}${person(105,82,.85,1,'blur')}</svg>`,
+ s3:`<svg viewBox="0 0 160 100" width="150"><rect x="34" y="22" width="92" height="62" rx="14" fill="#fff"/><rect x="46" y="34" width="40" height="28" rx="6" fill="#e9e4f7"/><rect x="92" y="36" width="24" height="6" rx="3" fill="${C.ink}"/><rect x="92" y="48" width="18" height="6" rx="3" fill="#cfc9dc"/><rect x="46" y="68" width="32" height="10" rx="5" fill="${C.g}"/><rect x="82" y="68" width="32" height="10" rx="5" fill="${C.c}"/></svg>`,
+ s4:`<svg viewBox="0 0 160 100" width="150"><rect x="38" y="16" width="84" height="72" rx="14" fill="#fff"/><rect x="48" y="26" width="64" height="38" rx="8" fill="#dff3e9"/>${person(80,62,.55,0,'ok')}<rect x="48" y="70" width="40" height="8" rx="4" fill="${C.g}"/></svg>`,
+ lock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
+ check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`,
+ checkw:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`,
+ blurw:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l3-3M5 14l9-9M7 18l11-11M12 19l7-7"/></svg>`,
+ glasses:`<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="11" r="5"/><circle cx="21" cy="11" r="5"/><path d="M12 11h4"/></svg>`,
+ 'i-home':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>`,
+ 'i-cam':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>`,
+ 'i-film':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></svg>`,
+ 'i-inbox':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2-8h12l2 8v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>`,
+ 'i-users':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.2c2.8.3 5 2.6 5 5.8"/></svg>`,
+ 'i-grid':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>`,
+ 'i-search':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>`,
+ 'i-flip':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>`,
+ 'i-mic':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`};
+document.querySelectorAll('[data-ill]').forEach(el=>{el.innerHTML=ILL[el.dataset.ill]||'';el.style.display=el.style.display||'inline-grid'});
+document.querySelectorAll('.stage>[data-ill],.step .art,[data-ill=selfie],[data-ill=tip]').forEach(e=>e.style.display='grid');
+/* circle cards */
+const PPL=[['Maya','Circle · sharp',0,'ok'],['Jordan','Circle · sharp',3,'ok'],['Priya','Friend · asked each time',1,'ok'],['Sam','Friend · asked each time',2,'ok'],['New request','Wants to join your circle',1,'blur']];
+document.getElementById('ppl').innerHTML=PPL.map(([n,s,k,st])=>`<div class="card pc"><svg class="ill" viewBox="-50 -80 100 120">${person(0,0,1.1,k,st)}</svg><b>${n}</b><small>${s}</small>${st==='blur'?'<div style="margin-top:12px;display:flex;gap:6px;justify-content:center"><button class="btn green" style="height:34px;padding:0 14px" data-toast="Added to your circle.">Accept</button><button class="btn soft" style="height:34px;padding:0 12px;font-size:13px">Later</button></div>':''}</div>`).join('');
+/* ---------- router ---------- */
+const views={landing:'v-landing',signup:'v-signup',signin:'v-signup'};const appPages=['home','live','recordings','consent','circle','feed'];
+function go(){const h=(location.hash.replace(/^#\/?/,'')||'').split('?')[0]||'';const page=h===''||h==='how'?'landing':h;
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ if(appPages.includes(page)){document.getElementById('v-app').classList.add('on');document.querySelectorAll('.pg').forEach(p=>p.style.display=p.id==='p-'+page?'block':'none');
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===page));const pg=document.getElementById('p-'+page);pg.style.animation='none';pg.offsetHeight;pg.style.animation='in .45s cubic-bezier(.2,.8,.2,1)';
+  document.querySelectorAll('.pg video[autoplay]').forEach(v=>{if(pg.contains(v))v.play().catch(()=>{});else v.pause()})}
+ else{(document.getElementById(views[page]||'v-landing')).classList.add('on')}
+ if(h==='how')document.getElementById('how').scrollIntoView();else scrollTo(0,0)}
+const SIDE=['First, <span class="serif">what we do with your face.</span>','Only what we need <span class="serif">to reach you.</span>','Your rules, <span class="serif">set before your data.</span>','Last, and <span class="serif">only if you want.</span>'];
+function suGo(n){document.querySelectorAll('.su').forEach((e,i)=>e.hidden=i+1!==n);document.querySelectorAll('.stepper i').forEach((e,i)=>e.classList.toggle('on',i<n));document.getElementById('stepN').textContent=n;document.getElementById('sideH').innerHTML=SIDE[n-1];curStep=n;whyRender()}
+let curStep=1;
+document.getElementById('startRec').addEventListener('click',()=>{document.getElementById('pre').hidden=true;document.getElementById('liveVid').play().catch(()=>{})});
+/* design notes: why each screen is the way it is */
+const WHY={landing:['Landing','Lead with the outcome for the person being filmed, not the camera owner. Bystanders are the ones with something to lose, so the first line speaks to them.'],
+ 'signup1':['Step 1 of 4 · Promises before asks','People are about to hand over their face. Asking for anything before explaining what happens to it breaks trust, so the very first screen asks for nothing: three plain promises and one button.'],
+ 'signup2':['Step 2 of 4 · Ask for the least','Only a name people recognise (so requests make sense) and an email (so requests can reach them). A magic link replaces the password: one less thing between a person and their consent inbox.'],
+ 'signup3':['Step 3 of 4 · Rules before data','Defaults come before face photos, so people set the rules before giving us anything biometric. Safe options are pre-set, and the core one (blur me) is locked on, because it is the product, not a preference.'],
+ 'signup4':['Step 4 of 4 · The biggest ask comes last, and is optional','Face photos are the most sensitive ask, so they come after trust is built. Skipping is allowed and still safe: you are simply blurred everywhere. Three photos unlock Finish, so nobody is stuck.'],
+ home:['Home · What needs you comes first','A request is someone waiting on your decision about your own face, so it outranks stats. One clear card, both answers right there, with Details for anyone who wants the preview first.'],
+ live:['Live camera · Brief the wearer, then get out of the way','A one-time briefing tells the wearer what bystanders get. While recording, the panel names states in words (Known, Blurred) as well as colour, so it works for colour-blind users and at a glance.'],
+ recordings:['Recordings · Status over content','Each recording leads with who it is waiting on. The question people have is "can I post this yet?", so that is the chip.'],
+ consent:['Consent · Show, explain, then ask','Preview first, so people see exactly how they appear. Then who asked and why they were asked. Only then the choice. Nothing is pre-selected, the button says exactly what will happen, and "decide later" keeps you blurred.'],
+ circle:['Circle · Trust is explicit','Joining someone\'s circle is a request you accept, never automatic, and it only changes what the wearer sees live.'],
+ feed:['Feed · Proof of consent on every post','Each post says that everyone agreed, and how many people stayed blurred, so viewers can trust what they see.']};
+function whyKey(){const h=(location.hash.replace(/^#\/?/,'')||'').split('?')[0];if(h==='signup'||h==='signin')return 'signup'+curStep;return WHY[h]?h:'landing'}
+function whyRender(){const w=WHY[whyKey()];document.getElementById('whyp').innerHTML=`<span class="k">Design note</span><b>${w[0]}</b><p>${w[1]}</p>`}
+document.getElementById('why').addEventListener('click',e=>{const p=document.getElementById('whyp');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden));whyRender()});
+addEventListener('hashchange',()=>{if(/signup|signin/.test(location.hash))suGo(1);whyRender()});
+addEventListener('hashchange',go);go();whyRender();
+/* ---------- interactions ---------- */
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast);
+ const nx=e.target.closest('[data-next]');if(nx)suGo(+nx.dataset.next);
+ if(e.target.closest('[data-close]'))document.getElementById('sum').hidden=true;
+ const tg=e.target.closest('.toggle');if(tg&&!tg.classList.contains('locked'))tg.classList.toggle('on');if(tg&&tg.classList.contains('locked'))toast('This one stays on. It is the core promise.');
+ const op=e.target.closest('.opt');if(op){document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===op));const sb=document.getElementById('sendAns');sb.removeAttribute('aria-disabled');sb.textContent=op.dataset.ch==='y'?'Send: show my face':'Send: keep me blurred'}});
+document.getElementById('snap').addEventListener('click',()=>{const s=[...document.querySelectorAll('.shot:not(.done)')][0];if(s){s.classList.add('done');s.innerHTML=`<svg viewBox="-40 -70 80 110" width="70%">${person(0,0,1,0,'ok').replace(/<g transform="translate\(18,-46\)">.*?<\/g>/,'')}</svg>`;const n=document.querySelectorAll('.shot.done').length;document.getElementById('snapN').textContent=n+'/5';if(n>=3)document.getElementById('finish').removeAttribute('aria-disabled');if(n===3)toast('3 is enough to start. 5 makes recognition steadier.')}else toast('All five photos taken.')});
+document.getElementById('sendAns').addEventListener('click',()=>{const s=document.querySelector('.opt.sel');const m=document.getElementById('ansMsg');if(!s){toast('Pick an answer first.');return}
+ m.style.display='block';if(s.dataset.ch==='y'){m.style.background='var(--green2)';m.style.color='#137a4d';m.textContent='Thanks. Maya’s video can now show your face. You can change this any time.'}else{m.style.background='var(--coral2)';m.style.color='#b23a1f';m.textContent='Done. You’ll stay blurred in this video, and Maya can still post it.'}});
+document.getElementById('recBtn').addEventListener('click',e=>{const b=e.currentTarget,v=document.getElementById('liveVid');if(b.textContent==='Stop'){b.textContent='Rec';v.pause();document.getElementById('sum').hidden=false}else{b.textContent='Stop';v.play()}});
+document.querySelectorAll('video[data-hover]').forEach(v=>{const c=v.closest('.card');c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause())});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+</script>
+</body>
+</html>

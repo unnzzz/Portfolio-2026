@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v99)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v100)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1098,6 +1098,28 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 .cs-rail button i,.ct-chips button i{display:none!important}
 @media(min-width:1101px){.cs-rail .rail-in{left:30px!important;right:auto!important;top:118px!important;bottom:auto!important;width:210px!important}}
 /* product tour: every screen, one after another */
+.cs-stages{display:flex;flex-direction:column;gap:26px;margin:14px 0 6px}
+.stg{position:relative;margin:0;display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.5fr);gap:40px;align-items:center;background:var(--tint);border-radius:30px;padding:52px 0 0 52px;overflow:hidden;min-height:400px}
+.stg-t{align-self:center;padding:0 0 52px;max-width:340px}
+.stg-k{display:block;font:600 12px/1 var(--sans,'Instrument Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--ink,#1c1a17) 55%,transparent);margin-bottom:14px}
+.stg-t h3{font:400 34px/1.08 'Instrument Serif',serif;margin:0 0 12px;letter-spacing:-.01em}
+.stg-t p{margin:0;font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--ink,#1c1a17) 78%,transparent)}
+.stg-a{display:inline-block;margin-top:16px;font-weight:600;color:var(--pc,#1f5cff);text-decoration:none}
+.stg-a:hover{text-decoration:underline}
+.stg-m{align-self:end;display:flex;gap:16px;min-width:0;transform:translateY(0)}
+.stg-s{flex:1 1 0;min-width:0}
+.stg-s img,.stg-s video{display:block;width:100%;height:auto;border-radius:14px 0 0 0;box-shadow:0 24px 60px -18px rgba(20,20,50,.28),0 2px 6px rgba(20,20,50,.06);background:#fff;cursor:zoom-in}
+.stg.two .stg-s img,.stg.two .stg-s video{border-radius:14px 14px 0 0}
+.stg.two .stg-s:last-child img,.stg.two .stg-s:last-child video{border-radius:14px 0 0 0}
+#case.rv-ready .stg.rv .stg-m{transform:translateY(50px);transition:transform 1s cubic-bezier(.2,.7,.2,1) .1s}
+#case.rv-ready .stg.rv.in .stg-m{transform:none}
+.cs-demo{margin:14px 0 6px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -30px rgba(20,20,50,.35),0 0 0 1px rgba(20,20,50,.06)}
+.dm-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#f4f2ee;font-size:13px}
+.dm-bar i{width:11px;height:11px;border-radius:50%;background:#e0ddd6}
+.dm-bar span{margin-left:10px;color:#77736b;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dm-bar a{font-weight:600;color:var(--pc,#1f5cff);text-decoration:none;white-space:nowrap}
+.cs-demo iframe{display:block;width:100%;height:min(80vh,760px);border:0;background:#fbf8f3}
+@media(max-width:860px){.stg{grid-template-columns:1fr;gap:22px;padding:30px 0 0 24px;border-radius:22px;min-height:0}.stg-t{padding:0 24px 0 0;max-width:none}.stg-t h3{font-size:28px}.stg.two .stg-m{flex-direction:column;gap:10px}.cs-demo iframe{height:78vh}}
 .cs-tour2{display:flex;flex-direction:column;gap:64px;margin:8px 0}
 .tv{margin:0;display:flex;flex-direction:column;gap:18px}
 .tv figcaption h3{margin:0 0 6px;font-size:30px!important}
@@ -1208,7 +1230,7 @@ const PROJ=[
   problem:'Smart glasses and phones record bystanders without their knowledge, and most platforms give people no control over their likeness once it is recorded.',
   cover:LV('arc-cover'),
   meta:[['Timeline','Jan – May 2025'],['Role','Researcher, software developer'],['Discipline','Face recognition, AR web platform'],['Type','Academic project under Dr. Anupam Das']],
-  links:[['Standalone case study','projects/arc.html'],['Live ARC prototype','https://unnzzz.github.io/Privacy_Social_media/'],['Product launch film','https://unnzzz.github.io/Privacy_Social_media/arc-launch.html'],['Git repository','https://github.com/unnzzz/Privacy_Social_media'],['Read the paper (PDF)','https://github.com/unnzzz/Privacy_Social_media/blob/main/Independent_study_report%20(1).pdf']],
+  links:[['Try the redesigned app','projects/arc-app/'],['Git repository','https://github.com/unnzzz/Privacy_Social_media'],['Read the paper (PDF)','https://github.com/unnzzz/Privacy_Social_media/blob/main/Independent_study_report%20(1).pdf']],
   skills:['Software development','System design','User research','Prototyping','Flask','FaceNet · MTCNN','HoloLens 2'],
   did:['Built the full stack: HoloLens 2 capture, a Flask backend, MTCNN face detection and FaceNet recognition.','Designed the consent workflow: friends unblurred live, strangers blurred, and explicit consent before anything is shared.'],
   secs:[
@@ -1219,26 +1241,52 @@ const PROJ=[
     quote:'Being seen is not the same as choosing to be seen.'},
    {h:'Try the consent model',nav:'Try it',p:['This is a real post from Arc\'s feed. Every recognised face needs its own yes before it can appear. Change each person\'s answer and watch what gets published.'],
     blur:{img:'assets/img/arc/feed.webp',ratio:1592/1161,faces:[{n:'Kaanch',x:19.7,y:67.4,w:17.5,h:26.2},{n:'Unnati',x:52.3,y:53.8,w:26.4,h:42.1}]}},
+   {h:'Designing for the person in the frame',nav:'Redesign',p:['A year on, I redesigned Arc as a product, not a research tool. The first version was built around the person holding the camera. The redesign starts from the person in the frame: they did not choose to be recorded, they have the most to lose, and they often meet Arc for the first time through a request.','So every screen had to answer two questions in order: what is about to happen to me, and what can I do about it. Below is each step, why it sits where it does, and what it shows. The same notes live inside the prototype behind its "Why" button.'],
+    feat:[['Design for the bystander first','The wearer chose to record; the people around them did not. When their needs conflict, the bystander wins.'],['Safe by default, reversible always','Doing nothing keeps you blurred. Every yes is for one recording, and can be taken back.'],['One decision per screen','Each step asks one thing, and the button says exactly what will happen.'],['Words, not just colour','Known and Blurred are written out, so the state reads for colour-blind users and at a glance.']],
+    stages:[
+     {k:'Onboarding 1 of 4',t:'Promises before asks',d:'Why first: people are about to hand over their face, and asking for anything before explaining what happens to it breaks trust. So step one asks for nothing. It shows three plain promises and one button, with an easy way out.',m:[{img:'assets/img/arc/v2/su1.webp'}]},
+     {k:'Onboarding 2 of 4',t:'Ask for the least',d:'Only a name people recognise, so requests make sense, and an email, so requests can reach them. A sign-in link replaces the password, which removes one more thing between a person and their consent inbox.',m:[{img:'assets/img/arc/v2/su2.webp'}]},
+     {k:'Onboarding 3 of 4',t:'Rules before data',d:'Defaults come before face photos, so people set the rules before giving anything biometric. Safe choices are already on. "Blur me unless I say yes" is locked, because it is the product, not a preference.',m:[{img:'assets/img/arc/v2/su3.webp'}]},
+     {k:'Onboarding 4 of 4',t:'The biggest ask comes last, and is optional',d:'Face photos are the most sensitive ask, so they come once trust is built. Skipping is allowed and still safe: you are blurred everywhere. Three photos unlock Finish, so nobody gets stuck chasing five.',m:[{img:'assets/img/arc/v2/su4.webp'}]},
+     {k:'Home',t:'What needs you comes first',d:'A request is someone waiting on a decision about your own face, so it outranks every stat. One card, both answers right on it, and Details for anyone who wants to see the clip first.',m:[{img:'assets/img/arc/v2/home.webp'}]},
+     {k:'Before recording',t:'Brief the wearer once',d:'Before the first recording, the wearer sees what the people around them get: strangers blurred from the first frame, the circle sharp but still asked, and the recording light kept on. Then the screen gets out of the way.',m:[{img:'assets/img/arc/v2/live-pre.webp'}]},
+     {k:'After recording',t:'Show who gets asked, not just "saved"',d:'Stopping a recording ends with the people in it, not a toast. The wearer sees who will be asked and who stays blurred for good, so they know why a post might wait.',m:[{img:'assets/img/arc/v2/live-sum.webp'}]},
+     {k:'Answering a request',t:'Show, explain, then ask',d:'A preview first, so people see exactly how they appear. Then who asked and why they were asked. Only then the choice. Nothing is pre-selected, the button spells out the answer, and "decide later" keeps you blurred meanwhile.',m:[{img:'assets/img/arc/v2/consent.webp'}]}]},
+   {h:'Live demo',nav:'Demo',p:['Click through the redesigned app: sign up, go live, answer a consent request. Tap "Why" on any screen for the design note behind it. The videos inside are real output from Arc\'s pipeline running on test footage.'],
+    demo:{src:'projects/arc-app/#/signup',u:'arc.app/signup',t:'Arc redesigned, live demo'}},
    {h:'How consent flows',nav:'Flow',p:['Scroll through the flow as it really happens: recording live, asking everyone in the video, and only then publishing.'],
-     reel:[{vid:LV('arc-live'),cap:'Live view: anyone outside your network is blurred while you record.'},{img:'assets/img/arc/consent-request.webp',cap:'Everyone recognised gets a consent request by dashboard and email, with a preview.'},{img:'assets/img/arc/consent-choice.webp',cap:'Each person chooses: share their face, or stay blurred.'},{vid:LV('arc-consent'),cap:'Consent being given in real time.'},{img:'assets/img/arc/consent-list.webp',cap:'Every request in one list, with its status.'},{img:'assets/img/arc/feed.webp',cap:'Once everyone has answered, the post goes live on the feed.'},{img:'assets/img/arc/flow.webp',cap:'The whole flow, end to end.'}]},
-   {h:'Product tour',nav:'Product',p:['Every screen of the web app I built, in the order you would use it.'],
-    tour:[
-     {t:'Sign up',u:'arc.app/signup',img:['assets/img/arc/signup.webp','assets/img/arc/signup-webcam.webp'],d:'Create an account and add 2–5 clear face photos, by upload or webcam. Arc keeps face embeddings, not photos, and says so right on the form.',b:['Public or private account','Upload or capture from webcam','Plain-language privacy note']},
-     {t:'Face photos',u:'arc.app/face-photos',img:['assets/img/arc/face-photos.webp'],d:'Review and update the photos used to recognise you, for example after a haircut or new glasses. Deleting them makes you "unknown" in future recordings.',b:['Update after appearance changes','Delete removes all biometric data']},
-     {t:'Dashboard',u:'arc.app/dashboard',img:['assets/img/arc/dashboard.webp'],d:'Everything in one place: go live, manage recordings, browse the feed, manage friends and answer consent requests.',b:['Quick actions for every task','Consent requests one tap away']},
-     {t:'Friends',u:'arc.app/friends',img:['assets/img/arc/friends.webp','assets/img/arc/friend-request.webp'],d:'Your trusted network. Friends stay unblurred in your private live view, but still get asked before anything is shared.',b:['Send and accept requests','Implicit trust live, explicit consent to share']},
-     {t:'Recordings',u:'arc.app/recordings',img:['assets/img/arc/recordings.webp'],d:'Every recording is private until consent is resolved. Status chips show what is pending and what has been shared.',b:['Pending vs shared status','Recognised faces labelled with confidence']},
-     {t:'Consent request',u:'arc.app/consent',img:['assets/img/arc/consent-list.webp','assets/img/arc/consent-request.webp','assets/img/arc/consent-choice.webp'],d:'People see who is asking, preview the clip, and choose. A note can explain why. The answer applies to that one recording only.',b:['Preview before deciding','I consent / I do not consent','Optional note to the requester']},
-     {t:'Feed',u:'arc.app/feed',img:['assets/img/arc/feed.webp'],d:'Only consent-approved posts appear, from the public or just your friends.',b:['Public and Friends tabs','Nothing posts without every yes']}]},
+     stages:[
+     {k:'Step 1 · Record',t:'Strangers blur live',d:'While you record, anyone outside your network is blurred on the spot. People you trust stay sharp.',m:[{vid:LV('arc-live')}]},
+     {k:'Step 2 · Ask',t:'Everyone recognised gets asked',d:'A request goes out by dashboard and email, with a preview of the clip they appear in.',m:[{img:'assets/img/arc/consent-request.webp'}]},
+     {k:'Step 3 · Choose',t:'Share my face, or stay blurred',d:'Each person decides for themselves, for that one recording, and can leave a note.',m:[{img:'assets/img/arc/consent-choice.webp'}]},
+     {k:'Step 4 · Watch it happen',t:'Consent, in real time',d:'The moment someone says yes, their face is unblurred in the recording.',m:[{vid:LV('arc-consent')}]},
+     {k:'Step 5 · Track',t:'Every request in one list',d:'Each request shows its status, so nobody has to chase anyone.',m:[{img:'assets/img/arc/consent-list.webp'}]},
+     {k:'Step 6 · Publish',t:'Only then does it post',d:'Once everyone has answered, the post goes live on the feed, with every "no" still blurred.',m:[{img:'assets/img/arc/feed.webp'}]},
+     {k:'End to end',t:'The whole flow',d:'Record, recognise, ask, decide, publish.',m:[{img:'assets/img/arc/flow.webp'}]}]},
+   {h:'Product tour',nav:'Product',p:['Every screen of the original web app I built, in the order you would use it.'],
+    stages:[
+     {t:'Sign up',d:'Create an account and add 2–5 clear face photos, by upload or webcam. Arc keeps face embeddings, not photos, and says so right on the form.',m:[{img:'assets/img/arc/signup.webp'},{img:'assets/img/arc/signup-webcam.webp'}]},
+     {t:'Face photos',d:'Review and update the photos used to recognise you, for example after a haircut or new glasses. Deleting them makes you "unknown" in future recordings.',m:[{img:'assets/img/arc/face-photos.webp'}]},
+     {t:'Dashboard',d:'Everything in one place: go live, manage recordings, browse the feed, manage friends and answer consent requests.',m:[{img:'assets/img/arc/dashboard.webp'}]},
+     {t:'Friends',d:'Your trusted network. Friends stay unblurred in your private live view, but still get asked before anything is shared.',m:[{img:'assets/img/arc/friends.webp'},{img:'assets/img/arc/friend-request.webp'}]},
+     {t:'Recordings',d:'Every recording is private until consent is resolved. Status chips show what is pending and what has been shared.',m:[{img:'assets/img/arc/recordings.webp'}]},
+     {t:'Consent request',d:'People see who is asking, preview the clip, and choose. A note can explain why. The answer applies to that one recording only.',m:[{img:'assets/img/arc/consent-list.webp'},{img:'assets/img/arc/consent-request.webp'}]},
+     {t:'Feed',d:'Only consent-approved posts appear, from the public or just your friends.',m:[{img:'assets/img/arc/feed.webp'}]}]},
    {h:'How I built it',nav:'Build',p:['I worked in short, iterative cycles: requirements and design, backend and frontend, consent logic, then scenario-based evaluation.'],
     feat:[['Requirements & design','Detect faces in real time, match them to registered users, get consent, then allow sharing. A client–server setup: the headset streams, the server handles recognition, consent and storage.'],['Backend','Flask with ORM models for users, videos and consent. MTCNN finds faces; FaceNet embeddings are matched to stored users by distance. Frame sampling, face tracking and cached embeddings keep it near real time.'],['Frontend','Flask-served HTML, CSS and JS: sign-in, dashboard, live view, recordings, consent and feed.'],['Integration','When a recording ends, recognised people get a PENDING request. Unknown faces are always blurred before sharing.'],['Evaluation','Realistic scenarios, like meetings with mixed participants and campus walks past strangers, to tune thresholds, speed and consent handling.']],
     media:[{img:'assets/img/arc/terminal.webp',cap:'Recognition logs: face regions and embedding distances per frame'},{vid:LV('arc-live'),cap:'Live view with friends recognised'}]},
+   {h:'Tested on real video',nav:'Testing',p:['To check the pipeline still holds up, I reran Arc\'s original face-processing loop (same margins, thresholds and blur) on two public test clips from the Intel IoT DevKit sample videos (CC BY 4.0). One person was enrolled from five frames; everyone else was a stranger.','One honest change: the original uses MTCNN for detection, which needs PyTorch, so this rerun used dlib\'s HOG face detector with the same face_recognition encodings. HOG is weaker on small, distant or turned faces, so these numbers are a floor, not a ceiling.'],
+    stages:[
+     {k:'Two people, one enrolled',t:'Known stays sharp, the stranger blurs',d:'143 s clip. The enrolled woman was labelled Known in 96.6% of frames where she was boxed. The man was never wrongly unblurred.',m:[{vid:LV('arc-test-live')}]},
+     {k:'Matched in a new video',t:'Enrolled once, matched elsewhere',d:'Enrolled from the first clip, a man who appears to be the same person was matched in a different hallway video, with glasses on and different light. The match was close to the line (distance 0.51), so treat it as promising, not proven.',m:[{vid:LV('arc-test-known')}]},
+     {k:'Strangers walking in',t:'Blurred up close, missed far away',d:'Up close, people walking toward the camera are boxed and blurred. Further back, the detector misses them and their faces show. This clip is the leak the numbers below describe.',m:[{vid:LV('arc-test-blur')}]}],
+    stats:[['96.6%','frames the consented person was correctly Known'],['0','frames a stranger was wrongly unblurred'],['9.4%','frames the stranger slipped past detection'],['4 fps','on a plain 2-core CPU, no GPU']],
+    feat:[['What worked','Recognition itself was solid: distances clearly separated the enrolled person (about 0.26) from the stranger (about 0.73).'],['What leaked','When both people tilted or looked down, detection missed the stranger for three stretches of 4 to 5 seconds, so his face showed unblurred. A missed face is a privacy leak, not a neutral miss.'],['What I would change','Fail closed: if a face was there a moment ago and the detector loses it, keep blurring that region. Swap HOG back for a stronger detector (MTCNN or RetinaFace) and keep tracks alive longer.']]},
    {h:'Hardware',nav:'Hardware',p:['Microsoft HoloLens 2 is the capture device: hands-free, an 8 MP camera (1080p at 30 fps) and built-in Wi-Fi. Its see-through visor keeps the wearer socially aware, and the camera sees roughly what they see.','The headset streams compressed frames to a base-station PC running the Flask backend. Detection and recognition run on the server, so the headset stays a light capture-and-display device.'],
     media:[{img:'assets/img/arc/hololens.webp',cap:'Microsoft HoloLens 2'},{vid:LV('arc-consent'),cap:'Consent and blurring in a recording'}]},
    {h:'Findings',nav:'Findings',p:['Controlled tests and a pilot looked at speed, accuracy, the consent workflow and what people thought.'],
     chart:[{t:'Face recognition',bars:[['Accuracy',95,100,'%'],['Speed (fps)',18,30,'']]},{t:'Consent outcomes (10 requests)',bars:[['Approved',7,10,''],['Declined',3,10,'']]},{t:'Response time',bars:[['Within 1 hour',80,100,'%'],['Within 4 hours',100,100,'%']]},{t:'Change in recording behaviour',bars:[['More mindful recording',60,100,'%'],['Asked for consent out loud',40,100,'%']]}],
     feat:[['Robustness','Worked at many angles and distances (faces from 50×50 px). Struggled with motion blur, extreme angles and low light. No false positives in normal settings.'],['Consent','4 videos, 6 students, 10 requests. The 3 declines were about appearance, and those faces were never shared. People valued the control.'],['Usability','Clear dashboard and notifications. Thumbnails in requests built trust. People asked for auto-consent within trusted groups.'],['Limitations','Unregistered people cannot consent after the fact, low light hurts detection, and a missed face means no request (that person is effectively anonymised).']]},
-   {h:'Product evolution',nav:'Evolution',p:['The product redesign introduces a public landing page, a guided sign-up and sign-in journey, and a clearer route from onboarding into the workspace.','A proposed image-footprint experience adds a source dashboard and a detail view for reviewing where an image may appear across social platforms, websites and editorial sources. This is a concept layer: the sample matches are not live web-crawl results.'],feat:[['Onboarding','Explain the product before asking people to create an account.'],['Image footprint','Group example appearances by source, then inspect context and track a follow-up action.'],['Trust cues','Make it clear what is live, what is illustrative and what the product cannot verify.']]},
    {h:'What\'s next',nav:'Next',p:['Arc could scale to concerts, festivals and stadiums, where people pre-enrol and set their visibility. Next steps: recognition across thousands of faces, group or blanket consent, consent checks inside social apps before posting, anti-spoofing, liveness detection and federated learning, and working with policymakers on standards for ethical recording.'],quote:'Technology is good at speed. Consent asks for pause. Arc lives in that pause.'}]},
 
  {id:'rizz-and-fall',t:'Rizz & Fall',full:'Rizz & Fall · where Gen Z slang comes from',org:'Visual data story',year:'Dec 2026',role:'Research · data · design · code',type:'Exploratory visual data story',status:'Live story',c:'#ff6fb5',cat:['Data story','Research'],
@@ -2190,9 +2238,9 @@ const ctTop=(mode,p,i)=>{const N=PROJ.length,secs=(p&&p.secs)||[];const nx=p&&PR
 const isVid=m=>!!(m.vid||m.hls||m.mp4||m.yt);
 const pjGal=M=>{const n=M.length,cls=n===1?'g1':n===2?'g2':n===4?'g4':'gN';
  return `<div class="cs-gal2 ${cls}">${M.map((m,j)=>`<figure class="cs-fig${(cls==='gN')&&j===0?' wide':''}${isVid(m)?' is-vid':''}">${pjMedia(m,n<=2||j===0)}${(m.vid&&m.vid.mp4)||m.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div>`};
-const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s.tour||s.chart||s.reel,nxt=all[k+1];
+const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s.tour||s.chart||s.reel||s.stages||s.demo,nxt=all[k+1];
  const media=s.media&&s.media.length?pjGal(s.media):'';
- const mods=`${s.blur?pjBlur(s.blur):''}${s.flow?pjFlow(s.flow):''}${s.reel?pjReel(s.reel):''}${s.tour?pjTour(s.tour):''}${s.chart?pjChart(s.chart):''}`;
+ const mods=`${s.blur?pjBlur(s.blur):''}${s.flow?pjFlow(s.flow):''}${s.reel?pjReel(s.reel):''}${s.tour?pjTour(s.tour):''}${s.chart?pjChart(s.chart):''}${s.demo?pjDemo(s.demo):''}${s.stages?pjStages(s.stages):''}`;
  return `<section class="cs-sec" id="cs-s${k}" data-nav="${esc(s.nav||s.h)}" data-ph="${esc(ph)}" aria-labelledby="cs-h${k}">
  <header class="cs-sh"><div class="cs-kick"><span class="cs-n">${pad(k+1)}<i> / ${pad(n)}</i></span><span class="cs-ph">${esc(ph)}</span></div><h2 id="cs-h${k}">${esc(s.h)}</h2>${s.p&&s.p[0]?`<p class="cs-lede">${esc(s.p[0])}</p>`:''}</header>
  ${inter?mods:media}
@@ -2293,6 +2341,9 @@ const fShowNow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.t
 /* (v86) interactive case-study pieces: product tour, consent flow, consent blur demo, animated charts,
    plus a reading-progress bar, section navigator, image lightbox, count-up stats and scroll reveals */
 const IMGSRC=s=>s.includes('/')?s:RMI(s,1600);
+const STG_T=['#eef0ff','#e9f5ee','#fff0e6','#f3eeff','#fcf5dc','#e8f3fb'];
+const pjStages=(L)=>`<div class="cs-stages">${L.map((g,k)=>{const ms=g.m||[];return `<figure class="stg${ms.length>1?' two':''}" style="--tint:${g.tint||STG_T[k%STG_T.length]}"><figcaption class="stg-t">${g.k?`<span class="stg-k">${esc(g.k)}</span>`:''}<h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${g.a?`<a class="stg-a" href="${g.a[1]}" target="_blank" rel="noopener">${esc(g.a[0])} →</a>`:''}</figcaption><div class="stg-m">${ms.map(m=>`<div class="stg-s${m.vid?' is-vid':''}">${pjMedia(m,true)}</div>`).join('')}</div></figure>`}).join('')}</div>`;
+const pjDemo=(d)=>`<div class="cs-demo"><div class="dm-bar"><i></i><i></i><i></i><span>${esc(d.u)}</span><a href="${d.src}" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe loading="lazy" src="${d.src}" title="${esc(d.t||'Live demo')}"></iframe></div>`;
 const pjTour=(T)=>`<div class="cs-tour2">${T.map(t=>`<figure class="tv"><figcaption><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></figcaption><div class="tv-shots${t.img.length>1?' two':''}">${t.img.map(u=>`<img loading="lazy" decoding="async" src="${IMGSRC(u)}" alt="${esc(t.t)} screen">`).join('')}</div></figure>`).join('')}</div>`;
 const pjReel=(L)=>`<div class="cs-reel"><div class="rl-track" tabindex="0" aria-label="Scroll sideways through the flow">${L.map(m=>`<figure class="rl-item${m.vid?' is-vid':''}">${pjMedia(m,true)}${m.vid&&m.vid.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}<figcaption>${esc(m.cap||'')}</figcaption></figure>`).join('')}</div>
  <div class="rl-ctl"><button class="rl-b" data-rl="-1" aria-label="Previous">←</button><button class="rl-b" data-rl="1" aria-label="Next">→</button></div></div>`;
@@ -2310,7 +2361,7 @@ function wireCase(root,p){
  root.querySelectorAll('.cs-reel').forEach(r=>{const t=r.querySelector('.rl-track');r.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(!b)return;const it=t.querySelector('.rl-item');t.scrollBy({left:(+b.dataset.rl)*((it?it.offsetWidth:400)+18),behavior:'smooth'})})});
 
  /* (v97) motion and interaction */
- {const R=[...root.querySelectorAll('.cs-cover,.cs-gal2 .cs-fig,.tv-shots,.tv figcaption,.rl-track,.cs-sh,.cs-stats,.cs-feat,.cs-chart,.cs-blur,.cs-q,.cs-list')];R.forEach(e=>e.classList.add('rv'));root.classList.add('rv-ready');
+ {const R=[...root.querySelectorAll('.cs-cover,.cs-gal2 .cs-fig,.tv-shots,.tv figcaption,.rl-track,.stg,.cs-demo,.cs-sh,.cs-stats,.cs-feat,.cs-chart,.cs-blur,.cs-q,.cs-list')];R.forEach(e=>e.classList.add('rv'));root.classList.add('rv-ready');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root,threshold:.12,rootMargin:'0px 0px -6% 0px'});R.forEach(e=>io.observe(e));setTimeout(()=>R.forEach(e=>{const b=e.getBoundingClientRect();if(b.top<innerHeight)e.classList.add('in')}),120)}
  {const ol=root.querySelector('.cs-rail ol');if(ol){const m=document.createElement('i');m.className='rail-mark';ol.appendChild(m);const place=()=>{const b=ol.querySelector('button.on')||ol.querySelector('button');if(!b)return;m.style.top=b.offsetTop+'px';m.style.height=b.offsetHeight+'px';m.style.opacity=ol.querySelector('button.on')?1:0};root.addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});setTimeout(place,500)}}
  {const cv=root.querySelector('.cs-cover img,.cs-cover video');if(cv)root.addEventListener('scroll',()=>{const y=Math.min(root.scrollTop,900);cv.style.transform=`scale(${1+y/9000}) translateY(${y*.04}px)`},{passive:true})}
@@ -2361,7 +2412,7 @@ function wireCase(root,p){
    if(e.target.closest('[data-breset]')){val.length=0;B.querySelectorAll('.bl-seg').forEach(s=>s.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='pend')));upd()}});upd()});
  /* viewer for every image and video in the case */
  const items=()=>[...root.querySelectorAll('.cs-cover img,.cs-cover video,.cs-fig img,.cs-fig video,.tv-shots img,.rl-item img,.rl-item video')].filter(x=>!x.closest('.cs-yt')&&(x.tagName!=='VIDEO'||x.dataset.mp4));
- root.addEventListener('click',e=>{const ex=e.target.closest('.cs-exp');const m=ex?ex.parentElement.querySelector('video'):e.target.closest('.cs-fig img,.tv-shots img,.rl-item img,.cs-cover img,.cs-fig video[data-mp4],.cs-cover video[data-mp4],.rl-item video[data-mp4]');if(!m||m.closest('.cs-yt'))return;const L=items();openLB(L,Math.max(0,L.indexOf(m)))});
+ root.addEventListener('click',e=>{const ex=e.target.closest('.cs-exp');const m=ex?ex.parentElement.querySelector('video'):e.target.closest('.cs-fig img,.tv-shots img,.rl-item img,.stg-s img,.stg-s video[data-mp4],.cs-cover img,.cs-fig video[data-mp4],.cs-cover video[data-mp4],.rl-item video[data-mp4]');if(!m||m.closest('.cs-yt'))return;const L=items();openLB(L,Math.max(0,L.indexOf(m)))});
 }
 function countUp(el,to,unit){const t0=performance.now(),dec=String(to).includes('.')?1:0;const tick=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+unit;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 const LB=document.createElement('div');LB.className='lb';LB.setAttribute('role','dialog');LB.setAttribute('aria-label','Image viewer');LB.innerHTML='<button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous">←</button><figure><img alt=""><video controls playsinline loop></video><figcaption></figcaption></figure><button class="lb-n" aria-label="Next">→</button>';document.body.appendChild(LB);
@@ -2984,5 +3035,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  done at each place (Digital Gallery, Applynk, Tinder Circles, Arc) instead of placeholder cats, and the round sticker on each project folder shows
                  that project instead of a cat; the photos tucked into each folder are screens from that project.
     2026-12-14 — v99: The round letter stickers on the project folders are gone.
+    2026-12-15 — v100: Arc's case study is back to the v99 version (her Arc link and Product evolution edits are undone),
+                 then rebuilt with Helio-style media: tinted stage panels, text on the left, picture or video bleeding off
+                 the edge. New sections: Designing for the person in the frame (every step of the redesigned app with why it
+                 sits where it does), Live demo (the redesigned app embedded from projects/arc-app/), and Tested on real video
+                 (Arc's original pipeline rerun on Intel IoT DevKit sample clips, CC BY 4.0, with honest numbers and the leak).
 -->
 </html>
