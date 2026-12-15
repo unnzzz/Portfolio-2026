@@ -12,12 +12,14 @@
                  by site, removal requests drafted for you to send from your own email.
     2026-12-15 — More playful look (dotted backdrop, hand-drawn underlines, tilted icon tiles, stickers), footprint card
                  on Home, feed with consent stamps and faces of everyone in each post, more video posts and recordings.
+    2026-12-15 — More, different internet videos (a hallway pair, a woman walking, solo studio clips), so the live
+                 camera, requests and feed each show their own footage. Arc = AR Consent.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arc — your face, your call</title>
+<title>Arc (AR Consent) — your face, your call</title>
 <meta name="description" content="Arc blurs everyone in a recording until they say yes. A consent-first camera for smart glasses and phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -223,7 +225,7 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
   <nav><a class="hide" href="#how">How it works</a><a class="hide" href="#/home">Demo</a><a href="#/signin">Sign in</a><a class="btn pri" href="#/signup">Get started</a></nav></header>
  <div class="hero">
   <div>
-   <span class="pill v"><span class="dot"></span> Consent-first camera for smart glasses</span>
+   <span class="pill v"><span class="dot"></span> Arc = AR Consent · a consent-first camera for smart glasses</span>
    <h1 style="margin-top:18px">Your face,<br><span class="serif">your call.</span></h1>
    <p class="lede">Arc blurs everyone in a recording until they say yes. Your circle stays sharp, strangers stay private, and nothing is shared without a clear answer.</p>
    <div class="ctas"><a class="btn pri" href="#/signup">Create your account <span aria-hidden="true">→</span></a><a class="btn soft" href="#/live">Try the live camera</a></div>
@@ -337,10 +339,10 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
    <div class="tabs"><button class="on">All</button><button>Waiting</button><button>Ready to share</button><button>Private</button></div>
    <div class="recs">
     <a class="card rc" href="#/consent"><div class="thumb"><video src="assets/consent-preview.mp4" poster="assets/consent-preview.jpg" muted loop playsinline data-hover></video><span class="chip pill s">Waiting on 1</span></div><div class="b"><b>Hallway walk</b><small>2:23 · 4 faces · 3 blurred</small></div></a>
-    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Studio check-in</b><small>1:01 · 2 faces · everyone answered</small></div></a>
+    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/solo-f.mp4" poster="assets/solo-f.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Studio check-in</b><small>1:01 · 2 faces · everyone answered</small></div></a>
     <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/turns.mp4" poster="assets/turns.jpg" muted loop playsinline data-hover></video><span class="chip pill c">1 kept blurred</span></div><div class="b"><b>Looking around</b><small>0:14 · 2 faces · posted</small></div></a>
-    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/move.mp4" poster="assets/move.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Studio, take two</b><small>0:14 · 2 faces · everyone answered</small></div></a>
-    <div class="card rc"><div class="thumb"><img src="assets/consent-thumb.jpg" alt=""><span class="chip pill n">Private</span></div><div class="b"><b>Campus tour</b><small>0:48 · strangers blurred, not shared</small></div></div>
+    <a class="card rc" href="#/feed"><div class="thumb"><video src="assets/pair.mp4" poster="assets/pair.jpg" muted loop playsinline data-hover></video><span class="chip pill g">Ready to share</span></div><div class="b"><b>Hallway catch-up</b><small>0:09 · 2 faces · everyone answered</small></div></a>
+    <div class="card rc"><div class="thumb"><video src="assets/solo-m.mp4" poster="assets/solo-m.jpg" muted loop playsinline data-hover></video><span class="chip pill n">Private</span></div><div class="b"><b>Lobby test</b><small>0:06 · 1 stranger blurred, not shared</small></div></div>
    </div></section>
 
   <!-- consent -->
@@ -456,8 +458,8 @@ document.getElementById('startRec').addEventListener('click',()=>{document.getEl
 
 /* ---------- feed ---------- */
 const FEED=[
- ['Unnati','var(--violet)','Studio check-in','12 min ago','assets/live-consent.mp4','assets/live-poster.jpg',['g','Everyone<br>asked<br>✓'],[[0,'ok'],[2,'blur']],'1 said yes · 1 stranger kept blurred',24],
- ['Maya','var(--green)','Hallway walk','1 hour ago','assets/walk-known.mp4','assets/consent-thumb.jpg',['g','All<br>yes<br>✓'],[[1,'ok']],'Everyone in this video said yes',41],
+ ['Unnati','var(--violet)','Hallway catch-up','12 min ago','assets/pair.mp4','assets/pair.jpg',['g','Everyone<br>asked<br>✓'],[[1,'ok'],[2,'blur']],'1 said yes · 1 stranger kept blurred',24],
+ ['Maya','var(--green)','Morning walk','1 hour ago','assets/blonde.mp4','assets/blonde.jpg',['g','All<br>yes<br>✓'],[[3,'ok']],'Everyone in this video said yes',41],
  ['Jordan','var(--coral)','Looking around','3 hours ago','assets/turns.mp4','assets/turns.jpg',['c','1 kept<br>blurred'],[[0,'ok'],[3,'blur']],'1 yes · 1 chose to stay blurred',17],
  ['Priya','#2d2a35','Studio, take two','Yesterday','assets/move.mp4','assets/move.jpg',['g','Everyone<br>asked<br>✓'],[[0,'ok'],[2,'blur']],'1 yes · 1 stranger kept blurred',33]];
 const mini=(k,st)=>`<span class="fc"><svg viewBox="-24 -54 48 48">${person(0,0,.95,k,st)}</svg></span>`;
