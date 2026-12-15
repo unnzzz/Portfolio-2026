@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v101)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v102)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1252,6 +1252,13 @@ const PROJ=[
      {k:'Before recording',t:'Brief the wearer once',d:'Before the first recording, the wearer sees what the people around them get: strangers blurred from the first frame, the circle sharp but still asked, and the recording light kept on. Then the screen gets out of the way.',m:[{img:'assets/img/arc/v2/live-pre.webp'}]},
      {k:'After recording',t:'Show who gets asked, not just "saved"',d:'Stopping a recording ends with the people in it, not a toast. The wearer sees who will be asked and who stays blurred for good, so they know why a post might wait.',m:[{img:'assets/img/arc/v2/live-sum.webp'}]},
      {k:'Answering a request',t:'Show, explain, then ask',d:'A preview first, so people see exactly how they appear. Then who asked and why they were asked. Only then the choice. Nothing is pre-selected, the button spells out the answer, and "decide later" keeps you blurred meanwhile.',m:[{img:'assets/img/arc/v2/consent.webp'}]}]},
+   {h:'Your internet footprint',nav:'Footprint',p:['Consent going forward does not help with the photos already out there. So I added a footprint view: every public photo of you on the web, and the site it is on, with a calm way to deal with each one.','Face search is powerful and easy to misuse, so the design starts from one rule: it only ever searches for you. Every other decision follows from what someone needs when they see their face somewhere they did not expect.'],
+    stages:[
+     {k:'Walk-through',t:'From selfie to a sent request',d:'Confirm it is you, see where your photos are, then deal with them one at a time.',m:[{vid:LV('arc-flow-footprint')}]},
+     {k:'Decision 1 · Lock it to you',t:'A fresh selfie before any search',d:'Why first: a face search that anyone can point at anyone is a stalking tool. A fresh selfie has to match your face signature before anything runs, and it is thrown away after. The gate also states the limits up front: public pages only, results private to you, nothing contacted without your say-so.',m:[{img:'assets/img/arc/v2/fp-gate.webp'}]},
+     {k:'Decision 2 · Summary, then what needs you',t:'Lead with three numbers',d:'Seeing your face across the web can be alarming, so the first thing is a calm summary: how many photos, how many need a look, how many you have handled. The default tab is "Needs a look", sorted so photos other people posted come first, because those are the ones you did not choose.',m:[{img:'assets/img/arc/v2/fp-res.webp'}]},
+     {k:'Decision 3 · Explain each site',t:'Say why it matters, in one line',d:'Each site gets a plain sentence: someone else posted this and anyone can see it, or this is a news photo that is usually fine. Your own site is listed too, so the footprint is complete, but marked as yours and calm.',m:[{img:'assets/img/arc/v2/fp-all.webp'}]},
+     {k:'Decision 4 · Three calm choices',t:'It\'s fine, ask to remove, or not me',d:'Every photo gets the same three options, so there is nothing to learn. Removal is a drafted request you read first, sent from your own email, so the site hears from you, not from a bot. "Not me" improves matching for next time.',m:[{img:'assets/img/arc/v2/fp-rm.webp'}]}]},
    {h:'Live demo',nav:'Demo',p:['Click through the redesigned app: sign up, go live, answer a consent request. Tap "Why" on any screen for the design note behind it. The videos inside are real output from Arc\'s pipeline running on test footage.'],
     demo:{src:'projects/arc-app/#/signup',u:'arc.app/signup',t:'Arc redesigned, live demo'}},
    {h:'How consent flows',nav:'Flow',p:['The flow as it really happens in the redesigned app: recording live, asking everyone in the video, and only then publishing.'],
@@ -1272,7 +1279,8 @@ const PROJ=[
      {k:'Recordings',t:'Status you can trust',d:'Every recording says who it is waiting on, and nothing is shared until consent is resolved.',m:[{img:'assets/img/arc/v2/recordings.webp'}]},
      {k:'Requests',t:'Answer in one step',d:'Preview, context, a clear choice, and a confirmation that says exactly what happens next.',m:[{img:'assets/img/arc/v2/consent-done.webp'}]},
      {k:'Circle',t:'Trust is explicit',d:'The short list of people who stay sharp in your live view. Joining is a request you accept, never automatic.',m:[{img:'assets/img/arc/v2/circle.webp'}]},
-     {k:'Feed',t:'Proof of consent on every post',d:'Each post says everyone agreed, and how many people stayed blurred.',m:[{img:'assets/img/arc/v2/feed.webp'}]}]},
+     {k:'Feed',t:'Proof of consent on every post',d:'Each post says everyone agreed, and how many people stayed blurred.',m:[{img:'assets/img/arc/v2/feed.webp'}]},
+     {k:'Your footprint',t:'Where your photos already are',d:'Every public photo of you on the web, grouped by site, with a one-line reason each matters and three calm choices.',m:[{img:'assets/img/arc/v2/fp-res.webp'}]}]},
    {h:'How I built it',nav:'Build',p:['I worked in short, iterative cycles: requirements and design, backend and frontend, consent logic, then scenario-based evaluation.'],
     feat:[['Requirements & design','Detect faces in real time, match them to registered users, get consent, then allow sharing. A client–server setup: the headset streams, the server handles recognition, consent and storage.'],['Backend','Flask with ORM models for users, videos and consent. MTCNN finds faces; FaceNet embeddings are matched to stored users by distance. Frame sampling, face tracking and cached embeddings keep it near real time.'],['Frontend','Flask-served HTML, CSS and JS: sign-in, dashboard, live view, recordings, consent and feed.'],['Integration','When a recording ends, recognised people get a PENDING request. Unknown faces are always blurred before sharing.'],['Evaluation','Realistic scenarios, like meetings with mixed participants and campus walks past strangers, to tune thresholds, speed and consent handling.']],
     media:[{img:'assets/img/arc/terminal.webp',cap:'Recognition logs: face regions and embedding distances per frame'},{vid:LV('arc-test-live'),cap:'The pipeline\'s live output: Known in green, Blurred in red'}]},
@@ -3045,5 +3053,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  the folder photos, the corkboard badge and the "Try it" frame. New screen recordings of sign-up,
                  recording, answering a request and a full walk-through (1920x1200), sharp 2x screenshots, and
                  the pipeline test clips re-rendered at 1536x864 with crisp overlays.
+    2026-12-15 — v102: New Arc feature and case-study section, Your internet footprint: every public photo of you on the
+                 web and the site it is on, locked to your own face by a fresh selfie, with a summary first, a one-line
+                 reason per site, and It's fine / Ask to remove / Not me on each photo. Sample results, drawn pictures,
+                 made-up site names. Added to the prototype, the product tour and a new screen recording.
 -->
 </html>
