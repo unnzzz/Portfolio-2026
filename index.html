@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v116)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v117)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1307,7 +1307,7 @@ const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147
 const LV=n=>({mp4:`assets/video/${n}.mp4`,poster:`assets/video/${n}.jpg`});
 const SHOWN=3;/* (v107) only events, arc and rizz & fall get a stop in the room */const FINISHED=6;/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
 const PROJ=[
- {id:'eo-platform',t:'Events Platform',full:'WRTH Events Platform: organizer app + vendor portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder · designer',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#b68d40',cat:['PM','Design','Data'],
+ {id:'eo-platform',t:'Events Platform',full:'WRTH Events Platform: organizer app + vendor portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder · designer',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#4c9a5e',cat:['PM','Design','Data'],
   hi:['Founding PM, product builder and designer: zero to core-complete in two months','Designed the organizer platform and the vendor portal end to end','6 live events, 5 large-scale organizers, 500+ vendors, 20,000+ attendees','Grounded in 26 organizer interviews, 30 vendor interviews and 4 focus groups'],
   tag:'The system of record for physical collectibles events: ticketing, vendors, inventory pricing, auctions and live GMV, for organizers and the vendors who sell at their shows.',
   problem:'Sneaker conventions, card shows and art fairs move huge sums in cash and card readers, off any marketplace. Organizers ran them on spreadsheets, email and a handful of disconnected tools, and nobody had the data.',
@@ -2406,6 +2406,13 @@ pallEl.addEventListener('focusin',e=>{const b=e.target.closest('.pi');if(b)fHove
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openCase(o.dataset.open)});
 /* all projects on one clean page (opens from the last projects stop or "See all projects") */
 const pgrid=$('#pgrid');const openGrid=()=>{pgrid.classList.add('on');pgrid.scrollTop=0;pgrid.querySelector('[data-gclose]').focus({preventScroll:true})};
+/* (v117) "Projects" in a menu: travel to the folders in the room first, then open the all-projects page */
+let projTourT=0;const projTour=()=>{clearTimeout(projTourT);pgrid.classList.remove('on');document.querySelectorAll('.ct.open').forEach(c=>c.classList.remove('open'));
+ if(location.hash!=='#s-projects'){history.pushState(null,'','#s-projects');try{route()}catch(_){}}
+ setTimeout(()=>{const el=document.getElementById('s-projects');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},80);
+ projTourT=setTimeout(openGrid,1900)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#s-projects"]');if(!a||!(a.closest('nav')||a.hasAttribute('data-menu')||a.closest('.ct')))return;e.preventDefault();e.stopImmediatePropagation();projTour()},true);
+if(location.hash==='#projects-tour'){history.replaceState(null,'','#s-projects');const w=setInterval(()=>{if(window.__ldDone){clearInterval(w);setTimeout(projTour,900)}},200)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-grid]'))openGrid();if(e.target.closest('[data-gclose]'))pgrid.classList.remove('on')},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pgrid.classList.contains('on')&&!caseEl.classList.contains('open'))pgrid.classList.remove('on')});
 /* project pages */
@@ -3298,5 +3305,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v114): New Rizz & Fall cover for the all-projects page: the title, the slang-word tower and a strip of word chips, so it reads clearly inside the folder.
   2026-12-15 (v115): Rizz & Fall story gets the contents rail on the left like the other case studies. Folder tab on the all-projects page no longer juts out. Events Platform case study gets an "Events we ran" section with WRTH MRKT flyers from WRTH's LinkedIn.
   2026-12-15 (v116): Removed the "Events we ran" flyer section from the Events Platform case study.
+  2026-12-15 (v117): Events Platform folder and pages are WRTH green. Clicking Projects in any menu now flies to the folders in the room, then opens the all-projects page (also from the Rizz & Fall and Films pages).
 -->
 </html>

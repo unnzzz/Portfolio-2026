@@ -137,4 +137,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v114 | New Rizz & Fall cover on the all-projects page |
 | 2026-12-15 | v115 | Rizz & Fall contents rail; folder tab fix; Events we ran (WRTH MRKT flyers) in the Events Platform case study |
 | 2026-12-15 | v116 | Removed the Events we ran flyer section |
+| 2026-12-15 | v117 | Events Platform in green; Projects in the menu shows the room folders, then the all-projects page |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
