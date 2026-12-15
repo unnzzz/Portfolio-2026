@@ -3,6 +3,11 @@
   WRTH Event Organizer Platform, redesigned: clickable prototype
   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
   Change history:
+    2026-12-15 — Look v3 from the reference boards: landscape backdrop behind a frosted workspace, contour-line hero,
+                 node timeline, dot-grid readiness, recommendation and offer cards, hourly bar chart, a time-tracker
+                 dial and pill shift bars, approval toggles, a payout month grid and checkbox rows.
+    2026-12-15 — New look: soft sage background, frosted-glass sidebar and cards, green glass hero banners,
+                 lime accents and pill buttons, to match the reference boards.
     2026-12-15 — Created: redesign of the Event Organizer Platform around the event lifecycle
                  (Plan, Invite, Approve, Run, Settle), with a Today command centre, a vendor readiness pipeline,
                  an inventory review queue with market prices, a drag-to-assign floor plan, a live floor,
@@ -177,6 +182,116 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
  .mobnav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:#121110;border-radius:20px;padding:6px;justify-content:space-around}
  .mobnav a{display:grid;place-items:center;gap:2px;font-size:10.5px;color:#bdb5a6;padding:6px 8px;border-radius:12px}.mobnav a.on{color:#fff;background:rgba(182,141,64,.25)}.mobnav svg{width:20px;height:20px}
  .sample{bottom:84px}.plan{grid-template-columns:repeat(3,1fr)}.booth.aisle{grid-column:span 3}.booth.stage{grid-column:span 3}td,th{padding:10px 8px}.hide-m{display:none}}
+/* ===== look & feel v2: soft sage, frosted glass, lime accents ===== */
+:root{--bg:#e8ebe4;--paper:rgba(255,255,255,.86);--ink:#141a14;--ink2:#4a5348;--mute:#879083;--line:rgba(20,30,20,.07);
+--gold:#3c7a4a;--gold2:#e8f3dc;--gold3:#2d5c37;--lime:#d3f36b;--lime2:#eefabf;--r:26px;
+--sh:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -12px rgba(30,50,30,.18);--sh2:0 30px 70px -24px rgba(20,40,20,.35)}
+html,body{background:radial-gradient(900px 600px at 0% 0%,#cfd9c3 0,transparent 60%),radial-gradient(800px 600px at 100% 100%,#d7dccb 0,transparent 60%),#e8ebe4;background-attachment:fixed}
+.app{padding:14px;gap:14px;grid-template-columns:256px 1fr}
+.sb{top:14px;height:calc(100vh - 28px);border-radius:30px;background:linear-gradient(170deg,rgba(255,255,255,.72),rgba(236,242,230,.6));backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px);color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,var(--sh)}
+.logo{color:var(--ink);font-family:var(--ui);font-weight:700;font-size:21px;letter-spacing:.08em}.logo small{color:var(--mute)}
+.org{background:rgba(255,255,255,.7);border-radius:18px}.org small{color:var(--mute)}.org .av{border-radius:12px}
+.sb .grp{color:var(--mute)}
+.sb a.nv{color:var(--ink2);border-radius:14px;height:40px}.sb a.nv:hover{background:rgba(255,255,255,.6)}
+.sb a.nv.on{background:#fff;color:var(--ink);box-shadow:0 6px 16px -8px rgba(20,40,20,.25)}.sb a.nv.on svg{color:var(--gold)}
+.sb a.nv .n{background:var(--ink);color:#fff}
+.sb .ask{background:linear-gradient(135deg,#2f5d3a,#6f9a4f 70%,#c3dc79);border-radius:20px;color:#fff}.sb .ask i{background:var(--lime);color:var(--ink)}.sb .ask small{color:#e3ecd6}
+.main{padding:8px 10px 80px}
+.card{background:var(--paper);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:var(--r);box-shadow:0 0 0 1px rgba(255,255,255,.75) inset,var(--sh)}
+.top h1{font-weight:500;letter-spacing:-.03em;font-size:34px}
+.serif{font-family:var(--ui);font-style:normal;font-weight:700;letter-spacing:-.03em}
+.btn{border-radius:99px}.btn.pri{background:var(--ink)}.btn.gold{background:var(--lime);color:var(--ink)}.btn.gold:hover{background:#c4ea4f}
+.btn.soft{background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(20,30,20,.06) inset}.btn.soft:hover{background:#fff}
+.pill{border-radius:99px}.pill.au{background:var(--lime2);color:#3b5a10}.pill.y{background:#fff1c9}.pill.g{background:#e1f3df;color:#26733a}
+.search{border-radius:99px;background:rgba(255,255,255,.8)}
+.stat b{font-weight:500;font-size:34px;letter-spacing:-.04em}.stat .up{color:#26733a;background:var(--lime2);border-radius:99px;padding:1px 7px}
+/* hero: blurred green glass */
+#p-today>.top,#p-live>.top,#p-journey>.top,#p-home>.top,#p-staff>.top,#p-plan>.top{position:relative;overflow:hidden;border-radius:30px;padding:28px 28px 30px;color:#fff;align-items:flex-end;
+ background:radial-gradient(500px 260px at 85% 20%,rgba(211,243,107,.75),transparent 65%),radial-gradient(600px 320px at 15% 110%,rgba(40,90,50,.9),transparent 70%),linear-gradient(120deg,#2b5434,#5e8c47 55%,#9cbf63);box-shadow:var(--sh2)}
+#p-today>.top::after,#p-live>.top::after,#p-journey>.top::after,#p-home>.top::after,#p-staff>.top::after,#p-plan>.top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px);mix-blend-mode:overlay;pointer-events:none}
+#p-today>.top *,#p-live>.top *,#p-journey>.top *,#p-home>.top *,#p-staff>.top *,#p-plan>.top *{position:relative;z-index:1}
+#p-today>.top .k,#p-live>.top .k,#p-journey>.top .k,#p-home>.top .k,#p-staff>.top .k,#p-plan>.top .k{color:rgba(255,255,255,.8)}
+#p-today>.top h1,#p-live>.top h1,#p-journey>.top h1,#p-home>.top h1,#p-staff>.top h1,#p-plan>.top h1{font-size:40px;color:#fff}
+#p-today>.top p,#p-live>.top p,#p-journey>.top p,#p-staff>.top p,#p-plan>.top p{color:rgba(255,255,255,.85)!important}
+#p-today>.top .btn.pri,#p-staff>.top .btn.pri{background:#fff;color:var(--ink)}#p-today>.top .search{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(10px)}#p-today>.top .search kbd{background:rgba(255,255,255,.25);color:#fff}
+#p-plan>.top .btn.soft,#p-staff>.top .btn.soft{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+#p-live>.top .pill,#p-journey>.top .pill{background:rgba(255,255,255,.22);color:#fff}
+#p-journey>.top{margin-top:4px}
+/* lifecycle + phase */
+.life .st::before{height:8px;background:rgba(20,30,20,.07)}.life .st.done::before{background:var(--gold)}.life .st.cur::before{background:linear-gradient(90deg,var(--lime) var(--p),rgba(20,30,20,.07) var(--p))}
+.phase button{border-radius:22px;background:var(--paper);backdrop-filter:blur(14px)}.phase button .bar i{background:var(--gold)}.phase button.on{background:var(--ink)}.phase button.on .bar i{background:var(--lime)}
+.ev-h .th{background:linear-gradient(135deg,#2b5434,#9cbf63);color:#fff;font-family:var(--ui);font-weight:700;border-radius:18px}
+.col{background:rgba(255,255,255,.45);border-radius:22px}.vc{border-radius:16px}.vc .chk i.on{background:var(--gold)}
+.it.sel{background:var(--lime2)}.detail .big{border-radius:20px}
+.booth.full{border-radius:14px}.booth.over{border-color:var(--gold);background:var(--lime2)}.booth.stage{background:var(--ink);color:var(--lime)}
+.plan{background-color:rgba(255,255,255,.5);border-radius:24px}
+.brow i{background:linear-gradient(90deg,var(--gold),#9cc35a);height:12px;border-radius:99px}
+.ticker{font-weight:500;letter-spacing:-.05em}
+#spark,svg path[stroke="#3c7a4a"]{stroke:var(--gold)}
+.prev{border-radius:28px}.prev .hero{background:radial-gradient(260px 180px at 90% 10%,rgba(211,243,107,.8),transparent 70%),linear-gradient(140deg,#243f2b,#5e8c47)}.prev .hero::after{display:none}.prev .b{background:rgba(255,255,255,.95)}
+.types button.on{box-shadow:inset 0 0 0 2px var(--gold);background:var(--lime2)}.steps i.on{background:var(--gold)}
+.chips2 button.on,.chips button.on,.tabs2 button.on,.tabs2b button.on{background:var(--ink)}
+.msg .bot{background:linear-gradient(135deg,#2b5434,#9cbf63);color:#fff;font-family:var(--ui);font-weight:700;font-size:15px}
+.gr .clk{background:linear-gradient(90deg,var(--gold),#9cc35a)}.gr .clk.warn{background:#ef7b54}.gr .lane{border-radius:99px}.gr .sch{border-radius:99px}.gr .clk{border-radius:99px}
+.int{border-radius:26px}
+.ai .box{border-radius:30px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px)}.ai .mic{background:var(--ink);color:var(--lime)}.ai .mic.on::after{border-color:var(--lime)}.wave i{background:var(--gold)}
+.mobnav{background:rgba(20,26,20,.86);backdrop-filter:blur(16px);border-radius:26px}.mobnav a.on{background:rgba(211,243,107,.22)}
+.sample{border-radius:99px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px)}
+.toast{border-radius:99px}
+table th{color:var(--mute)}tr.rowl:hover td{background:rgba(255,255,255,.6)}
+/* vendor */
+.js{border-radius:26px;background:var(--paper);backdrop-filter:blur(14px)}.js.cur{box-shadow:0 0 0 2px var(--lime),var(--sh2)}.js.cur .num{background:var(--lime);color:var(--ink)}.js.done .num{background:var(--gold)}.js.lock{background:rgba(255,255,255,.35)}
+.why{background:rgba(232,243,220,.7);border-radius:16px}
+.ring svg circle#ringC{stroke:var(--gold)}
+.mini i.me{background:var(--lime);color:var(--ink);box-shadow:0 6px 14px rgba(120,160,40,.4)}
+.inv-card{background:var(--paper)}.facts div,.mk div,.pc,.opt{background:rgba(232,236,226,.7);border-radius:16px}
+.gi{border-radius:22px;background:var(--paper)}.gi.in{box-shadow:0 0 0 2px var(--lime)}
+.yn button.on{box-shadow:inset 0 0 0 2px var(--gold);background:var(--lime2)}
+@media(max-width:760px){.app{padding:0}.main{padding:12px 12px 96px}#p-today>.top h1,#p-live>.top h1,#p-journey>.top h1,#p-home>.top h1,#p-staff>.top h1,#p-plan>.top h1{font-size:30px}#p-today>.top,#p-live>.top,#p-journey>.top,#p-home>.top,#p-staff>.top,#p-plan>.top{padding:22px 20px;border-radius:24px}}
+.prev h2{font-family:var(--ui);font-weight:600;letter-spacing:-.03em}
+#p-register>.top,#p-settle>.top,#p-payouts>.top{padding:6px 4px}
+/* ===== v3: landscape, contours, nodes, dots, recommendation cards ===== */
+html,body{background:#dfe7d8 url(bg.svg) center/cover fixed}
+.main{background:rgba(244,246,240,.55);backdrop-filter:blur(30px) saturate(1.1);-webkit-backdrop-filter:blur(30px);border-radius:32px;padding:18px 20px 80px;box-shadow:0 0 0 1px rgba(255,255,255,.7) inset}
+#p-today>.top::after,#p-live>.top::after,#p-journey>.top::after,#p-home>.top::after,#p-staff>.top::after,#p-plan>.top::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M380 150c0-40 40-70 90-70s100 30 100 75-50 80-100 80-90-45-90-85z'/%3E%3Cpath d='M340 150c0-60 60-105 130-105s140 45 140 110-70 115-140 115-130-60-130-120z'/%3E%3Cpath d='M300 150c0-80 80-140 170-140s180 60 180 145-90 150-180 150-170-75-170-155z'/%3E%3Cpath d='M260 150c0-100 100-175 210-175s220 75 220 180-110 185-220 185-210-90-210-190z'/%3E%3Cpath d='M420 150c0-20 20-35 50-35s60 15 60 40-30 40-60 40-50-25-50-45z'/%3E%3C/g%3E%3C/svg%3E") right center/auto 140% no-repeat;mix-blend-mode:normal}
+.chipsH{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.chipsH span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;background:rgba(10,20,10,.35);color:#fff;font-size:12.5px;font-weight:600;backdrop-filter:blur(8px)}.chipsH span i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+.delta{display:inline-flex;height:22px;align-items:center;padding:0 8px;border-radius:99px;background:var(--lime);color:#2a3a0a;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:middle}
+/* lifecycle as nodes */
+.life{gap:0;margin-top:20px!important}.life .st{padding:30px 8px 0 0}.life .st::before{top:11px;height:3px;border-radius:0;left:0;right:0;background:rgba(20,30,20,.12)!important}
+.life .st::after{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(20,30,20,.18);z-index:1}
+.life .st.done::before{background:var(--ink)!important}.life .st.done::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12l3.5 3.5L17 9' fill='none' stroke='%23d3f36b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:none}
+.life .st.cur::after{background:var(--lime);box-shadow:0 0 0 6px rgba(211,243,107,.35)}.life .st.cur::before{background:linear-gradient(90deg,var(--ink) 0,var(--lime) var(--p),rgba(20,30,20,.12) var(--p))!important}
+/* dot grid */
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:14px 0 10px}.dots i{aspect-ratio:1;border-radius:50%;background:#5e9a5a}.dots i.l{background:#a9d38f}.dots i.s{background:repeating-linear-gradient(135deg,#cfe3c0 0 3px,#eef5e8 3px 6px)}
+/* recommendation + offer cards */
+.rec{padding:20px;border-radius:26px;background:linear-gradient(135deg,rgba(214,222,255,.95),rgba(240,231,255,.95) 55%,rgba(222,246,247,.95));box-shadow:var(--sh)}
+.rec .tag{display:inline-flex;gap:6px;align-items:center;height:28px;padding:0 12px;border-radius:99px;background:#fff;font-size:12.5px;font-weight:600}
+.rec h3{font-size:17px;margin:12px 0 10px;font-weight:600;line-height:1.35}.rec .cl2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.rec .cl2 span{height:26px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.75);font-size:12px;display:inline-flex;align-items:center}
+.offer{padding:22px;border-radius:26px;color:#fff;background:radial-gradient(300px 220px at 80% 100%,#ffd36b,transparent 70%),linear-gradient(160deg,#e8452c,#f07b3a 60%,#f9a94b);box-shadow:var(--sh2);min-height:220px;display:flex;flex-direction:column}
+.offer h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}.offer p{margin:0;opacity:.92;font-size:14px}.offer .btn{margin-top:auto;background:#fff;color:var(--ink);justify-content:center}
+/* glass chart card */
+.gcard{padding:20px;border-radius:26px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(400px 260px at 70% 30%,rgba(211,243,107,.55),transparent 70%),linear-gradient(140deg,#3d6e45,#78a356 60%,#b9d77c)}
+.gcard .k,.gcard .sub{color:rgba(255,255,255,.85)!important}.gcard .ticker{color:#fff}
+.hbars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:10px}.hbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);height:100%;justify-content:flex-end}
+.hbars b{width:100%;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#b9c8f7,#dfe5fb);position:relative;transition:height .6s}.hbars b::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:14px;background:#7f93ea}
+.hbars .hot b{background:linear-gradient(180deg,#f48b5e,#fbd0bd)}.hbars .hot b::before{background:#e8532f}.hbars .hot span{background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px}
+.hbars em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink2);background:#fff;border-radius:99px;padding:1px 7px;box-shadow:var(--sh)}
+/* time tracker dial */
+.dial{padding:20px;border-radius:26px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(300px 220px at 30% 20%,rgba(215,240,160,.55),transparent 70%),linear-gradient(150deg,#58834a,#8fb26b 60%,#a9c78a)}
+.dial .k{color:rgba(255,255,255,.85)}.dial .ring2{position:relative;width:190px;margin:10px auto}.dial .ring2 svg{width:100%;display:block}.dial .ring2 div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dial .ring2 b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em}.dial .ring2 small{font-size:11px;letter-spacing:.14em;opacity:.8}
+.dial .ctl{display:flex;gap:8px;align-items:center}.dial .ctl button{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center}.dial .ctl button.g{background:rgba(255,255,255,.3);color:#fff}.dial .ctl .sp{flex:1}.dial .ctl button.add{background:#1e3a20;color:#fff}
+.staffTop{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-bottom:16px}
+.gr .clk{top:5px;bottom:5px}.gr .clk::before,.gr .clk::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 0 2px rgba(30,60,30,.25)}.gr .clk::before{left:2px}.gr .clk::after{right:2px;background:#2d5c37}
+.tg{width:42px;height:24px;border-radius:99px;background:rgba(20,30,20,.12);position:relative;display:inline-block;vertical-align:middle;cursor:pointer}.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.tg.on{background:#1e3a20}.tg.on::after{left:21px;background:#d9b8ff}
+/* payout month grid */
+.mgrid{padding:22px;border-radius:28px;color:#fff;background:radial-gradient(300px 260px at 80% 20%,rgba(211,243,107,.35),transparent 70%),linear-gradient(160deg,#5c4a33,#8a6d46 45%,#c08f8a);box-shadow:var(--sh2)}
+.mgrid .k{color:rgba(255,255,255,.8)}.mgrid h3{font-size:34px;font-weight:500;letter-spacing:-.03em;margin:4px 0 14px}
+.mg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.mg div{border-radius:16px;background:rgba(255,255,255,.14);padding:10px 6px 12px;text-align:center;font-size:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.mg div i{width:26px;height:26px;border-radius:50%;margin:8px auto 0;display:grid;place-items:center;font-style:normal;font-size:13px}.mg div.y i{background:var(--lime);color:#203010}.mg div.n i{background:rgba(255,255,255,.2)}.mg div.f i{border:1.5px dashed rgba(255,255,255,.5)}
+/* inventory checkboxes */
+.it .cb{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px rgba(20,30,20,.2);flex:none;display:grid;place-items:center;font-size:12px;color:var(--ink)}.it.sel .cb,.it.done .cb{background:var(--lime);box-shadow:none}
+@media(max-width:1100px){.staffTop{grid-template-columns:1fr}}
+@media(max-width:760px){.main{border-radius:0;background:rgba(244,246,240,.75)}.mg{grid-template-columns:repeat(4,1fr)}.hbars{gap:5px}}
 </style>
 </head>
 <body>
@@ -203,9 +318,9 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
 
  <!-- TODAY -->
  <section class="pg" id="p-today">
-  <div class="top"><div><span class="k">Tuesday · 4 days to doors</span><h1>Good morning, <span class="serif">Unnati</span></h1></div><span class="sp"></span><div class="search" data-ai><i data-i="search"></i>Search or ask anything<kbd>⌘K</kbd></div><a class="btn pri" href="#/new"><i data-i="plus"></i>New event</a></div>
+  <div class="top"><div><span class="k">Tuesday · 4 days to doors</span><h1>Good morning, <span class="serif">Unnati</span></h1><div class="chipsH"><span><i></i>Miami Card Show · 4 days</span><span>Projected GMV $1.42M</span><span>76% vendors ready</span></div></div><span class="sp"></span><div class="search" data-ai><i data-i="search"></i>Search or ask anything<kbd>⌘K</kbd></div><a class="btn pri" href="#/new"><i data-i="plus"></i>New event</a></div>
   <div class="stats">
-   <div class="card stat"><span>Projected GMV</span><b>$1.42M</b><small><span class="up">↑ 18%</span> vs last show</small><svg class="sp" viewBox="0 0 90 32"><path d="M0 26 L12 22 L24 24 L36 16 L48 18 L60 10 L72 12 L90 3" fill="none" stroke="#b68d40" stroke-width="2.2"/></svg></div>
+   <div class="card stat"><span>Projected GMV</span><b>$1.42M</b><small>vs last show <span class="delta">+18%</span></small><svg class="sp" viewBox="0 0 90 32"><path d="M0 26 L12 22 L24 24 L36 16 L48 18 L60 10 L72 12 L90 3" fill="none" stroke="#3c7a4a" stroke-width="2.2"/></svg></div>
    <div class="card stat"><span>Vendors ready to sell</span><b>142 <small style="font-size:15px;color:var(--mute)">/ 186</small></b><small>44 still need Stripe or items</small></div>
    <div class="card stat"><span>Tickets sold</span><b>3,912</b><small>Ticketmaster, Eventbrite, Luma, Partiful</small></div>
    <div class="card stat"><span>Items listed</span><b>8,640</b><small>312 waiting for your review</small></div>
@@ -230,7 +345,9 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
      <div class="need"><span class="ic" style="background:#2a2f3d;color:#cdd6ff"><b class="serif" style="font-size:20px">S</b></span><div class="t"><b>Sole Summit Atlanta</b><small>Jan 24 – 25 · 132 vendors</small></div><span class="pill b">Invite</span></div>
      <div class="need"><span class="ic" style="background:#2f2433;color:#f0d3ff"><b class="serif" style="font-size:20px">A</b></span><div class="t"><b>Art After Dark, Detroit</b><small>Feb 14 · Gallery · 48 artists</small></div><span class="pill n">Plan</span></div>
     </div>
-    <div class="card sec" style="margin-top:18px;background:linear-gradient(135deg,#1b1916,#2b2214);color:#fff"><span class="k" style="color:#bfa56e">Ask WRTH</span><h3 style="margin:6px 0 6px;font-size:18px">"Find a venue in Atlanta for 130 booths and get catering quotes."</h3><p style="color:#cfc6b4;font-size:13.5px;margin:0 0 14px">Plan by voice. Venues, logistics and catering come back as one plan you can book in a click.</p><button class="btn gold sm" data-ai>Try it</button></div>
+    <div class="card sec" style="margin-top:18px"><div class="hd" style="margin:0"><h3>Vendors ready to sell</h3><span class="sp"></span><span class="pill n">186 invited</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="s"></i><i class="s"></i><i class="s"></i></div><div style="display:flex;align-items:baseline;justify-content:space-between"><b style="font-size:34px;font-weight:500;letter-spacing:-.04em">76%</b><small style="color:var(--mute)">+9% this week</small></div></div>
+    <div class="rec" style="margin-top:18px"><span class="tag">✦ Recommendation</span><h3>Nudge the 31 vendors missing Stripe today and you reach 93% ready before doors.</h3><div class="cl2"><span>Stripe</span><span>Deadline passed</span><span>One tap</span></div><div style="display:flex;gap:8px"><a class="btn pri sm" href="#/event/vendors">Review</a><button class="btn soft sm" data-toast="Dismissed">Dismiss</button></div></div>
+    <div class="offer" style="margin-top:18px"><h3>Plan your next show by voice</h3><p>Venues, freight and catering for Atlanta, back as one plan you can confirm in a click.</p><button class="btn" data-ai>Ask WRTH</button></div>
    </div>
   </div>
  </section>
@@ -267,7 +384,7 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
     <tr><td>Registration</td><td>Vendor sign-ups sync to HubSpot</td><td><span class="pill g">Synced</span></td></tr>
     <tr><td>Deadlines</td><td>Items Dec 12 · Stripe Dec 14</td><td><span class="pill y">Passed</span></td></tr>
    </tbody></table></div>
-   <div class="card sec"><h3>Landing page</h3><p class="sub">Live at wrth.it/e/miami-card-show</p><div class="prev" style="position:static;box-shadow:none"><div class="hero"><span class="k" style="color:#bfa56e;position:relative;z-index:1">Dec 19 – 20 · Miami</span><h2>Miami Card &amp; Collectibles Show</h2></div><div class="b"><p>186 dealers, grading on site and a Saturday night auction. Cards, sneakers, comics and watches.</p><div class="meta"><div><span>Tickets</span>GA $25 · VIP $80</div><div><span>Vendors</span>186 booths</div></div></div></div></div>
+   <div class="card sec"><h3>Landing page</h3><p class="sub">Live at wrth.it/e/miami-card-show</p><div class="prev" style="position:static;box-shadow:none"><div class="hero"><span class="k" style="color:#e3f5b0;position:relative;z-index:1">Dec 19 – 20 · Miami</span><h2>Miami Card &amp; Collectibles Show</h2></div><div class="b"><p>186 dealers, grading on site and a Saturday night auction. Cards, sneakers, comics and watches.</p><div class="meta"><div><span>Tickets</span>GA $25 · VIP $80</div><div><span>Vendors</span>186 booths</div></div></div></div></div>
   </div></div>
 
   <div class="tab" id="t-vendors">
@@ -285,7 +402,7 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
    <div class="floor"><div class="plan" id="plan"></div><div><span class="k">Unassigned · <b id="unN">6</b></span><div id="unas" style="margin-top:10px"></div></div></div>
   </div>
 
-  <div class="tab" id="t-tickets"><div class="grid2"><div class="card sec"><h3>Ticket sales</h3><p class="sub">Every ticketing platform, synced every 2 minutes</p><svg viewBox="0 0 600 200" style="width:100%;height:220px"><defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b68d40" stop-opacity=".35"/><stop offset="1" stop-color="#b68d40" stop-opacity="0"/></linearGradient></defs><path d="M0 190 L40 182 L80 176 L120 170 L160 160 L200 150 L240 146 L280 130 L320 118 L360 112 L400 96 L440 80 L480 70 L520 52 L560 38 L600 24 L600 200 L0 200Z" fill="url(#tg)"/><path d="M0 190 L40 182 L80 176 L120 170 L160 160 L200 150 L240 146 L280 130 L320 118 L360 112 L400 96 L440 80 L480 70 L520 52 L560 38 L600 24" fill="none" stroke="#b68d40" stroke-width="3"/></svg></div>
+  <div class="tab" id="t-tickets"><div class="grid2"><div class="card sec"><h3>Ticket sales</h3><p class="sub">Every ticketing platform, synced every 2 minutes</p><svg viewBox="0 0 600 200" style="width:100%;height:220px"><defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fae55" stop-opacity=".35"/><stop offset="1" stop-color="#7fae55" stop-opacity="0"/></linearGradient></defs><path d="M0 190 L40 182 L80 176 L120 170 L160 160 L200 150 L240 146 L280 130 L320 118 L360 112 L400 96 L440 80 L480 70 L520 52 L560 38 L600 24 L600 200 L0 200Z" fill="url(#tg)"/><path d="M0 190 L40 182 L80 176 L120 170 L160 160 L200 150 L240 146 L280 130 L320 118 L360 112 L400 96 L440 80 L480 70 L520 52 L560 38 L600 24" fill="none" stroke="#3c7a4a" stroke-width="3"/></svg></div>
    <div class="card sec"><h3>By source</h3><p class="sub">3,912 of 4,800 capacity · one total, wherever people bought</p><div class="bars"><div class="brow"><span>Ticketmaster</span><i style="width:100%;background:#026cdf"></i><b>2,140</b></div><div class="brow"><span>Eventbrite</span><i style="width:49%;background:#f05537"></i><b>1,046</b></div><div class="brow"><span>Luma</span><i style="width:21%;background:#1f1f1f"></i><b>448</b></div><div class="brow"><span>Partiful</span><i style="width:13%;background:#7c3aed"></i><b>278</b></div></div><p class="sub" style="margin-top:14px">By type: General $25 · 3,420 · VIP $80 · 492. Scanned at the door; check-ins show on the live floor.</p></div></div></div>
  </section>
 
@@ -293,13 +410,13 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
  <section class="pg" id="p-live">
   <div class="top"><div><span class="k live" style="color:var(--red)"><span class="dot"></span> Live · Day 1 · 2:41 PM</span><h1>Live <span class="serif">floor</span></h1></div><span class="sp"></span><span class="pill n">Updates every 3 s · sample data</span></div>
   <div class="grid2">
-   <div class="card sec"><span class="k">Sales today</span><div class="ticker" id="gmv">$412,380</div><p class="sub" style="margin-top:6px"><span id="nSales">1,284</span> sales · card reader, cash and online · your fee <b id="fee">$12,371</b></p>
-    <svg viewBox="0 0 600 150" style="width:100%;height:150px"><path id="spark" d="" fill="none" stroke="#b68d40" stroke-width="3" stroke-linejoin="round"/></svg>
-    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:6px 0 0"><div class="stat" style="background:#faf8f4;border-radius:14px"><span>Checked in</span><b id="chk">2,846</b><small>of 3,912 tickets</small></div><div class="stat" style="background:#faf8f4;border-radius:14px"><span>Vendors selling</span><b>171</b><small>of 186</small></div><div class="stat" style="background:#faf8f4;border-radius:14px"><span>Avg. sale</span><b>$321</b><small>cards lead</small></div></div>
+   <div class="gcard"><span class="k">Sales today</span><div class="ticker" id="gmv">$412,380</div><p class="sub" style="margin-top:6px"><span id="nSales">1,284</span> sales · card reader, cash and online · your fee <b id="fee">$12,371</b></p>
+    <svg viewBox="0 0 600 150" style="width:100%;height:150px"><path id="spark" d="" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:6px 0 0;color:var(--ink)"><div class="stat" style="background:rgba(255,255,255,.88);border-radius:18px"><span>Checked in</span><b id="chk">2,846</b><small>of 3,912 tickets</small></div><div class="stat" style="background:rgba(255,255,255,.88);border-radius:18px"><span>Vendors selling</span><b>171</b><small>of 186</small></div><div class="stat" style="background:rgba(255,255,255,.88);border-radius:18px"><span>Avg. sale</span><b>$321</b><small>cards lead</small></div></div>
    </div>
    <div class="card sec"><h3>Recent sales</h3><p class="sub">As they happen</p><div class="feedl" id="sales"></div></div>
   </div>
-  <div class="card sec" style="margin-top:18px"><h3>Top vendors right now</h3><p class="sub">By sales today</p><div class="bars" id="topv"></div></div>
+  <div class="grid2" style="margin-top:18px"><div class="card sec"><div class="hd" style="margin:0"><h3>Sales by hour</h3><span class="sp"></span><span class="pill n">Day 1</span></div><div class="hbars"><div class=""><b style="height:38%"></b><span>10a</span></div><div class=""><b style="height:55%"></b><span>11a</span></div><div class=""><b style="height:72%"></b><span>12p</span></div><div class=""><b style="height:64%"></b><span>1p</span></div><div class="hot"><em>$96K</em><b style="height:92%"></b><span>2p</span></div><div class=""><b style="height:48%"></b><span>3p</span></div><div class=""><b style="height:20%"></b><span>4p</span></div></div></div><div class="card sec"><h3>Top vendors right now</h3><p class="sub">By sales today</p><div class="bars" id="topv"></div></div></div>
  </section>
 
 
@@ -324,8 +441,11 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
  <section class="pg" id="p-staff">
   <div class="top"><div><span class="k">Miami Card &amp; Collectibles Show · Logistics</span><h1>Staff &amp; <span class="serif">shifts</span></h1></div><span class="sp"></span><button class="btn soft" data-toast="Shift added for Dec 20">Add shift</button><button class="btn pri" id="payG">Pay via Gusto</button></div>
   <div class="stats"><div class="card stat"><span>On shift now</span><b>14</b><small>of 22 scheduled today</small></div><div class="card stat"><span>Hours clocked</span><b id="hTot">186.5</b><small>across both days</small></div><div class="card stat"><span>Payroll to run</span><b id="pTot">$4,612</b><small>hourly, through your Gusto</small></div><div class="card stat"><span>Needs review</span><b id="rvN">3</b><small>missed clock-outs or overtime</small></div></div>
+  <div class="staffTop"><div class="dial"><div class="hd" style="margin:0"><div><span class="k">Time on the floor</span><div style="font-size:12.5px;opacity:.85">Today, all staff</div></div><span class="sp"></span><span class="pill" style="background:rgba(255,255,255,.25);color:#fff">Dec 19</span></div>
+    <div class="ring2"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle cx="100" cy="100" r="56" fill="rgba(30,60,30,.35)"/><circle cx="100" cy="100" r="84" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="150" transform="rotate(-90 100 100)"/><circle cx="16" cy="100" r="7" fill="#fff"/></svg><div><span><b>96.5</b><small>HOURS</small></span></div></div>
+    <div class="ctl"><button aria-label="Stop">■</button><button class="g" aria-label="Pause">❚❚</button><span class="sp"></span><button class="add" data-toast="Shift added" aria-label="Add shift">+</button></div></div>
   <div class="card sec"><div class="hd"><div><h3>Today’s shifts</h3><p class="sub" style="margin:0">Dec 19 · doors 10 AM – 6 PM · bars show scheduled time, gold is clocked</p></div><span class="sp"></span><div class="tabs2b"><button class="on">Dec 19</button><button>Dec 20</button></div></div>
-   <div class="gantt" id="gantt"></div></div>
+   <div class="gantt" id="gantt"></div></div></div>
   <div class="card" style="padding:6px 8px;margin-top:18px"><table><thead><tr><th>Person</th><th class="hide-m">Role</th><th>Clocked</th><th>Hours</th><th class="hide-m">Rate</th><th>Pay</th><th></th></tr></thead><tbody id="tsh"></tbody></table></div>
  </section>
  <!-- SETTLE -->
@@ -333,6 +453,8 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
   <div class="top"><div><span class="k">Holiday Trade Night, Houston · ended Nov 22</span><h1>Settle <span class="serif">up</span></h1></div><span class="sp"></span><button class="btn soft" data-toast="Report downloaded (CSV)">Download report</button><button class="btn pri" id="sendRep">Send vendor reports</button></div>
   <div class="stats"><div class="card stat"><span>Total charged</span><b>$968,240</b><small>items, fees and tax</small></div><div class="card stat"><span>Your earnings</span><b>$102,610</b><small>fee + booths + tickets</small></div><div class="card stat"><span>Paid out</span><b>$94,180</b><small>to your bank via Stripe</small></div><div class="card stat"><span>Held</span><b>$8,430</b><small>2 refunds in review</small></div></div>
   <div class="grid2"><div class="card sec"><h3>Where your money came from</h3><p class="sub">Organizer earnings by source</p><div class="bars"><div class="brow"><span>Organizer's fee</span><i style="width:72%"></i><b>$29,050</b></div><div class="brow"><span>Booth fees</span><i style="width:100%"></i><b>$40,360</b></div><div class="brow"><span>Tickets</span><i style="width:82%"></i><b>$33,200</b></div></div></div>
+   <div class="mgrid"><span class="k">Payouts · 2026</span><h3>$412,980 <small style="font-size:14px;opacity:.8">paid out this year</small></h3><div class="mg"><div class="y">Jan<i>✓</i></div><div class="y">Feb<i>✓</i></div><div class="n">Mar<i>✕</i></div><div class="y">Apr<i>✓</i></div><div class="y">May<i>✓</i></div><div class="n">Jun<i>✕</i></div><div class="y">Jul<i>✓</i></div><div class="y">Aug<i>✓</i></div><div class="y">Sep<i>✓</i></div><div class="y">Oct<i>✓</i></div><div class="y">Nov<i>✓</i></div><div class="f">Dec<i></i></div></div><p style="font-size:12.5px;opacity:.8;margin:12px 0 0">A check is a month with an event paid out. Sample data.</p></div>
+   </div><div style="margin-top:18px">
    <div class="card sec"><h3>Checklist</h3><p class="sub">Close the event in one pass</p><div class="need"><span class="ic" style="background:var(--green2);color:var(--green)"><i data-i="check"></i></span><div class="t"><b>Sales reconciled</b><small>Card reader, cash and online, counted once</small></div></div><div class="need"><span class="ic" style="background:var(--green2);color:var(--green)"><i data-i="check"></i></span><div class="t"><b>Payouts sent</b><small>164 vendors paid by Stripe</small></div></div><div class="need" id="repRow"><span class="ic" style="background:var(--sun2);color:#8a6200"><i data-i="mail"></i></span><div class="t"><b>Vendor reports</b><small>Each vendor's own sales, by email</small></div><span class="pill y">To send</span></div></div></div>
  </section>
 
@@ -376,7 +498,7 @@ tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
     <p class="sub" style="margin-top:10px">Sales from every platform land in one total here. Vendor sign-ups sync to HubSpot.</p></div>
    <div style="display:flex;gap:10px;margin-top:8px"><button class="btn soft" id="wBack">Back</button><span style="flex:1"></span><button class="btn pri" id="wNext">Continue →</button></div>
   </div>
-  <div class="prev"><div class="hero"><span class="k" style="color:#bfa56e;position:relative;z-index:1" id="pWhen">Jan 24 – 25 · Atlanta</span><h2 id="pName">Sole Summit Atlanta</h2></div><div class="b"><span class="pill au" id="pType" style="margin-bottom:10px">Collectibles market</span><p id="pDesc"></p><div class="meta"><div><span>Venue</span><b id="pVenue">Georgia World Hall</b></div><div><span>Booths</span><b id="pBooths">130</b></div><div><span>Tickets from</span><b id="pGA">$20</b></div><div><span>On sale at</span>Ticketmaster · Eventbrite · Luma</div></div><button class="btn gold" style="width:100%;justify-content:center;margin-top:14px">Get tickets</button></div></div>
+  <div class="prev"><div class="hero"><span class="k" style="color:#e3f5b0;position:relative;z-index:1" id="pWhen">Jan 24 – 25 · Atlanta</span><h2 id="pName">Sole Summit Atlanta</h2></div><div class="b"><span class="pill au" id="pType" style="margin-bottom:10px">Collectibles market</span><p id="pDesc"></p><div class="meta"><div><span>Venue</span><b id="pVenue">Georgia World Hall</b></div><div><span>Booths</span><b id="pBooths">130</b></div><div><span>Tickets from</span><b id="pGA">$20</b></div><div><span>On sale at</span>Ticketmaster · Eventbrite · Luma</div></div><button class="btn gold" style="width:100%;justify-content:center;margin-top:14px">Get tickets</button></div></div>
   </div>
  </section>
  </main>
@@ -415,7 +537,7 @@ const ITEMS=[['2023 Prizm Wembanyama Silver PSA 10','Gulf Coast Cards',2400,2150
 let sel=0,left2=312;const invList=document.getElementById('invList'),invDet=document.getElementById('invDet');
 const flag=(p,m)=>{const d=Math.round((p-m)/m*100);return Math.abs(d)>=25?`<small style="color:var(--red);font-weight:600">${d>0?'+':''}${d}% vs market</small>`:`<small style="color:var(--green);font-weight:600">${d>0?'+':''}${d}% vs market</small>`};
 const glyph=c=>({Cards:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9 7h6M9 17h6"/>',Sneakers:'<path d="M3 16c4 0 6-2 8-6l3 3c2 2 4 3 7 3v2H3z"/>',Watches:'<circle cx="12" cy="12" r="5"/><path d="M9 3h6l1 4M9 21h6l1-4M12 10v2l1.5 1.5"/>',Comics:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/>'}[c]);
-function invRender(){invList.innerHTML=ITEMS.map((it,k)=>`<div class="it${k===sel?' sel':''}${it.done?' done':''}" data-k="${k}" style="${it.done?'opacity:.4':''}"><span class="ph" style="background:${it[5]}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#141310" stroke-width="1.6" stroke-linejoin="round">${glyph(it[4])}</svg></span><div class="t"><b>${it[0]}</b><small>${it[1]} · ${it[4]}</small></div><div class="pr"><b>$${it[2].toLocaleString()}</b>${it.done?`<small>${it.done}</small>`:flag(it[2],it[3])}</div></div>`).join('');
+function invRender(){invList.innerHTML=ITEMS.map((it,k)=>`<div class="it${k===sel?' sel':''}${it.done?' done':''}" data-k="${k}" style="${it.done?'opacity:.4':''}"><span class="cb">${k===sel||it.done?'✓':''}</span><span class="ph" style="background:${it[5]}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#141310" stroke-width="1.6" stroke-linejoin="round">${glyph(it[4])}</svg></span><div class="t"><b>${it[0]}</b><small>${it[1]} · ${it[4]}</small></div><div class="pr"><b>$${it[2].toLocaleString()}</b>${it.done?`<small>${it.done}</small>`:flag(it[2],it[3])}</div></div>`).join('');
  const it=ITEMS[sel];invDet.innerHTML=`<div class="big" style="background:${it[5]}"><svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#141310" stroke-width="1.2" stroke-linejoin="round">${glyph(it[4])}</svg></div><span class="k">${it[4]} · ${it[1]}</span><h3 style="font-size:18px;margin:4px 0 0">${it[0]}</h3><div class="mk"><div><span>Listed</span><b>$${it[2].toLocaleString()}</b></div><div><span>Market</span><b>$${it[3].toLocaleString()}</b></div><div><span>Gap</span><b style="color:${Math.abs((it[2]-it[3])/it[3])>=.25?'var(--red)':'var(--green)'}">${Math.round((it[2]-it[3])/it[3]*100)}%</b></div></div><p class="sub" style="margin:0 0 14px">Market price from the last 30 days of sales, via Databricks, with pricing data from Oracle.</p><div style="display:flex;gap:8px"><button class="btn pri" style="flex:1;justify-content:center" id="apv">Approve</button><button class="btn soft" id="rej">Ask to reprice</button></div><div class="keys"><kbd>A</kbd> approve · <kbd>R</kbd> ask to reprice · <kbd>↓</kbd> next</div>`;
  document.getElementById('apv').onclick=()=>act('Approved');document.getElementById('rej').onclick=()=>act('Reprice asked')}
 function act(s){ITEMS[sel].done=s;left2--;document.getElementById('invLeft').textContent=left2+' left';toast(s==='Approved'?'Approved':'Vendor asked to reprice');const n=ITEMS.findIndex((x,i)=>i>sel&&!x.done);sel=n<0?sel:n;invRender()}
@@ -498,7 +620,7 @@ const STAFF=[['Maria Lopez','Floor lead',[9,18],[8.9,18.1],28,'ok'],['Devon Clar
 const T0=7,T1=22,pc=h=>(h-T0)/(T1-T0)*100;
 function staffR(){document.getElementById('gantt').innerHTML=`<div class="ghd"><span></span><div>${[7,9,11,13,15,17,19,21].map(h=>`<span>${h>12?h-12:h}${h>=12?'p':'a'}</span>`).join('')}</div></div>`+STAFF.map(([n,r,sc,ck,,st])=>`<div class="gr"><span><b>${n}</b></span><div class="lane"><i class="sch" style="left:${pc(sc[0])}%;width:${pc(sc[1])-pc(sc[0])}%"></i><i class="clk${st!=='ok'?' warn':''}" style="left:${pc(ck[0])}%;width:${(ck[1]?pc(ck[1]):pc(sc[1])+1)-pc(ck[0])}%"></i></div></div>`).join('');
  let H=0,P=0,rv=0;document.getElementById('tsh').innerHTML=STAFF.map(([n,r,sc,ck,rate,st],k)=>{const hrs=ck[1]?Math.round((ck[1]-ck[0])*4)/4:0;const pay=Math.round(hrs*rate+(st==='ot'?Math.max(0,hrs-12)*rate*.5:0));H+=hrs;P+=pay;if(st!=='ok')rv++;const f=h=>{if(!h)return '—';const hh=Math.floor(h),m=Math.round((h-hh)*60);return `${hh>12?hh-12:hh}:${String(m).padStart(2,'0')}${hh>=12?'p':'a'}`};
-  return `<tr><td><div class="who"><span class="av" style="background:${COL[k%8]}">${n[0]}</span><div><b>${n}</b><small>${f(sc[0])} – ${f(sc[1])} scheduled</small></div></div></td><td class="hide-m">${r}</td><td>${f(ck[0])} – ${ck[1]?f(ck[1]):'<span style="color:var(--red)">no clock-out</span>'}</td><td><b>${hrs||'—'}</b></td><td class="hide-m">$${rate}/hr</td><td>${pay?'$'+pay:'—'}</td><td style="text-align:right">${st==='ok'?'<span class="pill g">Approved</span>':st==='ot'?`<button class="btn soft sm" data-fix="${k}">Approve overtime</button>`:`<button class="btn soft sm" data-fix="${k}">Set clock-out</button>`}</td></tr>`}).join('');
+  return `<tr><td><div class="who"><span class="av" style="background:${COL[k%8]}">${n[0]}</span><div><b>${n}</b><small>${f(sc[0])} – ${f(sc[1])} scheduled</small></div></div></td><td class="hide-m">${r}</td><td>${f(ck[0])} – ${ck[1]?f(ck[1]):'<span style="color:var(--red)">no clock-out</span>'}</td><td><b>${hrs||'—'}</b></td><td class="hide-m">$${rate}/hr</td><td>${pay?'$'+pay:'—'}</td><td style="text-align:right">${st==='ok'?'<span class="tg on" title="Approved"></span>':st==='ot'?`<button class="btn soft sm" data-fix="${k}">Approve overtime</button>`:`<button class="btn soft sm" data-fix="${k}">Set clock-out</button>`}</td></tr>`}).join('');
  document.getElementById('hTot').textContent=(H*2+ 118).toFixed(1);document.getElementById('pTot').textContent='$'+(P*2+1400).toLocaleString();document.getElementById('rvN').textContent=rv;document.getElementById('staffN').textContent=rv;document.getElementById('staffN').style.display=rv?'':'none'}
 document.getElementById('tsh').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const s2=STAFF[+b.dataset.fix];if(s2[5]==='miss')s2[3][1]=s2[2][1];s2[5]='ok';staffR();toast(s2[0]+' · timesheet approved')});
 document.getElementById('payG').onclick=()=>{const rv=STAFF.filter(x=>x[5]!=='ok').length;if(rv){toast(`Review ${rv} timesheet${rv>1?'s':''} first`);return}toast('Sent to Gusto: '+document.getElementById('pTot').textContent+' for 22 people, paid Friday')};

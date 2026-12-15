@@ -126,4 +126,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v103: more playful Arc UI, footprint in the flow, feed + recognition videos |
 | 2026-12-15 | v104: Arc = AR Consent; five more internet test videos; app uses different footage per screen |
 | 2026-12-15 | v105: Digital Gallery replaced by the WRTH Event Organizer Platform case study + organizer and vendor redesigns (projects/eo-app) |
+| 2026-12-15 | v106: EO + vendor redesigns restyled from the reference boards; media redone |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
