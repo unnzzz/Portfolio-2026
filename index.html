@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v110)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v111)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2684,6 +2684,10 @@ renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;m
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
  fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g&&g.userData.id==='experience'&&hitC>=0)expShow(hitC);if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
  tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=pHover>=0?MOV[pHover][0]:(g.userData.id==='experience'&&hitC>=0?EXP[hitC].org+' · '+EXP[hitC].role:g.userData.label)}renderer.domElement.style.cursor=g?'pointer':'default'});
+/* (v111) the room's hover label never sticks: hide it as soon as the pointer leaves the 3D canvas or the page scrolls */
+{const hideTip=()=>{if(tip.style.display!=='none'){tip.style.display='none';fHover=-1;pHover=-1;glow(hover,0);hover=null;renderer.domElement.style.cursor='default'}};
+ renderer.domElement.addEventListener('pointerleave',hideTip);addEventListener('scroll',hideTip,{passive:true});
+ addEventListener('pointermove',e=>{if(e.target!==renderer.domElement)hideTip()},{passive:true})}
 renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='experience'&&hitC>=0)expShow(hitC);if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
 
 /* ---------- scroll + loop ---------- */
@@ -3280,5 +3284,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  turntable.
   2026-12-15 (v109): WRTH phone prototype fixed for small screens; live demos scaled to fit without glitches; digital gallery section rebuilt from the live gallery site; all WRTH screenshots and videos re-shot; ID cards centred; black movie frames; closing a project returns to the stop you came from; films page rebuilt as a cinema with a showreel; Rizz & Fall preview is now a data-animation video; project preview cards show category, role, what it is and status with no text cut off.
   2026-12-15 (v110): Experience details from the resume. Hovering an ID card on the board (or a row) opens that job's short highlights in the written panel. VibeSea role filled in (Founding Product Manager); dates and roles updated for every job.
+  2026-12-15 (v111): Films & stage page rebuilt in the portfolio's own style (grid paper, top bar, serif title with the yellow underline, filter chips, film folders, player panel); showreel removed. The room's hover label (e.g. "Events Platform") no longer sticks over cards after the pointer leaves the room.
 -->
 </html>
