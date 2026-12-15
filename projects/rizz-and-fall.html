@@ -2960,6 +2960,44 @@ body{padding-top:64px!important}
  .ubx-pn .ubx-all{display:none}
  .ubx-toc{left:10px;right:10px;bottom:10px;width:auto;max-height:50vh;padding:10px 12px}.ubx-toc ol,.ubx-toc .ubx-prog{display:none}.ubx-toc.open ol,.ubx-toc.open .ubx-prog{display:block}.ubx-th{margin:0;cursor:pointer}.ubx-th::after{content:"▴";margin-left:8px}.ubx-toc.open .ubx-th::after{content:"▾"}}
 
+
+/* Portfolio case-study language: same typography, navigation and reading rail as the other projects. */
+:root{--ub-paper:#fbf4e2;--ub-ink:#17151b;--ub-accent:#ff6fb5;--ub-soft:#6d675c;--ub-sans:'Instrument Sans',Inter,system-ui,sans-serif;--ub-serif:'Instrument Serif',Georgia,serif}
+body{padding-top:72px!important;font-family:var(--ub-sans)}
+.ubx-bar{background:var(--ub-paper)!important;border-bottom:2px solid var(--ub-ink)!important;box-shadow:0 3px 0 var(--ub-ink);min-height:64px;padding:9px 22px!important;gap:10px}
+.ubx-bar a,.ubx-bar button{color:var(--ub-ink)}
+.ubx-back{background:#ffd23f!important;border:2px solid var(--ub-ink)!important;box-shadow:3px 3px 0 var(--ub-ink);font-weight:700!important;height:42px!important;padding:0 16px!important;transition:transform .15s,box-shadow .15s}
+.ubx-back:hover{background:#ffd23f!important;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ub-ink)}
+.ubx-brand{font-family:var(--ub-serif)!important;font-weight:400!important;font-style:italic!important;font-size:22px!important}
+.ubx-brand i{color:var(--ub-accent)}
+.ubx-menu{border:2px solid var(--ub-ink);background:#fffdf6!important;box-shadow:2px 2px 0 var(--ub-ink);padding:3px!important}
+.ubx-menu a{font-weight:600!important;opacity:.78}
+.ubx-menu a.on{background:var(--ub-ink);color:#fffdf6!important;opacity:1}
+.ubx-sp{font:600 12px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--ub-soft)}
+.ubx-pn a{height:42px!important;min-width:42px!important;border:2px solid var(--ub-ink)!important;box-shadow:2px 2px 0 var(--ub-ink);background:#fffdf6;font-weight:600!important}
+.ubx-pn a:hover{background:#fff0cf}
+.ubx-burger{height:42px;border:2px solid var(--ub-ink);box-shadow:2px 2px 0 var(--ub-ink);background:#fffdf6}
+.ubx-toc{left:24px!important;right:auto!important;top:116px!important;bottom:auto!important;width:205px!important;max-width:205px!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;cursor:default;overflow:visible!important}
+.ubx-th{display:flex;align-items:baseline;gap:6px;white-space:normal;font:700 11px/1.5 'JetBrains Mono',ui-monospace,monospace!important;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px!important;color:var(--ub-soft)}
+.ubx-th span{font:600 11px/1.3 'JetBrains Mono',ui-monospace,monospace!important;letter-spacing:0;text-transform:none}
+.ubx-cur{display:none!important}
+.ubx-th::after{display:none!important}
+.ubx-toc ol,.ubx-toc.open ol{display:grid!important;gap:3px;border:0!important;padding:0!important;margin:0!important}
+.ubx-toc .ubx-prog,.ubx-toc.open .ubx-prog{display:none!important}
+.ubx-toc button{border:0!important;margin:0!important;padding:6px 0!important;background:transparent!important;font:500 13.5px/1.35 var(--ub-sans)!important;color:var(--ub-soft)!important;transition:color .2s,transform .2s}
+.ubx-toc button:hover{color:var(--ub-ink)!important;transform:translateX(3px)}
+.ubx-toc button.on{color:var(--ub-ink)!important;font-weight:700!important}
+.ubx-toc button.on::before{content:'';position:absolute;left:-12px;height:18px;width:3px;background:var(--ub-accent);border-radius:4px}
+.ubx-toc button i{display:none!important}
+.ubx-toc.open{width:205px!important;padding:0!important;border-radius:0!important}
+/* Keep the immersive data story itself intact. Only align headings and text styling in the reading sections. */
+.rf{--font-anthropic-sans:var(--ub-sans);--font-anthropic-serif:var(--ub-serif)}
+.rf section[id] > h2,.rf section[id] > h3{font-family:var(--ub-serif)!important;font-weight:400!important;letter-spacing:-.015em}
+.rf section[id] > p,.rf section[id] li{font-family:var(--ub-sans);line-height:1.65}
+@media(min-width:1100px){.rf > section,.rf > article,.rf > .dt-wrap{max-width:920px;margin-left:auto;margin-right:auto}}
+@media(max-width:1099px){.ubx-toc{left:16px!important;top:104px!important;width:155px!important;max-width:155px!important}.ubx-toc.open{width:155px!important}}
+@media(max-width:860px){body{padding-top:64px!important}.ubx-bar{padding:8px 12px!important;min-height:58px}.ubx-menu{top:58px!important;background:#fffdf6!important;border-radius:16px!important;padding:8px!important}.ubx-menu a{padding:13px 14px!important}.ubx-toc{left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;width:auto!important;max-width:none!important;max-height:52vh!important;padding:10px 14px!important;border:2px solid var(--ub-ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--ub-ink)!important;background:#fffdf6!important;overflow:auto!important;cursor:pointer}.ubx-toc ol,.ubx-toc .ubx-prog{display:none!important}.ubx-toc.open{width:auto!important;max-width:none!important;padding:14px 16px!important;border-radius:16px!important}.ubx-toc.open ol{display:grid!important}.ubx-th{margin:0!important}.ubx-th::after{display:inline!important;content:'▴';margin-left:auto}.ubx-toc.open .ubx-th::after{content:'▾'}.ubx-burger{flex:none}}
+@media(prefers-reduced-motion:reduce){.ubx-back,.ubx-toc button{transition:none!important}}
 </style>
 <div class="ubx-bar" id="ubxBar"><button class="ubx-back" id="ubxBack" type="button"><span aria-hidden="true">←</span> Back</button>
  <a class="ubx-brand" href="../index.html#s-hero">unnati<i>.</i></a>
