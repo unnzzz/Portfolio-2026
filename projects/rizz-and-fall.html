@@ -2960,6 +2960,17 @@ body{padding-top:64px!important}
  .ubx-pn .ubx-all{display:none}
  .ubx-toc{left:10px;right:10px;bottom:10px;width:auto;max-height:50vh;padding:10px 12px}.ubx-toc ol,.ubx-toc .ubx-prog{display:none}.ubx-toc.open ol,.ubx-toc.open .ubx-prog{display:block}.ubx-th{margin:0;cursor:pointer}.ubx-th::after{content:"▴";margin-left:8px}.ubx-toc.open .ubx-th::after{content:"▾"}}
 
+/* (v115) desktop: contents as a left rail like the other case studies; the story takes the centre */
+@media(min-width:1100px){
+ body{padding-left:250px!important}
+ .ubx-toc,.ubx-toc.open{left:0!important;right:auto!important;top:64px!important;bottom:0!important;width:250px!important;max-width:none!important;max-height:none!important;border-radius:0!important;padding:28px 18px 24px 26px!important;background:rgba(251,244,226,.96)!important;box-shadow:none!important;border-right:1px solid rgba(27,27,27,.08);cursor:default;overflow:auto;box-sizing:border-box!important}
+ .ubx-toc ol,.ubx-toc .ubx-prog{display:block!important}
+ .ubx-toc ol{border-left:2px solid rgba(27,27,27,.08)}
+ .ubx-th{margin:0 4px 14px!important;cursor:default;font-size:14px!important;display:flex!important;justify-content:space-between}
+ .ubx-th::after{content:none!important}.ubx-cur{display:none!important}
+ .ubx-toc .ubx-prog{margin:0 4px 14px}
+ .ubx-toc button{padding:7px 12px!important;font-size:14.5px!important}
+}
 </style>
 <div class="ubx-bar" id="ubxBar"><button class="ubx-back" id="ubxBack" type="button"><span aria-hidden="true">←</span> Back</button>
  <a class="ubx-brand" href="../index.html#s-hero">unnati<i>.</i></a>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v114)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v115)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -806,6 +806,7 @@ body.shot #wxchip{display:none!important}
 .cs-gal2 .wide{grid-column:1/-1}
 .cs-gal2 .cs-fig{position:relative;border-radius:20px;box-shadow:6px 6px 0 var(--hard)}
 .cs-gal2 .cs-fig img,.cs-gal2 .cs-fig video{width:100%;height:auto;max-height:80vh;object-fit:contain;aspect-ratio:auto!important}
+.cs-gal2.gP{grid-template-columns:repeat(3,1fr)}.cs-gal2.gP .cs-fig img{aspect-ratio:4/5!important;width:100%!important;height:auto!important;object-fit:cover!important;border-radius:14px;max-height:none!important}@media(max-width:860px){.cs-gal2.gP{grid-template-columns:1fr 1fr}}
 .cs-gal2.g2 .cs-fig img,.cs-gal2.g4 .cs-fig img,.cs-gal2.gN .cs-fig:not(.wide) img{max-height:62vh}
 .cs-gal2 .cs-fig figcaption{font:500 13px/1.4 var(--sans);color:var(--lede);padding:12px 16px}
 .cs-gal2 .cs-fig.is-vid figcaption::before{content:"▶ ";color:var(--pc)}
@@ -1129,6 +1130,8 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 .dm-bar a{font-weight:600;color:var(--pc,#1f5cff);text-decoration:none;white-space:nowrap}
 .cs-demo iframe{display:block;width:100%;height:min(80vh,760px);border:0;background:#fbf8f3}
 @media(max-width:860px){.stg{grid-template-columns:1fr;gap:22px;padding:30px 0 0 24px;border-radius:22px;min-height:0}.stg-t{padding:0 24px 0 0;max-width:none}.stg-t h3{font-size:28px}.stg.two .stg-m{flex-direction:column;gap:10px}.cs-demo iframe{height:78vh}}
+/* (v115) folder tab sits flush with the folder body (it stuck out 2px once the outlines were removed) */
+.fd-back{border:0!important;border-radius:0 22px 22px 22px!important}.fd-back::before{left:0!important;top:calc(-11% + 1px)!important;border:0!important}
 /* (v107) all-projects page: category chips under each title */
 .pp.pp-cover{width:88%;aspect-ratio:3/2;top:0}
 .pj-card.fold:hover .pp.pp-cover{transform:translateY(-10%) rotate(-1deg)}
@@ -1340,6 +1343,7 @@ const PROJ=[
     feat:[['1 · Set up the event','Event details, venue, booths, fees and tickets: nothing else works without them.'],['2 · Bring vendors in','Invites, Stripe and tax setup, readiness checks: a vendor who cannot take payments cannot sell.'],['3 · Approve what sells','Inventory upload and review with live market prices, plus auction locks.'],['4 · Run the floor','Card reader, cash and online sales flowing into live GMV dashboards.'],['5 · Close the books','Wallet, payouts and per-vendor reports, so the event ends with one set of numbers.'],['6 · Plan the next one','The AI planning assistant, once the core event loop was solid.']]},
    {h:'Product metrics',nav:'Metrics',media:[{vid:LV('eo-settle'),cap:'GMV, fees and payouts per event (sample data)'}],p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
     feat:[['North star','GMV captured on WRTH per event: every card-reader, cash and online sale counted once.'],['Vendor readiness','Share of invited vendors who can sell by doors: Stripe connected, tax done, items approved.'],['Inventory review','Items approved before doors, and how many are flagged as priced far from market.'],['Data accuracy','Ticket, registration and sales syncs matching the source systems, checked before go-live.'],['Organizer effort','Steps from "new event" to doors, and time spent reconciling after.']]},
+   {h:'Events we ran',nav:'Events',p:['A few of the WRTH MRKT events from this year, as WRTH announced them on LinkedIn: trading cards, sneakers, art, cosplay and tech, from Wynwood to San Francisco.'],media:[{img:'assets/img/eo/events/world-cup-soiree.webp',cap:'World Cup Soirée · WRTH MRKT × Tribaja · Wynwood, Jul 19',pst:1},{img:'assets/img/eo/events/cosplay-culture.webp',cap:'Cosplay & Culture · WRTH × Tribaja · Flynn’s Arcade, Aug 21',pst:1},{img:'assets/img/eo/events/mrkt-sept.webp',cap:'WRTH MRKT · September',pst:1},{img:'assets/img/eo/events/mrkt-first-edition.webp',cap:'WRTH MRKT: First Edition · Wynwood, Oct 3 · 600+ attending',pst:1},{img:'assets/img/eo/events/activations.webp',cap:'Live activations at First Edition: valuation, authentication, NFC tagging',pst:1},{img:'assets/img/eo/events/mrkt-sf.webp',cap:'WRTH MRKT · SF Tech Week, Oct 7',pst:1}]},
    {h:'How it changed the events business',nav:'Impact',media:[{img:'assets/img/eo/live.webp',cap:'Offline sales, captured live'}],p:['WRTH turned collectibles events from a cash-and-spreadsheet business into a data business. The money that changes hands at sneaker conventions, card shows and art fairs was captured, priced and settled in one place.','That changed the economics for everyone in the room: organizers could see and grow their revenue in real time, vendors got paid in full through one flow, and WRTH gained the offline resale data the rest of the market could not see. Events are a huge source of revenue for WRTH, and now they run on WRTH\'s own platform.'],
     feat:[['For organizers','One system of record for every event: live GMV, fees and payouts instead of reconciling for weeks after.'],['For vendors','From an emailed invite to ready-to-sell in one flow, with market prices beside their items and payouts through Stripe.'],['For WRTH','6 live events, 5 organizers, 500+ vendors and 20,000+ attendees on one platform, turning offline sales into data and revenue.'],['For the market','Collectibles prices and sales from physical events, visible and comparable in one place.']],
     quote:'Events went from cash and spreadsheets to one live number.'},
@@ -2426,7 +2430,7 @@ const ctTop=(mode,p,i)=>{const N=PROJ.length,secs=(p&&p.secs)||[];const nx=p&&PR
  <button class="ct-burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
  ${mode==='case'&&secs.length?`<div class="ct-ch"><span class="ct-now" aria-live="polite"><b>Intro</b><span> · ${secs.length} sections</span></span><div class="ct-chips">${secs.map((s,k)=>`<button data-to="${k}"><i>${pad(k+1)}</i>${esc(s.nav||s.h)}</button>`).join('')}</div></div><div class="cs-prog" aria-hidden="true"><i></i></div>`:''}</div>`};
 const isVid=m=>!!(m.vid||m.hls||m.mp4||m.yt);
-const pjGal=M=>{const n=M.length,cls=n===1?'g1':n===2?'g2':n===4?'g4':'gN';
+const pjGal=M=>{const n=M.length,cls=M.every(m=>m.pst)?'gP':n===1?'g1':n===2?'g2':n===4?'g4':'gN';
  return `<div class="cs-gal2 ${cls}">${M.map((m,j)=>`<figure class="cs-fig${(cls==='gN')&&j===0?' wide':''}${isVid(m)?' is-vid':''}">${pjMedia(m,n<=2||j===0)}${(m.vid&&m.vid.mp4)||m.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div>`};
 const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s.tour||s.chart||s.reel||s.stages||s.demo,nxt=all[k+1];
  const media=s.media&&s.media.length?pjGal(s.media):'';
@@ -3293,5 +3297,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v112): Project preview cards no longer crop their videos and pictures; each card takes its own media's shape.
   2026-12-15 (v113): Arc live app now uses Unnati's illustrations throughout, and every Arc case-study screenshot was re-shot to show them. Digital gallery: a recorded tour of the live gallery site, plus a side-by-side video of how data flows between the Events Platform and the gallery.
   2026-12-15 (v114): New Rizz & Fall cover for the all-projects page: the title, the slang-word tower and a strip of word chips, so it reads clearly inside the folder.
+  2026-12-15 (v115): Rizz & Fall story gets the contents rail on the left like the other case studies. Folder tab on the all-projects page no longer juts out. Events Platform case study gets an "Events we ran" section with WRTH MRKT flyers from WRTH's LinkedIn.
 -->
 </html>
