@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<!--
+  WRTH Event Organizer Platform, redesigned: clickable prototype
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+  Change history:
+    2026-12-15 — Created: redesign of the Event Organizer Platform around the event lifecycle
+                 (Plan, Invite, Approve, Run, Settle), with a Today command centre, a vendor readiness pipeline,
+                 an inventory review queue with market prices, a drag-to-assign floor plan, a live floor,
+                 a settle-up screen, a create-event wizard with live landing preview and an AI planning assistant.
+                 All names, events, vendors, items and numbers in this prototype are sample data.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRTH Event Organizer, redesigned</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--paper:#fff;--ink:#141310;--ink2:#4b4740;--mute:#8b857b;--line:rgba(20,19,16,.08);--gold:#b68d40;--gold2:#f4ead6;--gold3:#8a6a2c;
+--green:#1f8a5b;--green2:#e2f3ea;--red:#c8432b;--red2:#fbe6e1;--blue:#2f5bd3;--blue2:#e6edfc;--sun2:#fff3d1;
+--ui:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--r:18px;--sh:0 1px 2px rgba(20,19,16,.04),0 8px 24px rgba(20,19,16,.06);--sh2:0 24px 60px -20px rgba(20,19,16,.35)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.k{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap;transition:.15s}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{box-shadow:0 8px 20px rgba(20,19,16,.25)}
+.btn.gold{background:var(--gold);color:#fff}.btn.gold:hover{background:var(--gold3)}
+.btn.soft{background:rgba(20,19,16,.06)}.btn.soft:hover{background:rgba(20,19,16,.1)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.g{background:var(--green2);color:var(--green)}.pill.r{background:var(--red2);color:var(--red)}.pill.y{background:var(--sun2);color:#8a6200}.pill.b{background:var(--blue2);color:var(--blue)}.pill.n{background:rgba(20,19,16,.06);color:var(--ink2)}.pill.au{background:var(--gold2);color:var(--gold3)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.live .dot{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25}}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh)}
+/* shell */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;background:#121110;color:#e9e3d6;padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-family:var(--serif);font-size:26px;letter-spacing:.06em;color:var(--gold)}
+.logo small{font:600 10.5px var(--ui);letter-spacing:.12em;color:#8f887a;text-transform:uppercase;margin-top:4px}
+.org{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:14px}
+.org .av{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#121110;display:grid;place-items:center;font-weight:700}
+.org b{display:block;font-size:13.5px}.org small{color:#8f887a;font-size:11.5px}
+.sb .grp{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#6f695e;text-transform:uppercase;padding:12px 10px 6px}
+.sb a.nv{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:10px;color:#c9c2b4;font-weight:500;font-size:14px}
+.sb a.nv:hover{background:rgba(255,255,255,.05)}.sb a.nv.on{background:rgba(182,141,64,.16);color:#fff}.sb a.nv.on svg{color:var(--gold)}
+.sb a.nv svg{width:18px;height:18px;flex:none}.sb a.nv .n{margin-left:auto;font-size:11px;font-weight:700;background:var(--gold);color:#121110;border-radius:99px;padding:1px 7px}
+.sb .ask{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(182,141,64,.28),rgba(182,141,64,.08));color:#fff;font-size:13px;text-align:left}
+.sb .ask i{width:32px;height:32px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none;color:#121110}
+.sb .ask small{display:block;color:#bdb5a6;font-size:11.5px}
+.main{padding:26px 34px 80px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.top h1{font-size:30px}.top .sp{flex:1}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;background:var(--paper);box-shadow:var(--sh);color:var(--mute);min-width:260px;font-size:13.5px}
+.search kbd{margin-left:auto;font:600 11px var(--ui);background:rgba(20,19,16,.06);border-radius:6px;padding:2px 6px;color:var(--ink2)}
+.pg{display:none;animation:in .4s cubic-bezier(.2,.8,.2,1)}.pg.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{padding:18px 18px 14px;position:relative;overflow:hidden}.stat span{font-size:12.5px;color:var(--ink2)}.stat b{display:block;font-size:28px;letter-spacing:-.03em;margin:4px 0 2px}.stat small{font-size:12px;color:var(--mute)}
+.stat .up{color:var(--green);font-weight:600}.stat svg.sp{position:absolute;right:14px;bottom:14px;width:90px;height:32px}
+.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.sec{padding:20px}.sec h3{font-size:16px;margin-bottom:4px}.sec .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.hd .sp{flex:1}
+/* needs you */
+.need{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.need:first-of-type{border-top:0}
+.need .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.need .ic svg{width:18px;height:18px}
+.need .t{flex:1;min-width:0}.need .t b{display:block;font-size:14px}.need .t small{color:var(--mute);font-size:12.5px}
+.need.done{opacity:.45}.need.done .btn{pointer-events:none}
+/* lifecycle */
+.life{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:6px 0 4px;position:relative}
+.life .st{padding:12px 10px 0;position:relative}.life .st::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px;background:rgba(20,19,16,.07)}
+.life .st.done::before{background:var(--gold)}.life .st.cur::before{background:linear-gradient(90deg,var(--gold) var(--p),rgba(20,19,16,.07) var(--p))}
+.life .st b{display:block;font-size:13px;margin-top:6px}.life .st small{font-size:12px;color:var(--mute)}
+.ev-card{padding:18px 20px;margin-bottom:14px}
+.ev-h{display:flex;gap:14px;align-items:center}
+.ev-h .th{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#1b1916,#3a2f1c);display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:24px;flex:none}
+.ev-h b{font-size:16px;display:block}.ev-h small{color:var(--mute)}.ev-h .sp{flex:1}
+/* tables */
+table{width:100%;border-collapse:collapse}th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}tr:last-child td{border-bottom:0}
+tr.rowl{cursor:pointer}tr.rowl:hover td{background:#faf8f4}
+.who{display:flex;gap:10px;align-items:center}.who .av{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none}.who b{display:block;font-size:14px}.who small{color:var(--mute);font-size:12px}
+/* event workspace */
+.crumb{font-size:13px;color:var(--mute);margin-bottom:6px}.crumb a{color:var(--ink2)}
+.phase{display:flex;gap:8px;margin:18px 0 22px;overflow-x:auto;padding-bottom:4px}
+.phase button{flex:1;min-width:130px;text-align:left;padding:12px 14px;border-radius:14px;background:var(--paper);box-shadow:var(--sh);position:relative;transition:.15s}
+.phase button b{display:block;font-size:14px}.phase button small{font-size:12px;color:var(--mute)}
+.phase button .bar{height:4px;border-radius:4px;background:rgba(20,19,16,.07);margin-top:10px;overflow:hidden}.phase button .bar i{display:block;height:100%;background:var(--gold)}
+.phase button.on{background:var(--ink);color:#fff}.phase button.on small{color:#bdb5a6}.phase button.on .bar{background:rgba(255,255,255,.15)}
+.phase button .bl{position:absolute;right:10px;top:10px}
+.tab{display:none}.tab.on{display:block;animation:in .35s}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:#efebe4;border-radius:16px;padding:10px;min-height:280px}
+.col h4{margin:2px 4px 10px;font-size:12.5px;display:flex;justify-content:space-between;color:var(--ink2)}
+.vc{background:var(--paper);border-radius:12px;padding:10px 11px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:13px}
+.vc b{display:block;font-size:13.5px}.vc small{color:var(--mute);font-size:11.5px}.vc .chk{display:flex;gap:4px;margin-top:8px}.vc .chk i{flex:1;height:4px;border-radius:4px;background:rgba(20,19,16,.08)}.vc .chk i.on{background:var(--green)}
+.vc .act{margin-top:8px;display:flex;gap:6px}
+/* inventory */
+.inv{display:grid;grid-template-columns:1fr 360px;gap:18px}
+.it{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;cursor:pointer;transition:.15s}.it:hover{background:#faf8f4}.it.sel{background:var(--gold2)}
+.it .ph{width:52px;height:52px;border-radius:12px;flex:none;display:grid;place-items:center}
+.it .t{flex:1;min-width:0}.it .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .t small{color:var(--mute);font-size:12px}
+.it .pr{text-align:right}.it .pr b{display:block}.it .pr small{font-size:12px}
+.detail{padding:20px;position:sticky;top:20px;align-self:start}
+.detail .big{height:200px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.mk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}.mk div{background:#faf8f4;border-radius:12px;padding:10px}.mk span{font-size:11.5px;color:var(--mute)}.mk b{display:block;font-size:16px}
+.keys{font-size:12px;color:var(--mute);margin-top:10px}.keys kbd{font:600 11px var(--ui);background:rgba(20,19,16,.07);border-radius:6px;padding:2px 6px;color:var(--ink2)}
+/* floor */
+.floor{display:grid;grid-template-columns:1fr 260px;gap:18px}
+.plan{position:relative;background:#faf8f4;border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;background-image:radial-gradient(rgba(20,19,16,.08) 1px,transparent 1.2px);background-size:18px 18px}
+.booth{aspect-ratio:1.2;border-radius:12px;border:2px dashed rgba(20,19,16,.18);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mute);transition:.15s;background:rgba(255,255,255,.7);padding:4px}
+.booth b{display:block;font-size:13px;color:var(--ink)}.booth.full{border:0;background:var(--paper);box-shadow:var(--sh)}.booth.over{border-color:var(--gold);background:var(--gold2)}
+.booth.aisle{border:0;background:none;grid-column:span 6;aspect-ratio:auto;height:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.booth.stage{grid-column:span 2;border:0;background:#1b1916;color:var(--gold);aspect-ratio:auto}
+.drag{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--paper);box-shadow:var(--sh);margin-bottom:8px;cursor:grab;font-size:13px}.drag:active{cursor:grabbing}.drag .av{width:28px;height:28px;border-radius:8px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+/* live */
+.ticker{font-size:54px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.feedl{max-height:330px;overflow:hidden}.sale{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;animation:in .4s}
+.sale .av{width:30px;height:30px;border-radius:9px;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.bars{display:flex;flex-direction:column;gap:10px}.brow{display:grid;grid-template-columns:120px 1fr 80px;gap:10px;align-items:center;font-size:13px}.brow i{display:block;height:10px;border-radius:6px;background:var(--gold);transition:width .6s}
+/* wizard */
+.wiz{display:grid;grid-template-columns:1fr 420px;gap:22px}
+.steps{display:flex;gap:6px;margin-bottom:20px}.steps i{flex:1;height:5px;border-radius:5px;background:rgba(20,19,16,.08)}.steps i.on{background:var(--gold)}
+.field{margin-bottom:14px}.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;height:44px;border-radius:12px;border:1px solid rgba(20,19,16,.12);padding:0 14px;font:inherit;background:#fff}
+.field textarea{height:88px;padding:12px 14px;resize:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.types button{padding:12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,19,16,.1);text-align:left;font-size:13px}.types button b{display:block}.types button.on{box-shadow:inset 0 0 0 2px var(--gold);background:var(--gold2)}
+.prev{position:sticky;top:20px;align-self:start;border-radius:22px;overflow:hidden;background:#121110;color:#fff;box-shadow:var(--sh2)}
+.prev .hero{height:190px;background:linear-gradient(160deg,#2b2214,#121110 70%);position:relative;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.prev .hero::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--gold),transparent 70%);opacity:.5}
+.prev h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;position:relative;z-index:1}
+.prev .b{padding:18px 22px 22px;background:#fff;color:var(--ink)}.prev .b p{color:var(--ink2);font-size:13.5px;margin:0 0 12px}
+.prev .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}.prev .meta div{background:#faf8f4;border-radius:10px;padding:8px 10px}.prev .meta span{display:block;color:var(--mute);font-size:11px}
+/* assistant */
+.ai{position:fixed;inset:0;z-index:50;background:rgba(18,17,16,.55);backdrop-filter:blur(6px);display:grid;place-items:start center;padding-top:8vh}.ai[hidden]{display:none}
+.ai .box{width:min(720px,94vw);background:var(--paper);border-radius:24px;box-shadow:var(--sh2);overflow:hidden}
+.ai .in{display:flex;gap:12px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.ai .mic{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;flex:none;position:relative}
+.ai .mic.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);animation:ring 1.2s infinite}@keyframes ring{to{transform:scale(1.35);opacity:0}}
+.ai .q{flex:1;font-size:16px;min-height:24px}.ai .q.ph{color:var(--mute)}
+.ai .res{padding:16px 18px 18px;max-height:62vh;overflow:auto}
+.sug{display:flex;flex-wrap:wrap;gap:8px}.sug button{padding:8px 12px;border-radius:99px;background:rgba(20,19,16,.05);font-size:13px}
+.plan2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pc{border-radius:16px;padding:14px;background:#faf8f4;animation:in .4s both}.pc .k{display:block;margin-bottom:6px}.pc b{display:block;font-size:14.5px}.pc small{color:var(--mute);font-size:12px;display:block;margin:2px 0 10px}
+.wave{display:flex;gap:3px;align-items:center;height:20px}.wave i{width:3px;border-radius:3px;background:var(--gold);animation:wv .9s infinite ease-in-out}.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+@keyframes wv{0%,100%{height:4px}50%{height:18px}}
+/* integrations */
+.ints{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.int{padding:18px}.int .lg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;margin-bottom:12px}
+.int b{display:block;font-size:15px}.int p{color:var(--ink2);font-size:13px;margin:6px 0 12px}
+
+.planw{display:grid;grid-template-columns:340px 1fr;gap:18px}.pform{align-self:start;position:sticky;top:20px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips2 button{height:32px;padding:0 12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(20,19,16,.12);font-size:12.5px}.chips2 button.on{background:var(--ink);color:#fff;box-shadow:none}
+.chat{display:flex;flex-direction:column;min-height:560px;overflow:hidden}.msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:640px}
+.msg{display:flex;gap:12px;animation:in .35s}.msg p{margin:4px 0 0;color:var(--ink2)}.msg .bot{width:34px;height:34px;border-radius:50%;background:#121110;color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:18px;flex:none}
+.msg.me{justify-content:flex-end}.msg.me div{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:70%}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}.opt{background:#faf8f4;border-radius:14px;padding:12px}.opt .k{display:block;margin-bottom:4px}.opt b{display:block}.opt small{display:block;color:var(--mute);font-size:12px;margin:2px 0 8px}.opt .pr{font-size:16px;font-weight:700;display:block;margin-bottom:8px}
+.cin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.cin input{flex:1;height:42px;border-radius:12px;border:1px solid rgba(20,19,16,.12);padding:0 14px;font:inherit}
+.typing{display:flex;gap:4px;padding:8px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:wv2 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes wv2{50%{opacity:.2}}
+.tabs2b{display:flex;gap:6px}.tabs2b button{height:32px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--ink2)}.tabs2b button.on{background:var(--ink);color:#fff}
+.gantt{display:flex;flex-direction:column;gap:6px;margin-top:4px}.gr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:13px}.gr .lane{position:relative;height:26px;background:repeating-linear-gradient(90deg,rgba(20,19,16,.05) 0 1px,transparent 1px calc(100%/12));border-radius:8px}
+.gr .sch{position:absolute;top:3px;bottom:3px;border-radius:6px;background:rgba(20,19,16,.08)}.gr .clk{position:absolute;top:6px;bottom:6px;border-radius:5px;background:var(--gold)}.gr .clk.warn{background:var(--red)}
+.ghd{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:11px;color:var(--mute)}.ghd div{display:flex;justify-content:space-between}
+@media(max-width:1100px){.planw{grid-template-columns:1fr}.pform{position:static}}
+@media(max-width:760px){.gr,.ghd{grid-template-columns:90px 1fr}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:500;opacity:0;transition:.3s;z-index:80;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.sample{position:fixed;right:16px;bottom:16px;z-index:40;font-size:11.5px;font-weight:600;background:var(--paper);box-shadow:var(--sh);padding:7px 12px;border-radius:99px;color:var(--ink2)}
+.mobnav{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:1fr 1fr}.grid2,.inv,.floor,.wiz{grid-template-columns:1fr}.ints{grid-template-columns:1fr 1fr}.prev{position:static}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sb{display:none}.main{padding:18px 16px 96px}.top{flex-wrap:wrap}.top h1{font-size:25px}.search{display:none}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}.stat b{font-size:22px}.stat svg.sp{display:none}.life{grid-template-columns:repeat(5,1fr)}.life .st small{display:none}.life .st b{font-size:11px}
+ .ints,.plan2,.types{grid-template-columns:1fr}.row{grid-template-columns:1fr}.ticker{font-size:40px}.brow{grid-template-columns:90px 1fr 64px}
+ .mobnav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:#121110;border-radius:20px;padding:6px;justify-content:space-around}
+ .mobnav a{display:grid;place-items:center;gap:2px;font-size:10.5px;color:#bdb5a6;padding:6px 8px;border-radius:12px}.mobnav a.on{color:#fff;background:rgba(182,141,64,.25)}.mobnav svg{width:20px;height:20px}
+ .sample{bottom:84px}.plan{grid-template-columns:repeat(3,1fr)}.booth.aisle{grid-column:span 3}.booth.stage{grid-column:span 3}td,th{padding:10px 8px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sb">
+  <div class="logo">WRTH<small>Organizer</small></div>
+  <div class="org"><span class="av">CC</span><div><b>Coastline Collectors</b><small>Organizer · 3 events</small></div></div>
+  <a class="nv" href="#/today" data-nav="today"><i data-i="home"></i>Today<span class="n" id="navN">5</span></a>
+  <a class="nv" href="#/events" data-nav="events"><i data-i="cal"></i>Events</a>
+  <div class="grp">Current event</div>
+  <a class="nv" href="#/event/setup" data-nav="event"><i data-i="star"></i>Miami Card Show</a>
+  <a class="nv" href="#/live" data-nav="live"><i data-i="pulse"></i>Live floor</a>
+  <div class="grp">Logistics</div>
+  <a class="nv" href="#/plan" data-nav="plan"><i data-i="spark"></i>Plan with AI</a>
+  <a class="nv" href="#/staff" data-nav="staff"><i data-i="users"></i>Staff &amp; shifts<span class="n" id="staffN">3</span></a>
+  <div class="grp">Money</div>
+  <a class="nv" href="#/settle" data-nav="settle"><i data-i="wallet"></i>Settle up</a>
+  <div class="grp">Workspace</div>
+  <a class="nv" href="#/integrations" data-nav="integrations"><i data-i="plug"></i>Integrations</a>
+  <a class="nv" href="vendor.html#/journey"><i data-i="swap"></i>Vendor view</a>
+  <button class="ask" id="openAI"><i data-i="mic"></i><span><b>Ask WRTH</b><small>Plan anything by voice · ⌘K</small></span></button>
+ </aside>
+ <main class="main">
+
+ <!-- TODAY -->
+ <section class="pg" id="p-today">
+  <div class="top"><div><span class="k">Tuesday · 4 days to doors</span><h1>Good morning, <span class="serif">Unnati</span></h1></div><span class="sp"></span><div class="search" data-ai><i data-i="search"></i>Search or ask anything<kbd>⌘K</kbd></div><a class="btn pri" href="#/new"><i data-i="plus"></i>New event</a></div>
+  <div class="stats">
+   <div class="card stat"><span>Projected GMV</span><b>$1.42M</b><small><span class="up">↑ 18%</span> vs last show</small><svg class="sp" viewBox="0 0 90 32"><path d="M0 26 L12 22 L24 24 L36 16 L48 18 L60 10 L72 12 L90 3" fill="none" stroke="#b68d40" stroke-width="2.2"/></svg></div>
+   <div class="card stat"><span>Vendors ready to sell</span><b>142 <small style="font-size:15px;color:var(--mute)">/ 186</small></b><small>44 still need Stripe or items</small></div>
+   <div class="card stat"><span>Tickets sold</span><b>3,912</b><small>Ticketmaster, Eventbrite, Luma, Partiful</small></div>
+   <div class="card stat"><span>Items listed</span><b>8,640</b><small>312 waiting for your review</small></div>
+  </div>
+  <div class="grid2">
+   <div>
+    <div class="card ev-card"><div class="ev-h"><span class="th">M</span><div><b>Miami Card &amp; Collectibles Show</b><small>Dec 19 – 20 · Wynwood Hall, Miami · 186 vendors</small></div><span class="sp"></span><a class="btn soft sm" href="#/event/setup">Open event →</a></div>
+     <div class="life" style="margin-top:16px">
+      <div class="st done"><b>Plan</b><small>Venue, booths, tickets</small></div>
+      <div class="st done"><b>Invite</b><small>186 accepted</small></div>
+      <div class="st cur" style="--p:76%"><b>Approve</b><small>76% ready</small></div>
+      <div class="st"><b>Run</b><small>Doors Dec 19, 10 AM</small></div>
+      <div class="st"><b>Settle</b><small>Payouts Dec 22</small></div>
+     </div>
+    </div>
+    <div class="card sec"><div class="hd"><div><h3>Needs you</h3><p class="sub" style="margin:0">Sorted by what blocks doors opening. One tap each.</p></div><span class="sp"></span><span class="pill y" id="needC">5 to do</span></div>
+     <div id="needs"></div></div>
+   </div>
+   <div>
+    <div class="card sec"><h3>Upcoming</h3><p class="sub">Your next three events</p>
+     <div class="need"><span class="ic" style="background:#1b1916;color:var(--gold)"><b class="serif" style="font-size:20px">M</b></span><div class="t"><b>Miami Card &amp; Collectibles Show</b><small>Dec 19 – 20 · 186 vendors</small></div><span class="pill au">Approve</span></div>
+     <div class="need"><span class="ic" style="background:#2a2f3d;color:#cdd6ff"><b class="serif" style="font-size:20px">S</b></span><div class="t"><b>Sole Summit Atlanta</b><small>Jan 24 – 25 · 132 vendors</small></div><span class="pill b">Invite</span></div>
+     <div class="need"><span class="ic" style="background:#2f2433;color:#f0d3ff"><b class="serif" style="font-size:20px">A</b></span><div class="t"><b>Art After Dark, Detroit</b><small>Feb 14 · Gallery · 48 artists</small></div><span class="pill n">Plan</span></div>
+    </div>
+    <div class="card sec" style="margin-top:18px;background:linear-gradient(135deg,#1b1916,#2b2214);color:#fff"><span class="k" style="color:#bfa56e">Ask WRTH</span><h3 style="margin:6px 0 6px;font-size:18px">"Find a venue in Atlanta for 130 booths and get catering quotes."</h3><p style="color:#cfc6b4;font-size:13.5px;margin:0 0 14px">Plan by voice. Venues, logistics and catering come back as one plan you can book in a click.</p><button class="btn gold sm" data-ai>Try it</button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- EVENTS -->
+ <section class="pg" id="p-events">
+  <div class="top"><div><span class="k">All events</span><h1>Events</h1></div><span class="sp"></span><a class="btn pri" href="#/new"><i data-i="plus"></i>New event</a></div>
+  <div class="card" style="padding:6px 8px"><table><thead><tr><th>Event</th><th class="hide-m">Dates</th><th>Stage</th><th class="hide-m">Vendors</th><th>GMV</th></tr></thead><tbody>
+   <tr class="rowl" data-go="#/event/setup"><td><div class="who"><span class="av" style="background:#1b1916;color:var(--gold)">M</span><div><b>Miami Card &amp; Collectibles Show</b><small>Wynwood Hall · Collectibles market</small></div></div></td><td class="hide-m">Dec 19 – 20</td><td><span class="pill au">Approve · 76%</span></td><td class="hide-m">186</td><td><b>$1.42M</b> <small style="color:var(--mute)">projected</small></td></tr>
+   <tr class="rowl"><td><div class="who"><span class="av" style="background:#2a2f3d">S</span><div><b>Sole Summit Atlanta</b><small>Georgia World Hall · Sneaker convention</small></div></div></td><td class="hide-m">Jan 24 – 25</td><td><span class="pill b">Invite · 54%</span></td><td class="hide-m">132</td><td>—</td></tr>
+   <tr class="rowl"><td><div class="who"><span class="av" style="background:#2f2433">A</span><div><b>Art After Dark, Detroit</b><small>Eastern Market Shed 5 · Gallery</small></div></div></td><td class="hide-m">Feb 14</td><td><span class="pill n">Plan · 20%</span></td><td class="hide-m">48</td><td>—</td></tr>
+   <tr class="rowl"><td><div class="who"><span class="av" style="background:#4a3f2c">H</span><div><b>Holiday Trade Night, Houston</b><small>Post Houston · Trading cards</small></div></div></td><td class="hide-m">Nov 22</td><td><span class="pill g">Settled</span></td><td class="hide-m">164</td><td><b>$968K</b></td></tr>
+  </tbody></table></div>
+ </section>
+
+ <!-- EVENT WORKSPACE -->
+ <section class="pg" id="p-event">
+  <div class="crumb"><a href="#/events">Events</a> / Miami Card &amp; Collectibles Show</div>
+  <div class="top" style="margin-bottom:0"><div><h1>Miami Card &amp; <span class="serif">Collectibles Show</span></h1><p style="color:var(--mute);margin:4px 0 0">Dec 19 – 20 · Wynwood Hall, Miami · Doors 10 AM ET</p></div><span class="sp"></span><a class="btn soft" href="#/live"><span class="dot" style="color:var(--red)"></span>Live floor</a></div>
+  <div class="phase" id="phase">
+   <button data-t="setup"><b>1 · Setup</b><small>Venue, booths, fees, tickets</small><div class="bar"><i style="width:100%"></i></div></button>
+   <button data-t="vendors"><b>2 · Vendors</b><small>142 of 186 ready</small><div class="bar"><i style="width:76%"></i></div><span class="pill y bl">44</span></button>
+   <button data-t="inventory"><b>3 · Inventory</b><small>312 to review</small><div class="bar"><i style="width:64%"></i></div><span class="pill y bl">312</span></button>
+   <button data-t="floor"><b>4 · Floor plan</b><small>171 of 186 booths</small><div class="bar"><i style="width:92%"></i></div></button>
+   <button data-t="tickets"><b>5 · Tickets</b><small>3,912 sold</small><div class="bar"><i style="width:82%"></i></div></button>
+  </div>
+
+  <div class="tab" id="t-setup"><div class="grid2"><div class="card sec"><h3>Event setup</h3><p class="sub">Everything a vendor sees before they say yes. All set.</p>
+   <table><tbody>
+    <tr><td>Venue</td><td><b>Wynwood Hall</b> · 2250 NW 2nd Ave, Miami</td><td><span class="pill g">Done</span></td></tr>
+    <tr><td>Booths</td><td><b>186</b> · 10×10 $450 · 10×20 $800</td><td><span class="pill g">Done</span></td></tr>
+    <tr><td>Fees</td><td>Organizer's fee <b>3%</b>, paid by buyers · WRTH fee 10%</td><td><span class="pill g">Done</span></td></tr>
+    <tr><td>Tickets</td><td>GA $25 · VIP $80 · cross-posted to Ticketmaster, Eventbrite, Luma, Partiful</td><td><span class="pill g">Synced</span></td></tr>
+    <tr><td>Registration</td><td>Vendor sign-ups sync to HubSpot</td><td><span class="pill g">Synced</span></td></tr>
+    <tr><td>Deadlines</td><td>Items Dec 12 · Stripe Dec 14</td><td><span class="pill y">Passed</span></td></tr>
+   </tbody></table></div>
+   <div class="card sec"><h3>Landing page</h3><p class="sub">Live at wrth.it/e/miami-card-show</p><div class="prev" style="position:static;box-shadow:none"><div class="hero"><span class="k" style="color:#bfa56e;position:relative;z-index:1">Dec 19 – 20 · Miami</span><h2>Miami Card &amp; Collectibles Show</h2></div><div class="b"><p>186 dealers, grading on site and a Saturday night auction. Cards, sneakers, comics and watches.</p><div class="meta"><div><span>Tickets</span>GA $25 · VIP $80</div><div><span>Vendors</span>186 booths</div></div></div></div></div>
+  </div></div>
+
+  <div class="tab" id="t-vendors">
+   <div class="hd"><div><h3>Vendor readiness</h3><p class="sub" style="margin:0">Each column is one thing standing between a vendor and their first sale. Nudge a whole column at once.</p></div><span class="sp"></span><button class="btn soft sm" data-toast="Invite link copied">Invite vendors</button></div>
+   <div class="pipe" id="pipe"></div>
+  </div>
+
+  <div class="tab" id="t-inventory">
+   <div class="hd"><div><h3>Review queue</h3><p class="sub" style="margin:0">312 items waiting. Live market prices from Databricks (pricing data from Oracle) flag anything priced far from the market.</p></div><span class="sp"></span><span class="pill n" id="invLeft">312 left</span><button class="btn soft sm" id="apAll">Approve all in range</button></div>
+   <div class="inv"><div class="card" style="padding:8px" id="invList"></div><div class="card detail" id="invDet"></div></div>
+  </div>
+
+  <div class="tab" id="t-floor">
+   <div class="hd"><div><h3>Floor plan</h3><p class="sub" style="margin:0">Drag a vendor onto a booth. 15 booths left to assign.</p></div><span class="sp"></span><button class="btn soft sm" data-toast="Booth emails queued for 171 vendors">Email booth numbers</button></div>
+   <div class="floor"><div class="plan" id="plan"></div><div><span class="k">Unassigned · <b id="unN">6</b></span><div id="unas" style="margin-top:10px"></div></div></div>
+  </div>
+
+  <div class="tab" id="t-tickets"><div class="grid2"><div class="card sec"><h3>Ticket sales</h3><p class="sub">Every ticketing platform, synced every 2 minutes</p><svg viewBox="0 0 600 200" style="width:100%;height:220px"><defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b68d40" stop-opacity=".35"/><stop offset="1" stop-color="#b68d40" stop-opacity="0"/></linearGradient></defs><path d="M0 190 L40 182 L80 176 L120 170 L160 160 L200 150 L240 146 L280 130 L320 118 L360 112 L400 96 L440 80 L480 70 L520 52 L560 38 L600 24 L600 200 L0 200Z" fill="url(#tg)"/><path d="M0 190 L40 182 L80 176 L120 170 L160 160 L200 150 L240 146 L280 130 L320 118 L360 112 L400 96 L440 80 L480 70 L520 52 L560 38 L600 24" fill="none" stroke="#b68d40" stroke-width="3"/></svg></div>
+   <div class="card sec"><h3>By source</h3><p class="sub">3,912 of 4,800 capacity · one total, wherever people bought</p><div class="bars"><div class="brow"><span>Ticketmaster</span><i style="width:100%;background:#026cdf"></i><b>2,140</b></div><div class="brow"><span>Eventbrite</span><i style="width:49%;background:#f05537"></i><b>1,046</b></div><div class="brow"><span>Luma</span><i style="width:21%;background:#1f1f1f"></i><b>448</b></div><div class="brow"><span>Partiful</span><i style="width:13%;background:#7c3aed"></i><b>278</b></div></div><p class="sub" style="margin-top:14px">By type: General $25 · 3,420 · VIP $80 · 492. Scanned at the door; check-ins show on the live floor.</p></div></div></div>
+ </section>
+
+ <!-- LIVE -->
+ <section class="pg" id="p-live">
+  <div class="top"><div><span class="k live" style="color:var(--red)"><span class="dot"></span> Live · Day 1 · 2:41 PM</span><h1>Live <span class="serif">floor</span></h1></div><span class="sp"></span><span class="pill n">Updates every 3 s · sample data</span></div>
+  <div class="grid2">
+   <div class="card sec"><span class="k">Sales today</span><div class="ticker" id="gmv">$412,380</div><p class="sub" style="margin-top:6px"><span id="nSales">1,284</span> sales · card reader, cash and online · your fee <b id="fee">$12,371</b></p>
+    <svg viewBox="0 0 600 150" style="width:100%;height:150px"><path id="spark" d="" fill="none" stroke="#b68d40" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:6px 0 0"><div class="stat" style="background:#faf8f4;border-radius:14px"><span>Checked in</span><b id="chk">2,846</b><small>of 3,912 tickets</small></div><div class="stat" style="background:#faf8f4;border-radius:14px"><span>Vendors selling</span><b>171</b><small>of 186</small></div><div class="stat" style="background:#faf8f4;border-radius:14px"><span>Avg. sale</span><b>$321</b><small>cards lead</small></div></div>
+   </div>
+   <div class="card sec"><h3>Recent sales</h3><p class="sub">As they happen</p><div class="feedl" id="sales"></div></div>
+  </div>
+  <div class="card sec" style="margin-top:18px"><h3>Top vendors right now</h3><p class="sub">By sales today</p><div class="bars" id="topv"></div></div>
+ </section>
+
+
+ <!-- PLAN WITH AI -->
+ <section class="pg" id="p-plan">
+  <div class="top"><div><span class="k">Logistics</span><h1>Plan with <span class="serif">AI</span></h1><p style="color:var(--mute);margin:4px 0 0">Give a few details. Get venues, logistics and catering you can book, then keep chatting to adjust.</p></div><span class="sp"></span><button class="btn soft" data-ai><i data-i="mic"></i>Use voice</button></div>
+  <div class="planw">
+   <div class="card sec pform"><span class="k">Event details</span>
+    <div class="field" style="margin-top:10px"><label>City</label><input id="pCity" value="Atlanta, GA"></div>
+    <div class="row"><div class="field"><label>Dates</label><input id="pDates" value="Jan 24 – 25"></div><div class="field"><label>Booths</label><input id="pBooths" value="130"></div></div>
+    <div class="row"><div class="field"><label>Attendees</label><input id="pPeople" value="4,000"></div><div class="field"><label>Budget</label><input id="pBudget" value="$60,000"></div></div>
+    <label style="font-size:12.5px;font-weight:600;color:var(--ink2)">Find me</label>
+    <div class="chips2" id="pNeeds"><button class="on">Venue</button><button class="on">Catering</button><button class="on">Load-in &amp; freight</button><button>Security</button><button>Floor staff</button><button>Rentals</button></div>
+    <button class="btn gold" id="pGo" style="width:100%;justify-content:center;margin-top:14px"><i data-i="spark"></i>Find options</button>
+    <p class="sub" style="margin:10px 0 0;font-size:12px">Holds and quote requests go out only when you confirm.</p></div>
+   <div class="card chat"><div class="msgs" id="msgs"><div class="msg bt"><span class="bot">W</span><div><b>Ask WRTH</b><p>Tell me the city, dates and size on the left, and I’ll pull venues that fit, freight for load-in and catering for your crowd. Then ask me anything, like “cheaper catering” or “closer to downtown”.</p></div></div></div>
+    <div class="cin"><input id="cIn" placeholder="Ask a follow-up, e.g. “cheaper catering”"><button class="btn pri sm" id="cSend"><i data-i="send"></i></button></div></div>
+  </div>
+ </section>
+
+ <!-- STAFF -->
+ <section class="pg" id="p-staff">
+  <div class="top"><div><span class="k">Miami Card &amp; Collectibles Show · Logistics</span><h1>Staff &amp; <span class="serif">shifts</span></h1></div><span class="sp"></span><button class="btn soft" data-toast="Shift added for Dec 20">Add shift</button><button class="btn pri" id="payG">Pay via Gusto</button></div>
+  <div class="stats"><div class="card stat"><span>On shift now</span><b>14</b><small>of 22 scheduled today</small></div><div class="card stat"><span>Hours clocked</span><b id="hTot">186.5</b><small>across both days</small></div><div class="card stat"><span>Payroll to run</span><b id="pTot">$4,612</b><small>hourly, through your Gusto</small></div><div class="card stat"><span>Needs review</span><b id="rvN">3</b><small>missed clock-outs or overtime</small></div></div>
+  <div class="card sec"><div class="hd"><div><h3>Today’s shifts</h3><p class="sub" style="margin:0">Dec 19 · doors 10 AM – 6 PM · bars show scheduled time, gold is clocked</p></div><span class="sp"></span><div class="tabs2b"><button class="on">Dec 19</button><button>Dec 20</button></div></div>
+   <div class="gantt" id="gantt"></div></div>
+  <div class="card" style="padding:6px 8px;margin-top:18px"><table><thead><tr><th>Person</th><th class="hide-m">Role</th><th>Clocked</th><th>Hours</th><th class="hide-m">Rate</th><th>Pay</th><th></th></tr></thead><tbody id="tsh"></tbody></table></div>
+ </section>
+ <!-- SETTLE -->
+ <section class="pg" id="p-settle">
+  <div class="top"><div><span class="k">Holiday Trade Night, Houston · ended Nov 22</span><h1>Settle <span class="serif">up</span></h1></div><span class="sp"></span><button class="btn soft" data-toast="Report downloaded (CSV)">Download report</button><button class="btn pri" id="sendRep">Send vendor reports</button></div>
+  <div class="stats"><div class="card stat"><span>Total charged</span><b>$968,240</b><small>items, fees and tax</small></div><div class="card stat"><span>Your earnings</span><b>$102,610</b><small>fee + booths + tickets</small></div><div class="card stat"><span>Paid out</span><b>$94,180</b><small>to your bank via Stripe</small></div><div class="card stat"><span>Held</span><b>$8,430</b><small>2 refunds in review</small></div></div>
+  <div class="grid2"><div class="card sec"><h3>Where your money came from</h3><p class="sub">Organizer earnings by source</p><div class="bars"><div class="brow"><span>Organizer's fee</span><i style="width:72%"></i><b>$29,050</b></div><div class="brow"><span>Booth fees</span><i style="width:100%"></i><b>$40,360</b></div><div class="brow"><span>Tickets</span><i style="width:82%"></i><b>$33,200</b></div></div></div>
+   <div class="card sec"><h3>Checklist</h3><p class="sub">Close the event in one pass</p><div class="need"><span class="ic" style="background:var(--green2);color:var(--green)"><i data-i="check"></i></span><div class="t"><b>Sales reconciled</b><small>Card reader, cash and online, counted once</small></div></div><div class="need"><span class="ic" style="background:var(--green2);color:var(--green)"><i data-i="check"></i></span><div class="t"><b>Payouts sent</b><small>164 vendors paid by Stripe</small></div></div><div class="need" id="repRow"><span class="ic" style="background:var(--sun2);color:#8a6200"><i data-i="mail"></i></span><div class="t"><b>Vendor reports</b><small>Each vendor's own sales, by email</small></div><span class="pill y">To send</span></div></div></div>
+ </section>
+
+ <!-- INTEGRATIONS -->
+ <section class="pg" id="p-integrations">
+  <div class="top"><div><span class="k">Workspace</span><h1>Integrations</h1></div></div>
+  <div class="ints">
+   <div class="card int"><span class="lg" style="background:#026cdf">TM</span><b>Ticketmaster</b><p>Ticket sales and door scans, synced every 2 minutes into Tickets and the live floor.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#f05537">EB</span><b>Eventbrite</b><p>Cross-post the event and pull Eventbrite ticket sales into the same totals.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#1f1f1f">LU</span><b>Luma</b><p>Cross-post to Luma for community and VIP lists; RSVPs and tickets flow back here.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#7c3aed">PF</span><b>Partiful</b><p>Cross-post after-parties and preview nights; guest lists sync into attendees.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#ff7a59">HS</span><b>HubSpot</b><p>Vendor and attendee registrations sync both ways, so your CRM stays the same list.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#ff3621">DB</span><b>Databricks pricing</b><p>Live market prices for cards, sneakers and watches, with pricing data from Oracle, used to flag items priced far from market.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#635bff">S</span><b>Stripe</b><p>Card readers, online orders and payouts. Vendors keep their item prices; fees are added on top.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#f45d48">G</span><b>Gusto</b><p>Pay event staff by the hour through your own payroll.</p><span class="pill g">Connected</span></div>
+   <div class="card int"><span class="lg" style="background:#121110;color:var(--gold)">AI</span><b>Ask WRTH</b><p>Voice planning assistant for venues, logistics and catering.</p><button class="btn gold sm" data-ai>Open</button></div>
+  </div>
+ </section>
+
+ <!-- NEW EVENT -->
+ <section class="pg" id="p-new">
+  <div class="crumb"><a href="#/events">Events</a> / New event</div>
+  <div class="top"><div><h1>New <span class="serif">event</span></h1><p style="color:var(--mute);margin:4px 0 0">Four short steps. Your landing page builds itself as you type.</p></div><span class="sp"></span><button class="btn soft" data-ai><i data-i="mic"></i>Plan it with Ask WRTH</button></div>
+  <div class="wiz"><div class="card sec">
+   <div class="steps" id="wsteps"><i class="on"></i><i></i><i></i><i></i></div>
+   <div class="ws" id="ws1"><span class="k">Step 1 of 4 · The basics</span><h3 style="margin:6px 0 16px;font-size:20px">What are you running?</h3>
+    <div class="types" id="types"><button class="on" data-v="Collectibles market"><b>Market</b>Dealers and tables</button><button data-v="Convention"><b>Convention</b>Panels and booths</button><button data-v="Gallery"><b>Gallery</b>Artists and works</button><button data-v="Auction"><b>Auction</b>Lots and bidding</button><button data-v="Pop-up"><b>Pop-up</b>One day, one place</button><button data-v="Show"><b>Show</b>Exhibitors and tickets</button></div>
+    <div class="field"><label>Event name</label><input id="fName" value="Sole Summit Atlanta" maxlength="80"></div>
+    <div class="field"><label>One line for the landing page</label><textarea id="fDesc">130 sneaker dealers, a legit-check station and a Sunday raffle. Buy, sell and trade under one roof.</textarea></div></div>
+   <div class="ws" id="ws2" hidden><span class="k">Step 2 of 4 · When and where</span><h3 style="margin:6px 0 16px;font-size:20px">Dates and venue</h3>
+    <div class="row"><div class="field"><label>Starts</label><input id="fStart" value="Jan 24, 10 AM"></div><div class="field"><label>Ends</label><input id="fEnd" value="Jan 25, 6 PM"></div></div>
+    <div class="field"><label>Venue</label><input id="fVenue" value="Georgia World Hall, Atlanta"></div><div class="field"><label>Time zone</label><select><option>Eastern (ET)</option><option>Central (CT)</option><option>Pacific (PT)</option></select></div></div>
+   <div class="ws" id="ws3" hidden><span class="k">Step 3 of 4 · Booths and money</span><h3 style="margin:6px 0 16px;font-size:20px">How you get paid</h3>
+    <div class="row"><div class="field"><label>Booths</label><input id="fBooths" value="130"></div><div class="field"><label>Booth fee</label><input value="$450"></div></div>
+    <div class="field"><label>Your fee on each sale (paid by buyers, on top)</label><input value="3%"></div>
+    <div class="need" style="border:0;background:var(--gold2);border-radius:14px;padding:12px"><span class="ic" style="background:#fff;color:var(--gold3)"><i data-i="spark"></i></span><div class="t"><b>Projected earnings: $142,000</b><small>130 booths × $450 + 3% of an estimated $1.1M in sales + tickets</small></div></div></div>
+   <div class="ws" id="ws4" hidden><span class="k">Step 4 of 4 · Tickets and deadlines</span><h3 style="margin:6px 0 16px;font-size:20px">Tickets and vendor deadlines</h3>
+    <div class="row"><div class="field"><label>General admission</label><input id="fGA" value="$20"></div><div class="field"><label>VIP early entry</label><input value="$60"></div></div>
+    <div class="row"><div class="field"><label>Items due</label><input value="Jan 17"></div><div class="field"><label>Stripe due</label><input value="Jan 19"></div></div>
+    <label style="font-size:12.5px;font-weight:600;color:var(--ink2)">Cross-post tickets to</label><div class="chips2" id="xpost"><button class="on">Ticketmaster</button><button class="on">Eventbrite</button><button class="on">Luma</button><button>Partiful</button></div>
+    <p class="sub" style="margin-top:10px">Sales from every platform land in one total here. Vendor sign-ups sync to HubSpot.</p></div>
+   <div style="display:flex;gap:10px;margin-top:8px"><button class="btn soft" id="wBack">Back</button><span style="flex:1"></span><button class="btn pri" id="wNext">Continue →</button></div>
+  </div>
+  <div class="prev"><div class="hero"><span class="k" style="color:#bfa56e;position:relative;z-index:1" id="pWhen">Jan 24 – 25 · Atlanta</span><h2 id="pName">Sole Summit Atlanta</h2></div><div class="b"><span class="pill au" id="pType" style="margin-bottom:10px">Collectibles market</span><p id="pDesc"></p><div class="meta"><div><span>Venue</span><b id="pVenue">Georgia World Hall</b></div><div><span>Booths</span><b id="pBooths">130</b></div><div><span>Tickets from</span><b id="pGA">$20</b></div><div><span>On sale at</span>Ticketmaster · Eventbrite · Luma</div></div><button class="btn gold" style="width:100%;justify-content:center;margin-top:14px">Get tickets</button></div></div>
+  </div>
+ </section>
+ </main>
+</div>
+<nav class="mobnav"><a href="#/today" data-nav="today"><i data-i="home"></i>Today</a><a href="#/event/setup" data-nav="event"><i data-i="star"></i>Event</a><a href="#/live" data-nav="live"><i data-i="pulse"></i>Live</a><a href="#/settle" data-nav="settle"><i data-i="wallet"></i>Settle</a><a href="#" data-ai><i data-i="mic"></i>Ask</a></nav>
+
+<div class="ai" id="ai" hidden><div class="box">
+ <div class="in"><button class="mic" id="mic"><i data-i="mic"></i></button><div class="q ph" id="aiQ">Tap the mic and say what you need…</div><button class="btn soft sm" id="aiClose">Esc</button></div>
+ <div class="res" id="aiRes"><span class="k">Try</span><div class="sug" style="margin-top:8px"><button data-q="Find a venue in Atlanta for 130 booths on Jan 24 and get catering quotes">Venue + catering for Atlanta</button><button data-q="Who still hasn't connected Stripe for Miami? Nudge them">Nudge vendors missing Stripe</button><button data-q="Book load-in, security and 12 floor staff for Miami">Staff and logistics for Miami</button></div></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<span class="sample">Redesign prototype · sample data</span>
+
+<script>
+const IC={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',pulse:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9h15"/>',plug:'<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12l5 5L20 7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',box:'<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',map:'<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 13.2c2.8.3 5 2.6 5 5.8"/>',swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',send:'<path d="M4 12l16-8-6 16-2-7z"/>'};
+document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">${IC[e.dataset.i]}</svg>`;e.style.display='inline-grid'});
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const COL=['#b68d40','#2f5bd3','#1f8a5b','#c8432b','#6b4fd3','#0f766e','#a34d8f','#3d4451'];
+/* ---------- needs you ---------- */
+const NEEDS=[['alert','var(--red2)','var(--red)','44 vendors can’t sell yet','31 need Stripe, 13 need items. Deadline passed Dec 14.','Nudge all 44','Reminder sent to 44 vendors','#/event/vendors'],
+ ['box','var(--sun2)','#8a6200','312 items waiting for review','18 are priced 40%+ away from market.','Review','','#/event/inventory'],
+ ['map','var(--blue2)','var(--blue)','15 booths unassigned','Assign before booth emails go out Thursday.','Assign','','#/event/floor'],
+ ['card','var(--gold2)','var(--gold3)','4 card readers not paired','Pair them before load-in on Dec 18.','Send setup link','Pairing link sent to 4 vendors',''],
+ ['mail','var(--green2)','var(--green)','Holiday Trade Night reports ready','164 vendors are waiting for their sales report.','Send reports','Reports sent to 164 vendors','']];
+const needs=document.getElementById('needs');
+needs.innerHTML=NEEDS.map(([i,bg,c,t,s,b,msg,go],k)=>`<div class="need" data-k="${k}"><span class="ic" style="background:${bg};color:${c}"><i data-i="${i}"></i></span><div class="t"><b>${t}</b><small>${s}</small></div>${go?`<a class="btn soft sm" href="${go}">${b}</a>`:`<button class="btn soft sm" data-done="${k}" data-msg="${msg}">${b}</button>`}</div>`).join('');
+needs.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">${IC[e.dataset.i]}</svg>`;e.style.display='inline-grid'});
+let left=5;needs.addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;b.closest('.need').classList.add('done');b.textContent='Done ✓';toast(b.dataset.msg);left--;document.getElementById('needC').textContent=left+' to do';document.getElementById('navN').textContent=left});
+/* ---------- vendors pipeline ---------- */
+const VN=['Gulf Coast Cards','Kicks Republic','Vault 305','Holo Hunters','Time & Tide Watches','Retro Rookie','Slab City','Mint Condition Co.','Grail Lab','Wynwood Comics','PSA Ten Club','Sole Exchange','Chrome Era','Pocket Monsters MIA','Big League Breaks'];
+const STAGES=[['Invited','Haven’t accepted',3,'Resend invite'],['Needs Stripe','Can’t take payments',4,'Nudge all'],['Needs tax info','Stripe done',2,'Nudge all'],['Needs items','No approved items',3,'Nudge all'],['Ready to sell','All set',3,'']];
+let vi=0;const pipe=document.getElementById('pipe');
+pipe.innerHTML=STAGES.map(([h,s,n,btn],si)=>`<div class="col" data-s="${si}"><h4><span>${h}</span><span>${[12,31,8,13,142][si]}</span></h4>${Array.from({length:n},()=>{const v=VN[vi%VN.length],c=COL[vi%8];vi++;return `<div class="vc"><div class="who"><span class="av" style="background:${c};width:26px;height:26px;font-size:11px;border-radius:8px">${v[0]}</span><div><b>${v}</b><small>${s}</small></div></div><div class="chk">${[0,1,2,3].map(x=>`<i class="${x<si?'on':''}"></i>`).join('')}</div></div>`}).join('')}${btn?`<button class="btn soft sm" style="width:100%;justify-content:center" data-toast="${btn==='Resend invite'?'Invites resent to 12 vendors':'Reminder sent to '+[12,31,8,13][si]+' vendors'}">${btn} · ${[12,31,8,13][si]}</button>`:`<span class="pill g" style="margin:4px">142 ready</span>`}</div>`).join('');
+/* ---------- inventory ---------- */
+const ITEMS=[['2023 Prizm Wembanyama Silver PSA 10','Gulf Coast Cards',2400,2150,'Cards','#e6edfc'],['Air Jordan 1 Chicago (2015) DS','Kicks Republic',3100,1950,'Sneakers','#fbe6e1'],['Rolex Submariner 16610 (2003)','Time & Tide Watches',11800,11400,'Watches','#e2f3ea'],['Charizard Base Set Holo PSA 8','Holo Hunters',4200,4350,'Cards','#fff3d1'],['Amazing Spider-Man #300 CGC 9.6','Wynwood Comics',1750,1600,'Comics','#f1e6fb'],['Yeezy 350 Zebra DS','Sole Exchange',420,260,'Sneakers','#fbe6e1'],['Tom Brady Rookie Bowman Chrome','PSA Ten Club',890,940,'Cards','#e6edfc'],['Omega Speedmaster Professional','Time & Tide Watches',5200,5600,'Watches','#e2f3ea']];
+let sel=0,left2=312;const invList=document.getElementById('invList'),invDet=document.getElementById('invDet');
+const flag=(p,m)=>{const d=Math.round((p-m)/m*100);return Math.abs(d)>=25?`<small style="color:var(--red);font-weight:600">${d>0?'+':''}${d}% vs market</small>`:`<small style="color:var(--green);font-weight:600">${d>0?'+':''}${d}% vs market</small>`};
+const glyph=c=>({Cards:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9 7h6M9 17h6"/>',Sneakers:'<path d="M3 16c4 0 6-2 8-6l3 3c2 2 4 3 7 3v2H3z"/>',Watches:'<circle cx="12" cy="12" r="5"/><path d="M9 3h6l1 4M9 21h6l1-4M12 10v2l1.5 1.5"/>',Comics:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/>'}[c]);
+function invRender(){invList.innerHTML=ITEMS.map((it,k)=>`<div class="it${k===sel?' sel':''}${it.done?' done':''}" data-k="${k}" style="${it.done?'opacity:.4':''}"><span class="ph" style="background:${it[5]}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#141310" stroke-width="1.6" stroke-linejoin="round">${glyph(it[4])}</svg></span><div class="t"><b>${it[0]}</b><small>${it[1]} · ${it[4]}</small></div><div class="pr"><b>$${it[2].toLocaleString()}</b>${it.done?`<small>${it.done}</small>`:flag(it[2],it[3])}</div></div>`).join('');
+ const it=ITEMS[sel];invDet.innerHTML=`<div class="big" style="background:${it[5]}"><svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#141310" stroke-width="1.2" stroke-linejoin="round">${glyph(it[4])}</svg></div><span class="k">${it[4]} · ${it[1]}</span><h3 style="font-size:18px;margin:4px 0 0">${it[0]}</h3><div class="mk"><div><span>Listed</span><b>$${it[2].toLocaleString()}</b></div><div><span>Market</span><b>$${it[3].toLocaleString()}</b></div><div><span>Gap</span><b style="color:${Math.abs((it[2]-it[3])/it[3])>=.25?'var(--red)':'var(--green)'}">${Math.round((it[2]-it[3])/it[3]*100)}%</b></div></div><p class="sub" style="margin:0 0 14px">Market price from the last 30 days of sales, via Databricks, with pricing data from Oracle.</p><div style="display:flex;gap:8px"><button class="btn pri" style="flex:1;justify-content:center" id="apv">Approve</button><button class="btn soft" id="rej">Ask to reprice</button></div><div class="keys"><kbd>A</kbd> approve · <kbd>R</kbd> ask to reprice · <kbd>↓</kbd> next</div>`;
+ document.getElementById('apv').onclick=()=>act('Approved');document.getElementById('rej').onclick=()=>act('Reprice asked')}
+function act(s){ITEMS[sel].done=s;left2--;document.getElementById('invLeft').textContent=left2+' left';toast(s==='Approved'?'Approved':'Vendor asked to reprice');const n=ITEMS.findIndex((x,i)=>i>sel&&!x.done);sel=n<0?sel:n;invRender()}
+invList.addEventListener('click',e=>{const r=e.target.closest('.it');if(!r)return;sel=+r.dataset.k;invRender()});
+addEventListener('keydown',e=>{if(!document.getElementById('t-inventory').classList.contains('on')||!location.hash.includes('inventory'))return;if(e.key==='a')act('Approved');if(e.key==='r')act('Reprice asked');if(e.key==='ArrowDown'){sel=Math.min(ITEMS.length-1,sel+1);invRender()}});
+document.getElementById('apAll').onclick=()=>{let n=0;ITEMS.forEach(it=>{if(!it.done&&Math.abs((it[2]-it[3])/it[3])<.25){it.done='Approved';n++}});left2-=n;document.getElementById('invLeft').textContent=left2+' left';toast(`Approved ${n} items priced within 25% of market`);invRender()};
+invRender();
+/* ---------- floor ---------- */
+const plan=document.getElementById('plan');let cells='';const taken={1:'Gulf Coast Cards',2:'Vault 305',3:'Slab City',5:'Grail Lab',6:'Chrome Era',7:'Kicks Republic',9:'Retro Rookie',10:'PSA Ten Club',13:'Holo Hunters',14:'Wynwood Comics',16:'Sole Exchange'};
+for(let i=1;i<=18;i++){if(i===7)cells+=`<div class="booth aisle">Main aisle</div>`;if(i===13)cells+=`<div class="booth aisle">Aisle B</div>`;cells+=taken[i]?`<div class="booth full" data-b="${i}"><div><b>${taken[i]}</b>Booth ${i}</div></div>`:`<div class="booth" data-b="${i}">Booth ${i}<br>Open</div>`}
+cells+=`<div class="booth stage">Grading desk</div><div class="booth stage">Auction stage</div><div class="booth stage">Entrance</div>`;plan.innerHTML=cells;
+const UN=['Time & Tide Watches','Mint Condition Co.','Pocket Monsters MIA','Big League Breaks','Coin Cove','Toy Vault'];
+const unas=document.getElementById('unas');unas.innerHTML=UN.map((v,k)=>`<div class="drag" draggable="true" data-v="${v}"><span class="av" style="background:${COL[k]}">${v[0]}</span>${v}</div>`).join('');
+let dragV=null;unas.addEventListener('dragstart',e=>{dragV=e.target.closest('.drag')});
+plan.addEventListener('dragover',e=>{const b=e.target.closest('.booth:not(.full):not(.aisle):not(.stage)');if(b){e.preventDefault();b.classList.add('over')}});
+plan.addEventListener('dragleave',e=>{const b=e.target.closest('.booth');if(b)b.classList.remove('over')});
+plan.addEventListener('drop',e=>{const b=e.target.closest('.booth:not(.full)');if(!b||!dragV)return;e.preventDefault();assign(b,dragV)});
+function assign(b,d){b.classList.remove('over');b.classList.add('full');b.innerHTML=`<div><b>${d.dataset.v}</b>Booth ${b.dataset.b}</div>`;d.remove();document.getElementById('unN').textContent=unas.children.length;toast(`${d.dataset.v} → booth ${b.dataset.b}`)}
+unas.addEventListener('click',e=>{const d=e.target.closest('.drag');if(!d)return;const b=plan.querySelector('.booth:not(.full):not(.aisle):not(.stage)');if(b)assign(b,d)});
+/* ---------- live ---------- */
+let gmv=412380,ns=1284,ck=2846;const pts=[];for(let i=0;i<40;i++)pts.push(20+i*2.6+Math.sin(i/2)*6);
+const BUY=['Gulf Coast Cards','Kicks Republic','Time & Tide Watches','Holo Hunters','Vault 305','Grail Lab','Slab City','Wynwood Comics'];const WHAT=['Prizm rookie PSA 10','Jordan 4 Bred','Tudor Black Bay','Charizard holo PSA 8','Topps Chrome auto','Dunk Low Panda','Pokemon booster box','X-Men #1 CGC 9.4'];
+const TOP=BUY.slice(0,6).map((v,k)=>[v,[68200,54100,49800,41300,36900,31200][k]]);
+const sales=document.getElementById('sales');
+function sale(){const k=Math.floor(Math.random()*8),amt=Math.round((60+Math.random()*900)/5)*5;gmv+=amt;ns++;ck+=Math.floor(Math.random()*3);
+ document.getElementById('gmv').textContent='$'+gmv.toLocaleString();document.getElementById('nSales').textContent=ns.toLocaleString();document.getElementById('fee').textContent='$'+Math.round(gmv*.03).toLocaleString();document.getElementById('chk').textContent=ck.toLocaleString();
+ const d=document.createElement('div');d.className='sale';d.innerHTML=`<span class="av" style="background:${COL[k]}">${BUY[k][0]}</span><div style="flex:1"><b>${WHAT[k]}</b><div style="color:var(--mute);font-size:12px">${BUY[k]} · ${['Card reader','Cash','Online'][k%3]}</div></div><b>$${amt}</b>`;sales.prepend(d);while(sales.children.length>6)sales.lastChild.remove();
+ const t=TOP.find(x=>x[0]===BUY[k]);if(t)t[1]+=amt;TOP.sort((a,b)=>b[1]-a[1]);document.getElementById('topv').innerHTML=TOP.map(([v,n])=>`<div class="brow"><span>${v}</span><i style="width:${n/TOP[0][1]*100}%"></i><b>$${n.toLocaleString()}</b></div>`).join('');
+ pts.push(pts[pts.length-1]+Math.random()*5);pts.shift();const mx=Math.max(...pts),mn=Math.min(...pts);document.getElementById('spark').setAttribute('d',pts.map((p,i)=>`${i?'L':'M'}${i*600/39} ${140-(p-mn)/(mx-mn||1)*125}`).join(' '))}
+for(let i=0;i<6;i++)sale();let liveT=null;
+/* ---------- settle ---------- */
+document.getElementById('sendRep').onclick=()=>{const r=document.getElementById('repRow');r.querySelector('.pill').className='pill g';r.querySelector('.pill').textContent='Sent';toast('Reports sent to 164 vendors')};
+/* ---------- wizard ---------- */
+let ws=1;const wN=document.getElementById('wNext'),wB=document.getElementById('wBack');
+function wRender(){document.querySelectorAll('.ws').forEach((e,i)=>e.hidden=i+1!==ws);document.querySelectorAll('#wsteps i').forEach((e,i)=>e.classList.toggle('on',i<ws));wN.textContent=ws===4?'Create event':'Continue →';wB.style.visibility=ws===1?'hidden':'visible'}
+wN.onclick=()=>{if(ws<4){ws++;wRender()}else{toast('Event created. Landing page is live.');setTimeout(()=>location.hash='#/events',900)}};wB.onclick=()=>{if(ws>1){ws--;wRender()}};
+const bind=()=>{const v=id=>document.getElementById(id).value;document.getElementById('pName').textContent=v('fName')||'Your event';document.getElementById('pDesc').textContent=v('fDesc');document.getElementById('pVenue').textContent=v('fVenue').split(',')[0];document.getElementById('pBooths').textContent=v('fBooths');document.getElementById('pGA').textContent=v('fGA');document.getElementById('pWhen').textContent=v('fStart').split(',')[0]+' – '+v('fEnd').split(',')[0].replace(/^[A-Za-z]+ /,'')+' · '+(v('fVenue').split(',')[1]||'').trim()};
+document.querySelectorAll('#p-new input,#p-new textarea').forEach(i=>i.addEventListener('input',bind));bind();wRender();
+document.getElementById('xpost').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.toggle('on')});
+document.getElementById('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#types button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('pType').textContent=b.dataset.v});
+/* ---------- assistant ---------- */
+const ai=document.getElementById('ai'),aiQ=document.getElementById('aiQ'),aiRes=document.getElementById('aiRes'),mic=document.getElementById('mic');const aiHome=aiRes.innerHTML;
+const openAI=()=>{ai.hidden=false;aiQ.textContent='Tap the mic and say what you need…';aiQ.classList.add('ph');aiRes.innerHTML=aiHome};
+document.addEventListener('click',e=>{if(e.target.closest('[data-ai]')){e.preventDefault();openAI()}});document.getElementById('openAI').onclick=openAI;
+document.getElementById('aiClose').onclick=()=>ai.hidden=true;ai.addEventListener('click',e=>{if(e.target===ai)ai.hidden=true});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openAI()}if(e.key==='Escape')ai.hidden=true});
+const PLANS={venue:[['Venue','Georgia World Hall','Hall B · 140 booths · Jan 24–25 open','$18,500','Hold dates'],['Venue','Cobb Galleria Centre','120 booths · Jan 24–25 open','$14,200','Hold dates'],['Catering','Southern Table Co.','Concessions for 4,000 · 2 days','$9,800','Request quote'],['Catering','Peach State Coffee Cart','2 carts · VIP lounge','$1,600','Request quote'],['Logistics','Atlanta Event Freight','Load-in Jan 23 · 6 hrs','$3,200','Book'],['Staff','12 floor staff','Paid hourly via Gusto','$4,320','Add to payroll']],
+ stripe:[['Vendors','31 vendors need Stripe','Miami Card Show · deadline passed','','Nudge 31'],['Vendors','13 vendors need items','Inventory due Dec 12','','Nudge 13']],
+ staff:[['Logistics','Load-in crew','Dec 18 · 6 AM – noon','$2,900','Book'],['Security','Coastal Guard Services','4 guards · both days','$3,840','Book'],['Staff','12 floor staff','Paid hourly via Gusto','$4,320','Add to payroll']]};
+function ask(q){aiQ.textContent='';aiQ.classList.remove('ph');mic.classList.add('on');aiRes.innerHTML=`<div class="wave"><i></i><i></i><i></i><i></i><i></i></div>`;let i=0;const t=setInterval(()=>{aiQ.textContent=q.slice(0,i+=3);if(i>=q.length){clearInterval(t);aiQ.textContent=q;mic.classList.remove('on');aiRes.innerHTML=`<span class="k">Thinking…</span>`;setTimeout(()=>answer(q),700)}},40)}
+function answer(q){const key=/stripe|nudge/i.test(q)?'stripe':/staff|security|load/i.test(q)?'staff':'venue';const L=PLANS[key];
+ aiRes.innerHTML=`<p style="margin:0 0 4px;font-size:15px">${key==='venue'?'Here’s a plan for Sole Summit Atlanta. Everything is on hold until you confirm.':key==='stripe'?'44 vendors at the Miami Card Show still can’t sell. Here’s who:':'Here’s load-in, security and staff for the Miami Card Show:'}</p><div class="plan2">${L.map(([k,b,s,p,a],n)=>`<div class="pc" style="animation-delay:${n*.08}s"><span class="k">${k}</span><b>${b}</b><small>${s}</small>${p?`<b style="font-size:16px;margin-bottom:8px">${p}</b>`:''}<button class="btn soft sm" data-pc="${a}">${a}</button></div>`).join('')}</div>${key==='venue'?`<div style="display:flex;gap:10px;margin-top:14px"><button class="btn gold" data-pc="all">Confirm whole plan · $51,620</button><button class="btn soft" data-ai>Change something</button></div>`:''}`}
+aiRes.addEventListener('click',e=>{const s=e.target.closest('[data-q]');if(s)ask(s.dataset.q);const p=e.target.closest('[data-pc]');if(p){if(p.dataset.pc==='all'){aiRes.querySelectorAll('[data-pc]').forEach(b=>{b.textContent='✓ Done';b.disabled=true});toast('Plan confirmed: venue held, quotes requested, crew booked')}else{p.textContent='✓ '+p.textContent;p.disabled=true;toast(p.textContent.replace('✓ ','')+' · done')}}});
+mic.onclick=()=>ask('Find a venue in Atlanta for 130 booths on Jan 24 and get catering quotes');
+
+/* ---------- plan with AI ---------- */
+const msgs=document.getElementById('msgs');
+const addMsg=(h,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':' bt');d.innerHTML=me?`<div>${h}</div>`:`<span class="bot">W</span><div style="flex:1;min-width:0">${h}</div>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const think=()=>addMsg('<div class="typing"><i></i><i></i><i></i></div>');
+const opt=(k,b,s2,p,a)=>`<div class="opt"><span class="k">${k}</span><b>${b}</b><small>${s2}</small>${p?`<span class="pr">${p}</span>`:''}<button class="btn soft sm" data-pc="${a}">${a}</button></div>`;
+function planAI(){const city=document.getElementById('pCity').value.split(',')[0],bo=document.getElementById('pBooths').value,pe=document.getElementById('pPeople').value,da=document.getElementById('pDates').value,bu=document.getElementById('pBudget').value;
+ const needs=[...document.querySelectorAll('#pNeeds button.on')].map(b=>b.textContent);
+ addMsg(`Find ${needs.join(', ').toLowerCase()} for ${bo} booths and ${pe} people in ${city}, ${da}. Budget ${bu}.`,true);const t=think();
+ setTimeout(()=>{t.remove();let h=`<b>Ask WRTH</b><p>Here’s what fits ${bo} booths in ${city} on ${da}, inside ${bu}. Nothing is booked until you confirm.</p>`;
+  if(needs.includes('Venue'))h+=`<div class="opts">${opt('Venue · best fit',city+' World Hall','Hall B · 140 booths · 6 min from downtown · dates open','$18,500','Hold dates')}${opt('Venue · cheaper','Northside Expo Center','120 booths · 20 min out · free parking','$12,900','Hold dates')}${opt('Venue · premium','The Foundry District','150 booths · industrial loft · dates open','$24,000','Hold dates')}</div>`;
+  if(needs.includes('Catering'))h+=`<div class="opts">${opt('Catering','Southern Table Co.','Concessions for '+pe+' · 2 days','$9,800','Request quote')}${opt('Catering','Peach State Coffee Cart','2 carts · VIP lounge','$1,600','Request quote')}</div>`;
+  if(needs.some(n=>/Load/.test(n)))h+=`<div class="opts">${opt('Load-in & freight',city+' Event Freight','Day before · 6 hrs · 2 trucks','$3,200','Book')}${opt('Rentals','Expo Pro Rentals',bo+' tables · '+bo*2+' chairs · pipe & drape','$6,400','Request quote')}</div>`;
+  if(needs.includes('Security'))h+=`<div class="opts">${opt('Security','Peachtree Guard Services','6 guards · both days · bag check','$5,760','Book')}</div>`;
+  if(needs.includes('Floor staff'))h+=`<div class="opts">${opt('Staff','14 floor staff','Scheduled in Staff & shifts · paid via Gusto','$5,040','Add shifts')}</div>`;
+  h+=`<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn gold sm" data-pc="all">Confirm everything picked</button><button class="btn soft sm" data-fq="Cheaper catering">Cheaper catering</button><button class="btn soft sm" data-fq="Closer to downtown">Closer to downtown</button></div>`;addMsg(h)},1300)}
+function follow(q){addMsg(q,true);const t=think();setTimeout(()=>{t.remove();
+ if(/cater/i.test(q))addMsg(`<b>Ask WRTH</b><p>Two cheaper options that still cover 4,000 people:</p><div class="opts">${opt('Catering','Food Truck Row','4 trucks · vendors sell direct · you pay a site fee','$1,200','Request quote')}${opt('Catering','ATL Concessions Group','Grab-and-go stands · 2 days','$6,300','Request quote')}</div>`);
+ else if(/downtown|closer/i.test(q))addMsg(`<b>Ask WRTH</b><p>Closest venues to downtown with 130+ booths:</p><div class="opts">${opt('Venue','Centennial Hall','0.8 mi from downtown · 135 booths','$21,000','Hold dates')}${opt('Venue','Peachtree Pavilion','1.5 mi · 130 booths · transit stop','$17,200','Hold dates')}</div>`);
+ else addMsg(`<b>Ask WRTH</b><p>Got it. I’ve noted “${q}” on this plan and I’ll factor it into the next quotes. Want me to message the venue too?</p><button class="btn soft sm" data-pc="Message venue">Message venue</button>`)},1100)}
+document.getElementById("pGo").onclick=planAI;document.getElementById('pNeeds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.toggle('on')});
+const sendC=()=>{const i=document.getElementById('cIn');if(!i.value.trim())return;follow(i.value.trim());i.value=''};document.getElementById('cSend').onclick=sendC;document.getElementById('cIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendC()});
+msgs.addEventListener('click',e=>{const f=e.target.closest('[data-fq]');if(f)follow(f.dataset.fq);const p=e.target.closest('[data-pc]');if(p){if(p.dataset.pc==='all'){msgs.querySelectorAll('[data-pc]').forEach(b=>{if(!b.disabled&&b.dataset.pc!=='all'&&/Hold|Request|Book|Add/.test(b.dataset.pc)){}});toast('Confirmed: holds placed and quote requests sent');p.textContent='✓ Confirmed';p.disabled=true}else{p.textContent='✓ '+p.dataset.pc;p.disabled=true;toast(p.dataset.pc+' · done')}}});
+/* ---------- staff ---------- */
+const STAFF=[['Maria Lopez','Floor lead',[9,18],[8.9,18.1],28,'ok'],['Devon Clarke','Door & tickets',[9,15],[9.05,15],20,'ok'],['Aisha Rahman','Door & tickets',[13,19],[13,0],20,'miss'],['Tom Becker','Load-in crew',[7,12],[6.9,12.2],22,'ok'],['Lena Park','Vendor help desk',[10,18],[10,18],21,'ok'],['Chris Nguyen','Security',[8,20],[8,21.5],26,'ot'],['Sam Ortiz','Floor runner',[10,16],[10.2,16],18,'ok'],['Priya Shah','Info desk',[10,18],[10.1,0],18,'miss']];
+const T0=7,T1=22,pc=h=>(h-T0)/(T1-T0)*100;
+function staffR(){document.getElementById('gantt').innerHTML=`<div class="ghd"><span></span><div>${[7,9,11,13,15,17,19,21].map(h=>`<span>${h>12?h-12:h}${h>=12?'p':'a'}</span>`).join('')}</div></div>`+STAFF.map(([n,r,sc,ck,,st])=>`<div class="gr"><span><b>${n}</b></span><div class="lane"><i class="sch" style="left:${pc(sc[0])}%;width:${pc(sc[1])-pc(sc[0])}%"></i><i class="clk${st!=='ok'?' warn':''}" style="left:${pc(ck[0])}%;width:${(ck[1]?pc(ck[1]):pc(sc[1])+1)-pc(ck[0])}%"></i></div></div>`).join('');
+ let H=0,P=0,rv=0;document.getElementById('tsh').innerHTML=STAFF.map(([n,r,sc,ck,rate,st],k)=>{const hrs=ck[1]?Math.round((ck[1]-ck[0])*4)/4:0;const pay=Math.round(hrs*rate+(st==='ot'?Math.max(0,hrs-12)*rate*.5:0));H+=hrs;P+=pay;if(st!=='ok')rv++;const f=h=>{if(!h)return '—';const hh=Math.floor(h),m=Math.round((h-hh)*60);return `${hh>12?hh-12:hh}:${String(m).padStart(2,'0')}${hh>=12?'p':'a'}`};
+  return `<tr><td><div class="who"><span class="av" style="background:${COL[k%8]}">${n[0]}</span><div><b>${n}</b><small>${f(sc[0])} – ${f(sc[1])} scheduled</small></div></div></td><td class="hide-m">${r}</td><td>${f(ck[0])} – ${ck[1]?f(ck[1]):'<span style="color:var(--red)">no clock-out</span>'}</td><td><b>${hrs||'—'}</b></td><td class="hide-m">$${rate}/hr</td><td>${pay?'$'+pay:'—'}</td><td style="text-align:right">${st==='ok'?'<span class="pill g">Approved</span>':st==='ot'?`<button class="btn soft sm" data-fix="${k}">Approve overtime</button>`:`<button class="btn soft sm" data-fix="${k}">Set clock-out</button>`}</td></tr>`}).join('');
+ document.getElementById('hTot').textContent=(H*2+ 118).toFixed(1);document.getElementById('pTot').textContent='$'+(P*2+1400).toLocaleString();document.getElementById('rvN').textContent=rv;document.getElementById('staffN').textContent=rv;document.getElementById('staffN').style.display=rv?'':'none'}
+document.getElementById('tsh').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const s2=STAFF[+b.dataset.fix];if(s2[5]==='miss')s2[3][1]=s2[2][1];s2[5]='ok';staffR();toast(s2[0]+' · timesheet approved')});
+document.getElementById('payG').onclick=()=>{const rv=STAFF.filter(x=>x[5]!=='ok').length;if(rv){toast(`Review ${rv} timesheet${rv>1?'s':''} first`);return}toast('Sent to Gusto: '+document.getElementById('pTot').textContent+' for 22 people, paid Friday')};
+staffR();
+/* ---------- router ---------- */
+function go(){const h=location.hash.replace(/^#\/?/,'')||'today';const [pg,sub]=h.split('/');const id=pg==='event'?'event':pg;
+ document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===id));
+ if(id==='event'){const t=sub||'setup';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));document.querySelectorAll('#phase button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+ clearInterval(liveT);if(id==='live')liveT=setInterval(sale,1600);scrollTo(0,0)}
+document.getElementById('phase').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash='#/event/'+b.dataset.t});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-go]');if(r)location.hash=r.dataset.go;const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>

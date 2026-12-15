@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v104)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v105)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -320,7 +320,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="about" id="s-about"><div class="card">
   <p class="k">In the mirror</p><h2>About me</h2>
-  <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I lead the Digital Gallery. Outside work I make films and direct theatre.</p>
+  <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I took the Event Organizer Platform from zero to six live events. Outside work I make films and direct theatre.</p>
   <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div></div>
   <p class="note">The two cats at my feet are Null (the round one) and Void (the slim one). Press and stroke either of them to pet them; they purr.</p>
  </div></section>
@@ -1198,7 +1198,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- content (draft copy from Unnati's notes) ---------- */
 /* (v98) each badge shows the work done there instead of a placeholder cat */
-const BADGEPIC={'WRTH':{src:'dg',cap:'Digital Gallery',sub:'Events platform'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
+const BADGEPIC={'WRTH':{src:'assets/img/eo/today.webp',cap:'EO Platform',sub:'Founding PM · 6 events'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
  'Tinder':{src:'assets/video/tc-cover.jpg',cap:'Tinder Circles',sub:'Hackathon winner'},'NC State':{src:'assets/img/arc/v2/home.webp',cap:'Arc',sub:'Consent for AR'},'IIT Roorkee':{mono:'AR',cap:'AR for dementia care',sub:'Published, IJRASET'}};
 const EXP=[
  {org:'WRTH',role:'Founding Product Manager · Events',when:'2026 –',c:'#d9402b'},
@@ -1213,16 +1213,55 @@ const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147
 const LV=n=>({mp4:`assets/video/${n}.mp4`,poster:`assets/video/${n}.jpg`});
 const SHOWN=6;/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
 const PROJ=[
- {id:'digital-gallery',t:'Digital Gallery',org:'WRTH',year:'2026',role:'Founding PM',type:'0→1 product · marketplace',status:'Miami Art Week, Dec 2026',c:'#d9402b',cat:['Product'],
-  hi:["Built on WRTH's existing modules for gallery owners, artists and buyers",'Public gallery pages, NFC item pages and a 3D floor plan for Miami Art Week'],
-  tag:"A digital gallery for the Art Basel show at Miami Art Week, built on WRTH's event platform.",
-  problem:'Galleries and artists at a live art show needed a way for visitors to explore and buy work online, without new tools for organizers or a complicated checkout.',
-  meta:[['Timeline','2026'],['Role','Founding PM'],['Discipline','Marketplace · NFC · 3D web'],['Type','0→1 product at WRTH']],
-  skills:['Product strategy','Marketplaces','NFC','3D web','Scoping','Front end'],
-  did:["Defined how the gallery is built on WRTH's existing modules for three roles: gallery owners, artists and buyers.",'Designed public gallery pages and NFC item pages, with a provenance tab that artists fill in (date, genre, story).',"Turned each organizer's 2D floor map into an interactive 3D floor plan on the public site, and owned the gallery site's front end.",'Scoped the December release: all-digital payments, items simply sold or not, and artists handling shipping with a flat fee and tracking.'],
-  secs:[{h:'The problem',p:['Galleries and artists at a live art show needed a way for visitors to explore and buy work online, without new tools for organizers or a complicated checkout.']},
-   {h:'What I did',list:["Defined how the gallery is built on WRTH's existing modules for three roles: gallery owners, artists and buyers.",'Designed public gallery pages and NFC item pages, with a provenance tab that artists fill in (date, genre, story).',"Turned each organizer's 2D floor map into an interactive 3D floor plan on the public site, and owned the gallery site's front end.",'Scoped the December release: all-digital payments, items simply sold or not, and artists handling shipping with a flat fee and tracking.']},
-   {h:'Launch',p:['Going live for Miami Art Week, December 2026. Screens and results to add after the show.']}]},
+ {id:'eo-platform',t:'Event Organizer Platform',full:'WRTH Event Organizer Platform + Vendor Portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#b68d40',cat:['Product'],
+  hi:['Founding PM and product builder: zero to core-complete in two months','6 live events, 5 large-scale organizers, 500+ vendors, 20,000+ attendees'],
+  tag:'The system of record for physical collectibles events: ticketing, vendors, inventory pricing, auctions and live GMV, for organizers and the vendors who sell at their shows.',
+  problem:'Sneaker conventions, card shows and art fairs move huge sums in cash and card readers, off any marketplace. Organizers ran them on spreadsheets, email and a handful of disconnected tools, and nobody had the data.',
+  cover:LV('eo-today'),
+  meta:[['Timeline','2026 · two months to core-complete'],['Role','Founding PM and product builder'],['Team','Engineering, design, operations'],['Type','Shipped B2B platform at WRTH']],
+  links:[['Organizer redesign','projects/eo-app/'],['Vendor redesign','projects/eo-app/vendor.html']],
+  skills:['Product strategy','Roadmapping','Building product','API specs (REST)','Jira','SQL','Postman','Excel','Payments','AI product','Launch'],
+  did:['Founding PM and hands-on product builder: owned roadmap and execution, and took the platform from zero to core-complete in two months.','Specced the REST integrations (Databricks pricing from Oracle data, Ticketmaster, HubSpot) with field mappings, sample JSON and acceptance criteria in Jira.','Onboarded 5 large-scale organizers and ran 6 live events with the platform as the single system of record.'],
+  secs:[
+   {h:'The scale',nav:'Scale',p:['WRTH is the commerce and data platform for physical resale: inventory, point of sale, events and NFC provenance, in a collectibles market worth about $475B. Its events, from sneaker conventions to trading card shows and art fairs, are where a large share of that money changes hands, mostly off any marketplace.','I joined as the founding PM and worked as a product builder on it: owning the roadmap, writing the specs, building and testing alongside engineering. We went from zero to core-complete in two months, then ran real events on it.'],
+    stats:[['6','live events run end to end'],['5','large-scale organizers onboarded'],['500+','vendors across those organizers (100–200+ each)'],['20,000+','attendees (4,000+ per organizer)'],['2 months','zero to core-complete'],['$475B','collectibles market WRTH serves']],
+    quote:'One platform as the single system of record for every event.'},
+   {h:'The problem',nav:'Problem',p:['An organizer running a 150-vendor card show juggles a ticketing site, a CRM, spreadsheets of vendors and booths, email threads about payments, and every vendor\'s own card reader. When the doors close, nobody can say what sold, for how much, or who still needs paying.','Vendors had it no better: invites by email, payments set up somewhere else, inventory in a spreadsheet, no idea what to do next. For WRTH, it meant the most valuable resale data in the market was invisible.'],
+    feat:[['Organizers','Need one place to plan, invite vendors, run the floor and settle up, without learning five tools.'],['Vendors','Need to get set up to take payments fast, know their booth, and get paid in full.'],['Attendees','Need tickets that work at the door and checkout that is quick on a busy floor.']]},
+   {h:'What we shipped',nav:'Shipped',p:['In two months we went from nothing to a core-complete platform covering the whole event, for organizers and vendors. I set the order by one question: what has to exist for an organizer to run a real event end to end on WRTH?'],
+    feat:[['Ticketing','General admission and VIP tickets, synced with Ticketmaster so sales and door scans land in one place.'],['Vendor onboarding','Personal invite links, Stripe and tax setup, readiness checklists and reminders before the deadline.'],['Inventory and pricing','Vendors upload items; organizers approve them against live collectible prices from Databricks.'],['Auctions','Items locked for auction from the same inventory, so nothing sells twice.'],['Live GMV dashboards','Sales from card readers, cash and online orders, updating through the day, by vendor and by event.'],['Settle up','Fees, booth fees and ticket revenue in one wallet, per-vendor reports and payouts through Stripe.']]},
+   {h:'How features were introduced',nav:'Rollout',p:['Every feature was sequenced by what an event needs first, so each one could be used at a real show as soon as it landed, and each live event told us what to fix before the next.'],
+    feat:[['1 · Set up the event','Event details, venue, booths, fees and tickets: nothing else works without them.'],['2 · Bring vendors in','Invites, Stripe and tax setup, readiness checks: a vendor who cannot take payments cannot sell.'],['3 · Approve what sells','Inventory upload and review with live market prices, plus auction locks.'],['4 · Run the floor','Card reader, cash and online sales flowing into live GMV dashboards.'],['5 · Close the books','Wallet, payouts and per-vendor reports, so the event ends with one set of numbers.'],['6 · Plan the next one','The AI planning assistant, once the core event loop was solid.']]},
+   {h:'Product metrics',nav:'Metrics',p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
+    feat:[['North star','GMV captured on WRTH per event: every card-reader, cash and online sale counted once.'],['Vendor readiness','Share of invited vendors who can sell by doors: Stripe connected, tax done, items approved.'],['Inventory review','Items approved before doors, and how many are flagged as priced far from market.'],['Data accuracy','Ticket, registration and sales syncs matching the source systems, checked before go-live.'],['Organizer effort','Steps from "new event" to doors, and time spent reconciling after.']]},
+   {h:'Integrations, specced to the field',nav:'Integrations',p:['Integrations made the platform the system of record instead of one more tool. I wrote each spec myself: endpoints, field-level mappings, sample JSON payloads and acceptance criteria, as Jira tickets engineering could build from directly.','Before anything went live, I validated every sync against real event data in SQL, Excel and Postman, and triaged the bugs, data and config issues that came out of it.'],
+    feat:[['Databricks · live pricing','Market prices for cards, sneakers and watches, with pricing data from Oracle, used to price and review inventory.'],['Ticketmaster · ticketing data','Ticket sales and scans flowing into the event, so attendance and revenue match.'],['HubSpot · registration sync','Vendor and attendee registrations kept in step with the organizer\'s CRM.']]},
+   {h:'An AI planning assistant',nav:'AI',p:['Planning an event is dozens of small calls and emails: find a venue, line up logistics, get catering quotes. I spearheaded a voice-based assistant that collapses that into one conversational workflow, with one-click venue and vendor coordination.'],
+    stages:[{k:'Redesign · chat',t:'A few details in, a plan out',d:'Enter the city, dates, booths, attendees and budget, and get venues, freight, rentals, security and catering that fit. Then keep chatting: "cheaper catering", "closer to downtown". Sample data.',m:[{vid:LV('eo-plan')}]},{k:'Redesign · voice',t:'Or just say it',d:'"Find a venue in Atlanta for 130 booths and get catering quotes" comes back as one plan you can confirm in a click.',m:[{vid:LV('eo-ai')}]}]},
+   {h:'Redesigning the organizer side',nav:'Organizer',p:['After six live events, the shape of the work was clear. Organizers do not think in objects (vendors, inventory, wallet); they think in phases: plan, invite, approve, run, settle. The shipped navigation was organised by object, so the answer to "what do I do next?" was spread across seven tabs.','So I redesigned the whole platform around the event lifecycle, in a separate prototype. Every number and name in it is sample data.'],
+    feat:[['Organize by phase, not object','The event workspace is a five-step path with a readiness bar on each step.'],['One queue for what blocks doors','"Needs you" ranks every task by how much it blocks the event opening, each with a one-tap action.'],['Bulk over single clicks','With 186 vendors, every column and queue has a bulk action.'],['Every ticket, one total','Ticketmaster, Eventbrite, Luma and Partiful cross-posting, with all sales in one number.']],
+    stages:[
+     {k:'Today',t:'A command centre, not a dashboard',d:'Projected GMV, vendor readiness, tickets and items; the event lifecycle in one bar; and "Needs you", sorted by what blocks doors.',m:[{vid:LV('eo-today')}]},
+     {k:'Vendors',t:'Readiness as a pipeline',d:'Each column is one thing between a vendor and their first sale. Nudge a whole column at once.',m:[{img:'assets/img/eo/event-vendors.webp'}]},
+     {k:'Inventory',t:'Review by exception',d:'Live market prices flag items priced far from market. Approve everything in range in one click; use the keyboard for the rest.',m:[{vid:LV('eo-review')}]},
+     {k:'Tickets',t:'Cross-post once, see every sale',d:'Publish to Ticketmaster, Eventbrite, Luma and Partiful from the new-event flow, and see sales by source in one place.',m:[{img:'assets/img/eo/event-tickets.webp'}]},
+     {k:'Staff and shifts',t:'Who worked, how long, and pay them',d:'Every shift on a timeline, clocked hours against scheduled, missed clock-outs and overtime flagged, then one button to send payroll to Gusto.',m:[{vid:LV('eo-staff')}]},
+     {k:'Live floor',t:'The event, as it happens',d:'Sales from card readers, cash and online, your fee, check-ins and top vendors, updating every few seconds.',m:[{vid:LV('eo-live')}]},
+     {k:'New event',t:'Four steps, live landing page',d:'The public page builds itself beside the form, with projected earnings and cross-posting before you commit.',m:[{vid:LV('eo-new')}]},
+     {k:'Settle up',t:'Close the event in one pass',d:'What you earned and from where, payouts and holds, and vendor reports in one click.',m:[{vid:LV('eo-settle')}]}]},
+   {h:'Redesigning the vendor side: one flow',nav:'Vendors',p:['The vendor portal had the same problem from the other side: seven tabs per event plus separate Orders and Payments pages, and a readiness checklist whose steps lived on different screens. Vendors guessed what to do next.','The redesign is one guided flow. Five steps, in order, only the current one open, one button that says exactly what comes next. It uses the same design and the same status names as the organizer side, so "Needs Stripe" means the same thing to both.'],
+    feat:[['One step open at a time','Done steps collapse to a one-line summary; future steps stay locked with "unlocks after step N". No tangled views.'],['Say why, then ask','Every step opens with one line on why it matters, so nothing feels like paperwork.'],['Mirror the organizer','A card shows exactly what the organizer sees for you right now, in their words.'],['Everything in one place','Messages from the organizer, deadlines, register, orders to ship, payouts, tax forms and reports.']],
+    stages:[
+     {k:'The whole journey',t:'Invite to ready-to-sell',d:'Accept, connect Stripe and tax, add items (with a reprice request from the organizer), pick a load-in slot, and you are ready. Sample data.',m:[{vid:LV('vd-journey')}]},
+     {k:'Step 2',t:'Get paid, in one place',d:'Stripe and the sales-tax question live in the same step, not on a separate Payments page.',m:[{img:'assets/img/eo/v-paid.webp'}]},
+     {k:'Step 3',t:'Items, with the market beside them',d:'Add items or import a CSV, see the market price as you type, and act on the organizer\'s reprice request in one tap.',m:[{img:'assets/img/eo/v-items.webp'}]},
+     {k:'Event day',t:'Sell at the booth, then ship and get paid',d:'Tap items, see exactly what the buyer pays and what you keep, take card or cash; afterwards, ship online orders and download reports.',m:[{vid:LV('vd-sell')}]},
+     {k:'On a phone',t:'Built for the booth',d:'The flow and the register work one-handed on a phone.',m:[{img:'assets/img/eo/m-v-journey.webp'},{img:'assets/img/eo/m-v-register.webp'}]}]},
+   {h:'Live demo',nav:'Demo',p:['Click through the organizer redesign: work the "Needs you" queue, review inventory, plan with AI, check staff shifts and watch the live floor. Switch to the vendor view from the sidebar to walk the vendor flow. Sample data throughout.'],
+    demo:{src:'projects/eo-app/#/today',u:'wrth.it/organizer',t:'WRTH Event Organizer redesign'}},
+   {h:'What I learned',nav:'Learnings',p:['Shipping fast came from cutting to what an organizer needs to run one real event end to end, then adding the rest only when a live event asked for it.'],
+    feat:[['Specs are the product','Field-level mappings and sample payloads saved more time than any meeting: engineering built straight from them.'],['Validate with real data','Testing syncs against real event data in SQL and Postman caught issues no demo would.'],['Two sides, one language','Organizers and vendors see the same statuses, so nobody has to translate between them.']],
+    quote:'Run one real event end to end first. Everything else is a feature request.'}]},
 
  {id:'arc',t:'Arc',full:'Arc (AR Consent) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Software developer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Engineering','Product'],
   hi:['Independent research under Dr. Anupam Das at NC State','Real-time face recognition that blurs anyone who hasn\'t consented'],
@@ -1768,7 +1807,7 @@ hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
 
 /* project pictures: drawn illustrations of each project (swap for real screenshots later) */
 /* (v91) real screens from each project on its folder pages (the drawing shows until the image arrives) */
-const FOLDPICS={'arc':['assets/img/arc/v2/home.webp','assets/img/arc/v2/consent.webp'],'rizz-and-fall':['assets/img/rizz/story.webp','assets/img/rizz/chart.webp'],
+const FOLDPICS={'eo-platform':['assets/img/eo/today.webp','assets/img/eo/live.webp'],'arc':['assets/img/arc/v2/home.webp','assets/img/arc/v2/consent.webp'],'rizz-and-fall':['assets/img/rizz/story.webp','assets/img/rizz/chart.webp'],
  'goal-digger':['assets/video/gd-daily-quests.jpg','assets/video/gd-app-flow.jpg'],'tinder-circles':['assets/video/tc-cover.jpg','assets/video/tc-prototype.jpg'],
  'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy').poster,RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster]};
 function foldTex(pj,k){const T=projPic(pj,k);const src=(FOLDPICS[pj.id]||[])[k];if(src&&!SHOT){const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
@@ -1776,8 +1815,8 @@ function foldTex(pj,k){const T=projPic(pj,k);const src=(FOLDPICS[pj.id]||[])[k];
 function projPic(pj,k){const T=tex(1152,840,(x,W,H)=>{x.scale(1.5,1.5);const w=768,h=560;const c=pj.c;x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);
  const r=(X,Y,W2,H2,col,rad=10)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,W2,H2,rad);x.fill()};
  const txt=(s,X,Y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,X,Y)};
- if(pj.id==='digital-gallery'){
-  if(k===0){r(30,30,w-60,h-60,'#f4efe6',18);r(30,30,w-60,54,'#141418',18);txt('MIAMI ART WEEK · DIGITAL GALLERY',56,66,'600 20px "JetBrains Mono", monospace','#fff');
+ if(pj.id==='eo-platform'){
+  if(k===0){r(30,30,w-60,h-60,'#f4efe6',18);r(30,30,w-60,54,'#141418',18);txt('WRTH · EVENT ORGANIZER PLATFORM',56,66,'600 20px "JetBrains Mono", monospace','#fff');
    const cols=['#d9402b','#ffbf1f','#1f5cff','#2b2a2f','#7fb36a','#ff8fae'];for(let i=0;i<6;i++){const X=60+(i%3)*226,Y=110+Math.floor(i/3)*210;r(X,Y,200,150,'#fff',8);r(X+12,Y+12,176,104,cols[i],4);txt(['Untitled','Blue hour','Paper sun','Night shift','Garden','Soft'][i],X+12,Y+138,'600 16px "Instrument Sans", Inter','#141418')}
    r(w-230,h-86,170,40,c,20);txt('Buy artwork',w-212,h-59,'600 18px "Instrument Sans", Inter','#fff')}
   else{r(0,0,w,h,'#22202a',0);r(w/2-170,60,340,440,'#fff',22);r(w/2-140,90,280,210,'#ffbf1f',8);txt('Provenance',w/2-140,345,'400 34px "Instrument Serif", Georgia, serif','#141418');
@@ -2329,7 +2368,7 @@ const vio=new IntersectionObserver(es=>es.forEach(async en=>{const v=en.target;i
 const wireMedia=root=>{root.querySelectorAll('video[data-hls],video[data-mp4]').forEach(v=>vio.observe(v));
  root.querySelectorAll('.cs-yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)},{once:true}))};
 /* (v92) project stops open each project as a full-screen file: no room behind it, real product screens and demos big */
-const FILEMEDIA={'arc':[LV('arc-flow-tour'),{img:'assets/img/arc/v2/home.webp'},{img:'assets/img/arc/v2/consent.webp'}],
+const FILEMEDIA={'eo-platform':[LV('eo-today'),{img:'assets/img/eo/event-vendors.webp'},LV('vd-journey')],'arc':[LV('arc-flow-tour'),{img:'assets/img/arc/v2/home.webp'},{img:'assets/img/arc/v2/consent.webp'}],
  'rizz-and-fall':[{img:'assets/img/rizz/story.webp'},{img:'assets/img/rizz/chart.webp'},{img:'assets/img/rizz/game.webp'}],
  'goal-digger':[LV('gd-daily-quests'),{img:'assets/video/gd-app-flow.jpg'},{img:RMI('image-c8023ccf-b33b-4f53-bba1-7ea4142e7c29.png',900)}],
  'tinder-circles':[LV('tc-prototype'),{img:'assets/video/tc-cover.jpg'},{img:'assets/video/tc-wireframes.jpg'}],
@@ -3074,5 +3113,13 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  the pipeline: a new hallway pair, a woman walking, a stranger alone, a solo studio clip and a crowded
                  classroom (where it fails on small faces). The app's feed, recordings and live camera now each use
                  different footage, and the feed and walk-through recordings were redone.
+    2026-12-15 — v105: Digital Gallery replaced by the Event Organizer Platform, written as a shipped-product PM case
+                 study (overview with real stats, problem, what shipped, integrations, AI assistant, launch, redesign,
+                 live demo, learnings). Includes a full redesign prototype at projects/eo-app/ (sample data), with screen
+                 recordings and screenshots. WRTH badge, folder photos and about text updated.
+    2026-12-15 — v105 (cont.): Leads with scale (6 events, 5 organizers, 500+ vendors, 20,000+ attendees); role is founding
+                 PM and product builder; adds rollout order, product metrics, Databricks pricing from Oracle, the vendor
+                 portal redesign (one guided flow), Plan with AI chat, Staff and shifts with Gusto payroll, and ticket
+                 cross-posting to Ticketmaster, Eventbrite, Luma and Partiful.
 -->
 </html>
