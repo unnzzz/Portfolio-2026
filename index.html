@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v98)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-14 (v99)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1746,9 +1746,7 @@ hotspot('projects','Folders · projects',[0,.6,1],g=>{
   const it=grp(P);const side=tx<0?1:-1;
   polaroid(it,side*.12,.5,.008,0,side*-.15,'',.7,projSq(pj,1));polaroid(it,side*.27,.47,.004,0,side*-.32,'',.62,projSq(pj,0));
   const fr=grp(F,0,0,.032);B(fr,.7,.47,.014,pj.c,0,.235,0,.006);
-  const st=grp(fr,side*-.18,.2,.009);C(st,.07,.07,.006,'#f3efe8',0,0,0).rotation.x=Math.PI/2;(()=>{const T=tex(128,128,(x,w,h)=>{x.fillStyle='#f3efe8';x.beginPath();x.arc(64,64,62,0,7);x.fill();x.fillStyle=pj.c;x.font='700 64px "Instrument Serif", Georgia';x.textAlign='center';x.fillText(pj.t[0],64,86)});
- const src=(FOLDPICS[pj.id]||[])[0];if(src&&!SHOT){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const {x}=T.userData;x.save();x.beginPath();x.arc(64,64,62,0,7);x.clip();const sc=Math.max(128/im.width,128/im.height);x.drawImage(im,64-im.width*sc/2,64-im.height*sc/2,im.width*sc,im.height*sc);x.restore();T.needsUpdate=true}catch(_){}};im.src=src}
- return pl(st,.11,.11,T,0,0,.004)})();
+  ;
   {const ins=pl(fr,.64,.44,foldTex(pj,1),0,.235,-.009);ins.rotation.set(0,Math.PI,Math.PI);ins.userData.fi=i}
   F.userData={fi:i,base,fr,P,sh,it,h:0,o:0};return F});
 
@@ -2984,5 +2982,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  photo frames, tape or clips, and the projects page folders). The ID badges on the corkboard show the work
                  done at each place (Digital Gallery, Applynk, Tinder Circles, Arc) instead of placeholder cats, and the round sticker on each project folder shows
                  that project instead of a cat; the photos tucked into each folder are screens from that project.
+    2026-12-14 — v99: The round letter stickers on the project folders are gone.
 -->
 </html>
