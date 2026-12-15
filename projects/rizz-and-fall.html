@@ -2998,6 +2998,33 @@ body{padding-top:72px!important;font-family:var(--ub-sans)}
 @media(max-width:1099px){.ubx-toc{left:16px!important;top:104px!important;width:155px!important;max-width:155px!important}.ubx-toc.open{width:155px!important}}
 @media(max-width:860px){body{padding-top:64px!important}.ubx-bar{padding:8px 12px!important;min-height:58px}.ubx-menu{top:58px!important;background:#fffdf6!important;border-radius:16px!important;padding:8px!important}.ubx-menu a{padding:13px 14px!important}.ubx-toc{left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;width:auto!important;max-width:none!important;max-height:52vh!important;padding:10px 14px!important;border:2px solid var(--ub-ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--ub-ink)!important;background:#fffdf6!important;overflow:auto!important;cursor:pointer}.ubx-toc ol,.ubx-toc .ubx-prog{display:none!important}.ubx-toc.open{width:auto!important;max-width:none!important;padding:14px 16px!important;border-radius:16px!important}.ubx-toc.open ol{display:grid!important}.ubx-th{margin:0!important}.ubx-th::after{display:inline!important;content:'▴';margin-left:auto}.ubx-toc.open .ubx-th::after{content:'▾'}.ubx-burger{flex:none}}
 @media(prefers-reduced-motion:reduce){.ubx-back,.ubx-toc button{transition:none!important}}
+
+/* Reserve real, symmetrical page gutters for the fixed contents rail. */
+html{background:#fbf4e2}
+body{margin:0;box-sizing:border-box}
+.rf{box-sizing:border-box;width:100%;min-width:0}
+@media(min-width:1100px){
+  .rf{width:calc(100% - 2 * clamp(230px, 17vw, 288px));max-width:1200px;margin-inline:auto}
+  .ubx-toc,.ubx-toc.open{left:24px!important;width:190px!important;max-width:190px!important;max-height:calc(100dvh - 140px)!important;overflow-y:auto!important;overflow-x:hidden!important;padding-left:12px!important;box-sizing:border-box}
+  .ubx-toc button{position:relative}
+  .st-story{grid-template-columns:minmax(0, 32%) minmax(0,1fr);width:100%}
+  .st-rail{min-width:0;padding-inline:clamp(12px,1.3vw,22px)}
+}
+@media(min-width:861px) and (max-width:1099px){
+  .rf{width:calc(100% - 360px);margin-inline:auto}
+  .ubx-toc,.ubx-toc.open{left:12px!important;width:150px!important;max-width:150px!important;max-height:calc(100dvh - 130px)!important;overflow-y:auto!important;padding-left:10px!important;box-sizing:border-box}
+  .ubx-toc button{position:relative}
+}
+@media(min-width:861px) and (max-width:1399px){
+  .st-story{display:flex;flex-direction:column;align-items:stretch}
+  .st-stage{order:-1;position:sticky;top:72px;height:48vh;min-height:280px;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+  .st-rail{border:0;padding-inline:20px;min-width:0}
+  .st-step{min-height:70vh;justify-content:flex-start;padding-top:20px}
+  .st-rebuild{top:auto;bottom:8px}
+}
+@media(min-width:1400px){.st-stage{top:72px;height:calc(100dvh - 72px)}.st-rebuild{top:auto;bottom:8px}}
+@media(max-width:860px){.rf{width:100%;margin:0;padding-bottom:100px}.st-stage{top:64px}}
+@media print{.rf{width:100%;max-width:none}.ubx-toc,.ubx-bar{display:none!important}}
 </style>
 <div class="ubx-bar" id="ubxBar"><button class="ubx-back" id="ubxBack" type="button"><span aria-hidden="true">←</span> Back</button>
  <a class="ubx-brand" href="../index.html#s-hero">unnati<i>.</i></a>
