@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v106)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v107)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -137,6 +137,7 @@ main{position:relative;z-index:2;pointer-events:none}
 .rows b{font-weight:600}.rows small{display:block;color:var(--mute);font-size:13.5px}
 .rows button.on b{color:var(--pink)}
 .rows.two{grid-template-columns:1fr 1fr;column-gap:16px}
+.rows>.idrow{display:flex;gap:12px;align-items:center}.idlogo{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;overflow:hidden}.idlogo img{max-width:78%;max-height:78%;object-fit:contain}
 .note{font-size:12.5px;color:var(--mute);margin-top:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;background:var(--pink);color:#fff;min-height:44px;box-shadow:0 6px 20px color-mix(in srgb,var(--pink) 35%,transparent);text-decoration:none}
 .btn.ghost{background:var(--chip);color:var(--ink);box-shadow:none}
@@ -320,7 +321,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="about" id="s-about"><div class="card">
   <p class="k">In the mirror</p><h2>About me</h2>
-  <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I took the Event Organizer Platform from zero to six live events. Outside work I make films and direct theatre.</p>
+  <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I took the Events Platform from zero to six live events. Outside work I make films and direct theatre.</p>
   <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div></div>
   <p class="note">The two cats at my feet are Null (the round one) and Void (the slim one). Press and stroke either of them to pet them; they purr.</p>
  </div></section>
@@ -335,17 +336,17 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="projects" data-proj="2" id="s-proj-3"><div class="card pc" id="pc2"></div></section>
 
- <section class="st" data-stop="projects" data-proj="3" id="s-proj-4"><div class="card pc" id="pc3"></div></section>
-
- <section class="st" data-stop="projects" data-proj="4" id="s-proj-5"><div class="card pc" id="pc4"></div></section>
-
- <section class="st" data-stop="projects" data-proj="5" id="s-proj-6"><div class="card pc" id="pc5"></div></section>
-
  <section class="st" data-stop="projects" data-proj="all" id="s-projects-all"><div class="card"><p class="k">All projects</p><h2>Everything in the folders</h2><p>Every project on one clean page, with a short summary and a link to each case study.</p><button class="btn" data-grid>See all projects →</button><div class="plist" id="pall" hidden></div></div></section>
 
  <section class="st" data-stop="achievements" id="s-achievements"><div class="card">
-  <p class="k">Achievements</p><h2>Milestones</h2>
-  <div class="rows"><div><b>Published in IJRASET</b><small>AR tool for dementia patients · IIT Roorkee research</small></div><div><b>Founding PM at WRTH</b><small>First product hire for the events platform</small></div><div><b>Tinder Astrology Mode</b><small>Found the user insight and ran the pilot tests</small></div></div>
+  <p class="k">Achievements</p><h2>Hackathon wins</h2>
+  <div class="achs">
+   <a class="ach" href="https://lnkd.in/p/ggBU-TXW" target="_blank" rel="noopener"><img src="assets/img/ach/aegis.svg" alt="" loading="lazy"><span><b>1st Place, Build for Humans Hackathon</b><small>NYC Tech Week · Aegis, on-device AI scam protection for seniors</small><i>View post ↗</i></span></a>
+   <a class="ach" href="https://lnkd.in/p/gFQr3Yc7" target="_blank" rel="noopener"><img src="assets/img/covers/tinder-circles.webp" alt="" loading="lazy"><span><b>1st Place, Tindership Hackathon</b><small>Tinder, 2024 · Tinder Circles, offline interest-based events for Gen Z</small><i>View post ↗</i></span></a>
+   <div class="ach"><img src="assets/img/ach/wingbuddy.svg" alt="" loading="lazy"><span><b>1st Place, Core Optimization Hackathon</b><small>Tinder, 2024 · WingBuddy, AI-powered NLP smart tags, later shipped on Hinge</small></span></div>
+   <a class="ach" href="https://lnkd.in/p/gqT4SHeA" target="_blank" rel="noopener"><img src="assets/img/ach/techxr.svg" alt="" loading="lazy"><span><b>3rd Place &amp; $1,000 prize, National TechXR Gaming Hackathon</b><small>iHub, IIT Roorkee, India</small><i>View post ↗</i></span></a>
+  </div>
+
  </div></section>
 
  <section class="st" data-stop="computer" id="s-computer"><div class="card">
@@ -1012,7 +1013,7 @@ body.files-on #home,body.files-on .navl,body.files-on #menubtn{z-index:12}
  .f-left{display:contents}.f-lab{order:0;margin:0}.f-title{order:1}.f-tag{order:1}.f-notes{order:3;margin-top:6px}.f-note.n1{display:none}.f-cta{order:4;margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){.file,.file.on .f-m{transition:none;animation:none}}
-body.files-on #wxchip,body.files-on #sws,body.files-on #modes,body.files-on #zoombtns,body.files-on #dots,body.files-on #zoomtip{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+body.files-on #wxchip,body.files-on #sws,body.files-on #modes,body.files-on #dots,body.files-on #zoomtip{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
 .file{padding-bottom:66px!important}
 @media(max-width:860px){.file{padding-bottom:58px!important}}
 body.files-on #lights{opacity:0!important;pointer-events:none!important}
@@ -1120,6 +1121,48 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 .dm-bar a{font-weight:600;color:var(--pc,#1f5cff);text-decoration:none;white-space:nowrap}
 .cs-demo iframe{display:block;width:100%;height:min(80vh,760px);border:0;background:#fbf8f3}
 @media(max-width:860px){.stg{grid-template-columns:1fr;gap:22px;padding:30px 0 0 24px;border-radius:22px;min-height:0}.stg-t{padding:0 24px 0 0;max-width:none}.stg-t h3{font-size:28px}.stg.two .stg-m{flex-direction:column;gap:10px}.cs-demo iframe{height:78vh}}
+/* (v107) all-projects page: category chips under each title */
+.pp.pp-cover{width:88%;aspect-ratio:3/2;top:0}
+.pj-card.fold:hover .pp.pp-cover{transform:translateY(-10%) rotate(-1deg)}
+.fd-cat{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px!important}.fd-cat span{font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
+/* (v107) project preview deck: one big video + one picture, stacked like playing cards */
+.f-col{display:grid;place-items:center}
+.deck{position:relative;width:86%;aspect-ratio:16/10.4;margin:4% 6% 0 0}
+.f-col .f-m.dk{position:absolute;inset:0;left:0;top:0;width:100%;aspect-ratio:auto;cursor:pointer;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 60%}
+.f-col .dk.front{z-index:3;transform:rotate(-2deg)}
+.f-col .dk.back{z-index:2;transform:translate(8%,-8%) rotate(5deg) scale(.95)}
+.f-col .deck:hover .dk.front{transform:rotate(-1deg) translateY(-6px)}
+.file.on .deck{animation:fdrop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.file .f-col .f-m.dk:not(.go-back):not(.go-front){animation:none}
+.file .f-col .dk.go-back{animation:dkOut .82s cubic-bezier(.3,.7,.2,1) both}
+.file .f-col .dk.go-front{animation:dkIn .82s cubic-bezier(.3,.7,.2,1) both}
+@keyframes dkOut{0%{transform:rotate(-2deg);z-index:3}45%{transform:translate(64%,6%) rotate(14deg);z-index:3}55%{z-index:1}100%{transform:translate(8%,-8%) rotate(5deg) scale(.95);z-index:1}}
+@keyframes dkIn{0%{transform:translate(8%,-8%) rotate(5deg) scale(.95);z-index:2}45%{transform:translate(-6%,3%) rotate(-5deg) scale(.98);z-index:2}55%{z-index:4}100%{transform:rotate(-2deg);z-index:4}}
+.f-col .f-m.dk img,.f-col .f-m.dk video{object-fit:cover;background:#fff}
+@media(max-width:860px){.deck{width:100%;margin:0}.f-col .f-m.dk{position:relative}.f-col .dk.back{display:none}}
+@media(prefers-reduced-motion:reduce){.f-col .dk.go-back,.f-col .dk.go-front{animation:none}}
+/* (v107) phone shots: real phone proportions, no browser chrome */
+.stg.phones .stg-m{justify-content:center;gap:28px}.stg.phones .stg-s{flex:0 0 auto;width:min(250px,40%);padding:0;border-radius:36px;border:9px solid #141418;background:#141418;box-shadow:0 30px 60px -28px rgba(20,20,50,.45)}.stg.phones .stg-s::before{display:none}.stg.phones .stg-s img{border-radius:27px!important;border:0}
+/* (v107) cleaner figures in case studies: no toy border, whole image, soft shadow */
+#case .cs-fig{border:1px solid rgba(20,20,40,.08);box-shadow:0 1px 0 rgba(20,20,40,.03),0 22px 50px -26px rgba(20,20,50,.3);border-radius:16px;background:#fff}
+#case .cs-fig img,#case .cs-fig video{background:#fff;object-fit:contain;aspect-ratio:auto}
+#case .cs-fig figcaption{border-top:1px solid rgba(20,20,40,.07);font-family:Inter,sans-serif;font-size:12.5px}
+body.files-on #zoombtns{z-index:70}
+/* (v107) achievements: hackathon wins with a picture and a link */
+.achs{display:grid;gap:10px;margin-top:12px}.ach{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);transition:transform .2s}a.ach:hover{transform:translateY(-2px)}.ach img{width:84px;height:62px;object-fit:cover;border-radius:10px;flex:none}.ach b{display:block;font-size:14px;line-height:1.3}.ach small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}.ach i{font-style:normal;font-size:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* (v107) day/night switch: one clean pill, no inner box */
+#lights #modes{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:999px!important}
+#lights{padding:5px!important}
+/* (v107) cleaner stage panels: copy on top, product shot below, whole and uncropped, in a quiet window frame */
+.stg{grid-template-columns:1fr;gap:26px;padding:40px 40px 40px;min-height:0;border-radius:28px;align-items:start}
+.stg-t{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px 40px;max-width:none;padding:0;align-items:end}
+.stg-t .stg-k{grid-column:1/-1;margin-bottom:2px}.stg-t h3{margin:0;font-size:32px}.stg-t p{font-size:15.5px}.stg-t .stg-a{grid-column:2}
+.stg-m{align-self:stretch;gap:20px}
+.stg-s{background:#fff;border-radius:16px;padding:30px 0 0;position:relative;box-shadow:0 1px 0 rgba(20,20,40,.04),0 22px 50px -24px rgba(20,20,50,.28);border:1px solid rgba(20,20,40,.07);overflow:hidden}
+.stg-s::before{content:'';position:absolute;left:14px;top:11px;width:8px;height:8px;border-radius:50%;background:#e4e1ea;box-shadow:14px 0 0 #e4e1ea,28px 0 0 #e4e1ea}
+.stg-s img,.stg-s video,.stg.two .stg-s img,.stg.two .stg-s video,.stg.two .stg-s:last-child img,.stg.two .stg-s:last-child video{border-radius:0;box-shadow:none;border-top:1px solid rgba(20,20,40,.06);width:100%;height:auto;object-fit:contain;background:#fff}
+#case.rv-ready .stg.rv .stg-m{transform:translateY(30px)}
+@media(max-width:860px){.stg{padding:24px}.stg-t{grid-template-columns:1fr}.stg-t .stg-a{grid-column:1}.stg-t h3{font-size:26px}.stg-s{padding-top:24px}.stg-s::before{top:8px;left:10px;width:6px;height:6px;box-shadow:10px 0 0 #e4e1ea,20px 0 0 #e4e1ea}}
 .cs-tour2{display:flex;flex-direction:column;gap:64px;margin:8px 0}
 .tv{margin:0;display:flex;flex-direction:column;gap:18px}
 .tv figcaption h3{margin:0 0 6px;font-size:30px!important}
@@ -1198,43 +1241,71 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- content (draft copy from Unnati's notes) ---------- */
 /* (v98) each badge shows the work done there instead of a placeholder cat */
-const BADGEPIC={'WRTH':{src:'assets/img/eo/today.webp',cap:'EO Platform',sub:'Founding PM · 6 events'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
+const BADGEPIC={'WRTH':{src:'assets/img/eo/today.webp',cap:'Events Platform',sub:'Founding PM · 6 events'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
  'Tinder':{src:'assets/video/tc-cover.jpg',cap:'Tinder Circles',sub:'Hackathon winner'},'NC State':{src:'assets/img/arc/v2/home.webp',cap:'Arc',sub:'Consent for AR'},'IIT Roorkee':{mono:'AR',cap:'AR for dementia care',sub:'Published, IJRASET'}};
 const EXP=[
- {org:'WRTH',role:'Founding Product Manager · Events',when:'2026 –',c:'#d9402b'},
- {org:'VibeSea',role:'Role to add',when:'Aug 2025 – Apr 2026',c:'#1f5cff'},
- {org:'Tinder',role:'Product · Astrology Mode',when:'',c:'#ffbf1f'},
- {org:'NC State',role:'Hiring manager, Campus Enterprises',when:'During my MS',c:'#d9402b'},
- {org:'IIT Roorkee',role:'Research intern · AR tool for dementia patients',when:'Mar – Aug 2022',c:'#ffbf1f'}];
+ {org:'WRTH',head:'WRTH',role:'Founding Product Manager · Events',sub:'Events platform, vendor portal, design',when:'2026 –',c:'#111014',ink:'#d3b16e',logo:'assets/img/logos/wrth.png',lw:.24},
+ {org:'VibeSea',head:'VIBESEA',role:'Role to add',sub:'AI hiring startup',when:'Aug 2025 – Apr 2026',c:'#0047AB',ink:'#fff',logo:'assets/img/logos/vibesea.png',lw:.3},
+ {org:'Tinder',head:'TINDER',role:'Product · Astrology Mode',sub:'Pilot tests on compatibility',when:'',c:'#fd3a5c',ink:'#fff',logo:'assets/img/logos/tinder.svg',lw:.3},
+ {org:'NC State',head:'NC STATE',role:'Graduate Student · MCS \u201925',sub:'Hiring manager, Campus Enterprises',when:'',c:'#e01e3c',ink:'#fff',logo:'assets/img/logos/ncstate.png',lw:.34},
+ {org:'IIT Roorkee',head:'IIT ROORKEE',role:'Research intern · AR for dementia care',sub:'Published in IJRASET',when:'Mar – Aug 2022',c:'#1b2654',ink:'#fff',logo:'assets/img/logos/iitr.png',lw:.3}];
+/* (v107) ID card: landscape badge with a brand header bar, Unnati's illustrated portrait and the company mark */
+const IDIMG={};function idImg(src,cb){if(!src)return;if(IDIMG[src]){IDIMG[src].complete?cb():IDIMG[src].addEventListener('load',cb);return}const im=new Image();im.onload=cb;im.src=src;IDIMG[src]=im}
+function drawID(x,w,h,e){const r=h*.06;x.clearRect(0,0,w,h);x.save();x.beginPath();x.roundRect(0,0,w,h,r);x.clip();x.fillStyle='#fff';x.fillRect(0,0,w,h);
+ const hb=h*.135;x.fillStyle=e.c;x.fillRect(0,0,w,hb);x.save();x.beginPath();x.rect(0,0,w,hb);x.clip();x.fillStyle=e.ink;x.textAlign='right';x.textBaseline='alphabetic';let fs=hb*1.32;x.font=`800 ${fs}px "Inter Tight", Inter, sans-serif`;while(x.measureText(e.head).width>w*.5&&fs>10){fs-=2;x.font=`800 ${fs}px "Inter Tight", Inter, sans-serif`}x.fillText(e.head,w*.8,hb+fs*.02);x.restore();x.textAlign='left';
+ const av=IDIMG['assets/img/avatar-card.webp'];if(av&&av.complete&&av.naturalWidth){const ah=h*.83,aw=ah*av.naturalWidth/av.naturalHeight;x.drawImage(av,w*.02,h-ah,aw,ah)}
+ const tx=w*.515;x.fillStyle='#111';x.font=`700 ${h*.068}px "Inter Tight", Inter, sans-serif`;x.fillText('Unnati Bukhariya',tx,h*.33);
+ x.fillStyle='#222';x.font=`500 ${h*.046}px Inter, sans-serif`;const wrap=(t,y,mw)=>{const ws=String(t).split(' ');let l='';for(const wd of ws){if(x.measureText(l+wd).width>mw&&l){x.fillText(l.trim(),tx,y);y+=h*.06;l=''}l+=wd+' '}x.fillText(l.trim(),tx,y);return y};let y=wrap(e.role,h*.43,w*.44);
+ x.fillStyle='#6b6772';x.font=`500 ${h*.038}px Inter, sans-serif`;y=wrap(e.sub||'',y+h*.065,w*.44);if(e.when){x.fillText(e.when,tx,y+h*.06)}
+ const lg=IDIMG[e.logo];if(lg&&lg.complete&&lg.naturalWidth){const lw=w*(e.lw||.3),lh=Math.min(lw*lg.naturalHeight/lg.naturalWidth,h*.34);const lw2=lh*lg.naturalWidth/lg.naturalHeight;const lx=w*.93-lw2,ly=h*.93-lh;if(e.org==='WRTH'){x.fillStyle=e.c;x.beginPath();x.roundRect(lx-w*.025,ly-h*.04,lw2+w*.05,lh+h*.08,h*.04);x.fill()}x.drawImage(lg,lx,ly,lw2,lh)}
+ x.restore();x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=Math.max(1,h*.004);x.beginPath();x.roundRect(.5,.5,w-1,h-1,r);x.stroke()}
 /* (v84) projects: content moved over from Unnati's Readymag portfolio, plus Rizz & Fall and WRTH work.
    Images and videos are served from Readymag's public CDN (RMI = picture, RMV = video id). */
 const RMI=(n,w=1400)=>`https://i-p.rmcdn.net/688a7e81e8c7bb876f833a20/5721270/${n}?w=${w}&e=webp&nll=true`;
 const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/playlist.m3u8`,poster:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/poster.jpg`});
 const LV=n=>({mp4:`assets/video/${n}.mp4`,poster:`assets/video/${n}.jpg`});
-const SHOWN=6;/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
+const SHOWN=3;/* (v107) only events, arc and rizz & fall get a stop in the room */const FINISHED=6;/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
 const PROJ=[
- {id:'eo-platform',t:'Event Organizer Platform',full:'WRTH Event Organizer Platform + Vendor Portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#b68d40',cat:['Product'],
-  hi:['Founding PM and product builder: zero to core-complete in two months','6 live events, 5 large-scale organizers, 500+ vendors, 20,000+ attendees'],
+ {id:'eo-platform',t:'Events Platform',full:'WRTH Events Platform: organizer app + vendor portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder · designer',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#b68d40',cat:['PM','Design','Data'],
+  hi:['Founding PM, product builder and designer: zero to core-complete in two months','Designed the organizer platform and the vendor portal end to end','6 live events, 5 large-scale organizers, 500+ vendors, 20,000+ attendees','Grounded in 26 organizer interviews, 30 vendor interviews and 4 focus groups'],
   tag:'The system of record for physical collectibles events: ticketing, vendors, inventory pricing, auctions and live GMV, for organizers and the vendors who sell at their shows.',
   problem:'Sneaker conventions, card shows and art fairs move huge sums in cash and card readers, off any marketplace. Organizers ran them on spreadsheets, email and a handful of disconnected tools, and nobody had the data.',
   cover:LV('eo-today'),
-  meta:[['Timeline','2026 · two months to core-complete'],['Role','Founding PM and product builder'],['Team','Engineering, design, operations'],['Type','Shipped B2B platform at WRTH']],
-  links:[['Organizer redesign','projects/eo-app/'],['Vendor redesign','projects/eo-app/vendor.html']],
-  skills:['Product strategy','Roadmapping','Building product','API specs (REST)','Jira','SQL','Postman','Excel','Payments','AI product','Launch'],
-  did:['Founding PM and hands-on product builder: owned roadmap and execution, and took the platform from zero to core-complete in two months.','Specced the REST integrations (Databricks pricing from Oracle data, Ticketmaster, HubSpot) with field mappings, sample JSON and acceptance criteria in Jira.','Onboarded 5 large-scale organizers and ran 6 live events with the platform as the single system of record.'],
+  meta:[['Timeline','2026 · two months to core-complete'],['Role','Founding PM, product builder and designer of the organizer platform and vendor portal'],['Team','A senior PM, engineering, sales, and customer success and outreach'],['Research','26 organizer interviews · 30 vendor interviews · 4 focus groups'],['Type','Shipped B2B platform at WRTH']],
+  links:[['WRTH · wrth.it','https://wrth.it'],['Organizer platform','https://app.wrth.it/event-organizer']],
+  skills:['Product strategy','Product design','User research','RICE prioritization','Roadmapping','Building product','API specs (REST)','Jira','SQL','Postman','Excel','Payments','AI product','Launch'],
+  did:['Founding PM, hands-on product builder and designer: owned roadmap, research, design and execution, and took the platform from zero to core-complete in two months.','Designed the organizer platform and the vendor portal myself, from flows to final screens.','Ran 26 organizer interviews, 30 vendor interviews and 4 focus groups, and prioritized with RICE and an impact vs effort matrix against live-event deadlines.','Specced the REST integrations (Databricks pricing from Oracle data, Ticketmaster, HubSpot) with field mappings, sample JSON and acceptance criteria in Jira.','Onboarded 5 large-scale organizers and ran 6 live events with the platform as the single system of record.'],
   secs:[
-   {h:'The scale',nav:'Scale',p:['WRTH is the commerce and data platform for physical resale: inventory, point of sale, events and NFC provenance, in a collectibles market worth about $475B. Its events, from sneaker conventions to trading card shows and art fairs, are where a large share of that money changes hands, mostly off any marketplace.','I joined as the founding PM and worked as a product builder on it: owning the roadmap, writing the specs, building and testing alongside engineering. We went from zero to core-complete in two months, then ran real events on it.'],
+   {h:'The scale',nav:'Scale',media:[{vid:LV('eo-live'),cap:'Live floor: sales from every channel, updating through the day (redesign, sample data)'}],p:['WRTH is the commerce and data platform for physical resale: inventory, point of sale, events and NFC provenance, in a collectibles market worth about $475B. Its events, from sneaker conventions to trading card shows and art fairs, are where a large share of that money changes hands, mostly off any marketplace.','I joined as the founding PM and worked as a product builder and designer on it: owning the roadmap, running the research, designing every screen of the organizer platform and vendor portal, writing the specs, and building and testing alongside engineering. We went from zero to core-complete in two months, then ran real events on it.'],
     stats:[['6','live events run end to end'],['5','large-scale organizers onboarded'],['500+','vendors across those organizers (100–200+ each)'],['20,000+','attendees (4,000+ per organizer)'],['2 months','zero to core-complete'],['$475B','collectibles market WRTH serves']],
     quote:'One platform as the single system of record for every event.'},
-   {h:'The problem',nav:'Problem',p:['An organizer running a 150-vendor card show juggles a ticketing site, a CRM, spreadsheets of vendors and booths, email threads about payments, and every vendor\'s own card reader. When the doors close, nobody can say what sold, for how much, or who still needs paying.','Vendors had it no better: invites by email, payments set up somewhere else, inventory in a spreadsheet, no idea what to do next. For WRTH, it meant the most valuable resale data in the market was invisible.'],
+   {h:'The problem',nav:'Problem',media:[{img:'assets/img/eo/gfx/before-after.svg',cap:'Before and after: five disconnected tools vs one system of record'}],p:['An organizer running a 150-vendor card show juggles a ticketing site, a CRM, spreadsheets of vendors and booths, email threads about payments, and every vendor\'s own card reader. When the doors close, nobody can say what sold, for how much, or who still needs paying.','Vendors had it no better: invites by email, payments set up somewhere else, inventory in a spreadsheet, no idea what to do next. For WRTH, it meant the most valuable resale data in the market was invisible.'],
     feat:[['Organizers','Need one place to plan, invite vendors, run the floor and settle up, without learning five tools.'],['Vendors','Need to get set up to take payments fast, know their booth, and get paid in full.'],['Attendees','Need tickets that work at the door and checkout that is quick on a busy floor.']]},
-   {h:'What we shipped',nav:'Shipped',p:['In two months we went from nothing to a core-complete platform covering the whole event, for organizers and vendors. I set the order by one question: what has to exist for an organizer to run a real event end to end on WRTH?'],
+   {h:'What the platform solves',nav:'Solves',media:[{img:'assets/img/eo/events.webp',cap:'Every event in one place'},{img:'assets/img/eo/settle.webp',cap:'Close the event with one set of numbers'}],p:['Collectibles events are a cash-heavy, offline economy. Before WRTH, the business of a show lived in five places that never talked to each other, so the people running it were flying blind and the people selling at it were guessing.'],
+    feat:[['No system of record','Tickets, vendors, booths, inventory and payments sat in separate tools and spreadsheets. WRTH puts the whole event in one place.'],['Invisible sales','Cash and vendors\' own card readers meant nobody knew what sold or for how much. Every sale now lands in one live GMV number.'],['No trusted price','Collectibles prices swing; vendors and organizers had no shared reference. Live market pricing now sits beside every item.'],['Vendor onboarding by email','Invites, payment setup and tax forms were chased by hand. Vendors now get one guided flow from invite to ready-to-sell.'],['Settling up took weeks','Fees, booth rent and payouts were reconciled after the fact. The event now closes with one set of numbers and Stripe payouts.'],['Staff paid off-platform','Event staff hours were tracked separately. Shifts and clocked hours now flow to the organizer\'s payroll in Gusto.']]},
+   {h:'Research: who I talked to',nav:'Research',media:[{img:'assets/img/eo/gfx/research.svg'}],p:['Before and between events I spent most of my time with the people who run and sell at these shows. Every feature on the roadmap traces back to something we heard more than once.'],
+    stats:[['26','event organizer interviews'],['30','vendor interviews'],['4','focus groups'],['56','one-on-one interviews in total']],
+    feat:[['Organizers','How they plan a show today, which tools they juggle, where money and time leak, and what they need to see on show day.'],['Vendors','How they get invited, set up payments, price and track inventory, and get paid after the doors close.'],['Focus groups','Mixed sessions to test flows and the dashboard with organizers and vendors in the same room, so both sides used the same words for the same thing.']]},
+   {h:'How we prioritized',nav:'Priorities',media:[{img:'assets/img/eo/gfx/priorities.svg',cap:'How features landed on the impact vs effort matrix'}],p:['We were a small team with a live event always on the calendar, so the hardest product call was deciding what was absolutely critical. I scored features with RICE, plotted them on an impact vs effort matrix, and then cut the list against the next event date: if a show could not run without it, it shipped first.'],
+    feat:[['RICE','Reach, impact, confidence and effort scores for every request from interviews, sales and customer success.'],['Impact vs effort','Quick wins went into the next event; big bets were split into the smallest piece a real show could use.'],['Live-event deadlines','The next event date was the final filter. Anything an organizer did not need to open the doors waited.']],
+    quote:'If a show cannot run without it, it ships first. Everything else waits for the next event.'},
+   {h:'The team',nav:'Team',media:[{img:'assets/img/eo/gfx/team.svg'}],p:['I worked with one senior PM, the engineering team, sales, and customer success and outreach. Sales and customer success brought organizers and vendors to the table and fed requests back; engineering built straight from my specs and designs; the senior PM and I shared the roadmap.'],
+    feat:[['Senior PM','Shared roadmap and prioritization calls.'],['Engineering','Built from field-level specs, designs and acceptance criteria.'],['Sales','Brought in organizers and fed back what closed deals.'],['Customer success and outreach','Onboarded organizers and vendors and ran event-day support.']]},
+   {h:'What was hard',nav:'Hard parts',media:[{img:'assets/img/eo/event-inventory.webp',cap:'Live market prices beside every item, from Databricks with Oracle pricing data'}],p:['Two problems took the most work.'],
+    feat:[['Deciding what was critical','With only a few people and an event coming up, every week was a trade-off. RICE and the impact vs effort matrix made the calls explicit, and the event date made them final.'],['Finding product price data','There was no clean source of collectible prices to price and review inventory against. We solved it with a Databricks partnership, using pricing data from Oracle, so every item could be checked against the market.']]},
+   {h:'What we shipped',nav:'Shipped',media:[{vid:LV('eo-new'),cap:'Creating an event (redesigned UI, sample data)'}],p:['In two months we went from nothing to a core-complete platform covering the whole event, for organizers and vendors. I set the order by one question: what has to exist for an organizer to run a real event end to end on WRTH?'],
     feat:[['Ticketing','General admission and VIP tickets, synced with Ticketmaster so sales and door scans land in one place.'],['Vendor onboarding','Personal invite links, Stripe and tax setup, readiness checklists and reminders before the deadline.'],['Inventory and pricing','Vendors upload items; organizers approve them against live collectible prices from Databricks.'],['Auctions','Items locked for auction from the same inventory, so nothing sells twice.'],['Live GMV dashboards','Sales from card readers, cash and online orders, updating through the day, by vendor and by event.'],['Settle up','Fees, booth fees and ticket revenue in one wallet, per-vendor reports and payouts through Stripe.']]},
-   {h:'How features were introduced',nav:'Rollout',p:['Every feature was sequenced by what an event needs first, so each one could be used at a real show as soon as it landed, and each live event told us what to fix before the next.'],
+   {h:'Why the dashboard looks this way',nav:'Dashboard',p:['I designed the organizer dashboard around GMV, because captured sales are both the organizer\'s revenue and the data WRTH exists for. On show day an organizer is on the floor, not at a desk, so the dashboard answers three questions at a glance: how much is selling, which vendors are not ready, and what needs me now.','Everything else (tickets, check-ins, inventory flags, payouts) sits one tap away, grouped by the phase of the event instead of by database object.'],
+    feat:[['GMV first','One live number, broken down by vendor and by card reader, cash and online, so the most important figure is never more than a glance away.'],['Readiness, not records','Vendors are shown by what stands between them and their first sale, not as a list to scroll.'],['"Needs you"','A short queue of what blocks the doors, each with a one-tap action, so the dashboard tells organizers what to do next.']],
+    stages:[{k:'Organizer dashboard',t:'Built for show day',d:'Projected GMV, vendor readiness, tickets and items, and the event lifecycle in one view.',m:[{vid:LV('eo-today')}]}]},
+   {h:'How features were introduced',nav:'Rollout',media:[{img:'assets/img/eo/gfx/rollout.svg'}],p:['Every feature was sequenced by what an event needs first, so each one could be used at a real show as soon as it landed, and each live event told us what to fix before the next.'],
     feat:[['1 · Set up the event','Event details, venue, booths, fees and tickets: nothing else works without them.'],['2 · Bring vendors in','Invites, Stripe and tax setup, readiness checks: a vendor who cannot take payments cannot sell.'],['3 · Approve what sells','Inventory upload and review with live market prices, plus auction locks.'],['4 · Run the floor','Card reader, cash and online sales flowing into live GMV dashboards.'],['5 · Close the books','Wallet, payouts and per-vendor reports, so the event ends with one set of numbers.'],['6 · Plan the next one','The AI planning assistant, once the core event loop was solid.']]},
-   {h:'Product metrics',nav:'Metrics',p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
+   {h:'Product metrics',nav:'Metrics',media:[{vid:LV('eo-settle'),cap:'GMV, fees and payouts per event (redesign, sample data)'}],p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
     feat:[['North star','GMV captured on WRTH per event: every card-reader, cash and online sale counted once.'],['Vendor readiness','Share of invited vendors who can sell by doors: Stripe connected, tax done, items approved.'],['Inventory review','Items approved before doors, and how many are flagged as priced far from market.'],['Data accuracy','Ticket, registration and sales syncs matching the source systems, checked before go-live.'],['Organizer effort','Steps from "new event" to doors, and time spent reconciling after.']]},
-   {h:'Integrations, specced to the field',nav:'Integrations',p:['Integrations made the platform the system of record instead of one more tool. I wrote each spec myself: endpoints, field-level mappings, sample JSON payloads and acceptance criteria, as Jira tickets engineering could build from directly.','Before anything went live, I validated every sync against real event data in SQL, Excel and Postman, and triaged the bugs, data and config issues that came out of it.'],
+   {h:'How it changed the events business',nav:'Impact',media:[{img:'assets/img/eo/live.webp',cap:'Offline sales, captured live'}],p:['WRTH turned collectibles events from a cash-and-spreadsheet business into a data business. The money that changes hands at sneaker conventions, card shows and art fairs was captured, priced and settled in one place.','That changed the economics for everyone in the room: organizers could see and grow their revenue in real time, vendors got paid in full through one flow, and WRTH gained the offline resale data the rest of the market could not see. Events are a huge source of revenue for WRTH, and now they run on WRTH\'s own platform.'],
+    feat:[['For organizers','One system of record for every event: live GMV, fees and payouts instead of reconciling for weeks after.'],['For vendors','From an emailed invite to ready-to-sell in one flow, with market prices beside their items and payouts through Stripe.'],['For WRTH','6 live events, 5 organizers, 500+ vendors and 20,000+ attendees on one platform, turning offline sales into data and revenue.'],['For the market','Collectibles prices and sales from physical events, visible and comparable in one place.']],
+    quote:'Events went from cash and spreadsheets to one live number.'},
+   {h:'Integrations, specced to the field',nav:'Integrations',media:[{img:'assets/img/eo/integrations.webp',cap:'Integrations: Databricks, Ticketmaster, HubSpot, plus ticket cross-posting'}],p:['Integrations made the platform the system of record instead of one more tool. I wrote each spec myself: endpoints, field-level mappings, sample JSON payloads and acceptance criteria, as Jira tickets engineering could build from directly.','Before anything went live, I validated every sync against real event data in SQL, Excel and Postman, and triaged the bugs, data and config issues that came out of it.'],
     feat:[['Databricks · live pricing','Market prices for cards, sneakers and watches, with pricing data from Oracle, used to price and review inventory.'],['Ticketmaster · ticketing data','Ticket sales and scans flowing into the event, so attendance and revenue match.'],['HubSpot · registration sync','Vendor and attendee registrations kept in step with the organizer\'s CRM.']]},
    {h:'An AI planning assistant',nav:'AI',p:['Planning an event is dozens of small calls and emails: find a venue, line up logistics, get catering quotes. I spearheaded a voice-based assistant that collapses that into one conversational workflow, with one-click venue and vendor coordination.'],
     stages:[{k:'Redesign · chat',t:'A few details in, a plan out',d:'Enter the city, dates, booths, attendees and budget, and get venues, freight, rentals, security and catering that fit. Then keep chatting: "cheaper catering", "closer to downtown". Sample data.',m:[{vid:LV('eo-plan')}]},{k:'Redesign · voice',t:'Or just say it',d:'"Find a venue in Atlanta for 130 booths and get catering quotes" comes back as one plan you can confirm in a click.',m:[{vid:LV('eo-ai')}]}]},
@@ -1256,20 +1327,26 @@ const PROJ=[
      {k:'Step 2',t:'Get paid, in one place',d:'Stripe and the sales-tax question live in the same step, not on a separate Payments page.',m:[{img:'assets/img/eo/v-paid.webp'}]},
      {k:'Step 3',t:'Items, with the market beside them',d:'Add items or import a CSV, see the market price as you type, and act on the organizer\'s reprice request in one tap.',m:[{img:'assets/img/eo/v-items.webp'}]},
      {k:'Event day',t:'Sell at the booth, then ship and get paid',d:'Tap items, see exactly what the buyer pays and what you keep, take card or cash; afterwards, ship online orders and download reports.',m:[{vid:LV('vd-sell')}]},
-     {k:'On a phone',t:'Built for the booth',d:'The flow and the register work one-handed on a phone.',m:[{img:'assets/img/eo/m-v-journey.webp'},{img:'assets/img/eo/m-v-register.webp'}]}]},
+     {k:'On a phone',t:'Built for the booth',phone:1,d:'The flow and the register work one-handed on a phone.',m:[{img:'assets/img/eo/m-v-journey.webp'},{img:'assets/img/eo/m-v-register.webp'}]}]},
+   {h:'My design style for organizers and vendors',nav:'Design',p:['I designed both sides myself, and gave them one visual language so an organizer and a vendor looking at the same booth see the same thing. The look is calm and outdoorsy on purpose: event days are loud, so the software should feel quiet.'],
+    media:[{img:'assets/img/eo/gfx/design-language.svg',cap:'Colour, type, status words and flow rules shared by the organizer app and the vendor portal'}],
+    feat:[['Colour with a job','Sage glass for surfaces, forest green for progress, lime only for the one action that moves you forward, gold for money and coral only for things that block the doors. If it is coloured, it means something.'],['Type that separates moments from work','Instrument Serif names where you are ("Miami floor", "Settle up"); Inter carries every number, label and button, set in tabular figures so money lines up.'],['Glass on a landscape','Soft frosted cards over a sage landscape keep long, data-heavy days easy on the eyes and give each screen a sense of place, without competing with the numbers.'],['Flows built on phases','Organizers move plan → invite → approve → run → settle; vendors get one step open at a time. The same status words (Invited, Needs Stripe, Needs items, Ready to sell) appear on both sides.'],['Dials, grids and timelines','Readiness as a dot grid, the event as a node timeline, shifts on a time dial and payouts on a month grid: each chart is the shape of the question it answers.'],['Mobile for the booth','The vendor register and journey work one-handed on a phone, with big targets and the price the buyer pays always visible.']]},
+   {h:'The digital gallery flow',nav:'Gallery',p:['Art shows needed a different shape of event, so the same platform runs a Gallery event type. It reuses the existing modules (events, vendor portal, inventory, payments) and adds what a gallery needs: a public gallery site, NFC item pages with provenance, and a 3D floor plan.'],
+    media:[{img:'assets/img/eo/gfx/gallery-flow.svg',cap:'Gallery owner, artist and buyer: what each one does, in order'}],
+    feat:[['Gallery owner (organizer)','Creates a Gallery event, uploads the 2D floor map, and fills in the gallery\'s contact, hours and socials. They don\'t edit the public page; they see every item as Sold, plus Awaiting shipping when a buyer chose delivery.'],['Artist (vendor)','Uploads works through the vendor portal with one extra details field, and fills a provenance tab (date made, genre, the story behind it). They turn shipping on with a policy and a flat fee, then ship and add tracking themselves.'],['Buyer','Taps the NFC tag beside a piece, lands on its item page, reads the provenance, and pays digitally, then picks it up or has it shipped.'],['3D floor plan','I turned the organizer\'s 2D floor map into an interactive 3D floor plan on the public gallery site, so buyers can find a piece before they walk to it.'],['Deliberate cuts for launch','No holds at checkout (an item is sold or it isn\'t), no ownership chain on provenance, and full Shippo shipping moved to the roadmap so the gallery could launch on time.']]},
    {h:'Live demo',nav:'Demo',p:['Click through the organizer redesign: work the "Needs you" queue, review inventory, plan with AI, check staff shifts and watch the live floor. Switch to the vendor view from the sidebar to walk the vendor flow. Sample data throughout.'],
-    demo:{src:'projects/eo-app/#/today',u:'wrth.it/organizer',t:'WRTH Event Organizer redesign'}},
+    demo:{src:'projects/eo-app/#/today',u:'wrth.it/organizer',t:'WRTH Events Platform'}},
    {h:'What I learned',nav:'Learnings',p:['Shipping fast came from cutting to what an organizer needs to run one real event end to end, then adding the rest only when a live event asked for it.'],
     feat:[['Specs are the product','Field-level mappings and sample payloads saved more time than any meeting: engineering built straight from them.'],['Validate with real data','Testing syncs against real event data in SQL and Postman caught issues no demo would.'],['Two sides, one language','Organizers and vendors see the same statuses, so nobody has to translate between them.']],
     quote:'Run one real event end to end first. Everything else is a feature request.'}]},
 
- {id:'arc',t:'Arc',full:'Arc (AR Consent) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Software developer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Engineering','Product'],
+ {id:'arc',t:'Arc',full:'Arc (AR Consent) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Developer · Designer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Software','Design'],
   hi:['Independent research under Dr. Anupam Das at NC State','Real-time face recognition that blurs anyone who hasn\'t consented'],
   tag:'A face-recognition consent platform for ethical sharing from AR devices like Meta Ray-Ban or Microsoft HoloLens. "Tag" becomes "Ask."',
   problem:'Smart glasses and phones record bystanders without their knowledge, and most platforms give people no control over their likeness once it is recorded.',
   cover:LV('arc-flow-tour'),
-  meta:[['Timeline','Jan – May 2025'],['Role','Researcher, software developer'],['Discipline','Face recognition, AR web platform'],['Type','Academic project under Dr. Anupam Das']],
-  links:[['Try the redesigned app','projects/arc-app/'],['Git repository','https://github.com/unnzzz/Privacy_Social_media'],['Read the paper (PDF)','https://github.com/unnzzz/Privacy_Social_media/blob/main/Independent_study_report%20(1).pdf']],
+  meta:[['Timeline','Jan – May 2025'],['Role','Researcher, software developer and designer (all UI/UX)'],['Discipline','Face recognition, AR web platform'],['Type','Academic project under Dr. Anupam Das']],
+  links:[['Try the live app','https://unnzzz.github.io/Privacy_Social_media/'],['Git repository','https://github.com/unnzzz/Privacy_Social_media'],['Read the paper (PDF)','https://github.com/unnzzz/Privacy_Social_media/blob/main/Independent_study_report%20(1).pdf']],
   skills:['Software development','System design','User research','Prototyping','Flask','FaceNet · MTCNN','HoloLens 2'],
   did:['Built the full stack: HoloLens 2 capture, a Flask backend, MTCNN face detection and FaceNet recognition.','Designed the consent workflow: friends unblurred live, strangers blurred, and explicit consent before anything is shared.'],
   secs:[
@@ -1292,6 +1369,12 @@ const PROJ=[
      {k:'Before recording',t:'Brief the wearer once',d:'Before the first recording, the wearer sees what the people around them get: strangers blurred from the first frame, the circle sharp but still asked, and the recording light kept on. Then the screen gets out of the way.',m:[{img:'assets/img/arc/v2/live-pre.webp'}]},
      {k:'After recording',t:'Show who gets asked, not just "saved"',d:'Stopping a recording ends with the people in it, not a toast. The wearer sees who will be asked and who stays blurred for good, so they know why a post might wait.',m:[{img:'assets/img/arc/v2/live-sum.webp'}]},
      {k:'Answering a request',t:'Show, explain, then ask',d:'A preview first, so people see exactly how they appear. Then who asked and why they were asked. Only then the choice. Nothing is pre-selected, the button spells out the answer, and "decide later" keeps you blurred meanwhile.',m:[{img:'assets/img/arc/v2/consent.webp'}]}]},
+   {h:'Illustrations: a cast, not clip art',nav:'Illustrations',p:['I drew a set of illustrations for ARC so the product could talk about cameras and faces without showing anyone\'s real face. Privacy apps usually reach for padlocks and grey shields; I wanted ARC to feel warm and on your side, so the illustrations are about people first and cameras second.'],
+    media:[{img:'assets/img/arc/ill/shield.webp',cap:'The hero idea: you, calm inside the shield, while cameras circle'},{img:'assets/img/arc/ill/duo-blurred.webp',cap:'Blur by default'},{img:'assets/img/arc/ill/crew.webp',cap:'Everyone gets a say'},{img:'assets/img/arc/ill/sharing.webp',cap:'Share what is agreed'},{img:'assets/img/arc/ill/id-card.webp',cap:'Your face, your account'},{img:'assets/img/arc/ill/recording-shield.webp',cap:'Record privately'}],
+    feat:[['One recurring character','A girl with a messy bun, round glasses and headphones appears across the set, so a new user meets the same person from sign-up to sharing. She is never the one being filmed without a say.'],['A tiny palette','Ink black, one lilac purple, warm cream blobs and a single gold sparkle. Purple marks protection and consent; gold marks a good moment. The palette became the app’s colours.'],['Faces stay soft','Strangers in the illustrations have blurred or hidden faces, exactly like the product. The art never shows what the app promises to hide.'],['Orbits and sparkles','A thin purple orbit runs through almost every piece, the idea of something circling you that you control. It is the thread that ties the set to the logo.'],['Paper texture, thick outlines','A slight grain and bold outlines keep it hand-made and friendly, and readable at small sizes on a phone.'],['Where they live','Landing hero, each "how it works" step, the sign-up promises, Home and the dark "why ARC" band, so the illustrations explain the flow before anyone reads a word.']]},
+   {h:'The ARC logo',nav:'Logo',p:['The mark is an arch (the A of ARC, and the shape of a doorway you choose to step through) with a lilac lens at its centre and a purple orbit around it, closed with the gold sparkle from the illustrations.'],
+    media:[{img:'assets/img/arc/brand/arc-logo.svg',cap:'Logo: the arch mark and a rounded lowercase wordmark'},{img:'assets/img/arc/brand/arc-mark.svg',cap:'App icon and favicon'}],
+    feat:[['Arch, not eye','Most privacy and camera logos use an eye. ARC is about the person, so the mark is an arch you stand under, with the lens small and inside it.'],['Built from the illustrations','The orbit, the lilac lens and the gold sparkle are lifted straight from the illustration set, so logo and art read as one family.'],['Lowercase and round','The wordmark is a rounded lowercase "arc" with a lilac dot in the a, so it feels like a friend’s app, not a security product.'],['Works small','A dark rounded square keeps the mark legible as a favicon and an app icon.']]},
    {h:'Your internet footprint',nav:'Footprint',p:['Consent going forward does not help with the photos already out there. So I added a footprint view: every public photo of you on the web, and the site it is on, with a calm way to deal with each one.','Face search is powerful and easy to misuse, so the design starts from one rule: it only ever searches for you. Every other decision follows from what someone needs when they see their face somewhere they did not expect.'],
     stages:[
      {k:'Walk-through',t:'From selfie to a sent request',d:'Confirm it is you, see where your photos are, then deal with them one at a time.',m:[{vid:LV('arc-flow-footprint')}]},
@@ -1300,7 +1383,7 @@ const PROJ=[
      {k:'Decision 3 · Explain each site',t:'Say why it matters, in one line',d:'Each site gets a plain sentence: someone else posted this and anyone can see it, or this is a news photo that is usually fine. Your own site is listed too, so the footprint is complete, but marked as yours and calm.',m:[{img:'assets/img/arc/v2/fp-all.webp'}]},
      {k:'Decision 4 · Three calm choices',t:'It\'s fine, ask to remove, or not me',d:'Every photo gets the same three options, so there is nothing to learn. Removal is a drafted request you read first, sent from your own email, so the site hears from you, not from a bot. "Not me" improves matching for next time.',m:[{img:'assets/img/arc/v2/fp-rm.webp'}]}]},
    {h:'Live demo',nav:'Demo',p:['Click through the redesigned app: sign up, go live, answer a consent request. Tap "Why" on any screen for the design note behind it. The videos inside are real output from Arc\'s pipeline running on test footage.'],
-    demo:{src:'projects/arc-app/#/signup',u:'arc.app/signup',t:'Arc redesigned, live demo'}},
+    demo:{src:'https://unnzzz.github.io/Privacy_Social_media/',u:'unnzzz.github.io/Privacy_Social_media',t:'ARC, the live app'}},
    {h:'How consent flows',nav:'Flow',p:['The flow as it really happens in the redesigned app: recording live, asking everyone in the video, and only then publishing.'],
      stages:[
      {k:'Step 1 · Record',t:'Strangers blur live',d:'The wearer gets a one-time briefing, then records. Anyone outside their circle is blurred from the first frame, and stopping shows exactly who will be asked.',m:[{vid:LV('arc-flow-record')}]},
@@ -1346,7 +1429,7 @@ const PROJ=[
     feat:[['Robustness','Worked at many angles and distances (faces from 50×50 px). Struggled with motion blur, extreme angles and low light. No false positives in normal settings.'],['Consent','4 videos, 6 students, 10 requests. The 3 declines were about appearance, and those faces were never shared. People valued the control.'],['Usability','Clear dashboard and notifications. Thumbnails in requests built trust. People asked for auto-consent within trusted groups.'],['Limitations','Unregistered people cannot consent after the fact, low light hurts detection, and a missed face means no request (that person is effectively anonymised).']]},
    {h:'What\'s next',nav:'Next',p:['Arc could scale to concerts, festivals and stadiums, where people pre-enrol and set their visibility. Next steps: recognition across thousands of faces, group or blanket consent, consent checks inside social apps before posting, anti-spoofing, liveness detection and federated learning, and working with policymakers on standards for ethical recording.'],quote:'Technology is good at speed. Consent asks for pause. Arc lives in that pause.'}]},
 
- {id:'rizz-and-fall',t:'Rizz & Fall',full:'Rizz & Fall · where Gen Z slang comes from',org:'Visual data story',year:'Dec 2026',role:'Research · data · design · code',type:'Exploratory visual data story',status:'Live story',c:'#ff6fb5',cat:['Data story','Research'],
+ {id:'rizz-and-fall',t:'Rizz & Fall',full:'Rizz & Fall · where Gen Z slang comes from',org:'Visual data story',year:'Dec 2026',role:'Research · data · design · code',type:'Exploratory visual data story',status:'Live story',c:'#ff6fb5',cat:['Visual journalism','Data','Research'],
   hi:['336 US slang words followed through 3.1 million songs and 100,000 scripts','Where words are born, where they blow up and whether they live'],
   tag:'An exploratory visual data story following 336 US slang words through songs, screens and the internet: where each was born, where it blew up and whether it lived.',
   problem:'How does a word like "six seven" make it to the mainstream, and can you follow its whole journey across songs, screens and the internet?',
@@ -1364,7 +1447,7 @@ const PROJ=[
    {h:'How I did it',list:['Collected and matched lyrics, scripts, comments, searches and page views for every word.','Checked each match in context before plotting, and documented where lyric matching went wrong and how I fixed it.','Defined what "took off" means, and wrote up what the data can\'t show.','Every notebook and source is listed at the end of the story.']},
    {h:'The story',embed:'projects/rizz-and-fall.html'}]},
 
- {id:'goal-digger',t:'Goal-Digger',full:'Goal-Digger · your AI-driven path to any goal',org:'Personal project',year:'Feb – Jun 2025',role:'Founder · designer · developer · PM',type:'AI productivity app',status:'Launched on Product Hunt',c:'#ffbf1f',cat:['Product','Design','Side project'],
+ {id:'goal-digger',t:'Goal-Digger',full:'Goal-Digger · your AI-driven path to any goal',org:'Personal project',year:'Feb – Jun 2025',role:'Founder · designer · developer · PM',type:'AI productivity app',status:'Launched on Product Hunt',c:'#ffbf1f',cat:['PM','Software','Design'],
   hi:['Gemini turns any goal into a roadmap of daily quests','#60 Product of the Day on Product Hunt, 70% day-one quest completion'],
   tag:'An AI-powered productivity app that cuts screen time and helps you reach your goals, whatever they are.',
   problem:'Millions of people spend hours on their phones without intention. What if just 30 to 60 minutes a day went to goals they actually care about?',
@@ -1392,7 +1475,7 @@ const PROJ=[
     media:[{vid:RMV('6898063cbd06bc7bb3bc7015/L7QihuuDCQAJ61E2X4O-g'),cap:'Onboarding'},{vid:RMV('68980909de2705e7a5bc1c99/rSpiFdAv31IsaZ7faKQTT'),cap:'AI goal addition'},{vid:LV('gd-app-flow'),cap:'App flow'},{vid:LV('gd-edit-quests'),cap:'Edit quests'},{vid:LV('gd-daily-quests'),cap:'Daily quests'},{vid:LV('gd-buddy'),cap:'Dynamic Island buddy'}]},
    {h:'Light mode',media:[{img:'image-ddd0a1de-8ef0-47b7-adbf-0e1d406aa662.png'},{img:'image-34386032-7be0-4054-bcd0-44ccaa2e9c88.png'}],quote:'The mobile app is still in development.'}]},
 
- {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · a feature',org:'Tinder · hackathon winner',year:'Jul 2024',role:'UI/UX designer · user researcher · PM',type:'Dating app feature',status:'Hackathon winner (team of 4)',c:'#ff5864',cat:['Product','Design','Hackathon'],
+ {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · a feature',org:'Tinder · hackathon winner',year:'Jul 2024',role:'UI/UX designer · user researcher · PM',type:'Dating app feature',status:'Hackathon winner (team of 4)',c:'#ff5864',cat:['PM','Design'],
   hi:['Won the 2024 Tindership hackathon with a team of 4','In-person dating through interest-based events for Gen Z'],
   tag:'In-person dating reimagined for Gen Z through interest-based events. A hackathon winner during my Tinder internship.',
   problem:'Gen Z is drifting away from dating apps: swipe fatigue, stigma and a wish to meet people in real life.',
@@ -1414,7 +1497,7 @@ const PROJ=[
     list:['Adoption: 30%+ of active users try it within 90 days; interest circles grow 10% a month.','Engagement: 25%+ repeat attendance; 8+ messages per attendee; 60%+ join icebreakers.','Connections: 50%+ still messaging after a week; 20%+ meet again offline.','Trust: event satisfaction 8/10+, NPS 50+, incident rate under 0.5%.','Business: +10% subscription revenue.'],media:[{vid:LV('tc-metrics')}]},
    {h:'Revenue',feat:[['Event partners','Partner with platforms like Eventbrite or Meetup.'],['Paid events','Premium speed-dating nights, mixers or travel events bundled with Tinder Gold or Platinum.'],['Venues','Venues pay for featured placement, or Tinder curates premium listings behind a paywall.']],media:[{vid:LV('tc-prototype'),cap:'Prototype'}]}]},
 
- {id:'applynk',t:'Applynk',full:'Applynk · my personal job application tracker',org:'Personal project',year:'2025',role:'Researcher · developer',type:'Productivity app',status:'Not live yet',c:'#f6a5c0',cat:['Side project','Engineering'],
+ {id:'applynk',t:'Applynk',full:'Applynk · my personal job application tracker',org:'Personal project',year:'2025',role:'Researcher · developer',type:'Productivity app',status:'Not live yet',c:'#f6a5c0',cat:['Software','AI'],
   hi:['Vibecoded in 30 minutes with Next.js, TypeScript and Gemini','Reads Gmail to track applications, and rewards goals with fun facts'],
   tag:'My personal job-application tracker, with a gamified fun-fact garden to keep the hunt motivating.',
   problem:'Job hunting is messy: lost track of applications, duplicates, copy-pasting into Notion, no idea which resume works, and zero reward along the way.',
@@ -1431,7 +1514,7 @@ const PROJ=[
    {h:'Roadmap',feat:[['Phase 1 · The fun-fact garden','Gmail sync, dashboard, daily goals and resume A/B testing. Facts grow like flowers in a personal garden every time you hit a goal.'],['Phase 2 · The knowledge quest','Facts link into mini quests, rare "golden facts", and resumes that race each other for callbacks.'],['Phase 3 · The curiosity club','Trade facts with friends who are also job hunting, and keep a personal Factbook of everything you learned along the way.']]},
    {h:'Risks',list:['Trusting Gmail access → clear, privacy-first messaging','Parsing errors → manual editing as a fallback','Adoption → quick, rewarding onboarding','Competition → design and gamification as the difference']}]},
 
- {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design','Side project'],
+ {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design'],
   hi:['Designed for both phone and in-car screens','Accessible, uncluttered interface with colourful 3D onboarding'],
   tag:'A map app for discovering stops along your route, designed for phone and car.',
   problem:'Navigation gets you there fast, but finding good stops on the way is hard.',
@@ -1453,7 +1536,7 @@ const ART=[{t:'Gen Z slang',d:'Where ~300 US words from 2010–2026 came from, a
 const HOB=[['Filmmaking','Making short films.'],['Directing theatre','Staging plays.'],['My two cats','Life with two cats.'],['Movie nights','Rewatching everything on the poster wall.']];
 const MOV=[['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9]];
 const PLS=['focus mode','late-night docs','show day','sunday reset'];
-$('#exp').innerHTML=EXP.map(e=>`<div><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></div>`).join('');
+$('#exp').innerHTML=EXP.map(e=>`<div class="idrow"><span class="idlogo" style="background:${e.org==='WRTH'?e.c:'#fff'};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"><img src="${e.logo}" alt="${esc(e.org)} logo" loading="lazy"></span><span><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></span></div>`).join('');
 $('#art').innerHTML=ART.map((a,i)=>`<div class="wr" data-cur="read"><span class="n">0${i+1}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="ar" aria-hidden="true">↗</span></div>`).join('');
 $('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
 PROJ.slice(0,SHOWN).forEach((p,i)=>$('#pc'+i).innerHTML=`<p class="k">Project <span class="count">${i+1} / ${SHOWN}</span></p><h2>${esc(p.t)}</h2><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.org)}</span><span>${esc(p.status)}</span></div><ul class="hl">${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="lnk" data-grid>See all projects</button>`);
@@ -1816,7 +1899,7 @@ function projPic(pj,k){const T=tex(1152,840,(x,W,H)=>{x.scale(1.5,1.5);const w=7
  const r=(X,Y,W2,H2,col,rad=10)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,W2,H2,rad);x.fill()};
  const txt=(s,X,Y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,X,Y)};
  if(pj.id==='eo-platform'){
-  if(k===0){r(30,30,w-60,h-60,'#f4efe6',18);r(30,30,w-60,54,'#141418',18);txt('WRTH · EVENT ORGANIZER PLATFORM',56,66,'600 20px "JetBrains Mono", monospace','#fff');
+  if(k===0){r(30,30,w-60,h-60,'#f4efe6',18);r(30,30,w-60,54,'#141418',18);txt('WRTH · EVENTS PLATFORM',56,66,'600 20px "JetBrains Mono", monospace','#fff');
    const cols=['#d9402b','#ffbf1f','#1f5cff','#2b2a2f','#7fb36a','#ff8fae'];for(let i=0;i<6;i++){const X=60+(i%3)*226,Y=110+Math.floor(i/3)*210;r(X,Y,200,150,'#fff',8);r(X+12,Y+12,176,104,cols[i],4);txt(['Untitled','Blue hour','Paper sun','Night shift','Garden','Soft'][i],X+12,Y+138,'600 16px "Instrument Sans", Inter','#141418')}
    r(w-230,h-86,170,40,c,20);txt('Buy artwork',w-212,h-59,'600 18px "Instrument Sans", Inter','#fff')}
   else{r(0,0,w,h,'#22202a',0);r(w/2-170,60,340,440,'#fff',22);r(w/2-140,90,280,210,'#ffbf1f',8);txt('Provenance',w/2-140,345,'400 34px "Instrument Serif", Georgia, serif','#141418');
@@ -1875,15 +1958,11 @@ relocate(H.film,[-.15,1.46,-4.35],[-4.45,.6,1.82],Math.PI/2,[1,.45,.2],.68);
 hotspot('experience','ID cards · experience',[0,0,1],g=>{
  const cb=grp(g,-.15,3.2,-4.88);B(cb,1.86,2.24,.05,'#ffbf1f',0,0,0,.03);const cork=tex(256,300,(x,w,h)=>{x.fillStyle='#c89d68';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){x.fillStyle=`rgba(${90+rnd()*60},${55+rnd()*40},${25+rnd()*20},${.15+rnd()*.25})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2)}});
  pl(cb,1.72,2.1,cork,0,0,.027);
- A.cards=EXP.map((e,i)=>{const pv=grp(g,-.72+(i%3)*.57,4.14-Math.floor(i/3)*1.0,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
-  B(pv,.05,.32,.01,e.c,0,-.16,0,.004);T(pv,.025,.007,'#c9cbd1',0,-.33,0,Math.PI*2,SILVER);B(pv,.06,.05,.02,'#c9cbd1',0,-.38,.005,.008,SILVER);
-  B(pv,.42,.58,.03,'#f3efe8',0,-.7,0,.04);
-  {const BP=BADGEPIC[e.org]||{};const T=tex(200,284,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle=e.c;x.fillRect(0,0,w,70);x.fillStyle='#fff';x.font='700 26px "Instrument Sans", Inter';x.fillText(e.org,14,46);
-  x.fillStyle='#e7e3dc';x.beginPath();x.roundRect(16,84,w-32,124,10);x.fill();if(BP.mono){x.fillStyle=e.c;x.beginPath();x.roundRect(16,84,w-32,124,10);x.fill();x.fillStyle='#fff';x.font='700 44px "Instrument Sans", Inter';x.textAlign='center';x.fillText(BP.mono,w/2,162);x.textAlign='left'}
-  x.fillStyle='#141418';x.font='600 17px "Instrument Sans", Inter';x.fillText(BP.cap||'',16,236);x.fillStyle='#8b8794';x.font='500 13px "Instrument Sans", Inter';x.fillText(BP.sub||'',16,258)});
- const src=BP.src==='dg'?(()=>{try{return projPic(PROJ[0],0).image.toDataURL('image/jpeg',.9)}catch(_){return ''}})():BP.src;
- if(src){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const {x,w}=T.userData;x.save();x.beginPath();x.roundRect(16,84,w-32,124,10);x.clip();const bw=w-32,bh=124,sc=Math.max(bw/im.width,bh/im.height);x.drawImage(im,16+(bw-im.width*sc)/2,84+(bh-im.height*sc)/2,im.width*sc,im.height*sc);x.restore();T.needsUpdate=true}catch(_){}};im.src=src}
- pl(pv,.38,.54,T,0,-.7,.017)}
+ A.cards=EXP.map((e,i)=>{const col=i===4?.5:i%2,pv=grp(g,-.42+col*.84,4.2-Math.floor(i/2)*.68,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
+  B(pv,.04,.05,.01,e.c,0,-.03,0,.004);T(pv,.02,.006,'#c9cbd1',0,-.06,0,Math.PI*2,SILVER);
+  B(pv,.7,.42,.02,'#ffffff',0,-.3,0,.03);
+  {const T=tex(860,504,(x,w,h)=>drawID(x,w,h,e));const re=()=>{drawID(T.userData.x,T.userData.w,T.userData.h,e);T.needsUpdate=true};idImg('assets/img/avatar-card.webp',re);idImg(e.logo,re);document.fonts&&document.fonts.ready.then(re);
+ pl(pv,.68,.4,T,0,-.3,.011)}
   return pv});
 },3.8);
 
@@ -2346,14 +2425,16 @@ const pjMedia=(m,big)=>{if(!m)return '';
 const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" decoding="async" src="${RMI(c.img,big?1600:900)}" alt="">`;if(c&&(c.hls||c.mp4))return `<img loading="lazy" decoding="async" src="${c.poster}" alt=""><span class="pj-play" aria-hidden="true">▶</span>`;
  return `<span class="pj-art" aria-hidden="true"><b>${esc(p.t)}</b><i></i><i></i><i></i></span>`};
 const pjLum=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)/255};
-const pjPapers=p=>{const L=[...(FOLDPICS[p.id]||[])];if(p.cover&&p.cover.img)L.unshift(RMI(p.cover.img,700));else if(p.cover&&p.cover.poster&&!L.includes(p.cover.poster))L.unshift(p.cover.poster);
- const P=L.slice(0,3);if(!P.length)return `<span class="pp pp-art" style="--r:-6deg;--x:14%"><b>${esc(p.t)}</b><i></i><i></i></span><span class="pp pp-note" style="--r:5deg;--x:52%">${esc(p.status)}</span>`;
- return P.map((u,k)=>`<span class="pp" style="--r:${[-7,4,-2][k]}deg;--x:${[6,36,62][k]}%;--d:${k*.05}s"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`).join('')};
-const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${i<SHOWN?'':' wip'}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
+/* (v107) all-projects page: one clean cover graphic per project */
+const PJCOVER={'eo-platform':'assets/img/covers/eo-platform.webp','arc':'assets/img/covers/arc.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/covers/goal-digger.webp','tinder-circles':'assets/img/covers/tinder-circles.webp'};
+const pjPapers=p=>{let u=PJCOVER[p.id]||(FOLDPICS[p.id]||[])[0];if(!u&&p.cover)u=p.cover.img?RMI(p.cover.img,900):p.cover.poster;
+ if(!u)return `<span class="pp pp-art" style="--r:-3deg;--x:12%"><b>${esc(p.t)}</b><i></i><i></i></span>`;
+ return `<span class="pp pp-cover" style="--r:-2deg;--x:6%"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`};
+const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${i<FINISHED?'':' wip'}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
  <div class="fd-back"></div><div class="fd-papers">${pjPapers(p)}</div>
- <div class="fd-front"><span class="fd-n">${pad(i+1)}</span><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p>
+ <div class="fd-front"><span class="fd-n">${pad(i+1)}</span><h3>${esc(p.t)}</h3><p class="fd-cat">${(p.cat||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</p><p>${esc(p.tag)}</p>
   <div class="fd-foot"><span>${esc(p.year)} · ${n>1?n+' sections':esc(p.status)}</span><b>${p.story?'Open the story':'Open'} →</b></div></div>
- ${i<SHOWN?'':'<span class="fd-wip">In progress</span>'}</article>`};
+ ${i<FINISHED?'':'<span class="fd-wip">In progress</span>'}</article>`};
 $('#pgrid').innerHTML=`${ctTop('grid')}<div class="pj-wrap"><div class="pj-head"><div><p class="k">The folders</p><h2 class="pj-title">Projects</h2><p class="pj-sub">Things I've built, researched and designed: products, research, data stories and side projects. Each folder opens a full case study.</p></div><span class="pj-count">${PROJ.length} folders</span></div>
  <div class="pj-filters" role="group" aria-label="Filter projects">${PJCATS.map((c,i)=>`<button class="pj-f${i?'':' on'}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="pj-grid" id="pg">${PROJ.map(pjCard).join('')}</div></div>`;
@@ -2368,11 +2449,11 @@ const vio=new IntersectionObserver(es=>es.forEach(async en=>{const v=en.target;i
 const wireMedia=root=>{root.querySelectorAll('video[data-hls],video[data-mp4]').forEach(v=>vio.observe(v));
  root.querySelectorAll('.cs-yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)},{once:true}))};
 /* (v92) project stops open each project as a full-screen file: no room behind it, real product screens and demos big */
-const FILEMEDIA={'eo-platform':[LV('eo-today'),{img:'assets/img/eo/event-vendors.webp'},LV('vd-journey')],'arc':[LV('arc-flow-tour'),{img:'assets/img/arc/v2/home.webp'},{img:'assets/img/arc/v2/consent.webp'}],
- 'rizz-and-fall':[{img:'assets/img/rizz/story.webp'},{img:'assets/img/rizz/chart.webp'},{img:'assets/img/rizz/game.webp'}],
- 'goal-digger':[LV('gd-daily-quests'),{img:'assets/video/gd-app-flow.jpg'},{img:RMI('image-c8023ccf-b33b-4f53-bba1-7ea4142e7c29.png',900)}],
- 'tinder-circles':[LV('tc-prototype'),{img:'assets/video/tc-cover.jpg'},{img:'assets/video/tc-wireframes.jpg'}],
- 'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy'),{img:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster},{img:RMV('68d63d240667d865a2395100/KmXFjyH2ckZikzUxdWYJ8').poster}]};
+const FILEMEDIA={'eo-platform':[LV('eo-today'),{img:'assets/img/eo/event-vendors.webp'}],'arc':[LV('arc-flow-tour'),{img:'assets/img/arc/v2/home.webp'}],
+ 'rizz-and-fall':[{img:'assets/img/rizz/story.webp'},{img:'assets/img/rizz/chart.webp'}],
+ 'goal-digger':[LV('gd-daily-quests'),{img:'assets/video/gd-app-flow.jpg'}],
+ 'tinder-circles':[LV('tc-prototype'),{img:'assets/video/tc-cover.jpg'}],
+ 'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy'),{img:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster}]};
 const filesEl=document.createElement('div');filesEl.id='files';filesEl.setAttribute('aria-hidden','true');document.body.appendChild(filesEl);
 const fMed=(m,k)=>{if(m.mp4||m.hls)return `<video muted loop playsinline preload="none" poster="${m.poster}" ${m.mp4?`data-fmp4="${m.mp4}"`:`data-fhls="${m.hls}"`}></video>`;return `<img loading="lazy" decoding="async" src="${m.img}" alt="">`};
 filesEl.innerHTML=PROJ.slice(0,SHOWN).map((p,i)=>{let M=FILEMEDIA[p.id];if(!M){try{M=[0,1].map(k=>({img:projPic(p,k).image.toDataURL('image/jpeg',.9)}))}catch(e){M=[]}}
@@ -2384,7 +2465,10 @@ filesEl.innerHTML=PROJ.slice(0,SHOWN).map((p,i)=>{let M=FILEMEDIA[p.id];if(!M){t
    <h2 class="f-title">${title}</h2><p class="f-tag">${esc(p.tag)}</p>
    <div class="f-notes">${notes.map(([h,t],k)=>`<div class="f-note n${k}"><b>${esc(h)}:</b><p>${esc(t)}</p></div>`).join('')}</div>
    <div class="f-cta"><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="btn ghost" data-grid>All projects</button></div></div>
-  <div class="f-col">${M.slice(0,3).map((m,k)=>`<figure class="f-m m${k}" data-open="${p.id}">${k===0?'<i class="f-tape" aria-hidden="true"></i>':k===1?'<i class="f-clip" aria-hidden="true"></i>':'<i class="f-tape t2" aria-hidden="true"></i>'}${fMed(m,k)}</figure>`).join('')}</div></div></article>`}).join('');
+  <div class="f-col"><div class="deck" title="Hover to shuffle">${M.slice(0,2).map((m,k)=>`<figure class="f-m dk ${k?'back':'front'}" data-open="${p.id}">${fMed(m,k)}</figure>`).join('')}</div></div></div></article>`}).join('');
+/* (v107) project preview: a video and a picture stacked like playing cards; hovering shuffles the back one to the top */
+const dkSwap=d=>{if(d._busy)return;const f=d.querySelector('.dk.front'),b=d.querySelector('.dk.back');if(!f||!b)return;d._busy=1;f.classList.add('go-back');b.classList.add('go-front');setTimeout(()=>{f.classList.remove('front','go-back');f.classList.add('back');b.classList.remove('back','go-front');b.classList.add('front');d._busy=0},820)};
+filesEl.querySelectorAll('.deck').forEach(d=>{let t=0;d.addEventListener('mouseenter',()=>{dkSwap(d);clearInterval(t);t=setInterval(()=>dkSwap(d),2600)});d.addEventListener('mouseleave',()=>clearInterval(t))});
 let fCur=-1;window.__filesHold=0;
 /* (v96) entering a project: hide the file, let the folder open on the desk, then bring in the full-screen file */
 let fTimer=0,fWant=-1;const fShow=i=>{if(i===fWant)return;fWant=i;clearTimeout(fTimer);
@@ -2399,7 +2483,7 @@ const fShowNow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.t
    plus a reading-progress bar, section navigator, image lightbox, count-up stats and scroll reveals */
 const IMGSRC=s=>s.includes('/')?s:RMI(s,1600);
 const STG_T=['#eef0ff','#e9f5ee','#fff0e6','#f3eeff','#fcf5dc','#e8f3fb'];
-const pjStages=(L)=>`<div class="cs-stages">${L.map((g,k)=>{const ms=g.m||[];return `<figure class="stg${ms.length>1?' two':''}" style="--tint:${g.tint||STG_T[k%STG_T.length]}"><figcaption class="stg-t">${g.k?`<span class="stg-k">${esc(g.k)}</span>`:''}<h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${g.a?`<a class="stg-a" href="${g.a[1]}" target="_blank" rel="noopener">${esc(g.a[0])} →</a>`:''}</figcaption><div class="stg-m">${ms.map(m=>`<div class="stg-s${m.vid?' is-vid':''}">${pjMedia(m,true)}</div>`).join('')}</div></figure>`}).join('')}</div>`;
+const pjStages=(L)=>`<div class="cs-stages">${L.map((g,k)=>{const ms=g.m||[];return `<figure class="stg${ms.length>1?' two':''}${g.phone?' phones':''}" style="--tint:${g.tint||STG_T[k%STG_T.length]}"><figcaption class="stg-t">${g.k?`<span class="stg-k">${esc(g.k)}</span>`:''}<h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${g.a?`<a class="stg-a" href="${g.a[1]}" target="_blank" rel="noopener">${esc(g.a[0])} →</a>`:''}</figcaption><div class="stg-m">${ms.map(m=>`<div class="stg-s${m.vid?' is-vid':''}">${pjMedia(m,true)}</div>`).join('')}</div></figure>`}).join('')}</div>`;
 const pjDemo=(d)=>`<div class="cs-demo"><div class="dm-bar"><i></i><i></i><i></i><span>${esc(d.u)}</span><a href="${d.src}" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe loading="lazy" src="${d.src}" title="${esc(d.t||'Live demo')}"></iframe></div>`;
 const pjTour=(T)=>`<div class="cs-tour2">${T.map(t=>`<figure class="tv"><figcaption><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></figcaption><div class="tv-shots${t.img.length>1?' two':''}">${t.img.map(u=>`<img loading="lazy" decoding="async" src="${IMGSRC(u)}" alt="${esc(t.t)} screen">`).join('')}</div></figure>`).join('')}</div>`;
 const pjReel=(L)=>`<div class="cs-reel"><div class="rl-track" tabindex="0" aria-label="Scroll sideways through the flow">${L.map(m=>`<figure class="rl-item${m.vid?' is-vid':''}">${pjMedia(m,true)}${m.vid&&m.vid.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}<figcaption>${esc(m.cap||'')}</figcaption></figure>`).join('')}</div>
@@ -2516,8 +2600,11 @@ document.querySelectorAll('main .card').forEach(c=>{const b=document.createEleme
   if(cx!==undefined&&real<1){zp.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);zray.setFromCamera(zp,camera);zpl.set(new THREE.Vector3(0,1,0),-camT.y);
    if(zray.ray.intersectPlane(zpl,zhit)){PANT.addScaledVector(zhit.sub(camT),(1-real)*.85);if(PANT.length()>3.5)PANT.setLength(3.5)}}
   return ZT!==before};
- const outMore=amt=>{const t=performance.now();if(t-accT>500)acc=0;accT=t;acc+=amt;if(acc>220&&actIdx>0){acc=0;goHome()}};
- addEventListener('wheel',e=>{if(!e.ctrlKey)return;if(e.target.closest&&e.target.closest('.card,#case,#pgrid'))return;e.preventDefault();const f=Math.exp(e.deltaY*.012);if(!zoomBy(f,e.clientX,e.clientY)&&f>1)outMore(e.deltaY)},{passive:false});
+ const outMore=amt=>{const t=performance.now();if(t-accT>900)acc=0;accT=t;acc+=amt;if(acc>110&&actIdx>0){acc=0;goHome()}};
+ /* (v107) pinch-out anywhere (over cards and project files too) takes you back to the room */
+ {let p0=0;addEventListener('touchstart',e=>{if(e.touches.length===2&&!(e.target.closest&&e.target.closest('#case,#pgrid'))){const t=e.touches;p0=Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}else if(e.touches.length<2)p0=0},{passive:true});
+  addEventListener('touchmove',e=>{if(!p0||e.touches.length!==2)return;const t=e.touches,d=Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);if(d<p0*.55&&actIdx>0&&(window.__filesHold||ZT>=ZMAX-.01||!e.target.closest||!e.target.closest('canvas'))){p0=0;goHome()}},{passive:true})}
+ addEventListener('wheel',e=>{if(!e.ctrlKey)return;if(e.target.closest&&e.target.closest('#case,#pgrid'))return;e.preventDefault();const f=Math.exp(e.deltaY*.012);if(!zoomBy(f,e.clientX,e.clientY)&&f>1)outMore(e.deltaY)},{passive:false});
  let d0=0,z0=1;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
  /* (v83) touch pinch: zoom follows the fingers smoothly, two fingers slide, nothing jumps back to the start */
  let g0=null;const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];const TZMIN=.4;
@@ -3113,7 +3200,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  the pipeline: a new hallway pair, a woman walking, a stranger alone, a solo studio clip and a crowded
                  classroom (where it fails on small faces). The app's feed, recordings and live camera now each use
                  different footage, and the feed and walk-through recordings were redone.
-    2026-12-15 — v105: Digital Gallery replaced by the Event Organizer Platform, written as a shipped-product PM case
+    2026-12-15 — v105: Digital Gallery replaced by the Events Platform, written as a shipped-product PM case
                  study (overview with real stats, problem, what shipped, integrations, AI assistant, launch, redesign,
                  live demo, learnings). Includes a full redesign prototype at projects/eo-app/ (sample data), with screen
                  recordings and screenshots. WRTH badge, folder photos and about text updated.
@@ -3124,5 +3211,12 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
     2026-12-15 — v106: Organizer and vendor redesigns restyled from the reference boards (landscape backdrop, frosted
                  glass, green glass heroes with contour lines, lime accents, node timeline, dot grid, recommendation
                  and offer cards, time-tracker dial, payout month grid); all screenshots and recordings redone.
+    2026-12-15 — v107: Events Platform (renamed from EO): research numbers (26 organizer + 30 vendor interviews, 4 focus
+                 groups), team, RICE + impact/effort prioritization, hard parts, why the dashboard looks this way, what
+                 it solves, impact on the collectibles events business, design style, the digital gallery flow, and
+                 pictures or graphics in every section; links go to wrth.it. Arc: illustration set, logo and live-app
+                 demo. Experience ID cards with company logos and the illustrated portrait; project preview as a
+                 shuffling video + image card deck (3 projects in the room); all-projects page with one clean cover and
+                 category chips; cleaner case-study images; hackathon wins; day/night pill and pinch-out fixed.
 -->
 </html>
