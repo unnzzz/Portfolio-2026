@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v108)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v109)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1166,6 +1166,16 @@ body.files-on #zoombtns{z-index:70}
 /* (v108) notebook buttons */
 .nbbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 body.nb-on #lights,body.nb-on #zoombtns,body.nb-on #dots,body.nb-on nav{visibility:hidden}
+/* (v109) project preview text: nothing cut off; the basics in four rows */
+.file .f-tag{-webkit-line-clamp:unset!important;display:block!important;max-height:none!important;overflow:visible!important;margin-bottom:18px!important}
+.file .f-title{font-size:clamp(42px,4.6vw,74px)!important;margin-bottom:12px!important}
+.f-facts{margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--pcol) 14%,var(--card));border:1px solid color-mix(in srgb,var(--pcol) 30%,transparent)}
+.f-facts>div{padding:12px 16px;border-top:1px solid color-mix(in srgb,var(--pcol) 22%,transparent)}.f-facts>div:nth-child(-n+2){border-top:0}.f-facts>div:nth-child(odd){border-right:1px solid color-mix(in srgb,var(--pcol) 22%,transparent)}
+.f-facts dt{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}.f-facts dd{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.f-cats{display:flex;flex-wrap:wrap;gap:5px}.f-cats span{font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:color-mix(in srgb,var(--pcol) 30%,#fff)}
+@media(max-width:860px){.f-facts{grid-template-columns:1fr;order:3}.f-facts>div{border-right:0!important;border-top:1px solid color-mix(in srgb,var(--pcol) 22%,transparent)!important}.f-facts>div:first-child{border-top:0!important}.file .f-tag{font-size:14.5px}}
+/* (v109) scaled live demo */
+.dm-view{position:relative;overflow:hidden}.dm-view iframe{border:0;display:block}
 /* (v107) day/night switch: one clean pill, no inner box */
 #lights #modes{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:999px!important}
 #lights{padding:5px!important}
@@ -1347,9 +1357,16 @@ const PROJ=[
    {h:'My design style for organizers and vendors',nav:'Design',p:['I designed both sides myself, and gave them one visual language so an organizer and a vendor looking at the same booth see the same thing. The look is calm and outdoorsy on purpose: event days are loud, so the software should feel quiet.'],
     media:[{img:'assets/img/eo/gfx/design-language.svg',cap:'Colour, type, status words and flow rules shared by the organizer app and the vendor portal'}],
     feat:[['Colour with a job','Sage glass for surfaces, forest green for progress, lime only for the one action that moves you forward, gold for money and coral only for things that block the doors. If it is coloured, it means something.'],['Type that separates moments from work','Instrument Serif names where you are ("Miami floor", "Settle up"); Inter carries every number, label and button, set in tabular figures so money lines up.'],['Glass on a landscape','Soft frosted cards over a sage landscape keep long, data-heavy days easy on the eyes and give each screen a sense of place, without competing with the numbers.'],['Flows built on phases','Organizers move plan → invite → approve → run → settle; vendors get one step open at a time. The same status words (Invited, Needs Stripe, Needs items, Ready to sell) appear on both sides.'],['Dials, grids and timelines','Readiness as a dot grid, the event as a node timeline, shifts on a time dial and payouts on a month grid: each chart is the shape of the question it answers.'],['Mobile for the booth','The vendor register and journey work one-handed on a phone, with big targets and the price the buyer pays always visible.']]},
-   {h:'The digital gallery flow',nav:'Gallery',p:['Art shows needed a different shape of event, so the same platform runs a Gallery event type. It reuses the existing modules (events, vendor portal, inventory, payments) and adds what a gallery needs: a public gallery site, NFC item pages with provenance, and a 3D floor plan.'],
-    media:[{img:'assets/img/eo/gfx/gallery-flow.svg',cap:'Gallery owner, artist and buyer: what each one does, in order'}],
-    feat:[['Gallery owner (organizer)','Creates a Gallery event, uploads the 2D floor map, and fills in the gallery\'s contact, hours and socials. They don\'t edit the public page; they see every item as Sold, plus Awaiting shipping when a buyer chose delivery.'],['Artist (vendor)','Uploads works through the vendor portal with one extra details field, and fills a provenance tab (date made, genre, the story behind it). They turn shipping on with a policy and a flat fee, then ship and add tracking themselves.'],['Buyer','Taps the NFC tag beside a piece, lands on its item page, reads the provenance, and pays digitally, then picks it up or has it shipped.'],['3D floor plan','I turned the organizer\'s 2D floor map into an interactive 3D floor plan on the public gallery site, so buyers can find a piece before they walk to it.'],['Deliberate cuts for launch','No holds at checkout (an item is sold or it isn\'t), no ownership chain on provenance, and full Shippo shipping moved to the roadmap so the gallery could launch on time.']]},
+   {h:'The digital gallery',nav:'Gallery',p:['Art shows needed a different shape of event, so the platform runs a Gallery event type, first used for a gallery at Miami Art Week during Art Basel. It reuses the existing modules (events, vendor portal, inventory, payments) and adds what a gallery needs: a public gallery site, NFC item pages with provenance, a walkable 3D floor plan and a phone checkout.','I designed the public site and the buyer flow end to end. The organizer keeps running the event in the platform; artists add works and provenance from the vendor portal; buyers never need an account.'],
+    stages:[
+     {k:'Gallery site',t:'An exhibition, not a storefront',d:'Each gallery gets its own site, powered by WRTH: the show, the artists, every work with its price and status, and the hours and venue. Organizers fill in the contact details, hours and socials; they don\'t have to design anything.',a:['Open the gallery site','https://digital-gallery-lac.vercel.app/Main.dc.html'],m:[{img:'assets/img/gallery/hero.webp'}]},
+     {k:'Works',t:'Browse by artist, see what’s still available',d:'Every work shows its artist, year and price, or Sold. Filter by artist or to available works only.',m:[{img:'assets/img/gallery/works.webp'}]},
+     {k:'3D floor plan',t:'Walk the floor before you get there',d:'I turned the organizer’s 2D floor map into a walkable 3D room: orbit, zoom, or click a dot to walk to a work, with a booth directory and a mini map.',m:[{img:'assets/img/gallery/floor.webp'}]},
+     {k:'NFC tag, on a phone',t:'Tap the tag beside the work',d:'Tapping the NFC tag next to a piece opens its page on your phone, already showing which booth you’re standing at, with the price and a Buy button always in reach. Checkout shows the full price up front, with the buyer fee and tax, and lets you collect at the booth or ship it for a flat fee.',phone:1,m:[{img:'assets/img/gallery/m-work.webp'},{img:'assets/img/gallery/m-checkout.webp'}]},
+     {k:'Work page',t:'Everything about one piece',d:'Images, medium and size, where it hangs, and the price including the 10% WRTH buyer fee.',m:[{img:'assets/img/gallery/work.webp'}]},
+     {k:'Provenance',t:'A record the artist supplies and the gallery attests',d:'The artist fills the provenance from the vendor portal: date and place made, genre, signature, the story, exhibitions, condition. The page shows how complete the record is and how it was verified: supplied, attested, linked to the NFC tag.',m:[{img:'assets/img/gallery/provenance.webp'}]}],
+    feat:[['Gallery owner (organizer)','Creates a Gallery event, uploads the 2D floor map, and fills in the contact, hours and socials. They see each work as Sold, plus Awaiting shipping when a buyer chose delivery.'],['Artist (vendor)','Uploads works with one extra details field, fills the provenance, and turns shipping on with a policy and a flat fee, then ships and adds tracking.'],['Buyer','Taps a tag or browses the site, reads the provenance, and pays in full on their phone; no account needed.'],['Deliberate cuts for launch','No holds at checkout (a work is sold or it isn’t), no ownership chain on provenance, all payments digital, and full Shippo shipping moved to the roadmap so the gallery launched on time.']],
+    media:[{img:'assets/img/eo/gfx/gallery-flow.svg',cap:'Gallery owner, artist and buyer: what each one does, in order'}]},
    {h:'Live demo',nav:'Demo',p:['Click through the organizer platform I designed: work the "Needs you" queue, review inventory, plan with AI, check staff shifts and watch the live floor. Switch to the vendor view from the sidebar to walk the vendor flow. Sample data throughout.'],
     demo:{src:'projects/eo-app/#/today',u:'wrth.it/organizer',t:'WRTH Events Platform'}},
    {h:'What I learned',nav:'Learnings',p:['Shipping fast came from cutting to what an organizer needs to run one real event end to end, then adding the rest only when a live event asked for it.'],
@@ -1977,7 +1994,7 @@ relocate(H.film,[-.15,1.46,-4.35],[-4.45,.6,1.82],Math.PI/2,[1,.45,.2],.68);
 hotspot('experience','ID cards · experience',[0,0,1],g=>{
  const cb=grp(g,-.15,3.2,-4.88);B(cb,1.86,2.24,.05,'#ffbf1f',0,0,0,.03);const cork=tex(256,300,(x,w,h)=>{x.fillStyle='#c89d68';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){x.fillStyle=`rgba(${90+rnd()*60},${55+rnd()*40},${25+rnd()*20},${.15+rnd()*.25})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2)}});
  pl(cb,1.72,2.1,cork,0,0,.027);
- A.cards=EXP.map((e,i)=>{const col=i===4?.5:i%2,pv=grp(g,-.42+col*.84,4.2-Math.floor(i/2)*.68,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
+ A.cards=EXP.map((e,i)=>{const col=i===4?.5:i%2,pv=grp(g,-.57+col*.84,4.2-Math.floor(i/2)*.68,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
   B(pv,.04,.05,.01,e.c,0,-.03,0,.004);T(pv,.02,.006,'#c9cbd1',0,-.06,0,Math.PI*2,SILVER);
   B(pv,.7,.42,.02,'#ffffff',0,-.3,0,.03);
   {const T=tex(860,504,(x,w,h)=>drawID(x,w,h,e));const re=()=>{drawID(T.userData.x,T.userData.w,T.userData.h,e);T.needsUpdate=true};idImg('assets/img/avatar-card.webp',re);idImg(e.logo,re);document.fonts&&document.fonts.ready.then(re);
@@ -2090,7 +2107,7 @@ function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{let sd=7+
 if(document.fonts)document.fonts.ready.then(()=>setTimeout(()=>TEXTFIX.forEach(t=>{const u=t.userData;u.f(u.x,u.w,u.h,0);t.needsUpdate=true}),50));
 hotspot('movies','Poster wall · films I love',[1,.12,0],g=>{
  A.posters=MOV.map((m,i)=>{const r=Math.floor(i/5),c=i%5;const pv=grp(g,-4.87,4.12-r*.8,-.75+(4-c)*.62,Math.PI/2);pv.userData.pi=i;pv.scale.setScalar(.86);
-  add(pv,frameGeo(.6,.84,.03,.02,.03),m[5]==='lb'?'#ff8000':'#17151c',0,0,0);const pt=tex(512,728,(x,w,h)=>{x.save();x.scale(2,2);movieArt(m)(x,256,364);x.restore()});TEXTFIX.push(pt);const pm=pl(pv,.54,.78,pt,0,0,.016);pm.userData.pi=i;
+  add(pv,frameGeo(.6,.84,.03,.02,.03),'#17151c',0,0,0);const pt=tex(512,728,(x,w,h)=>{x.save();x.scale(2,2);movieArt(m)(x,256,364);x.restore()});TEXTFIX.push(pt);const pm=pl(pv,.54,.78,pt,0,0,.016);pm.userData.pi=i;
   pv.userData.base=pv.position.clone();pv.userData.h=0;return pv});
 },3.3);
 
@@ -2470,7 +2487,7 @@ const wireMedia=root=>{root.querySelectorAll('video[data-hls],video[data-mp4]').
  root.querySelectorAll('.cs-yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)},{once:true}))};
 /* (v92) project stops open each project as a full-screen file: no room behind it, real product screens and demos big */
 const FILEMEDIA={'eo-platform':[LV('eo-today'),{img:'assets/img/eo/event-vendors.webp'}],'arc':[LV('arc-flow-tour'),{img:'assets/img/arc/v2/home.webp'}],
- 'rizz-and-fall':[{img:'assets/img/rizz/story.webp'},{img:'assets/img/rizz/chart.webp'}],
+ 'rizz-and-fall':[LV('rz-tour'),{img:'assets/img/rizz/chart.webp'}],
  'goal-digger':[LV('gd-daily-quests'),{img:'assets/video/gd-app-flow.jpg'}],
  'tinder-circles':[LV('tc-prototype'),{img:'assets/video/tc-cover.jpg'}],
  'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy'),{img:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster}]};
@@ -2483,7 +2500,7 @@ filesEl.innerHTML=PROJ.slice(0,SHOWN).map((p,i)=>{let M=FILEMEDIA[p.id];if(!M){t
   <div class="f-paper"><div class="f-left">
    <p class="f-lab"><span>File ${pad(i+1)} / ${pad(SHOWN)}</span><span>${esc(p.org)}</span></p>
    <h2 class="f-title">${title}</h2><p class="f-tag">${esc(p.tag)}</p>
-   <div class="f-notes">${notes.map(([h,t],k)=>`<div class="f-note n${k}"><b>${esc(h)}:</b><p>${esc(t)}</p></div>`).join('')}</div>
+   <dl class="f-facts"><div><dt>Category</dt><dd class="f-cats">${(p.cat||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</dd></div><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>What it is</dt><dd>${esc(p.type)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)} · ${esc(p.year)}</dd></div></dl>
    <div class="f-cta"><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="btn ghost" data-grid>All projects</button></div></div>
   <div class="f-col"><div class="deck" title="Hover to shuffle">${M.slice(0,2).map((m,k)=>`<figure class="f-m dk ${k?'back':'front'}" data-open="${p.id}">${fMed(m,k)}</figure>`).join('')}</div></div></div></article>`}).join('');
 /* (v107) project preview: a video and a picture stacked like playing cards; hovering shuffles the back one to the top */
@@ -2504,7 +2521,9 @@ const fShowNow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.t
 const IMGSRC=s=>s.includes('/')?s:RMI(s,1600);
 const STG_T=['#eef0ff','#e9f5ee','#fff0e6','#f3eeff','#fcf5dc','#e8f3fb'];
 const pjStages=(L)=>`<div class="cs-stages">${L.map((g,k)=>{const ms=g.m||[];return `<figure class="stg${ms.length>1?' two':''}${g.phone?' phones':''}" style="--tint:${g.tint||STG_T[k%STG_T.length]}"><figcaption class="stg-t">${g.k?`<span class="stg-k">${esc(g.k)}</span>`:''}<h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${g.a?`<a class="stg-a" href="${g.a[1]}" target="_blank" rel="noopener">${esc(g.a[0])} →</a>`:''}</figcaption><div class="stg-m">${ms.map(m=>`<div class="stg-s${m.vid?' is-vid':''}">${pjMedia(m,true)}</div>`).join('')}</div></figure>`}).join('')}</div>`;
-const pjDemo=(d)=>`<div class="cs-demo"><div class="dm-bar"><i></i><i></i><i></i><span>${esc(d.u)}</span><a href="${d.src}" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe loading="lazy" src="${d.src}" title="${esc(d.t||'Live demo')}"></iframe></div>`;
+const pjDemo=(d)=>`<div class="cs-demo"><div class="dm-bar"><i></i><i></i><i></i><span>${esc(d.u)}</span><a href="${d.src}" target="_blank" rel="noopener">Open full screen ↗</a></div><div class="dm-view"><iframe loading="lazy" src="${d.src}" title="${esc(d.t||'Live demo')}"></iframe></div></div>`;
+/* (v109) the live demo renders at a real desktop size (1440×900) and is scaled to fit, so it never shows a squeezed in-between layout */
+const fitDemos=root=>{root.querySelectorAll('.dm-view').forEach(v=>{const f=v.querySelector('iframe');const fit=()=>{const w=v.clientWidth;if(!w)return;if(innerWidth<760){f.style.cssText='';v.style.height='';return}const k=w/1440;f.style.cssText=`width:1440px;height:900px;transform:scale(${k});transform-origin:0 0`;v.style.height=(900*k)+'px'};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(v)})};
 const pjTour=(T)=>`<div class="cs-tour2">${T.map(t=>`<figure class="tv"><figcaption><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></figcaption><div class="tv-shots${t.img.length>1?' two':''}">${t.img.map(u=>`<img loading="lazy" decoding="async" src="${IMGSRC(u)}" alt="${esc(t.t)} screen">`).join('')}</div></figure>`).join('')}</div>`;
 const pjReel=(L)=>`<div class="cs-reel"><div class="rl-track" tabindex="0" aria-label="Scroll sideways through the flow">${L.map(m=>`<figure class="rl-item${m.vid?' is-vid':''}">${pjMedia(m,true)}${m.vid&&m.vid.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}<figcaption>${esc(m.cap||'')}</figcaption></figure>`).join('')}</div>
  <div class="rl-ctl"><button class="rl-b" data-rl="-1" aria-label="Previous">←</button><button class="rl-b" data-rl="1" aria-label="Next">→</button></div></div>`;
@@ -2582,13 +2601,16 @@ function openLB(L,i){LBL=L;LBI=i;lbShow();LB.classList.add('on')}
 LB.addEventListener('click',e=>{if(e.target.closest('.lb-p')){LBI=(LBI-1+LBL.length)%LBL.length;lbShow();return}if(e.target.closest('.lb-n')){LBI=(LBI+1)%LBL.length;lbShow();return}if(e.target.closest('.lb-x')||e.target===LB||e.target.tagName==='FIGURE'){LB.classList.remove('on');const v=LB.querySelector('video');v.pause()}});
 addEventListener('keydown',e=>{if(!LB.classList.contains('on'))return;if(e.key==='Escape'){LB.classList.remove('on');LB.querySelector('video').pause();e.stopImmediatePropagation()}if(e.key==='ArrowRight'){LBI=(LBI+1)%LBL.length;lbShow()}if(e.key==='ArrowLeft'){LBI=(LBI-1+LBL.length)%LBL.length;lbShow()}},true);
 
-function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){try{sessionStorage.setItem('ubFrom',/^#project-/.test(location.hash)?'':location.hash)}catch(e){}location.href=p.story;return}if(!/^#project-/.test(location.hash))CSFROM=location.hash;location.hash='project-'+id}
+function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){try{sessionStorage.setItem('ubFrom',/^#project-/.test(location.hash)?'':location.hash)}catch(e){}location.href=p.story;return}if(!/^#project-/.test(location.hash)){CSFROM=location.hash;window.__csY=scrollY;window.__csGrid=!!document.querySelector('#pgrid.on')}location.hash='project-'+id}
 function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;if(i>=0&&PROJ[i].story){location.replace(PROJ[i].story);return}
  if(i<0){document.querySelectorAll('.cs-toc').forEach(x=>x.remove());if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
- caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
+ caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);fitDemos(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
 addEventListener('hashchange',route);
-caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){location.hash=CSFROM&&!/^#project-/.test(CSFROM)?CSFROM:'s-projects';return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))location.hash=CSFROM&&!/^#project-/.test(CSFROM)?CSFROM:'s-projects'});
+/* (v109) closing a project returns you to exactly where you were in the room (or to the projects page if you came from it) */
+function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.hash='s-projects-all';return}
+ const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
+caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCase();return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1;
 function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;while(o&&!o.userData.id){if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
@@ -3244,5 +3266,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  calendar, bucket list and trips map, editable by Unnati on the Claude-hosted site. Letterboxd
                  favourites on the poster wall, films & stage page (films.html), this week's top songs at the
                  turntable.
+  2026-12-15 (v109): WRTH phone prototype fixed for small screens; live demos scaled to fit without glitches; digital gallery section rebuilt from the live gallery site; all WRTH screenshots and videos re-shot; ID cards centred; black movie frames; closing a project returns to the stop you came from; films page rebuilt as a cinema with a showreel; Rizz & Fall preview is now a data-animation video; project preview cards show category, role, what it is and status with no text cut off.
 -->
 </html>

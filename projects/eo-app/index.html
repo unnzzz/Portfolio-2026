@@ -293,6 +293,9 @@ html,body{background:#dfe7d8 url(bg.svg) center/cover fixed}
 .it .cb{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px rgba(20,30,20,.2);flex:none;display:grid;place-items:center;font-size:12px;color:var(--ink)}.it.sel .cb,.it.done .cb{background:var(--lime);box-shadow:none}
 @media(max-width:1100px){.staffTop{grid-template-columns:1fr}}
 @media(max-width:760px){.main{border-radius:0;background:rgba(244,246,240,.75)}.mg{grid-template-columns:repeat(4,1fr)}.hbars{gap:5px}}
+
+/* 2026-12-15: phone layout fix — the theme's two-column grid was overriding the phone layout */
+@media(max-width:760px){.app{grid-template-columns:1fr!important;padding:0!important}.sb{display:none!important}.main{min-width:0}}
 </style>
 </head>
 <body>
@@ -512,7 +515,7 @@ html,body{background:#dfe7d8 url(bg.svg) center/cover fixed}
 </div></div>
 <div class="toast" id="toast"></div>
 <button class="backpill" id="backpill" type="button" aria-label="Back">← Back</button>
-<style>.backpill{position:fixed;left:14px;bottom:14px;z-index:90;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(20,30,20,.12);background:rgba(255,255,255,.86);backdrop-filter:blur(8px);font:600 13px/1 Inter,system-ui,sans-serif;color:#17211a;cursor:pointer;box-shadow:0 6px 18px rgba(20,30,20,.12)}.backpill:hover{background:#fff}</style>
+<style>.backpill{position:fixed;right:14px;bottom:14px;z-index:90;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(20,30,20,.12);background:rgba(255,255,255,.86);backdrop-filter:blur(8px);font:600 13px/1 Inter,system-ui,sans-serif;color:#17211a;cursor:pointer;box-shadow:0 6px 18px rgba(20,30,20,.12)}.backpill:hover{background:#fff}@media(max-width:760px){.backpill{top:10px;bottom:auto;right:10px;height:32px;padding:0 12px;font-size:12px}}</style>
 <script>(()=>{const b=document.getElementById('backpill');const inFrame=window.self!==window.top;let depth=0;addEventListener('hashchange',()=>{depth++;upd()});
 function upd(){if(inFrame){b.hidden=depth<1;b.textContent='← Back'}else{b.hidden=false;b.textContent=depth>0?'← Back':'← Back to case study'}}
 b.onclick=()=>{if(depth>0){depth-=2;history.back()}else location.href='../../#project-eo-platform'};upd()})();</script>

@@ -4,75 +4,136 @@
   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
   Change history:
   - 2026-12-15: Page created with the films and plays from the Readymag portfolio (YouTube embeds, click to play).
+  - 2026-12-15: Restyled to match the room (cream paper, toy colours, Instrument Serif) with a cinema feel:
+                marquee header, a projector screen that plays the whole showreel, a running film strip and
+                ticket-stub cards. Back button returns to the room.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Films and stage · Unnati Bukhariya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14121a;--ink:#f4efe6;--mute:#a49eae;--line:rgba(244,239,230,.12);--red:#ff4f4f;--gold:#f5c06a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 80% -10%,rgba(255,79,79,.16),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(245,192,106,.12),transparent 60%);z-index:-1}
+:root{--bg:#f6efe2;--paper:#fffaf0;--ink:#141418;--mute:#6f6a62;--red:#d9402b;--blue:#1f5cff;--yellow:#ffbf1f;--edge:#141418}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(rgba(20,20,24,.06) 1px,transparent 1.3px) 0 0/22px 22px,radial-gradient(900px 500px at 85% -10%,rgba(255,191,31,.25),transparent 60%),radial-gradient(700px 420px at 0 110%,rgba(217,64,43,.14),transparent 60%)}
 a{color:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:16px 28px;background:rgba(20,18,26,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}.back:hover{background:rgba(255,255,255,.06)}
-.brand{font:400 26px/1 'Instrument Serif',serif;font-style:italic;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:56px 28px 100px}
-.k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0}
-h1{font:400 clamp(56px,9vw,120px)/.95 'Instrument Serif',serif;margin:14px 0 18px;letter-spacing:-.02em}h1 em{color:var(--red)}
-.lede{max-width:40em;color:#d9d3e0;font-size:18px;margin:0}
-h2{font:400 44px/1.05 'Instrument Serif',serif;margin:70px 0 8px}h2 i{color:var(--gold)}
-.sub{color:var(--mute);margin:0 0 26px;max-width:46em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
-.grid.two{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
-.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
-.play{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000}
-.play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:opacity .2s}.play:hover img{opacity:1}
-.play span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.play span::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
-.body{padding:16px 18px 18px}.body b{display:block;font:400 26px/1.15 'Instrument Serif',serif}.body p{margin:6px 0 10px;color:#cfc9d8;font-size:14.5px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.tags span.me{color:var(--bg);background:var(--gold);border-color:var(--gold)}
-.yt{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
-.foot{margin-top:80px;color:var(--mute);font-size:13px}
-@media(max-width:560px){.grid.two{grid-template-columns:1fr}.top{padding:12px 16px}.wrap{padding:36px 16px 80px}}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:14px 26px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:2px solid var(--edge);background:var(--paper);box-shadow:3px 3px 0 var(--edge);font-weight:600;font-size:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--edge)}
+.brand{font:400 26px/1 'Instrument Serif',serif;font-style:italic;text-decoration:none;margin-left:6px}.brand i{color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 26px 90px}
+/* marquee */
+.marquee{position:relative;margin:10px auto 0;background:var(--red);color:#fff;border:3px solid var(--edge);border-radius:28px;box-shadow:6px 6px 0 var(--edge);padding:34px 30px 30px;text-align:center;overflow:hidden}
+.bulbs{position:absolute;left:14px;right:14px;height:12px;display:flex;justify-content:space-between}.bulbs.t{top:12px}.bulbs.b{bottom:12px}
+.bulbs i{width:10px;height:10px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd25e;animation:blink 1.6s infinite}
+.bulbs i:nth-child(even){animation-delay:.8s}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
+.marquee small{display:block;font:700 13px/1 Inter;letter-spacing:.3em;text-transform:uppercase;color:#ffe9a8}
+.marquee h1{font:400 clamp(54px,9vw,118px)/.95 'Instrument Serif',serif;margin:12px 0 10px;letter-spacing:-.02em}.marquee h1 em{color:var(--yellow)}
+.marquee p{max-width:42em;margin:0 auto;color:#ffe3dc;font-size:17px}
+/* projector screen */
+.cinema{display:grid;grid-template-columns:1fr 300px;gap:22px;margin-top:34px;align-items:start}
+.screen{background:#141418;border:3px solid var(--edge);border-radius:22px;box-shadow:6px 6px 0 var(--edge);padding:14px;position:relative}
+.screen .frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .poster{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:#000 center/cover no-repeat;border:0;width:100%}
+.screen .poster::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.7));}
+.screen .poster b{position:relative;display:flex;align-items:center;gap:12px;font:600 15px/1 Inter;color:#fff;background:var(--red);border:2px solid #fff;border-radius:999px;padding:14px 22px}
+.screen .poster b::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.screen .cap{display:flex;justify-content:space-between;align-items:center;color:#cfc8bd;font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;padding:12px 4px 2px}
+.screen .cap span:first-child::before{content:"● ";color:var(--red)}
+.slate{background:var(--paper);border:3px solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--edge);overflow:hidden}
+.slate .clap{height:44px;background:repeating-linear-gradient(-45deg,#141418 0 18px,#fffaf0 18px 36px);border-bottom:3px solid var(--edge)}
+.slate dl{margin:0;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.slate dt{font:700 11px/1.6 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.slate dd{margin:0;font:600 22px/1.1 Caveat,cursive}
+.slate .now{padding:0 16px 16px;font:400 28px/1.05 'Instrument Serif',serif}
+/* film strip */
+.strip{margin:40px -26px 0;background:#141418;padding:22px 0;overflow:hidden;position:relative;border-top:3px solid var(--edge);border-bottom:3px solid var(--edge)}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#f6efe2 10px 24px,transparent 24px 34px);opacity:.9}
+.strip::before{top:5px}.strip::after{bottom:5px}
+.reel{display:flex;gap:10px;width:max-content;animation:roll 55s linear infinite}.strip:hover .reel{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.reel button{all:unset;cursor:pointer;width:250px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:#222 center/cover no-repeat;flex:none}
+.reel button span{position:absolute;left:8px;bottom:6px;right:8px;font:600 12px/1.2 Inter;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.reel button:hover{outline:3px solid var(--yellow)}
+/* sections */
+h2{font:400 clamp(40px,5vw,56px)/1 'Instrument Serif',serif;margin:64px 0 6px}h2 em{color:var(--red)}
+.sub{color:var(--mute);margin:0 0 22px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.ticket{position:relative;background:var(--paper);border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.ticket:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:7px 7px 0 var(--edge)}
+.ticket .th{all:unset;cursor:pointer;display:block;width:100%;position:relative;aspect-ratio:16/9;background:#141418 center/cover no-repeat;border-bottom:3px dashed var(--edge)}
+.ticket .th::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.tb{position:relative}.tb::before,.tb::after{content:"";position:absolute;top:-15px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--edge);z-index:1}
+.tb::before{left:-15px}.tb::after{right:-15px}
+.tb{padding:16px 18px 18px;position:relative}
+.tb .no{font:700 11px/1 Inter;letter-spacing:.2em;color:var(--mute)}
+.tb b{display:block;font:400 30px/1.05 'Instrument Serif',serif;margin:6px 0}
+.tb p{margin:0 0 12px;color:#3b3833;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:700 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:2px solid var(--edge);background:#fff}
+.tags span.me{background:var(--yellow)}.tags span.hor{background:#ffd6cf}
+.yt{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:70px;text-align:center;font:600 26px/1.2 Caveat,cursive;color:var(--mute)}
+@media(max-width:860px){.cinema{grid-template-columns:1fr}.top{padding:12px 16px}.wrap{padding:16px 16px 70px}.strip{margin:34px -16px 0}.reel button{width:190px}}
+@media(prefers-reduced-motion:reduce){.reel,.bulbs i{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><a class="back" href="index.html#s-film">← Back to the room</a><a class="brand" href="index.html">unnati.</a></header>
+<header class="top"><a class="pill" id="backRoom" href="index.html#s-film">← Back to the room</a><a class="brand" href="index.html">unnati<i>.</i></a></header>
 <main class="wrap">
- <p class="k">More about me · Films and stage</p>
- <h1>Films <em>&amp;</em> stage</h1>
- <p class="lede">Short films I shot, edited and directed against the clock, and the 10-minute plays I directed and wrote for QuickSCRIPTS at NC State's University Theatre.</p>
+ <section class="marquee"><div class="bulbs t" id="bt"></div><div class="bulbs b" id="bb"></div>
+  <small>Now showing</small><h1>Films <em>&amp;</em> stage</h1>
+  <p>Two short films shot, edited and directed against the clock, and five 10-minute plays I directed or wrote for QuickSCRIPTS at NC State's University Theatre.</p></section>
 
- <h2>Short films <i>I've made</i></h2>
- <p class="sub">Each one shot, edited and directed in a weekend or less.</p>
- <div class="grid two" id="films"></div>
+ <section class="cinema">
+  <div class="screen"><div class="frame" id="frame"><button class="poster" id="poster" aria-label="Play the showreel"><b>Play the showreel</b></button></div>
+   <div class="cap"><span id="nowCap">Showreel · 7 pieces</span><span>Unnati Bukhariya</span></div></div>
+  <aside class="slate"><div class="clap"></div><dl><dt>Director</dt><dd>Unnati Bukhariya</dd><dt>Films</dt><dd>2 shorts · 24 h and 48 h</dd><dt>Stage</dt><dd>3 directed · 2 written</dd><dt>Take</dt><dd id="takeNo">1</dd></dl><div class="now" id="nowTitle">The whole reel, back to back</div></aside>
+ </section>
 
- <h2>Plays <i>on stage</i></h2>
+ <div class="strip" aria-label="Film strip: pick a piece to play it"><div class="reel" id="reel"></div></div>
+
+ <h2>Short films <em>I've made</em></h2>
+ <p class="sub">Each one shot, edited and directed in a day or a weekend.</p>
+ <div class="grid" id="films"></div>
+
+ <h2>Plays <em>on stage</em></h2>
  <p class="sub">QuickSCRIPTS is a night of 10-minute plays written, directed and rehearsed by theatre makers in a record 72 hours.</p>
  <div class="grid" id="plays"></div>
- <p class="foot">Plays filmed by University Theatre. Click a video to play it here, or open it on YouTube.</p>
+ <p class="foot">that's a wrap ✶</p>
 </main>
 <script>
 const FILMS=[
  {id:'sVmMifyw1z4',t:'Terms and Conditions',d:'Late at night, over wine and secrets, Emmy confides in her closest companion. But the more she shares, the more the room shifts. A short film about trust, memory, and the fine print we ignore.',tags:['Short film','Shot, edited and directed in 24 hours']},
  {id:'7nsVsl-nCqs',t:'t',d:'A psychological horror short.',tags:['Short film','Psychological horror','Shot, edited and directed in 48 hours']}];
 const PLAYS=[
- {id:'ho8BjPvy4xQ',t:'remain calm.',d:'Written by Kaitlan C Farrior.',tags:['Directed by me','QuickSCRIPTS'],me:0},
- {id:'Uwp1cRb6jDA',t:'Professor F',d:'Written by Kaitlan C Farrior.',tags:['Directed by me','QuickSCRIPTS'],me:0},
- {id:'nFKrMAmpJ8s',t:'The I Can Do It Club',d:'Written by Gus Allen.',tags:['Directed by me','QuickSCRIPTS'],me:0},
- {id:'Kba9ZuCWk30',t:'Hue-man Connection',d:'Written by me.',tags:['Written by me','QuickSCRIPTS'],me:0},
- {id:'CONZe1aepyg',t:'Summer of 69',d:'Written by me.',tags:['Written by me','QuickSCRIPTS'],me:0}];
+ {id:'ho8BjPvy4xQ',t:'remain calm.',d:'Written by Kaitlan C Farrior.',tags:['Directed by me','QuickSCRIPTS']},
+ {id:'Uwp1cRb6jDA',t:'Professor F',d:'Written by Kaitlan C Farrior.',tags:['Directed by me','QuickSCRIPTS']},
+ {id:'nFKrMAmpJ8s',t:'The I Can Do It Club',d:'Written by Gus Allen.',tags:['Directed by me','QuickSCRIPTS']},
+ {id:'Kba9ZuCWk30',t:'Hue-man Connection',d:'Written by me.',tags:['Written by me','QuickSCRIPTS']},
+ {id:'CONZe1aepyg',t:'Summer of 69',d:'Written by me.',tags:['Written by me','QuickSCRIPTS']}];
+const ALL=[...FILMS,...PLAYS];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=v=>`<article class="card"><button class="play" data-id="${v.id}" aria-label="Play ${esc(v.t)}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span></span></button>
- <div class="body"><b>${esc(v.t)}</b><p>${esc(v.d)}</p><div class="tags">${v.tags.map((t,i)=>`<span class="${/by me/.test(t)?'me':''}">${esc(t)}</span>`).join('')}</div><a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></article>`;
-document.getElementById('films').innerHTML=FILMS.map(card).join('');
-document.getElementById('plays').innerHTML=PLAYS.map(card).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)});
+const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+/* back: return to the exact spot in the room the visitor came from */
+try{const r=document.referrer;if(r&&new URL(r).origin===location.origin&&/index\.html|\/$/.test(new URL(r).pathname)){const b=document.getElementById('backRoom');b.addEventListener('click',e=>{if(history.length>1){e.preventDefault();history.back()}})}}catch(e){}
+['bt','bb'].forEach(id=>{document.getElementById(id).innerHTML='<i></i>'.repeat(22)});
+document.getElementById('poster').style.backgroundImage=`url(${thumb(ALL[0].id)})`;
+function play(i,whole){const v=ALL[i];const fr=document.getElementById('frame');const rest=whole?ALL.slice(i+1).map(x=>x.id).join(','):'';
+ fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1${rest?'&playlist='+rest:''}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ document.getElementById('nowTitle').textContent=whole?'The whole reel, back to back':v.t;document.getElementById('nowCap').textContent=whole?'Showreel · 7 pieces':'Now playing · '+v.t;document.getElementById('takeNo').textContent=i+1;
+ document.querySelector('.cinema').scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('poster').onclick=()=>play(0,true);
+const frames=ALL.map((v,i)=>`<button data-i="${i}" style="background-image:url(${thumb(v.id)})" aria-label="Play ${esc(v.t)}"><span>${esc(v.t)}</span></button>`).join('');
+document.getElementById('reel').innerHTML=frames+frames;
+const card=(v,i,k)=>`<article class="ticket"><button class="th" data-i="${i}" style="background-image:url(${thumb(v.id)})" aria-label="Play ${esc(v.t)}"></button>
+ <div class="tb"><span class="no">ADMIT ONE · No. ${String(k+1).padStart(3,'0')}</span><b>${esc(v.t)}</b><p>${esc(v.d)}</p><div class="tags">${v.tags.map(t=>`<span class="${/by me/.test(t)?'me':/horror/i.test(t)?'hor':''}">${esc(t)}</span>`).join('')}</div><a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></article>`;
+document.getElementById('films').innerHTML=FILMS.map((v,k)=>card(v,k,k)).join('');
+document.getElementById('plays').innerHTML=PLAYS.map((v,k)=>card(v,k+FILMS.length,k+FILMS.length)).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)play(+b.dataset.i,false)});
 </script>
 </body>
 </html>
