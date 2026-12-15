@@ -130,4 +130,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v107: Events Platform case study expanded (research, team, prioritization, design, gallery flow, media); Arc illustrations + logo; ID cards with logos; card-deck previews; clean project covers + categories; hackathon wins; fixes |
 | 2026-12-15 | v108: notebook (journal, photo calendar, bucket list, trips map), Letterboxd wall, films & stage page, top songs; WRTH wording: designed, not redesigned |
 | 2026-12-15 | v109 | Prototype mobile fix, scaled live demos, digital gallery section, re-shot WRTH media, centred ID cards, black movie frames, back returns to previous stop, cinema films page with showreel, Rizz & Fall video preview, full preview text |
+| 2026-12-15 | v110 | Hover an ID card to open that job's highlights in the Experience panel; roles and dates from the resume |
 | 2026-12-14 | v99: letter stickers removed from the project folders |

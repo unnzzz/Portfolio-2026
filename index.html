@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v109)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v110)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -138,7 +138,10 @@ main{position:relative;z-index:2;pointer-events:none}
 .rows b{font-weight:600}.rows small{display:block;color:var(--mute);font-size:13.5px}
 .rows button.on b{color:var(--pink)}
 .rows.two{grid-template-columns:1fr 1fr;column-gap:16px}
-.rows>.idrow{display:flex;gap:12px;align-items:center}.idlogo{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;overflow:hidden}.idlogo img{max-width:78%;max-height:78%;object-fit:contain}
+.rows>.idrow{display:block;cursor:default;outline:0}.idtop{display:flex;gap:12px;align-items:center}
+.iddet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.iddet>ul{overflow:hidden;margin:0;padding:0 0 0 52px;list-style:none}
+.idrow.on .iddet{grid-template-rows:1fr}.idrow.on .iddet>ul{padding-top:8px}.iddet li{position:relative;font-size:13.5px;line-height:1.45;margin:0 0 5px;padding-left:14px}.iddet li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.55}
+.idrow.on .idtop b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}.rows>.idrow{padding:8px 0}.idlogo{width:36px!important;height:36px!important}.iddet>ul{padding-left:48px!important}.idhint{margin:8px 0 0;font-size:12.5px;color:var(--mute)}.idlogo{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;overflow:hidden}.idlogo img{max-width:78%;max-height:78%;object-fit:contain}
 .note{font-size:12.5px;color:var(--mute);margin-top:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;background:var(--pink);color:#fff;min-height:44px;box-shadow:0 6px 20px color-mix(in srgb,var(--pink) 35%,transparent);text-decoration:none}
 .btn.ghost{background:var(--chip);color:var(--ink);box-shadow:none}
@@ -1270,11 +1273,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const BADGEPIC={'WRTH':{src:'assets/img/eo/today.webp',cap:'Events Platform',sub:'Founding PM · 6 events'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
  'Tinder':{src:'assets/video/tc-cover.jpg',cap:'Tinder Circles',sub:'Hackathon winner'},'NC State':{src:'assets/img/arc/v2/home.webp',cap:'Arc',sub:'Consent for AR'},'IIT Roorkee':{mono:'AR',cap:'AR for dementia care',sub:'Published, IJRASET'}};
 const EXP=[
- {org:'WRTH',head:'WRTH',role:'Founding Product Manager · Events',sub:'Events platform, vendor portal, design',when:'2026 –',c:'#111014',ink:'#d3b16e',logo:'assets/img/logos/wrth.png',lw:.24},
- {org:'VibeSea',head:'VIBESEA',role:'Role to add',sub:'AI hiring startup',when:'Aug 2025 – Apr 2026',c:'#0047AB',ink:'#fff',logo:'assets/img/logos/vibesea.png',lw:.3},
- {org:'Tinder',head:'TINDER',role:'Product · Astrology Mode',sub:'Pilot tests on compatibility',when:'',c:'#fd3a5c',ink:'#fff',logo:'assets/img/logos/tinder.svg',lw:.3},
- {org:'NC State',head:'NC STATE',role:'Graduate Student · MCS \u201925',sub:'Hiring manager, Campus Enterprises',when:'',c:'#e01e3c',ink:'#fff',logo:'assets/img/logos/ncstate.png',lw:.34},
- {org:'IIT Roorkee',head:'IIT ROORKEE',role:'Research intern · AR for dementia care',sub:'Published in IJRASET',when:'Mar – Aug 2022',c:'#1b2654',ink:'#fff',logo:'assets/img/logos/iitr.png',lw:.3}];
+ {org:'WRTH',head:'WRTH',role:'Founding Product Manager · Events',sub:'Events platform, vendor portal, digital gallery',when:'Jun 2026 – now',c:'#111014',ink:'#d3b16e',logo:'assets/img/logos/wrth.png',lw:.24,
+  pts:['Took the organizer platform from zero to client-ready in 2 months; ran 6 live events for 5 large organizers.','Owned the Miami Art Week digital gallery; added Databricks, Ticketmaster and HubSpot.']},
+ {org:'VibeSea',head:'VIBESEA',role:'Founding Product Manager',sub:'AI interview platform',when:'Aug 2025 – Apr 2026',c:'#0047AB',ink:'#fff',logo:'assets/img/logos/vibesea.png',lw:.3,
+  pts:['Led an AI interview platform end to end; completion rose from 34% to 71%.','Talked to 80+ recruiters; cut time-to-hire 30–40% and helped close a $300K round.']},
+ {org:'Tinder',head:'TINDER',role:'Product Manager Intern',sub:'Tinder Circles, Astrology Mode, WingBuddy',when:'Jun – Aug 2024',c:'#fd3a5c',ink:'#fff',logo:'assets/img/logos/tinder.svg',lw:.3,
+  pts:['Led Tinder Circles from hackathon win to Tinder Events, now in 10 cities.','Piloted Astrology Mode (20%+ of 18–22s adopted it) and WingBuddy, later shipped on Hinge.']},
+ {org:'NC State',head:'NC STATE',role:'Student Manager, Hiring · Rave! Events',sub:'Campus Enterprises · MS Computer Science',when:'Aug 2023 – May 2025',c:'#e01e3c',ink:'#fff',logo:'assets/img/logos/ncstate.png',lw:.34,
+  pts:['Built a scheduling and onboarding tool for ~120 student staff, cutting scheduling time by 90%.']},
+ {org:'IIT Roorkee',head:'IIT ROORKEE',role:'Research Intern',sub:'AR for dementia care · IJRASET',when:'Mar – Aug 2022',c:'#1b2654',ink:'#fff',logo:'assets/img/logos/iitr.png',lw:.3,
+  pts:['Led MemoAR, an AR wearable that gives people with dementia memory cues.','First-author paper in IJRASET (Dec 2022).']}];
 /* (v107) ID card: landscape badge with a brand header bar, Unnati's illustrated portrait and the company mark */
 const IDIMG={};function idImg(src,cb){if(!src)return;if(IDIMG[src]){IDIMG[src].complete?cb():IDIMG[src].addEventListener('load',cb);return}const im=new Image();im.onload=cb;im.src=src;IDIMG[src]=im}
 function drawID(x,w,h,e){const r=h*.06;x.clearRect(0,0,w,h);x.save();x.beginPath();x.roundRect(0,0,w,h,r);x.clip();x.fillStyle='#fff';x.fillRect(0,0,w,h);
@@ -1571,7 +1579,11 @@ const HOB=[['Filmmaking','Making short films.'],['Directing theatre','Staging pl
 const MOV=[['The Omen','1976','#120b0b','#e0262b',4,'lb'],['Punch-Drunk Love','2002','#2a4bd7','#ff4f6d',1,'lb'],['Tumbbad','2018','#2b1a10','#d9a441',3,'lb'],['The Shining','1980','#b8322a','#f4d35e',2,'lb'],['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9],['Letterboxd','b3atrix_kiddo','#14181c','#ff8000',10]];
 const LBX={url:'https://letterboxd.com/b3atrix_kiddo/',films:99,year:32,recent:[['Godzilla Minus Zero','★★★★'],['You Can See Everything','★★★★½'],['A Nightmare on Elm Street','★★★★'],['Se7en','★★★★']]};
 const PLS=[['Blackest Eyes - 2017 Remaster','Porcupine Tree','In Absentia (Remastered)','4:25',['#dfe8ee','#6e8ca3']],['Sweet Dreams, TN','The Last Shadow Puppets','Everything You\'ve Come To Expect','3:56',['#e3a33a','#5a3412'],1],['Found God in a Tomato','Psychedelic Porn Crumpets','High Visceral, Pt. 1','8:54',['#3fb7b0','#c2462b']],['Must Be a Dream','Tempesst','Must Be a Dream','3:58',['#e2423a','#f3c64e']],['Glory Box','Portishead','Dummy','5:09',['#1c3d8f','#0b1430']]];
-$('#exp').innerHTML=EXP.map(e=>`<div class="idrow"><span class="idlogo" style="background:${e.org==='WRTH'?e.c:'#fff'};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"><img src="${e.logo}" alt="${esc(e.org)} logo" loading="lazy"></span><span><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></span></div>`).join('');
+$('#exp').innerHTML=EXP.map((e,i)=>`<div class="idrow" data-i="${i}" tabindex="0"><div class="idtop"><span class="idlogo" style="background:${e.org==='WRTH'?e.c:'#fff'};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"><img src="${e.logo}" alt="${esc(e.org)} logo" loading="lazy"></span><span><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></span></div><div class="iddet"><ul>${(e.pts||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>`).join('')+`<p class="idhint">${matchMedia('(pointer:coarse)').matches?'Tap a card or row':'Hover a card or row'} for details.</p>`;
+/* (v110) hovering an ID card (or a row) opens that job's details in the written panel */
+window.expShow=i=>{document.querySelectorAll('#exp .idrow').forEach(r=>r.classList.toggle('on',+r.dataset.i===i))};
+$('#exp').addEventListener('pointerover',e=>{const r=e.target.closest('.idrow');if(r)expShow(+r.dataset.i)});
+$('#exp').addEventListener('focusin',e=>{const r=e.target.closest('.idrow');if(r)expShow(+r.dataset.i)});
 $('#art').innerHTML=ART.map((a,i)=>`<div class="wr" data-cur="read"><span class="n">0${i+1}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="ar" aria-hidden="true">↗</span></div>`).join('');
 $('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"${m[5]==='lb'?' class="fav"':''}${m[5]!=='lb'?' hidden':''}><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
 $('#lbxRecent').innerHTML=LBX.recent.map(([t,r])=>`<div><b>${esc(t)}</b><span>${r}</span></div>`).join('');
@@ -1994,7 +2006,7 @@ relocate(H.film,[-.15,1.46,-4.35],[-4.45,.6,1.82],Math.PI/2,[1,.45,.2],.68);
 hotspot('experience','ID cards · experience',[0,0,1],g=>{
  const cb=grp(g,-.15,3.2,-4.88);B(cb,1.86,2.24,.05,'#ffbf1f',0,0,0,.03);const cork=tex(256,300,(x,w,h)=>{x.fillStyle='#c89d68';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){x.fillStyle=`rgba(${90+rnd()*60},${55+rnd()*40},${25+rnd()*20},${.15+rnd()*.25})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2)}});
  pl(cb,1.72,2.1,cork,0,0,.027);
- A.cards=EXP.map((e,i)=>{const col=i===4?.5:i%2,pv=grp(g,-.57+col*.84,4.2-Math.floor(i/2)*.68,-4.82);S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
+ A.cards=EXP.map((e,i)=>{const col=i===4?.5:i%2,pv=grp(g,-.57+col*.84,4.2-Math.floor(i/2)*.68,-4.82);pv.userData.ci=i;S(pv,.03,['#d9402b','#1f5cff','#ffbf1f'][i%3],0,.02,.02);
   B(pv,.04,.05,.01,e.c,0,-.03,0,.004);T(pv,.02,.006,'#c9cbd1',0,-.06,0,Math.PI*2,SILVER);
   B(pv,.7,.42,.02,'#ffffff',0,-.3,0,.03);
   {const T=tex(860,504,(x,w,h)=>drawID(x,w,h,e));const re=()=>{drawID(T.userData.x,T.userData.w,T.userData.h,e);T.needsUpdate=true};idImg('assets/img/avatar-card.webp',re);idImg(e.logo,re);document.fonts&&document.fonts.ready.then(re);
@@ -2611,8 +2623,8 @@ function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.ha
  const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCase();return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1;
-function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;while(o&&!o.userData.id){if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1;
+function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;while(o&&!o.userData.id){if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
 cnv.addEventListener('pointerdown',e=>{if(window.EXPON||(e.pointerType==='touch'&&(window.__touches>1||window.__pinchLock)))return;drag={x:e.clientX,y:e.clientY,yaw:yawT,pitch:pitchT,pan:e.button===2||e.shiftKey,p0:PANT.clone(),touch:e.pointerType==='touch'};dragged=false;cnv.setPointerCapture(e.pointerId)});
@@ -2670,9 +2682,9 @@ document.querySelectorAll('main .card').forEach(c=>{const b=document.createEleme
  setInterval(()=>{if(actIdx===last)return;last=actIdx;const end=actIdx>=secs.length-1;sh.classList.toggle('up',end);lb.textContent=end?'Back to the start':'Scroll';sh.setAttribute('aria-label',end?'Back to the start':'Scroll to the next part')},250)}$('#top').addEventListener('click',goHome);$('#home').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}});
 renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const g=pick(e);
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
- fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
- tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=pHover>=0?MOV[pHover][0]:g.userData.label}renderer.domElement.style.cursor=g?'pointer':'default'});
-renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
+ fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g&&g.userData.id==='experience'&&hitC>=0)expShow(hitC);if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
+ tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=pHover>=0?MOV[pHover][0]:(g.userData.id==='experience'&&hitC>=0?EXP[hitC].org+' · '+EXP[hitC].role:g.userData.label)}renderer.domElement.style.cursor=g?'pointer':'default'});
+renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='experience'&&hitC>=0)expShow(hitC);if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
 
 /* ---------- scroll + loop ---------- */
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
@@ -3267,5 +3279,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  favourites on the poster wall, films & stage page (films.html), this week's top songs at the
                  turntable.
   2026-12-15 (v109): WRTH phone prototype fixed for small screens; live demos scaled to fit without glitches; digital gallery section rebuilt from the live gallery site; all WRTH screenshots and videos re-shot; ID cards centred; black movie frames; closing a project returns to the stop you came from; films page rebuilt as a cinema with a showreel; Rizz & Fall preview is now a data-animation video; project preview cards show category, role, what it is and status with no text cut off.
+  2026-12-15 (v110): Experience details from the resume. Hovering an ID card on the board (or a row) opens that job's short highlights in the written panel. VibeSea role filled in (Founding Product Manager); dates and roles updated for every job.
 -->
 </html>
