@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Arc, redesigned: clickable prototype
-  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v113)
   Change history:
     2026-12-15 — Created: illustrated, user-centric redesign of the Arc app. Onboarding is promises, account, rules,
                  then optional face photos; recording has a briefing and a who-gets-asked summary; consent shows,
@@ -14,6 +14,9 @@
                  on Home, feed with consent stamps and faces of everyone in each post, more video posts and recordings.
     2026-12-15 — More, different internet videos (a hallway pair, a woman walking, solo studio clips), so the live
                  camera, requests and feed each show their own footage. Arc = AR Consent.
+    2026-12-15 (v113) — Unnati's own illustrations now run through the app: landing hero and the four steps,
+                 sign-up, home tip and footprint cards, the live-camera briefing, Recordings, Requests, Circle, Feed
+                 and the footprint selfie gate.
 -->
 <html lang="en">
 <head>
@@ -216,6 +219,23 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
  .app{grid-template-columns:1fr}.sb{display:none}.main{padding:18px 16px 90px}.mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border-radius:22px;box-shadow:var(--sh2);padding:6px;justify-content:space-around}
  .mob a{display:grid;place-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:14px}.mob a.on{color:var(--ink);background:var(--violet2)}.mob svg{width:20px;height:20px}
  .ask{grid-template-columns:1fr}.top nav a.hide{display:none}.stage .f1{left:6px}.stage .f2{right:6px}.search{display:none}.shots{grid-template-columns:repeat(3,1fr)}}
+
+/* (v113) Unnati's illustrations */
+.ui-ill{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.stage{background:linear-gradient(160deg,#efe9ff,#fff1ea)!important}.stage .ui-ill{transform:scale(1.04)}
+.step .art{height:150px!important;background:#f6f2ff!important;overflow:hidden;padding:8px}.step .art .ui-ill{height:100%;width:auto;max-width:100%}
+.step .art .ui-ill.cover{width:100%;height:100%;object-fit:cover;border-radius:10px}.step .art:has(.cover){padding:0;background:#16131f!important}
+[data-ill=tip] .ui-ill,[data-ill=globe] .ui-ill{border-radius:14px}
+.fpc{grid-template-columns:160px 1fr!important}[data-ill=globe]{width:160px!important}[data-ill=globe] .ui-ill{border-radius:14px}
+[data-ill=tip]{width:150px!important}
+.fp-gate [data-ill=selfie]{width:220px!important}
+.pre-ill{width:100%;max-width:220px;margin:-6px auto 6px}
+.ans-ill{max-width:230px;margin:-4px auto 10px}
+.illc{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;padding:18px 22px;margin:0 0 18px;background:linear-gradient(120deg,#f5f1ff,#fff 65%)}
+.illc>[data-ill]{display:grid}.illc .ui-ill{max-height:130px;width:auto;margin:auto}
+.illc h3{font-size:19px;margin:4px 0}.illc p{margin:0;color:var(--ink2);font-size:14px;max-width:560px}
+[data-ill=collage] .ui-ill{border-radius:14px}
+@media(max-width:960px){.illc{grid-template-columns:1fr}.illc .ui-ill{max-height:150px}.fpc{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -318,7 +338,7 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
    <div class="bar"><div><span class="k">Live camera</span><h1>Recording with <span class="serif">care</span></h1></div><span class="sp"></span><span class="pill n">Source: HoloLens 2</span></div>
    <div class="live">
     <div class="view-cam"><video id="liveVid" src="assets/live-consent.mp4" poster="assets/live-poster.jpg" muted loop playsinline></video>
-     <div class="pre" id="pre"><div class="card"><span class="k">Before you record</span><h3>Here's what people around you get</h3>
+     <div class="pre" id="pre"><div class="card"><div data-ill="rec" class="pre-ill"></div><span class="k">Before you record</span><h3>Here's what people around you get</h3>
       <ul><li><i style="background:var(--coral)" data-ill="blurw"></i><span><b>Strangers are blurred</b> in your view and in the file, from the first frame.</span></li>
       <li><i style="background:var(--green)" data-ill="checkw"></i><span><b>Your circle stays sharp</b> while you record. Sharing still asks them.</span></li>
       <li><i style="background:var(--violet)" data-ill="lock"></i><span><b>The recording light stays on,</b> so people can see you're filming.</span></li></ul>
@@ -336,6 +356,7 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
   <!-- recordings -->
   <section class="pg" id="p-recordings">
    <div class="bar"><div><span class="k">Library</span><h1>Recordings</h1></div><span class="sp"></span><a class="btn pri" href="#/live">New recording</a></div>
+   <div class="card illc"><div data-ill="duo"></div><div><span class="k">Blurred in the file, not just on screen</span><h3>Strangers never leave your device unblurred</h3><p>Anyone who hasn't said yes is blurred in the saved video itself, so a recording can't leak a face by accident.</p></div></div>
    <div class="tabs"><button class="on">All</button><button>Waiting</button><button>Ready to share</button><button>Private</button></div>
    <div class="recs">
     <a class="card rc" href="#/consent"><div class="thumb"><video src="assets/consent-preview.mp4" poster="assets/consent-preview.jpg" muted loop playsinline data-hover></video><span class="chip pill s">Waiting on 1</span></div><div class="b"><b>Hallway walk</b><small>2:23 · 4 faces · 3 blurred</small></div></a>
@@ -351,7 +372,7 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
    <div class="consent">
     <div class="card" style="overflow:hidden"><div class="thumb" style="border-radius:0;aspect-ratio:16/9"><video src="assets/consent-preview.mp4" poster="assets/consent-preview.jpg" muted loop playsinline autoplay></video><span class="chip pill c">You are blurred in this preview</span></div>
      <div style="padding:18px"><b>Hallway walk</b><div style="color:var(--mute);font-size:13.5px">Recorded on HoloLens 2 · 2:23 · you appear for a few seconds</div></div></div>
-    <div><div class="card" style="padding:22px"><span class="k">Your answer</span>
+    <div><div class="card" style="padding:22px"><div data-ill="selfie" class="ans-ill"></div><span class="k">Your answer</span>
      <div class="choice"><button class="opt y" data-ch="y"><span class="pill g">Share</span><b>Show my face</b><span>Only in this recording.</span></button><button class="opt n" data-ch="n"><span class="pill c">Private</span><b>Keep me blurred</b><span>Maya can still post, with you blurred.</span></button></div>
      <button class="btn pri" id="sendAns" style="width:100%;justify-content:center" aria-disabled="true">Pick an answer</button><a class="later" href="#/home" data-toast="Saved for later. You stay blurred until you answer.">Decide later (you stay blurred meanwhile)</a>
      <div class="done-msg" id="ansMsg"></div></div>
@@ -361,11 +382,13 @@ footer.f{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--mute);fo
   <!-- circle -->
   <section class="pg" id="p-circle">
    <div class="bar"><div><span class="k">Circle</span><h1>People who <span class="serif">stay sharp</span></h1></div><span class="sp"></span><button class="btn pri" data-toast="Invite link copied.">Invite someone</button></div>
+   <div class="card illc"><div data-ill="share"></div><div><span class="k">Your circle</span><h3>The people you trust stay sharp</h3><p>Friends in your circle are shown live while you film. Sharing a video of them still asks them first, every time.</p></div></div>
    <div class="ppl" id="ppl"></div></section>
 
   <!-- feed -->
   <section class="pg" id="p-feed">
    <div class="bar"><div><span class="k">Feed</span><h1>Shared <span class="serif">with consent</span></h1></div><span class="sp"></span><div class="tabs ftabs" style="margin:0"><button class="on">Everyone</button><button>Your circle</button></div></div>
+   <div class="card illc"><div data-ill="collage"></div><div><span class="k">Only what everyone agreed to</span><h3>Every post here had a yes from everyone in it</h3><p>Anyone who said no, or never answered, stays blurred in the post.</p></div></div>
    <div class="feed" id="feedL"></div></section>
   <!-- footprint -->
   <section class="pg" id="p-footprint">
@@ -436,8 +459,24 @@ const ILL={
  'i-search':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>`,
  'i-flip':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>`,
  'i-mic':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`};
+/* (v113) Unnati's own illustrations replace the placeholder drawings across the app */
+Object.assign(ILL,{
+ scene:`<img class="ui-ill" src="assets/ill/crew.webp" alt="Illustration: a group of friends, some saying yes and one saying no, around a camera" loading="lazy">`,
+ selfie:`<img class="ui-ill" src="assets/ill/id-card.webp" alt="Illustration: a girl holding up her ID card, with a lock and a shield" loading="lazy">`,
+ tip:`<img class="ui-ill" src="assets/ill/crew.webp" alt="Illustration: friends in a circle around a camera" loading="lazy">`,
+ globe:`<img class="ui-ill" src="assets/ill/shield.webp" alt="Illustration: a girl inside a shield, surrounded by cameras" loading="lazy">`,
+ s1:`<img class="ui-ill cover" src="assets/ill/collage.webp" alt="Illustration: smart glasses, a camera and a consent card" loading="lazy">`,
+ s2:`<img class="ui-ill" src="assets/ill/duo-blurred.webp" alt="Illustration: two friends in a recording with their faces blurred" loading="lazy">`,
+ s3:`<img class="ui-ill" src="assets/ill/id-card.webp" alt="Illustration: someone confirming who they are" loading="lazy">`,
+ s4:`<img class="ui-ill" src="assets/ill/sharing.webp" alt="Illustration: two friends agreeing to share a photo" loading="lazy">`,
+ rec:`<img class="ui-ill" src="assets/ill/recording-shield.webp" alt="Illustration: a camera with a lock and a privacy screen" loading="lazy">`,
+ duo:`<img class="ui-ill" src="assets/ill/duo-blurred.webp" alt="Illustration: two friends blurred in a recording" loading="lazy">`,
+ share:`<img class="ui-ill" src="assets/ill/sharing.webp" alt="Illustration: two friends agreeing to share a photo" loading="lazy">`,
+ collage:`<img class="ui-ill" src="assets/ill/collage.webp" alt="Illustration: smart glasses, a camera and a consent card" loading="lazy">`,
+ shield:`<img class="ui-ill" src="assets/ill/shield.webp" alt="Illustration: a girl inside a shield, surrounded by cameras" loading="lazy">`
+});
 document.querySelectorAll('[data-ill]').forEach(el=>{el.innerHTML=ILL[el.dataset.ill]||'';el.style.display=el.style.display||'inline-grid'});
-document.querySelectorAll('.stage>[data-ill],.step .art,[data-ill=selfie],[data-ill=tip]').forEach(e=>e.style.display='grid');
+document.querySelectorAll('.stage>[data-ill],.step .art,[data-ill=selfie],[data-ill=tip],.illc>[data-ill],[data-ill=globe],[data-ill=rec]').forEach(e=>e.style.display='grid');
 /* circle cards */
 const PPL=[['Maya','Circle · sharp',0,'ok'],['Jordan','Circle · sharp',3,'ok'],['Priya','Friend · asked each time',1,'ok'],['Sam','Friend · asked each time',2,'ok'],['New request','Wants to join your circle',1,'blur']];
 document.getElementById('ppl').innerHTML=PPL.map(([n,s,k,st])=>`<div class="card pc"><svg class="ill" viewBox="-50 -80 100 120">${person(0,0,1.1,k,st)}</svg><b>${n}</b><small>${s}</small>${st==='blur'?'<div style="margin-top:12px;display:flex;gap:6px;justify-content:center"><button class="btn green" style="height:34px;padding:0 14px" data-toast="Added to your circle.">Accept</button><button class="btn soft" style="height:34px;padding:0 12px;font-size:13px">Later</button></div>':''}</div>`).join('');
