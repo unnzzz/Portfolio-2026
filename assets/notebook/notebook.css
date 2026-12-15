@@ -1,0 +1,108 @@
+/* Notebook: journal, photo calendar, bucket list and trips map
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+   Change history:
+   - 2026-12-15: Created (flip-through journal with photos, photo-a-day calendar, bucket list, trips map). */
+#nb{position:fixed;inset:0;z-index:46;display:none;background:#2f3a5a;color:#2a2522;overflow:auto;font-family:Inter,system-ui,sans-serif}
+#nb.open{display:block;animation:nbIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes nbIn{from{opacity:0;transform:scale(.98)}}
+#nb::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 70% -10%,rgba(255,255,255,.12),transparent 60%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/18px 18px}
+.nb-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:14px 22px;background:rgba(47,58,90,.82);backdrop-filter:blur(10px);color:#fff}
+.nb-top button{all:unset;cursor:pointer;height:38px;padding:0 15px;border-radius:999px;font:600 14px/38px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.1)}
+.nb-top button:hover{background:rgba(255,255,255,.18)}
+.nb-tabs{display:flex;gap:4px;margin:0 auto;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.nb-tabs button{background:none;height:34px;line-height:34px}.nb-tabs button.on{background:#fff;color:#2f3a5a}
+.nb-own{font:600 12px/1 Inter,sans-serif;padding:7px 11px;border-radius:999px;background:#f5c06a;color:#2a2522}
+.nb-wrap{position:relative;max-width:1180px;margin:0 auto;padding:26px 22px 80px}
+.nb-hd{display:flex;align-items:end;justify-content:space-between;gap:14px;color:#fff;margin:6px 0 18px}
+.nb-hd h2{font:700 clamp(40px,6vw,64px)/1 Caveat,cursive;margin:0;color:#fff}
+.nb-hd p{margin:4px 0 0;color:#c9d0e6;font-size:14.5px}
+.nb-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:#f5c06a;color:#2a2522;font:700 14px/1 Inter,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.nb-btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.nb-note{color:#c9d0e6;font-size:13px;text-align:center;margin-top:16px}
+/* ---- journal book ---- */
+.book{position:relative;margin:0 auto;width:min(1040px,100%,calc((100vh - 230px)*1.48));aspect-ratio:1.48;perspective:2600px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.book .nbp{position:absolute;top:0;width:50%;height:100%;background:#f6efe2;overflow:hidden}
+.book .nbp.nl{left:0;border-radius:18px 4px 4px 18px;box-shadow:inset -18px 0 30px -18px rgba(0,0,0,.25)}
+.book .nbp.nr{right:0;border-radius:4px 18px 18px 4px;box-shadow:inset 18px 0 30px -18px rgba(0,0,0,.25)}
+.nbp-in{position:absolute;inset:0;padding:6% 7%}
+.nbp.nlined .nbp-in{background:repeating-linear-gradient(#f6efe2 0 31px,#d9cbb3 31px 32px);background-position:0 60px}
+.nbp.ngrid .nbp-in{background:linear-gradient(#e7dccb 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#e7dccb 1px,transparent 1px) 0 0/24px 24px}
+.leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.05,.2,1);z-index:4}
+.leaf.fw{left:50%;transform-origin:left center}.leaf.fw.go{transform:rotateY(-180deg)}
+.leaf.bw{left:0;transform-origin:right center}.leaf.bw.go{transform:rotateY(180deg)}
+.leaf>.nbp{width:100%;backface-visibility:hidden}.leaf>.nbp.nback{transform:rotateY(180deg)}
+.leaf.fw>.nbp.nfront{left:0}.leaf.fw>.nbp.nback{left:0}.leaf.bw>.nbp{left:0}
+.j-date{font:700 30px/1 Caveat,cursive;color:#3d5bd9}
+.j-day{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a0927c;margin-top:6px}
+.j-title{font:700 clamp(26px,3vw,40px)/1.05 Caveat,cursive;color:#2a2522;margin:4px 0 14px}
+.j-text{font:400 clamp(17px,1.7vw,22px)/32px 'Patrick Hand',Caveat,cursive;color:#3a332d;white-space:pre-wrap;overflow:auto;max-height:78%}
+.pols{position:relative;height:78%;margin-top:14px}
+.pol{position:absolute;background:#fff;padding:8px 8px 30px;box-shadow:0 8px 18px rgba(40,30,20,.22);width:58%}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.pol::before{content:"";position:absolute;left:50%;top:-12px;width:80px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(245,192,106,.75)}
+.pol.p0{left:2%;top:2%;transform:rotate(-5deg)}.pol.p1{right:0;top:22%;transform:rotate(6deg)}.pol.p2{left:16%;bottom:0;transform:rotate(-2deg);width:50%}
+.pol.p1::before{background:rgba(164,124,243,.6)}.pol.p2::before{background:rgba(255,143,196,.6)}
+.stk{position:absolute;font:700 26px/1 Caveat,cursive;color:#e0548a;transform:rotate(-8deg)}
+.ncover{background:#3d5bd9!important;color:#fff;display:grid;place-items:center;text-align:center}
+.ncover .nbp-in{display:grid;place-items:center;background:radial-gradient(rgba(255,255,255,.12) 1.4px,transparent 1.6px) 0 0/16px 16px}
+.ncover h3{font:700 64px/.9 Caveat,cursive;margin:0}.ncover p{font:600 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin:16px 0 0}
+.ncover .tape{position:absolute;width:120px;height:30px;background:rgba(245,192,106,.85);top:22px;left:-20px;transform:rotate(-30deg)}
+.j-empty{font:400 26px/1.4 Caveat,cursive;color:#7a6d5c;text-align:center;margin-top:30%}
+.j-ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;color:#fff;font:600 14px/1 Inter,sans-serif}
+.j-ctl button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:#fff;color:#2f3a5a;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.j-ctl button:disabled{opacity:.35;cursor:default}
+.j-own{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.j-own button{all:unset;cursor:pointer;font:600 12px/1 Inter,sans-serif;padding:7px 10px;border-radius:999px;background:rgba(42,37,34,.08)}
+/* ---- calendar ---- */
+.cal{background:#f7f3ec;border-radius:26px;padding:28px;display:grid;grid-template-columns:200px 1fr;gap:26px;box-shadow:0 30px 60px rgba(0,0,0,.3);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+.cal-big{font:800 110px/.85 Inter,sans-serif;color:#3a6fd6;letter-spacing:-.04em}
+.cal-side .feat{margin-top:20px;background:#fff;padding:8px;box-shadow:0 8px 18px rgba(0,0,0,.12);transform:rotate(-2deg)}
+.cal-side .feat img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e8e2d6}
+.cal-side .feat span{display:block;font:600 18px/1.2 Caveat,cursive;color:#555;padding:6px 2px 0}
+.mini{margin-top:26px;color:#3a6fd6}.mini b{font:800 26px/1 Inter,sans-serif}.mini table{width:100%;border-collapse:collapse;margin-top:6px;font:700 12px/1.7 Inter,sans-serif;text-align:center}
+.cal-hd{display:flex;align-items:baseline;justify-content:flex-end;gap:18px;color:#3a6fd6;font:800 22px/1 Inter,sans-serif;margin-bottom:12px}
+.cal-hd button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:2px solid #3a6fd6;display:grid;place-items:center;font-size:15px}
+.cal-hd .sp{margin-right:auto}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);border-left:1.5px solid #8eaee6;border-top:1.5px solid #8eaee6}
+.cal-wd{display:grid;grid-template-columns:repeat(7,1fr);font:800 20px/1 Inter,sans-serif;color:#3a6fd6;margin-bottom:8px}.cal-wd span{padding-left:6px}
+.cal-d{position:relative;aspect-ratio:1;border-right:1.5px solid #8eaee6;border-bottom:1.5px solid #8eaee6;overflow:hidden;cursor:default;background:transparent}
+.cal-d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cal-d b{position:absolute;left:6px;top:4px;z-index:1;font:800 18px/1 Inter,sans-serif;color:#3a6fd6;text-shadow:0 0 6px rgba(255,255,255,.9)}
+.cal-d.has{cursor:pointer}.cal-d.has:hover img{transform:scale(1.06)}.cal-d img{transition:transform .3s}
+.cal-d.has b{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.cal-d.out{background:rgba(0,0,0,.02)}.cal-d.add{cursor:pointer}.cal-d.add:hover::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:700 26px/1 Inter;color:#3a6fd6}
+.cal-d .cap{position:absolute;left:4px;right:4px;bottom:4px;z-index:1;font:700 13px/1.1 Caveat,cursive;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---- bucket list ---- */
+.bk{max-width:760px;margin:0 auto;background:#fdf7e8;border-radius:10px 22px 22px 10px;box-shadow:0 30px 60px rgba(0,0,0,.3),inset 26px 0 0 #e8574a;padding:40px 46px 40px 70px;background-image:repeating-linear-gradient(#fdf7e8 0 39px,#cfdcef 39px 40px)}
+.bk h3{font:700 54px/1 Caveat,cursive;color:#e8574a;margin:0 0 18px;background:#fdf7e8;display:inline-block;padding-right:10px}
+.bk-it{display:flex;align-items:center;gap:14px;min-height:40px;font:400 26px/40px 'Patrick Hand',Caveat,cursive;color:#2a2522}
+.bk-it .box{flex:none;width:24px;height:24px;border:2.5px solid #2a2522;border-radius:5px 7px 4px 6px;position:relative;cursor:default}
+.bk-it.done .box::after{content:"";position:absolute;left:3px;top:-8px;width:10px;height:22px;border:solid #2f9a5a;border-width:0 4px 4px 0;transform:rotate(40deg)}
+.bk-it.done span.t{text-decoration:line-through;text-decoration-color:#e8574a;text-decoration-thickness:3px;color:#7a6d5c}
+.bk-it .x{all:unset;cursor:pointer;margin-left:auto;font:600 12px/1 Inter;opacity:.5}
+.own .bk-it .box{cursor:pointer}
+/* ---- trips ---- */
+.trips{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.map{position:relative;background:#a9c6e8;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.map img{display:block;width:100%;height:auto}
+.map.pick{cursor:crosshair}
+.pin{position:absolute;transform:translate(-50%,-100%);width:22px;height:30px;cursor:pointer}
+.pin::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e8574a;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.pin::after{content:"";position:absolute;left:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#fff}
+.pin.temp::before{background:#f5c06a}
+.pin-lbl{position:absolute;transform:translate(-50%,6px);background:#fff;border-radius:8px;padding:4px 8px;font:700 16px/1 Caveat,cursive;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2);pointer-events:none}
+.tlist{background:#fdf7e8;border-radius:20px;padding:18px;max-height:600px;overflow:auto}
+.tlist h4{margin:0 0 8px;font:700 28px/1 Caveat,cursive}
+.trip{padding:10px 0;border-top:1px dashed #cdbfa6}.trip b{display:block;font:700 22px/1.1 Caveat,cursive}.trip small{display:block;color:#7a6d5c;font-size:13px}.trip p{margin:4px 0 0;font-size:14px}
+.trip .x{all:unset;cursor:pointer;float:right;font:600 12px/1 Inter;opacity:.5}
+/* ---- forms ---- */
+.nb-form{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,20,35,.55);padding:16px}
+.nb-form form{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fdf7e8;border-radius:22px;padding:22px;display:grid;gap:10px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.nb-form h4{margin:0;font:700 34px/1 Caveat,cursive}
+.nb-form label{display:grid;gap:4px;font:600 12.5px/1.2 Inter;color:#7a6d5c}
+.nb-form input,.nb-form textarea{font:400 16px/1.4 Inter;padding:10px 12px;border-radius:12px;border:1.5px solid #d9cbb3;background:#fff;color:#2a2522}
+.nb-form textarea{font:400 20px/1.5 'Patrick Hand',cursive;min-height:160px}
+.nb-form .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.nb-form .thumbs{display:flex;gap:6px;flex-wrap:wrap}.nb-form .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.nb-form .err{color:#c8432b;font-size:13px;margin:0}
+@media(max-width:860px){.book{aspect-ratio:auto;height:auto}.book .nbp{position:relative;width:100%;height:auto;min-height:420px;border-radius:16px!important}.book .nbp.nl{margin-bottom:12px}.leaf{display:none}.nbp-in{position:relative}.pols{height:300px}.j-text{max-height:none}
+ .cal{grid-template-columns:1fr;padding:16px}.cal-side{display:none}.cal-wd{font-size:12px}.cal-d b{font-size:12px}.trips{grid-template-columns:1fr}.nb-tabs button{padding:0 10px;font-size:12.5px}.bk{padding:30px 22px 30px 50px}}

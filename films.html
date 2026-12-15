@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  Films and stage: Unnati Bukhariya's short films and the QuickSCRIPTS plays she directed and wrote.
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+  Change history:
+  - 2026-12-15: Page created with the films and plays from the Readymag portfolio (YouTube embeds, click to play).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Films and stage · Unnati Bukhariya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14121a;--ink:#f4efe6;--mute:#a49eae;--line:rgba(244,239,230,.12);--red:#ff4f4f;--gold:#f5c06a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 80% -10%,rgba(255,79,79,.16),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(245,192,106,.12),transparent 60%);z-index:-1}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:16px 28px;background:rgba(20,18,26,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px}.back:hover{background:rgba(255,255,255,.06)}
+.brand{font:400 26px/1 'Instrument Serif',serif;font-style:italic;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 28px 100px}
+.k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0}
+h1{font:400 clamp(56px,9vw,120px)/.95 'Instrument Serif',serif;margin:14px 0 18px;letter-spacing:-.02em}h1 em{color:var(--red)}
+.lede{max-width:40em;color:#d9d3e0;font-size:18px;margin:0}
+h2{font:400 44px/1.05 'Instrument Serif',serif;margin:70px 0 8px}h2 i{color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 26px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.grid.two{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
+.play{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000}
+.play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:opacity .2s}.play:hover img{opacity:1}
+.play span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.play span::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.body{padding:16px 18px 18px}.body b{display:block;font:400 26px/1.15 'Instrument Serif',serif}.body p{margin:6px 0 10px;color:#cfc9d8;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tags span.me{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.yt{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:80px;color:var(--mute);font-size:13px}
+@media(max-width:560px){.grid.two{grid-template-columns:1fr}.top{padding:12px 16px}.wrap{padding:36px 16px 80px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="index.html#s-film">← Back to the room</a><a class="brand" href="index.html">unnati.</a></header>
+<main class="wrap">
+ <p class="k">More about me · Films and stage</p>
+ <h1>Films <em>&amp;</em> stage</h1>
+ <p class="lede">Short films I shot, edited and directed against the clock, and the 10-minute plays I directed and wrote for QuickSCRIPTS at NC State's University Theatre.</p>
+
+ <h2>Short films <i>I've made</i></h2>
+ <p class="sub">Each one shot, edited and directed in a weekend or less.</p>
+ <div class="grid two" id="films"></div>
+
+ <h2>Plays <i>on stage</i></h2>
+ <p class="sub">QuickSCRIPTS is a night of 10-minute plays written, directed and rehearsed by theatre makers in a record 72 hours.</p>
+ <div class="grid" id="plays"></div>
+ <p class="foot">Plays filmed by University Theatre. Click a video to play it here, or open it on YouTube.</p>
+</main>
+<script>
+const FILMS=[
+ {id:'sVmMifyw1z4',t:'Terms and Conditions',d:'Late at night, over wine and secrets, Emmy confides in her closest companion. But the more she shares, the more the room shifts. A short film about trust, memory, and the fine print we ignore.',tags:['Short film','Shot, edited and directed in 24 hours']},
+ {id:'7nsVsl-nCqs',t:'t',d:'A psychological horror short.',tags:['Short film','Psychological horror','Shot, edited and directed in 48 hours']}];
+const PLAYS=[
+ {id:'ho8BjPvy4xQ',t:'remain calm.',d:'Written by Kaitlan C Farrior.',tags:['Directed by me','QuickSCRIPTS'],me:0},
+ {id:'Uwp1cRb6jDA',t:'Professor F',d:'Written by Kaitlan C Farrior.',tags:['Directed by me','QuickSCRIPTS'],me:0},
+ {id:'nFKrMAmpJ8s',t:'The I Can Do It Club',d:'Written by Gus Allen.',tags:['Directed by me','QuickSCRIPTS'],me:0},
+ {id:'Kba9ZuCWk30',t:'Hue-man Connection',d:'Written by me.',tags:['Written by me','QuickSCRIPTS'],me:0},
+ {id:'CONZe1aepyg',t:'Summer of 69',d:'Written by me.',tags:['Written by me','QuickSCRIPTS'],me:0}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=v=>`<article class="card"><button class="play" data-id="${v.id}" aria-label="Play ${esc(v.t)}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span></span></button>
+ <div class="body"><b>${esc(v.t)}</b><p>${esc(v.d)}</p><div class="tags">${v.tags.map((t,i)=>`<span class="${/by me/.test(t)?'me':''}">${esc(t)}</span>`).join('')}</div><a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></article>`;
+document.getElementById('films').innerHTML=FILMS.map(card).join('');
+document.getElementById('plays').innerHTML=PLAYS.map(card).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';b.replaceWith(f)});
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v107)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v108)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -11,7 +11,7 @@
 <title>Unnati Bukhariya</title>
 <meta name="claude:search" content="A product manager's portfolio set in a glowing 3D night bedroom with neon LED strips and lava lamps. Scrolling snaps the camera from object to object: about, work experience ID cards, featured projects pulled out of desk folders, achievements, writing, then films, a movie poster wall, music, hobbies and more. Lights can be switched on or off and the LED colour changed. Each project opens its own case-study page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--panel:rgba(255,255,255,.9);--line:rgba(25,20,30,.1);--ink:#1d1b20;--mute:#6d6872;--pink:#1f5cff;--cyan:#f0a500;--chip:rgba(25,20,30,.06);--lede:#3b3740}
 :root[data-mode=night]{color-scheme:dark;--bg:#1c1319;--panel:rgba(40,26,34,.84);--line:rgba(255,255,255,.1);--ink:#fbf1ea;--mute:#c9b2a8;--pink:#ff8a5c;--cyan:#ffc56b;--chip:rgba(255,255,255,.07);--lede:#d9d1ea}
@@ -26,6 +26,7 @@ a{color:var(--cyan)}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/notebook/notebook.css">
 </head>
 <body>
 
@@ -354,15 +355,19 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
-  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf. Everything I read this year below it.</p><p class="note">Entries and titles to add.</p>
+  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: flip through my journal, my bucket list and the places I've been.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Trips map</button></div>
  </div></section>
 
  <section class="st" data-stop="movies" id="s-movies"><div class="card">
-  <p class="k">Films I love</p><h2>The poster wall</h2><div class="rows two" id="mov"></div><p class="note">Poster designs are my own title cards, not the official artwork.</p>
+  <p class="k">Films I love</p><h2>The poster wall</h2>
+  <a class="lbx" href="https://letterboxd.com/b3atrix_kiddo/" target="_blank" rel="noopener"><span class="lbx-dots"><i></i><i></i><i></i></span><span><b>My Letterboxd</b><small id="lbxStats">99 films · 32 this year</small></span><em>Open ↗</em></a>
+  <p class="k" style="margin-top:14px">★ My four favourites</p><div class="rows two" id="mov"></div>
+  <p class="k" style="margin-top:14px">Recently rated</p><div class="lbx-recent" id="lbxRecent"></div>
+  <p class="note">Poster designs are my own title cards, not the official artwork.</p>
  </div></section>
 
  <section class="st" data-stop="film" id="s-film"><div class="card">
-  <p class="k">More about me · Films</p><h2>Films and stage</h2><p>Short films I've made and theatre I've directed.</p><p class="note">Click the camera to take a photo. Reels to add.</p>
+  <p class="k">More about me · Films</p><h2>Films and stage</h2><p>Two short films shot, edited and directed in 24 and 48 hours, and five QuickSCRIPTS plays I directed or wrote.</p><a class="btn" href="films.html">Watch films &amp; plays →</a><p class="note">Click the camera to take a photo.</p>
  </div></section>
 
  <section class="st" data-stop="hobbies" id="s-hobbies"><div class="card">
@@ -370,7 +375,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="photos" id="s-photos"><div class="card">
-  <p class="k">Photos</p><h2>A photo a month</h2><p>Polaroids and one favourite picture from each month.</p><p class="note">Photos to add.</p>
+  <p class="k">Photos</p><h2>A photo a day</h2><p>A calendar with a picture from each day. Tap a day to read that page of my journal.</p><button class="btn" data-notebook="calendar">Open the photo calendar</button>
  </div></section>
 
  <section class="st" data-stop="garden" id="s-garden"><div class="card">
@@ -383,7 +388,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="music" id="s-music"><div class="card">
-  <p class="k">Music</p><h2>On repeat</h2><p>Pick a playlist and the record spins.</p><div class="rows" id="pl"></div><p class="note">Sample playlist names.</p>
+  <p class="k">Music</p><h2>On repeat</h2><p>My top songs this week. Pick one and the record spins.</p><div class="spot"><div class="spot-h"><span>#</span><span>Title</span><span>⏱</span></div><div id="pl"></div></div>
  </div></section>
 
  <section class="st" data-stop="games" id="s-games"><div class="card">
@@ -1150,6 +1155,17 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 body.files-on #zoombtns{z-index:70}
 /* (v107) achievements: hackathon wins with a picture and a link */
 .achs{display:grid;gap:10px;margin-top:12px}.ach{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);transition:transform .2s}a.ach:hover{transform:translateY(-2px)}.ach img{width:84px;height:62px;object-fit:cover;border-radius:10px;flex:none}.ach b{display:block;font-size:14px;line-height:1.3}.ach small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}.ach i{font-style:normal;font-size:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* (v108) letterboxd on the poster wall */
+.lbx{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:14px;background:#14181c;color:#fff;text-decoration:none}.lbx b{display:block;font-size:14px}.lbx small{color:#9ab;font-size:12.5px}.lbx em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:#ff8000}.lbx-dots{display:flex}.lbx-dots i{width:14px;height:14px;border-radius:50%;margin-right:-4px;opacity:.95}.lbx-dots i:nth-child(1){background:#ff8000}.lbx-dots i:nth-child(2){background:#00e054}.lbx-dots i:nth-child(3){background:#40bcf4}
+.lbx-recent{display:grid;gap:4px;margin-top:6px}.lbx-recent div{display:flex;justify-content:space-between;font-size:13.5px;border-top:1px solid var(--line);padding:6px 0}.lbx-recent span{color:#00a83e;letter-spacing:1px}
+#mov button[hidden]{display:none}#mov button.fav b{color:inherit}
+/* (v108) spotify-style weekly top songs at the turntable */
+.spot{margin-top:12px;background:#121212;border-radius:14px;padding:8px 6px 6px;color:#fff}.spot-h{display:grid;grid-template-columns:28px 1fr 44px;gap:10px;padding:4px 10px 8px;border-bottom:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#a7a7a7;letter-spacing:.06em}
+#pl .sp{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 40px 1fr 44px;gap:10px;align-items:center;width:100%;padding:7px 10px;border-radius:8px}#pl .sp:hover,#pl .sp.on{background:#2a2a2a}
+.sp-n{color:#a7a7a7;font-size:14px;text-align:center}.sp.on .sp-n{color:#1ed760}.sp-a{width:40px;height:40px;border-radius:4px}.sp-t{min-width:0}.sp-t b{display:block;font-size:14px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp.on .sp-t b{color:#1ed760}.sp-t small{display:block;font-size:12.5px;color:#a7a7a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp-t small i{font-style:normal;font-size:9px;font-weight:700;background:#a7a7a7;color:#121212;border-radius:2px;padding:0 4px;margin-right:5px;vertical-align:1px}.sp-d{color:#a7a7a7;font-size:13px;text-align:right}
+/* (v108) notebook buttons */
+.nbbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+body.nb-on #lights,body.nb-on #zoombtns,body.nb-on #dots,body.nb-on nav{visibility:hidden}
 /* (v107) day/night switch: one clean pill, no inner box */
 #lights #modes{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:999px!important}
 #lights{padding:5px!important}
@@ -1272,11 +1288,11 @@ const PROJ=[
   problem:'Sneaker conventions, card shows and art fairs move huge sums in cash and card readers, off any marketplace. Organizers ran them on spreadsheets, email and a handful of disconnected tools, and nobody had the data.',
   cover:LV('eo-today'),
   meta:[['Timeline','2026 · two months to core-complete'],['Role','Founding PM, product builder and designer of the organizer platform and vendor portal'],['Team','A senior PM, engineering, sales, and customer success and outreach'],['Research','26 organizer interviews · 30 vendor interviews · 4 focus groups'],['Type','Shipped B2B platform at WRTH']],
-  links:[['WRTH · wrth.it','https://wrth.it'],['Organizer platform','https://app.wrth.it/event-organizer']],
+  links:[['WRTH platform','https://wrth.it']],
   skills:['Product strategy','Product design','User research','RICE prioritization','Roadmapping','Building product','API specs (REST)','Jira','SQL','Postman','Excel','Payments','AI product','Launch'],
   did:['Founding PM, hands-on product builder and designer: owned roadmap, research, design and execution, and took the platform from zero to core-complete in two months.','Designed the organizer platform and the vendor portal myself, from flows to final screens.','Ran 26 organizer interviews, 30 vendor interviews and 4 focus groups, and prioritized with RICE and an impact vs effort matrix against live-event deadlines.','Specced the REST integrations (Databricks pricing from Oracle data, Ticketmaster, HubSpot) with field mappings, sample JSON and acceptance criteria in Jira.','Onboarded 5 large-scale organizers and ran 6 live events with the platform as the single system of record.'],
   secs:[
-   {h:'The scale',nav:'Scale',media:[{vid:LV('eo-live'),cap:'Live floor: sales from every channel, updating through the day (redesign, sample data)'}],p:['WRTH is the commerce and data platform for physical resale: inventory, point of sale, events and NFC provenance, in a collectibles market worth about $475B. Its events, from sneaker conventions to trading card shows and art fairs, are where a large share of that money changes hands, mostly off any marketplace.','I joined as the founding PM and worked as a product builder and designer on it: owning the roadmap, running the research, designing every screen of the organizer platform and vendor portal, writing the specs, and building and testing alongside engineering. We went from zero to core-complete in two months, then ran real events on it.'],
+   {h:'The scale',nav:'Scale',media:[{vid:LV('eo-live'),cap:'Live floor: sales from every channel, updating through the day (sample data)'}],p:['WRTH is the commerce and data platform for physical resale: inventory, point of sale, events and NFC provenance, in a collectibles market worth about $475B. Its events, from sneaker conventions to trading card shows and art fairs, are where a large share of that money changes hands, mostly off any marketplace.','I joined as the founding PM and worked as a product builder and designer on it: owning the roadmap, running the research, designing every screen of the organizer platform and vendor portal, writing the specs, and building and testing alongside engineering. We went from zero to core-complete in two months, then ran real events on it.'],
     stats:[['6','live events run end to end'],['5','large-scale organizers onboarded'],['500+','vendors across those organizers (100–200+ each)'],['20,000+','attendees (4,000+ per organizer)'],['2 months','zero to core-complete'],['$475B','collectibles market WRTH serves']],
     quote:'One platform as the single system of record for every event.'},
    {h:'The problem',nav:'Problem',media:[{img:'assets/img/eo/gfx/before-after.svg',cap:'Before and after: five disconnected tools vs one system of record'}],p:['An organizer running a 150-vendor card show juggles a ticketing site, a CRM, spreadsheets of vendors and booths, email threads about payments, and every vendor\'s own card reader. When the doors close, nobody can say what sold, for how much, or who still needs paying.','Vendors had it no better: invites by email, payments set up somewhere else, inventory in a spreadsheet, no idea what to do next. For WRTH, it meant the most valuable resale data in the market was invisible.'],
@@ -1293,14 +1309,14 @@ const PROJ=[
     feat:[['Senior PM','Shared roadmap and prioritization calls.'],['Engineering','Built from field-level specs, designs and acceptance criteria.'],['Sales','Brought in organizers and fed back what closed deals.'],['Customer success and outreach','Onboarded organizers and vendors and ran event-day support.']]},
    {h:'What was hard',nav:'Hard parts',media:[{img:'assets/img/eo/event-inventory.webp',cap:'Live market prices beside every item, from Databricks with Oracle pricing data'}],p:['Two problems took the most work.'],
     feat:[['Deciding what was critical','With only a few people and an event coming up, every week was a trade-off. RICE and the impact vs effort matrix made the calls explicit, and the event date made them final.'],['Finding product price data','There was no clean source of collectible prices to price and review inventory against. We solved it with a Databricks partnership, using pricing data from Oracle, so every item could be checked against the market.']]},
-   {h:'What we shipped',nav:'Shipped',media:[{vid:LV('eo-new'),cap:'Creating an event (redesigned UI, sample data)'}],p:['In two months we went from nothing to a core-complete platform covering the whole event, for organizers and vendors. I set the order by one question: what has to exist for an organizer to run a real event end to end on WRTH?'],
+   {h:'What we shipped',nav:'Shipped',media:[{vid:LV('eo-new'),cap:'Creating an event (sample data)'}],p:['In two months we went from nothing to a core-complete platform covering the whole event, for organizers and vendors. I set the order by one question: what has to exist for an organizer to run a real event end to end on WRTH?'],
     feat:[['Ticketing','General admission and VIP tickets, synced with Ticketmaster so sales and door scans land in one place.'],['Vendor onboarding','Personal invite links, Stripe and tax setup, readiness checklists and reminders before the deadline.'],['Inventory and pricing','Vendors upload items; organizers approve them against live collectible prices from Databricks.'],['Auctions','Items locked for auction from the same inventory, so nothing sells twice.'],['Live GMV dashboards','Sales from card readers, cash and online orders, updating through the day, by vendor and by event.'],['Settle up','Fees, booth fees and ticket revenue in one wallet, per-vendor reports and payouts through Stripe.']]},
    {h:'Why the dashboard looks this way',nav:'Dashboard',p:['I designed the organizer dashboard around GMV, because captured sales are both the organizer\'s revenue and the data WRTH exists for. On show day an organizer is on the floor, not at a desk, so the dashboard answers three questions at a glance: how much is selling, which vendors are not ready, and what needs me now.','Everything else (tickets, check-ins, inventory flags, payouts) sits one tap away, grouped by the phase of the event instead of by database object.'],
     feat:[['GMV first','One live number, broken down by vendor and by card reader, cash and online, so the most important figure is never more than a glance away.'],['Readiness, not records','Vendors are shown by what stands between them and their first sale, not as a list to scroll.'],['"Needs you"','A short queue of what blocks the doors, each with a one-tap action, so the dashboard tells organizers what to do next.']],
     stages:[{k:'Organizer dashboard',t:'Built for show day',d:'Projected GMV, vendor readiness, tickets and items, and the event lifecycle in one view.',m:[{vid:LV('eo-today')}]}]},
    {h:'How features were introduced',nav:'Rollout',media:[{img:'assets/img/eo/gfx/rollout.svg'}],p:['Every feature was sequenced by what an event needs first, so each one could be used at a real show as soon as it landed, and each live event told us what to fix before the next.'],
     feat:[['1 · Set up the event','Event details, venue, booths, fees and tickets: nothing else works without them.'],['2 · Bring vendors in','Invites, Stripe and tax setup, readiness checks: a vendor who cannot take payments cannot sell.'],['3 · Approve what sells','Inventory upload and review with live market prices, plus auction locks.'],['4 · Run the floor','Card reader, cash and online sales flowing into live GMV dashboards.'],['5 · Close the books','Wallet, payouts and per-vendor reports, so the event ends with one set of numbers.'],['6 · Plan the next one','The AI planning assistant, once the core event loop was solid.']]},
-   {h:'Product metrics',nav:'Metrics',media:[{vid:LV('eo-settle'),cap:'GMV, fees and payouts per event (redesign, sample data)'}],p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
+   {h:'Product metrics',nav:'Metrics',media:[{vid:LV('eo-settle'),cap:'GMV, fees and payouts per event (sample data)'}],p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
     feat:[['North star','GMV captured on WRTH per event: every card-reader, cash and online sale counted once.'],['Vendor readiness','Share of invited vendors who can sell by doors: Stripe connected, tax done, items approved.'],['Inventory review','Items approved before doors, and how many are flagged as priced far from market.'],['Data accuracy','Ticket, registration and sales syncs matching the source systems, checked before go-live.'],['Organizer effort','Steps from "new event" to doors, and time spent reconciling after.']]},
    {h:'How it changed the events business',nav:'Impact',media:[{img:'assets/img/eo/live.webp',cap:'Offline sales, captured live'}],p:['WRTH turned collectibles events from a cash-and-spreadsheet business into a data business. The money that changes hands at sneaker conventions, card shows and art fairs was captured, priced and settled in one place.','That changed the economics for everyone in the room: organizers could see and grow their revenue in real time, vendors got paid in full through one flow, and WRTH gained the offline resale data the rest of the market could not see. Events are a huge source of revenue for WRTH, and now they run on WRTH\'s own platform.'],
     feat:[['For organizers','One system of record for every event: live GMV, fees and payouts instead of reconciling for weeks after.'],['For vendors','From an emailed invite to ready-to-sell in one flow, with market prices beside their items and payouts through Stripe.'],['For WRTH','6 live events, 5 organizers, 500+ vendors and 20,000+ attendees on one platform, turning offline sales into data and revenue.'],['For the market','Collectibles prices and sales from physical events, visible and comparable in one place.']],
@@ -1308,8 +1324,8 @@ const PROJ=[
    {h:'Integrations, specced to the field',nav:'Integrations',media:[{img:'assets/img/eo/integrations.webp',cap:'Integrations: Databricks, Ticketmaster, HubSpot, plus ticket cross-posting'}],p:['Integrations made the platform the system of record instead of one more tool. I wrote each spec myself: endpoints, field-level mappings, sample JSON payloads and acceptance criteria, as Jira tickets engineering could build from directly.','Before anything went live, I validated every sync against real event data in SQL, Excel and Postman, and triaged the bugs, data and config issues that came out of it.'],
     feat:[['Databricks · live pricing','Market prices for cards, sneakers and watches, with pricing data from Oracle, used to price and review inventory.'],['Ticketmaster · ticketing data','Ticket sales and scans flowing into the event, so attendance and revenue match.'],['HubSpot · registration sync','Vendor and attendee registrations kept in step with the organizer\'s CRM.']]},
    {h:'An AI planning assistant',nav:'AI',p:['Planning an event is dozens of small calls and emails: find a venue, line up logistics, get catering quotes. I spearheaded a voice-based assistant that collapses that into one conversational workflow, with one-click venue and vendor coordination.'],
-    stages:[{k:'Redesign · chat',t:'A few details in, a plan out',d:'Enter the city, dates, booths, attendees and budget, and get venues, freight, rentals, security and catering that fit. Then keep chatting: "cheaper catering", "closer to downtown". Sample data.',m:[{vid:LV('eo-plan')}]},{k:'Redesign · voice',t:'Or just say it',d:'"Find a venue in Atlanta for 130 booths and get catering quotes" comes back as one plan you can confirm in a click.',m:[{vid:LV('eo-ai')}]}]},
-   {h:'Redesigning the organizer side',nav:'Organizer',p:['After six live events, the shape of the work was clear. Organizers do not think in objects (vendors, inventory, wallet); they think in phases: plan, invite, approve, run, settle. The shipped navigation was organised by object, so the answer to "what do I do next?" was spread across seven tabs.','So I redesigned the whole platform around the event lifecycle, in a separate prototype. Every number and name in it is sample data.'],
+    stages:[{k:'Plan with AI · chat',t:'A few details in, a plan out',d:'Enter the city, dates, booths, attendees and budget, and get venues, freight, rentals, security and catering that fit. Then keep chatting: "cheaper catering", "closer to downtown". Sample data.',m:[{vid:LV('eo-plan')}]},{k:'Plan with AI · voice',t:'Or just say it',d:'"Find a venue in Atlanta for 130 booths and get catering quotes" comes back as one plan you can confirm in a click.',m:[{vid:LV('eo-ai')}]}]},
+   {h:'Designing the organizer side',nav:'Organizer',p:['From the organizer interviews, the shape of the work was clear. Organizers do not think in objects (vendors, inventory, wallet); they think in phases: plan, invite, approve, run, settle. A tool organised by object spreads the answer to "what do I do next?" across seven tabs.','So I designed the platform around the event lifecycle. The screens here use sample numbers and names.'],
     feat:[['Organize by phase, not object','The event workspace is a five-step path with a readiness bar on each step.'],['One queue for what blocks doors','"Needs you" ranks every task by how much it blocks the event opening, each with a one-tap action.'],['Bulk over single clicks','With 186 vendors, every column and queue has a bulk action.'],['Every ticket, one total','Ticketmaster, Eventbrite, Luma and Partiful cross-posting, with all sales in one number.']],
     stages:[
      {k:'Today',t:'A command centre, not a dashboard',d:'Projected GMV, vendor readiness, tickets and items; the event lifecycle in one bar; and "Needs you", sorted by what blocks doors.',m:[{vid:LV('eo-today')}]},
@@ -1320,7 +1336,7 @@ const PROJ=[
      {k:'Live floor',t:'The event, as it happens',d:'Sales from card readers, cash and online, your fee, check-ins and top vendors, updating every few seconds.',m:[{vid:LV('eo-live')}]},
      {k:'New event',t:'Four steps, live landing page',d:'The public page builds itself beside the form, with projected earnings and cross-posting before you commit.',m:[{vid:LV('eo-new')}]},
      {k:'Settle up',t:'Close the event in one pass',d:'What you earned and from where, payouts and holds, and vendor reports in one click.',m:[{vid:LV('eo-settle')}]}]},
-   {h:'Redesigning the vendor side: one flow',nav:'Vendors',p:['The vendor portal had the same problem from the other side: seven tabs per event plus separate Orders and Payments pages, and a readiness checklist whose steps lived on different screens. Vendors guessed what to do next.','The redesign is one guided flow. Five steps, in order, only the current one open, one button that says exactly what comes next. It uses the same design and the same status names as the organizer side, so "Needs Stripe" means the same thing to both.'],
+   {h:'Designing the vendor side: one flow',nav:'Vendors',p:['Vendors have the same problem from the other side: invites by email, payments and tax set up somewhere else, inventory in a spreadsheet, and no clear idea of what comes next.','So I designed it as one guided flow. Five steps, in order, only the current one open, one button that says exactly what comes next. It uses the same design and the same status names as the organizer side, so "Needs Stripe" means the same thing to both.'],
     feat:[['One step open at a time','Done steps collapse to a one-line summary; future steps stay locked with "unlocks after step N". No tangled views.'],['Say why, then ask','Every step opens with one line on why it matters, so nothing feels like paperwork.'],['Mirror the organizer','A card shows exactly what the organizer sees for you right now, in their words.'],['Everything in one place','Messages from the organizer, deadlines, register, orders to ship, payouts, tax forms and reports.']],
     stages:[
      {k:'The whole journey',t:'Invite to ready-to-sell',d:'Accept, connect Stripe and tax, add items (with a reprice request from the organizer), pick a load-in slot, and you are ready. Sample data.',m:[{vid:LV('vd-journey')}]},
@@ -1334,7 +1350,7 @@ const PROJ=[
    {h:'The digital gallery flow',nav:'Gallery',p:['Art shows needed a different shape of event, so the same platform runs a Gallery event type. It reuses the existing modules (events, vendor portal, inventory, payments) and adds what a gallery needs: a public gallery site, NFC item pages with provenance, and a 3D floor plan.'],
     media:[{img:'assets/img/eo/gfx/gallery-flow.svg',cap:'Gallery owner, artist and buyer: what each one does, in order'}],
     feat:[['Gallery owner (organizer)','Creates a Gallery event, uploads the 2D floor map, and fills in the gallery\'s contact, hours and socials. They don\'t edit the public page; they see every item as Sold, plus Awaiting shipping when a buyer chose delivery.'],['Artist (vendor)','Uploads works through the vendor portal with one extra details field, and fills a provenance tab (date made, genre, the story behind it). They turn shipping on with a policy and a flat fee, then ship and add tracking themselves.'],['Buyer','Taps the NFC tag beside a piece, lands on its item page, reads the provenance, and pays digitally, then picks it up or has it shipped.'],['3D floor plan','I turned the organizer\'s 2D floor map into an interactive 3D floor plan on the public gallery site, so buyers can find a piece before they walk to it.'],['Deliberate cuts for launch','No holds at checkout (an item is sold or it isn\'t), no ownership chain on provenance, and full Shippo shipping moved to the roadmap so the gallery could launch on time.']]},
-   {h:'Live demo',nav:'Demo',p:['Click through the organizer redesign: work the "Needs you" queue, review inventory, plan with AI, check staff shifts and watch the live floor. Switch to the vendor view from the sidebar to walk the vendor flow. Sample data throughout.'],
+   {h:'Live demo',nav:'Demo',p:['Click through the organizer platform I designed: work the "Needs you" queue, review inventory, plan with AI, check staff shifts and watch the live floor. Switch to the vendor view from the sidebar to walk the vendor flow. Sample data throughout.'],
     demo:{src:'projects/eo-app/#/today',u:'wrth.it/organizer',t:'WRTH Events Platform'}},
    {h:'What I learned',nav:'Learnings',p:['Shipping fast came from cutting to what an organizer needs to run one real event end to end, then adding the rest only when a live event asked for it.'],
     feat:[['Specs are the product','Field-level mappings and sample payloads saved more time than any meeting: engineering built straight from them.'],['Validate with real data','Testing syncs against real event data in SQL and Postman caught issues no demo would.'],['Two sides, one language','Organizers and vendors see the same statuses, so nobody has to translate between them.']],
@@ -1534,11 +1550,14 @@ const PROJ=[
 
 const ART=[{t:'Gen Z slang',d:'Where ~300 US words from 2010–2026 came from, and why some catch on.'},{t:'News, politics and the movies',d:'How national mood and the news shape what films get made and watched.'},{t:'Jobs and political events',d:'Job descriptions, layoffs and LinkedIn posting after the news. In progress.'}];
 const HOB=[['Filmmaking','Making short films.'],['Directing theatre','Staging plays.'],['My two cats','Life with two cats.'],['Movie nights','Rewatching everything on the poster wall.']];
-const MOV=[['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9]];
-const PLS=['focus mode','late-night docs','show day','sunday reset'];
+/* (v108) Letterboxd favourites first (b3atrix_kiddo), then the rest of the wall; posters are my own title cards */
+const MOV=[['The Omen','1976','#120b0b','#e0262b',4,'lb'],['Punch-Drunk Love','2002','#2a4bd7','#ff4f6d',1,'lb'],['Tumbbad','2018','#2b1a10','#d9a441',3,'lb'],['The Shining','1980','#b8322a','#f4d35e',2,'lb'],['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9],['Letterboxd','b3atrix_kiddo','#14181c','#ff8000',10]];
+const LBX={url:'https://letterboxd.com/b3atrix_kiddo/',films:99,year:32,recent:[['Godzilla Minus Zero','★★★★'],['You Can See Everything','★★★★½'],['A Nightmare on Elm Street','★★★★'],['Se7en','★★★★']]};
+const PLS=[['Blackest Eyes - 2017 Remaster','Porcupine Tree','In Absentia (Remastered)','4:25',['#dfe8ee','#6e8ca3']],['Sweet Dreams, TN','The Last Shadow Puppets','Everything You\'ve Come To Expect','3:56',['#e3a33a','#5a3412'],1],['Found God in a Tomato','Psychedelic Porn Crumpets','High Visceral, Pt. 1','8:54',['#3fb7b0','#c2462b']],['Must Be a Dream','Tempesst','Must Be a Dream','3:58',['#e2423a','#f3c64e']],['Glory Box','Portishead','Dummy','5:09',['#1c3d8f','#0b1430']]];
 $('#exp').innerHTML=EXP.map(e=>`<div class="idrow"><span class="idlogo" style="background:${e.org==='WRTH'?e.c:'#fff'};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"><img src="${e.logo}" alt="${esc(e.org)} logo" loading="lazy"></span><span><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></span></div>`).join('');
 $('#art').innerHTML=ART.map((a,i)=>`<div class="wr" data-cur="read"><span class="n">0${i+1}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><span class="ar" aria-hidden="true">↗</span></div>`).join('');
-$('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
+$('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"${m[5]==='lb'?' class="fav"':''}${m[5]!=='lb'?' hidden':''}><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
+$('#lbxRecent').innerHTML=LBX.recent.map(([t,r])=>`<div><b>${esc(t)}</b><span>${r}</span></div>`).join('');
 PROJ.slice(0,SHOWN).forEach((p,i)=>$('#pc'+i).innerHTML=`<p class="k">Project <span class="count">${i+1} / ${SHOWN}</span></p><h2>${esc(p.t)}</h2><p>${esc(p.tag)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.org)}</span><span>${esc(p.status)}</span></div><ul class="hl">${(p.hi||p.did.slice(0,2)).map(d=>`<li>${esc(d)}</li>`).join('')}</ul><button class="btn" data-open="${p.id}">${p.story?'Open the story':'Open case study'} →</button><button class="lnk" data-grid>See all projects</button>`);
 $('#pall').innerHTML=PROJ.map((p,i)=>`<div class="pi" data-i="${i}" tabindex="0"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(p.t)}</b><span class="sub">${esc(p.status)}</span></div><div class="sub">${esc(p.tag)}</div><div class="more"><p>${esc(p.problem)}</p><div class="meta"><span>${esc(p.role)}</span><span>${esc(p.type)}</span><span>${esc(p.year)}</span></div><button class="btn" data-open="${p.id}">Open project →</button></div></div>`).join('');
 
@@ -2054,6 +2073,7 @@ function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{let sd=7+
  if(motif===2){x.lineWidth=4;for(let i=0;i<7;i++){x.beginPath();x.moveTo(30,60+i*26);x.lineTo(w-30-i*12,60+i*26);x.stroke()}}
  if(motif===3){for(let r=0;r<6;r++)for(let c=0;c<6;c++)if(rnd()>.45){x.globalAlpha=.85;x.fillRect(24+c*36,30+r*30,20,14)}x.globalAlpha=1}
  if(motif===4){x.fillRect(w*.62,0,26,h*.62)}
+ if(motif===10){[['#ff8000',-1],['#00e054',0],['#40bcf4',1]].forEach(([c,k])=>{x.fillStyle=c;x.globalAlpha=.92;x.beginPath();x.arc(w/2+k*44,h*.36,30,0,7);x.fill()});x.globalAlpha=1;x.fillStyle=fg}
  if(motif===5){x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(-10,h*.55);x.bezierCurveTo(w*.3,h*.1,w*.6,h*.6,w+10,h*.12);x.stroke()}
  if(motif===6){x.lineWidth=12;x.beginPath();x.arc(w/2,h*.33,74,0,7);x.stroke()}
  if(motif===7){for(let r=0;r<6;r++)for(let c=0;c<5;c++){x.beginPath();x.arc(30+c*50+(r%2)*25,30+r*36,8,0,7);x.fill()}}
@@ -2069,8 +2089,8 @@ function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{let sd=7+
  x.font=F(size);words.forEach((wd,k)=>x.fillText(wd,pad,top+lh*(k+1)-Math.round(size*.18)))}}
 if(document.fonts)document.fonts.ready.then(()=>setTimeout(()=>TEXTFIX.forEach(t=>{const u=t.userData;u.f(u.x,u.w,u.h,0);t.needsUpdate=true}),50));
 hotspot('movies','Poster wall · films I love',[1,.12,0],g=>{
- A.posters=MOV.map((m,i)=>{const r=Math.floor(i/5),c=i%5;const pv=grp(g,-4.87,4.0-r*.98,-.85+(4-c)*.68,Math.PI/2);pv.userData.pi=i;
-  add(pv,frameGeo(.6,.84,.03,.02,.03),'#17151c',0,0,0);const pt=tex(512,728,(x,w,h)=>{x.save();x.scale(2,2);movieArt(m)(x,256,364);x.restore()});TEXTFIX.push(pt);const pm=pl(pv,.54,.78,pt,0,0,.016);pm.userData.pi=i;
+ A.posters=MOV.map((m,i)=>{const r=Math.floor(i/5),c=i%5;const pv=grp(g,-4.87,4.12-r*.8,-.75+(4-c)*.62,Math.PI/2);pv.userData.pi=i;pv.scale.setScalar(.86);
+  add(pv,frameGeo(.6,.84,.03,.02,.03),m[5]==='lb'?'#ff8000':'#17151c',0,0,0);const pt=tex(512,728,(x,w,h)=>{x.save();x.scale(2,2);movieArt(m)(x,256,364);x.restore()});TEXTFIX.push(pt);const pm=pl(pv,.54,.78,pt,0,0,.016);pm.userData.pi=i;
   pv.userData.base=pv.position.clone();pv.userData.h=0;return pv});
 },3.3);
 
@@ -2333,7 +2353,7 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 
 /* ---------- interactions ---------- */
 const pl2=$('#pl');let cur=-1;
-const drawPl=()=>pl2.innerHTML=PLS.map((p,i)=>`<button data-i="${i}" class="${i===cur?'on':''}"><b>${i===cur?'❚❚ ':'▶ '}${esc(p)}</b></button>`).join('');drawPl();
+const drawPl=()=>pl2.innerHTML=PLS.map((p,i)=>`<button data-i="${i}" class="sp${i===cur?' on':''}"><span class="sp-n">${i===cur?'❚❚':i+1}</span><span class="sp-a" style="background:linear-gradient(135deg,${p[4][0]},${p[4][1]})"></span><span class="sp-t"><b>${esc(p[0])}</b><small>${p[5]?'<i>E</i>':''}${esc(p[1])}</small></span><span class="sp-d">${esc(p[3])}</span></button>`).join('');drawPl();
 pl2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cur=cur===i?-1:i;drawPl()});
 let ans=false,ansT=0,ansW=0,timers=[];const ansBtn=$('#answer'),hobEl=$('#hob');
 function setCall(on){ans=on;ansT=clock.elapsedTime;ansBtn.textContent=on?'Hang up':'Answer';ansBtn.classList.toggle('on',on);timers.forEach(clearTimeout);timers=[];hobEl.innerHTML='';
@@ -2890,6 +2910,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   mags().forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy),R=Math.max(r.width,r.height)*.75;const k=d<R?(1-d/R):0;m.style.translate=`${dx*k*.18}px ${dy*k*.25}px`});
   requestAnimationFrame(loop)})()})();
 </script>
+<script src="assets/notebook/notebook.js" defer></script>
 </body>
 <!-- CHANGE HISTORY
   Unnati Bukhariya — portfolio (3D scroll room)
@@ -3218,5 +3239,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  demo. Experience ID cards with company logos and the illustrated portrait; project preview as a
                  shuffling video + image card deck (3 projects in the room); all-projects page with one clean cover and
                  category chips; cleaner case-study images; hackathon wins; day/night pill and pinch-out fixed.
+    2026-12-15 — v108: WRTH wording fixed: the events platform is Unnati's own design, not a redesign; one "WRTH
+                 platform" button. New notebook (assets/notebook/): flip-through journal with photos, photo-a-day
+                 calendar, bucket list and trips map, editable by Unnati on the Claude-hosted site. Letterboxd
+                 favourites on the poster wall, films & stage page (films.html), this week's top songs at the
+                 turntable.
 -->
 </html>

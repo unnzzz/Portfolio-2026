@@ -128,4 +128,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v105: Digital Gallery replaced by the WRTH Event Organizer Platform case study + organizer and vendor redesigns (projects/eo-app) |
 | 2026-12-15 | v106: EO + vendor redesigns restyled from the reference boards; media redone |
 | 2026-12-15 | v107: Events Platform case study expanded (research, team, prioritization, design, gallery flow, media); Arc illustrations + logo; ID cards with logos; card-deck previews; clean project covers + categories; hackathon wins; fixes |
+| 2026-12-15 | v108: notebook (journal, photo calendar, bucket list, trips map), Letterboxd wall, films & stage page, top songs; WRTH wording: designed, not redesigned |
 | 2026-12-14 | v99: letter stickers removed from the project folders |

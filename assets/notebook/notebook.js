@@ -1,0 +1,110 @@
+/* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+   Change history:
+   - 2026-12-15: Created. Entries live in the artifact's shared db (only the owner can write); on GitHub Pages it
+                 reads assets/notebook/notebook.json. Photos are uploaded with the assets capability. */
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'');return /^https:\/\//.test(u)||/^\/_blob\//.test(u)||/^assets\//.test(u)?u:''};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const S={db:null,assets:null,owner:false,data:{journal:[],bucket:[],trips:[],days:[]},tab:'journal',page:-1,cal:null,pick:null};
+const today=new Date();S.cal={y:today.getFullYear(),m:today.getMonth()};
+const root=document.createElement('div');root.id='nb';root.setAttribute('role','dialog');root.setAttribute('aria-label','Notebook');document.body.appendChild(root);
+root.innerHTML=`<div class="nb-top"><button data-nb-close>← Back to the room</button><div class="nb-tabs">${[['journal','Journal'],['calendar','Calendar'],['bucket','Bucket list'],['trips','Trips']].map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('')}</div><span class="nb-own" hidden>Editing as Unnati</span></div><div class="nb-wrap" id="nbBody"></div>`;
+const body=$('#nbBody');
+const entries=()=>[...S.data.journal].filter(e=>e&&e.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0));
+const pics=e=>(e.photos||[]).map(p=>safeUrl(typeof p==='string'?p:p.url)).filter(Boolean);
+const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);return {nice:`${MONTHS[m-1]} ${dd}, ${y}`,wd:dt.toLocaleDateString('en-US',{weekday:'long'})}};
+/* ---------- journal ---------- */
+function pageHTML(kind,e,side){
+ if(kind==='cover')return `<div class="nbp ${side} ncover"><div class="nbp-in"><span class="tape"></span><div><h3>unnati's<br>journal</h3><p>${entries().length?entries().length+' entries · flip through':'pages coming soon'}</p></div></div></div>`;
+ if(kind==='inside')return `<div class="nbp ${side} ngrid"><div class="nbp-in"><div class="j-empty">${S.owner?'Tap “New entry” to write your first page ✿':'Nothing written here yet.<br>Check back soon ✿'}</div></div></div>`;
+ if(kind==='blank')return `<div class="nbp ${side} ngrid"><div class="nbp-in"><div class="j-empty">the end, for now ✿</div></div></div>`;
+ const f=fmt(e.date);
+ if(kind==='pics'){const P=pics(e);return `<div class="nbp ${side} ngrid"><div class="nbp-in"><div class="j-date">${esc(f.nice)}</div><div class="j-day">${esc(f.wd)}</div><div class="pols">${P.slice(0,3).map((u,k)=>`<figure class="pol p${k}"><img loading="lazy" src="${esc(u)}" alt=""></figure>`).join('')||'<span class="stk" style="left:30%;top:30%">✿ no photos today ✿</span>'}</div></div></div>`}
+ return `<div class="nbp ${side} nlined"><div class="nbp-in"><div class="j-title">${esc(e.title||'Untitled')}</div><div class="j-text">${esc(e.text||'')}</div>${S.owner?`<div class="j-own"><button data-edit="${esc(e.id)}">Edit</button><button data-del="journal/${esc(e.id)}">Delete</button></div>`:''}</div></div>`}
+function spread(i){const E=entries();if(i<0)return [pageHTML('inside',null,'nl'),pageHTML('cover',null,'nr')];if(i>=E.length)return [pageHTML('blank',null,'nl'),pageHTML('blank',null,'nr')];return [pageHTML('pics',E[i],'nl'),pageHTML('text',E[i],'nr')]}
+function renderJournal(){const E=entries();if(S.page>=E.length)S.page=E.length-1;const [l,r]=spread(S.page);
+ body.innerHTML=`<div class="nb-hd"><div><h2>Journal</h2><p>Flip through with the arrows, your arrow keys or a swipe.</p></div>${S.owner?'<button class="nb-btn" data-new>+ New entry</button>':''}</div>
+ <div class="book" id="book">${l}${r}</div>
+ <div class="j-ctl"><button data-turn="-1" aria-label="Previous page" ${S.page<0?'disabled':''}>‹</button><span>${S.page<0?'Cover':`${S.page+1} / ${E.length}`}</span><button data-turn="1" aria-label="Next page" ${S.page>=E.length-1?'disabled':''}>›</button></div>`}
+let turning=false;
+function turn(d){const E=entries();const to=S.page+d;if(turning||to<-1||to>E.length-1)return;
+ if(matchMedia('(max-width:860px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches){S.page=to;renderJournal();return}
+ turning=true;const book=$('#book');const cur=spread(S.page),nxt=spread(to);const leaf=document.createElement('div');
+ if(d>0){leaf.className='leaf fw';leaf.innerHTML=cur[1].replace('nbp nr','nbp nfront')+nxt[0].replace('nbp nl','nbp nback');book.querySelector('.nbp.nr').outerHTML=nxt[1]}
+ else{leaf.className='leaf bw';leaf.innerHTML=cur[0].replace('nbp nl','nbp nfront')+nxt[1].replace('nbp nr','nbp nback');book.querySelector('.nbp.nl').outerHTML=nxt[0]}
+ book.appendChild(leaf);requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('go')));
+ setTimeout(()=>{S.page=to;turning=false;renderJournal()},880)}
+/* ---------- calendar ---------- */
+function dayPhotos(){const map={};entries().forEach(e=>{const P=pics(e);if(P.length&&!map[e.date])map[e.date]={src:P[0],cap:e.title||'',entry:e.id}});
+ S.data.days.forEach(d=>{const P=pics(d);if(P.length&&!map[d.id])map[d.id]={src:P[0],cap:d.caption||''}});return map}
+const pad=n=>String(n).padStart(2,'0');
+function renderCalendar(){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=dayPhotos();
+ const keys=Object.keys(map).filter(k=>k.startsWith(`${y}-${pad(m+1)}`)).sort();const feat=keys.length?map[keys[keys.length-1]]:null;
+ const nm=(m+1)%12,ny=m===11?y+1:y,nf=new Date(ny,nm,1).getDay(),nd=new Date(ny,nm+1,0).getDate();let mini='<tr>'+['S','M','T','W','T','F','S'].map(c=>`<td>${c}</td>`).join('')+'</tr><tr>';for(let i=0;i<nf;i++)mini+='<td></td>';for(let d=1;d<=nd;d++){mini+=`<td>${d}</td>`;if((nf+d)%7===0)mini+='</tr><tr>'}mini+='</tr>';
+ let cells='';for(let i=0;i<first;i++)cells+='<div class="cal-d out"></div>';
+ for(let d=1;d<=days;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,p=map[k];cells+=p?`<div class="cal-d has" data-day="${k}"${p.entry?` data-entry="${esc(p.entry)}"`:''} title="${esc(p.cap)}"><img loading="lazy" src="${esc(p.src)}" alt=""><b>${d}</b>${p.cap?`<span class="cap">${esc(p.cap)}</span>`:''}</div>`:`<div class="cal-d${S.owner?' add':''}" ${S.owner?`data-addday="${k}"`:''}><b>${d}</b></div>`}
+ const tail=(7-((first+days)%7))%7;for(let i=0;i<tail;i++)cells+='<div class="cal-d out"></div>';
+ body.innerHTML=`<div class="nb-hd"><div><h2>Photo calendar</h2><p>One picture a day. Tap a photo to open that day's journal page.</p></div></div>
+ <div class="cal"><div class="cal-side"><div class="cal-big">${pad(m+1)}</div>${feat?`<div class="feat"><img src="${esc(feat.src)}" alt=""><span>${esc(feat.cap)}</span></div>`:''}<div class="mini"><b>${pad(nm+1)}</b><table>${mini}</table></div></div>
+ <div><div class="cal-hd"><button data-cal="-1" aria-label="Previous month">‹</button><span class="sp"></span><span>${MONTHS[m]}</span><span>${y}</span><button data-cal="1" aria-label="Next month">›</button></div>
+ <div class="cal-wd">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="cal-grid">${cells}</div></div></div>
+ ${S.owner?'<p class="nb-note">Tap an empty day to add a photo to it.</p>':''}`}
+/* ---------- bucket list ---------- */
+function renderBucket(){const L=[...S.data.bucket].sort((a,b)=>(a.at||0)-(b.at||0));
+ body.innerHTML=`<div class="nb-hd"><div><h2>Bucket list</h2><p>Things I want to do. Crossed out means done.</p></div>${S.owner?'<button class="nb-btn" data-newb>+ Add</button>':''}</div>
+ <div class="bk${S.owner?' own':''}"><h3>someday, I will…</h3>${L.length?L.map(b=>`<div class="bk-it${b.done?' done':''}"><span class="box" ${S.owner?`data-tog="${esc(b.id)}" role="checkbox" aria-checked="${!!b.done}" tabindex="0"`:''}></span><span class="t">${esc(b.t)}</span>${S.owner?`<button class="x" data-del="bucket/${esc(b.id)}">remove</button>`:''}</div>`).join(''):`<div class="bk-it"><span class="t" style="color:#7a6d5c">${S.owner?'Add your first item ✿':'The list is being written ✿'}</span></div>`}</div>`}
+/* ---------- trips ---------- */
+const xy=(lat,lng)=>[(Number(lng)+180)/360*100,(90-Number(lat))/180*100];
+function renderTrips(){const T=[...S.data.trips].sort((a,b)=>String(a.when||'').localeCompare(String(b.when||'')));
+ body.innerHTML=`<div class="nb-hd"><div><h2>Trips I've taken</h2><p>${T.length} place${T.length===1?'':'s'} so far. Tap a pin to see where.</p></div>${S.owner?'<button class="nb-btn" data-newt>+ Add a trip</button>':''}</div>
+ <div class="trips"><div class="map${S.pick?' pick':''}" id="map"><img src="assets/notebook/world.svg" alt="World map">${T.map(t=>{const [x,y]=xy(t.lat,t.lng);return `<span class="pin" style="left:${x}%;top:${y}%" data-pin="${esc(t.id)}" title="${esc(t.place)}"></span>`}).join('')}${S.pick&&S.pick.lat!=null?`<span class="pin temp" style="left:${xy(S.pick.lat,S.pick.lng)[0]}%;top:${xy(S.pick.lat,S.pick.lng)[1]}%"></span>`:''}<span class="pin-lbl" id="pinLbl" hidden></span></div>
+ <div class="tlist"><h4>The list</h4>${T.length?T.map(t=>`<div class="trip" data-pin="${esc(t.id)}">${S.owner?`<button class="x" data-del="trips/${esc(t.id)}">remove</button>`:''}<b>${esc(t.place)}</b><small>${esc(t.when||'')}</small>${t.note?`<p>${esc(t.note)}</p>`:''}</div>`).join(''):`<p style="font:400 22px/1.3 Caveat,cursive;color:#7a6d5c">${S.owner?'Add your first trip, then click the map to drop its pin.':'Pins coming soon ✿'}</p>`}</div></div>`}
+/* ---------- render + data ---------- */
+function render(){if(!root.classList.contains('open'))return;root.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));root.querySelector('.nb-own').hidden=!S.owner;
+ ({journal:renderJournal,calendar:renderCalendar,bucket:renderBucket,trips:renderTrips})[S.tab]()}
+async function loadStatic(){try{const r=await fetch('assets/notebook/notebook.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();['journal','bucket','trips','days'].forEach(k=>{if(Array.isArray(j[k])&&!S.db)S.data[k]=j[k]});render()}catch(e){}}
+loadStatic();
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(!db)return;S.db=db;S.owner=!!(u&&await u.isOwner());if(S.owner){try{S.assets=await c.use('assets')}catch(e){}}
+ ['journal','bucket','trips','days'].forEach(col=>db.collection(col).onSnapshot(q=>{S.data[col]=q.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));render()}catch(e){}})();
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function save(path,obj){if(!S.db)throw new Error('Saving works on the Claude version of this site.');await S.db.doc(path).set(obj)}
+async function upload(files){const out=[];for(const f of files){if(!S.assets)throw new Error('Photo upload is not available here.');const a=await S.assets.upload(f);out.push({id:a.id,url:a.url||('/_blob/'+a.id)})}return out}
+function form(title,fields,onSubmit){const w=document.createElement('div');w.className='nb-form';w.innerHTML=`<form><h4>${esc(title)}</h4>${fields}<p class="err" hidden></p><div class="row"><button type="button" class="nb-btn ghost" data-x style="color:#2a2522;background:#eee3cf">Cancel</button><button class="nb-btn" type="submit">Save</button></div></form>`;
+ document.body.appendChild(w);const f=w.querySelector('form');w.querySelector('[data-x]').onclick=()=>w.remove();w.addEventListener('click',e=>{if(e.target===w)w.remove()});
+ f.addEventListener('submit',async e=>{e.preventDefault();const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Saving…';try{await onSubmit(f);w.remove()}catch(err){const p=f.querySelector('.err');p.hidden=false;p.textContent=err.message||'Could not save.';btn.disabled=false;btn.textContent='Save'}});
+ const fi=f.querySelector('input[type=file]');if(fi)fi.addEventListener('change',()=>{const t=f.querySelector('.thumbs');t.innerHTML='';[...fi.files].slice(0,6).forEach(x=>{const i=document.createElement('img');i.src=URL.createObjectURL(x);t.append(i)})});return f}
+function entryForm(e){const d=e?e.date:new Date().toISOString().slice(0,10);
+ form(e?'Edit entry':'New journal entry',`<label>Date<input type="date" name="date" value="${esc(d)}" required></label><label>Title<input name="title" maxlength="80" value="${esc(e?e.title:'')}" placeholder="A good day"></label><label>What happened<textarea name="text" maxlength="4000" placeholder="Dear diary…">${esc(e?e.text:'')}</textarea></label><label>Photos (up to 3 show on the page)<input type="file" name="ph" accept="image/*" multiple></label><div class="thumbs">${e?pics(e).map(u=>`<img src="${esc(u)}" alt="">`).join(''):''}</div>`,
+ async f=>{const ph=[...f.ph.files];let photos=e?(e.photos||[]):[];if(ph.length)photos=[...photos,...await upload(ph)].slice(-6);const id=e?e.id:newId();await save('journal/'+id,{date:f.date.value,title:f.title.value.trim(),text:f.text.value,photos,at:e?e.at||Date.now():Date.now()});
+  const idx=entries().findIndex(x=>x.id===id);S.page=idx>=0?idx:S.page})}
+/* ---------- events ---------- */
+root.addEventListener('click',async e=>{const t=e.target;
+ if(t.closest('[data-nb-close]')){close();return}
+ const tab=t.closest('[data-tab]');if(tab){S.tab=tab.dataset.tab;S.pick=null;render();return}
+ const tr=t.closest('[data-turn]');if(tr){turn(+tr.dataset.turn);return}
+ if(t.closest('[data-new]')){entryForm(null);return}
+ const ed=t.closest('[data-edit]');if(ed){entryForm(S.data.journal.find(x=>x.id===ed.dataset.edit));return}
+ const del=t.closest('[data-del]');if(del){if(!S.db)return;if(!del.dataset.armed){del.dataset.armed=1;const o=del.textContent;del.textContent='Sure? tap again';setTimeout(()=>{if(del.isConnected){delete del.dataset.armed;del.textContent=o}},3000);return}try{await S.db.doc(del.dataset.del).delete()}catch(err){}return}
+ const cm=t.closest('[data-cal]');if(cm){let {y,m}=S.cal;m+=+cm.dataset.cal;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};render();return}
+ const day=t.closest('.cal-d.has');if(day&&day.dataset.entry){const i=entries().findIndex(x=>x.id===day.dataset.entry);if(i>=0){S.page=i;S.tab='journal';render()}return}
+ const ad=t.closest('[data-addday]');if(ad){const k=ad.dataset.addday;form('Photo for '+fmt(k).nice,`<label>Photo<input type="file" name="ph" accept="image/*" required></label><div class="thumbs"></div><label>Caption<input name="cap" maxlength="40"></label>`,async f=>{const p=await upload([...f.ph.files].slice(0,1));await save('days/'+k,{photos:p,caption:f.cap.value.trim(),at:Date.now()})});return}
+ if(t.closest('[data-newb]')){form('Add to the bucket list',`<label>Item<input name="t" maxlength="120" required placeholder="See the northern lights"></label>`,async f=>save('bucket/'+newId(),{t:f.t.value.trim(),done:false,at:Date.now()}));return}
+ const tg=t.closest('[data-tog]');if(tg&&S.db){const b=S.data.bucket.find(x=>x.id===tg.dataset.tog);if(b)try{await S.db.doc('bucket/'+b.id).set({t:b.t,at:b.at||Date.now(),done:!b.done})}catch(err){}return}
+ if(t.closest('[data-newt]')){S.pick={};render();tripForm();return}
+ const map=t.closest('#map');if(map&&S.pick){const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;S.pick.lat=+(90-y*180).toFixed(3);S.pick.lng=+(x*360-180).toFixed(3);const f=document.querySelector('.nb-form form');if(f){f.lat.value=S.pick.lat;f.lng.value=S.pick.lng;f.closest('.nb-form').style.display=''}render();return}
+ const pin=t.closest('[data-pin]');if(pin){const tp=S.data.trips.find(x=>x.id===pin.dataset.pin);const l=$('#pinLbl');if(tp&&l){const [x,y]=xy(tp.lat,tp.lng);l.style.left=x+'%';l.style.top=y+'%';l.textContent=tp.place;l.hidden=false}}});
+function tripForm(){const f=form('Add a trip',`<label>Place<input name="place" maxlength="60" required placeholder="Kyoto, Japan"></label><label>When<input name="when" maxlength="30" placeholder="Spring 2025"></label><label>A line about it<input name="note" maxlength="140"></label><div style="display:flex;gap:8px"><label style="flex:1">Latitude<input name="lat" type="number" step="any" required></label><label style="flex:1">Longitude<input name="lng" type="number" step="any" required></label></div><button type="button" class="nb-btn ghost" data-mappick style="color:#2a2522;background:#eee3cf">Pick on the map</button>`,
+ async f=>{await save('trips/'+newId(),{place:f.place.value.trim(),when:f.when.value.trim(),note:f.note.value.trim(),lat:+f.lat.value,lng:+f.lng.value,at:Date.now()});S.pick=null;render()});
+ f.querySelector('[data-mappick]').onclick=()=>{f.closest('.nb-form').style.display='none'};f.closest('.nb-form').querySelector('[data-x]').addEventListener('click',()=>{S.pick=null;render()})}
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.tog)e.target.click()});
+addEventListener('keydown',e=>{if(!root.classList.contains('open')||document.querySelector('.nb-form'))return;if(e.key==='Escape')close();if(S.tab==='journal'){if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}});
+let sx=null;root.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});root.addEventListener('touchend',e=>{if(sx==null||S.tab!=='journal')return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)turn(dx<0?1:-1);sx=null},{passive:true});
+function open(tab){S.tab=tab||'journal';root.classList.add('open');document.body.classList.add('nb-on');render()}
+function close(){root.classList.remove('open');document.body.classList.remove('nb-on')}
+window.openNotebook=open;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-notebook]');if(b){e.preventDefault();open(b.dataset.notebook)}});
+})();
