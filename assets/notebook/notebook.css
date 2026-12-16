@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v153)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v154)
    Change history:
+   - 2026-12-16 (v154): new bucket list design (.bl2-*), no handwriting fonts.
    - 2026-12-16 (v153): bucket list tabs, groups and two columns.
    - 2026-12-16 (v145): journal with thickness: back cover, page edge, strap over the edge, lock on the edge.
    - 2026-12-16 (v144): silver 3D padlock and a metal clasp on the strap.
@@ -220,3 +221,27 @@
 #nb .bk-been{font:400 22px/1.4 'Patrick Hand',Caveat,cursive;color:#2f9a5a;margin:0 0 10px;background:#fdf7e8;display:inline}
 @media(max-width:760px){#nb .bk-cols{columns:1}#nb .bk-it{font-size:19px}}
 #nb .bk h3,#nb .bk h4{display:table}#nb .bk-been{display:table;margin-bottom:14px}
+
+/* (v154) bucket list, redesigned: editorial numbered list, colour-coded chips, postcards */
+#nb .bl2{max-width:1080px;margin:0 auto 40px;background:#fbf8f1;border-radius:22px;padding:40px 44px 44px;box-shadow:0 30px 60px rgba(0,0,0,.3);color:#1d1b20}
+#nb .bl2 h3{font:400 clamp(36px,4vw,54px)/1 'Instrument Serif',Georgia,serif;margin:0 0 26px;letter-spacing:-.01em}
+#nb .bl2-ex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+#nb .bl2-ex li{display:grid;grid-template-columns:54px 1fr;column-gap:12px;padding:16px 0;border-top:1px solid rgba(29,27,32,.12)}
+#nb .bl2-ex li span{grid-row:span 2;font:400 34px/1 'Instrument Serif',Georgia,serif;color:#e8574a}
+#nb .bl2-ex li b{font:600 18px/1.25 Inter,sans-serif}#nb .bl2-ex li small{font:400 14px/1.45 Inter,sans-serif;color:#6c6670;margin-top:4px}
+#nb .bl2-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+#nb .bl2-gr section{border-radius:18px;padding:20px 20px 22px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent)}
+#nb .bl2-gr section:first-child{grid-column:1/-1}
+#nb .bl2-gr h4{margin:0 0 14px;font:400 30px/1 'Instrument Serif',Georgia,serif;color:var(--c)}#nb .bl2-gr h4 em{font:600 12px/1 Inter,sans-serif;font-style:normal;vertical-align:middle;margin-left:6px;padding:4px 8px;border-radius:999px;background:var(--c);color:#fff}
+#nb .chips{display:flex;flex-wrap:wrap;gap:8px}
+#nb .chips span{font:500 14px/1.2 Inter,sans-serif;padding:9px 13px;border-radius:999px;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);color:#1d1b20;transition:transform .2s,background .2s}
+#nb .chips span:hover{transform:translateY(-2px) rotate(-1deg);background:var(--c);color:#fff}
+#nb .bl2-pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+#nb .pc{position:relative;background:#fff;border-radius:6px;padding:26px 14px 14px;min-height:92px;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(var(--r));transition:transform .25s;overflow:hidden}
+#nb .pc:hover{transform:rotate(0) translateY(-4px) scale(1.03)}
+#nb .pc i{position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(135deg,var(--c) 0 12px,#fff 12px 18px,#1d1b20 18px 22px,#fff 22px 28px)}
+#nb .pc i::after{content:"";position:absolute;right:10px;top:16px;width:28px;height:32px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:3px}
+#nb .pc b{display:block;font:400 21px/1.1 'Instrument Serif',Georgia,serif;padding-right:34px}
+#nb .pc small{display:block;margin-top:8px;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+#nb .bl2-add{margin-top:22px}
+@media(max-width:760px){#nb .bl2{padding:24px 18px}#nb .bl2-ex{grid-template-columns:1fr}#nb .bl2-pc{grid-template-columns:1fr 1fr}}
