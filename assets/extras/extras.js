@@ -1,7 +1,8 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v160)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v161)
    Change history:
+   - 2026-12-16 (v161): Indian mythology and Folklore removed from the obsessions list (gameboy).
    - 2026-12-16 (v160): the painting card leads with two of her paintings (assets/hobbies/paint-0, paint-1).
    - 2026-12-16 (v150): bookshelf tabs are Read this year, My poems and My essays (all her own writing, plus
      "Substack coming soon"); empty tabs removed.
@@ -35,11 +36,9 @@ const OBS=[
  ['Linguistics','I fell for it watching Arrival, and I\'ve been reading up on it ever since.','Some languages have no words for left and right. Speakers of Guugu Yimithirr in Australia say things like "the cup is north of the plate", so they always know which way they\'re facing.','talk'],
  ['Film shots and editing','I\'m learning to color grade in DaVinci Resolve.','Resolve began life as a high-end color grading system before Blackmagic Design bought it and gave a free version to everyone. And the Kuleshov effect shows the same face reads as hungry, sad or in love depending on the shot cut next to it.','film'],
  ['How people learn','Some people think in pictures and some don\'t, and I\'m researching what learning apps I could build around that.','Around 1 in 50 people have aphantasia: they can\'t picture images in their mind at all. And teaching to a "learning style" doesn\'t help, but pairing words with pictures helps almost everyone.','bulb'],
- ['Indian mythology','Gods, epics and the stories tucked inside them.','The Mahabharata is often called the longest poem ever written, roughly ten times the length of the Iliad and the Odyssey combined.','lotus'],
- ['Folklore','Old stories that keep turning up in new places.','Folklorists have catalogued over 2,000 tale types. Cinderella is one of them, and one of the oldest written versions, Ye Xian, comes from 9th-century China.','book'],
  ['Symbolic systems','How minds and machines use symbols to think and talk.','It\'s a whole field: Stanford\'s Symbolic Systems program mixes computer science, linguistics, philosophy and psychology, and its graduates include Reid Hoffman and Marissa Mayer.','sym'],
  ['World building','Studying how it\'s done by reading the Dune books.','Frank Herbert got the idea for Dune while researching a government project to stop sand dunes from moving near Florence, Oregon. Around twenty publishers turned the book down before a publisher of car repair manuals took it.','dune']];
-const OBS_PARA='Right now I\'m deep in linguistics (blame Arrival), film shots and editing while I learn to color grade in DaVinci Resolve, how different people learn and think, Indian mythology, folklore, symbolic systems, and world building, which I\'m studying by reading Dune.';
+const OBS_PARA='Right now I\'m deep in linguistics (blame Arrival), film shots and editing while I learn to color grade in DaVinci Resolve, how different people learn and think, symbolic systems, and world building, which I\'m studying by reading Dune.';
 /* (v143) Unnati's reviews, shown inside each book when it comes off the shelf: [one-line verdict, review paragraphs, the line that stays] */
 const REV={
  'The Vegetarian':['A quiet refusal that turns into a scream.',
@@ -137,7 +136,7 @@ const AFTER={obsessions(){
  const GIRL=[['...####.##','..#######.','.##....##.','.#.#..#.#.','.#..##..#.','.##....##.','##.####.##','#.######.#','..######..','.########.','##########','...#..#...','...#..#...'],['...####.##','..#######.','.##....##.','.#.#..#.#.','.#..##..#.','.##....##.','##.####.##','#.######.#','..######..','.########.','##########','..#....#..','.#......#.']];
  const BUG=['..#..#..','...##...','.######.','########','#.####.#','.######.','.#.##.#.','#......#'];
  const ICON={talk:['.#####.','#.....#','#.#.#.#','#.....#','.####..','..#....','.#.....'],bulb:['..###..','.#...#.','#.....#','#.....#','.#...#.','..###..','..###..'],lotus:['...#...','..#.#..','#.#.#.#','#..#..#','.#.#.#.','..###..','#######'],sym:['#..#..#','.#.#.#.','..###..','#######','..###..','.#.#.#.','#..#..#'],dune:['....##.','...#..#','....##.','.......','..##...','.#..##.','#.....#'],note:['...###','...#.#','...#..','...#..','.###..','####..','.##...'],book:['.#####.','#.....#','#.###.#','#.....#','#.###.#','#.....#','.#####.'],film:['#.#.#.#','#######','#.....#','#.....#','#.....#','#######','#.#.#.#'],pen:['.....##','....###','...###.','..###..','.###...','##.....','#......']};
- const SPRT={};let st='idle',y=0,vy=0,t=0,spd=1.6,obs=[],items=[],score=0,got=new Set(JSON.parse(localStorage.getItem('ub-obs-got')||'[]')),nextO=60,nextI=110,flash=0,raf=0,msg='';
+ const SPRT={};let st='idle',y=0,vy=0,t=0,spd=1.6,obs=[],items=[],score=0,got=new Set(JSON.parse(localStorage.getItem('ub-obs-got2')||'[]')),nextO=60,nextI=110,flash=0,raf=0,msg='';
  const mark=()=>LI.forEach((l,i)=>{if(got.has(i)){l.classList.add('on');l.querySelector('em').textContent='Fun fact: '+OBS[i][2]}});mark();
  const reset=()=>{y=0;vy=0;t=0;spd=1.6;obs=[];items=[];score=0;nextO=70;nextI=100;st='run';F.textContent='Go! Jump with A, ▲, space or a tap.'};
  const jump=()=>{if(st!=='run'){reset();return}if(y===0)vy=3.3};
@@ -157,7 +156,7 @@ const AFTER={obsessions(){
    if(--nextI<=0){const left=OBS.map((_,i)=>i).filter(i=>!got.has(i)),pool=left.length?left:OBS.map((_,i)=>i);items.push({x:W+4,y:GY-62+Math.random()*20,k:pool[Math.floor(Math.random()*pool.length)]});nextI=140+Math.random()*120}
    obs.forEach(o=>o.x-=spd);items.forEach(o=>o.x-=spd);obs=obs.filter(o=>o.x>-10);
    const top=GY-26-y;for(const o of obs)if(o.x+2<32&&o.x+14>18&&top+24>GY-12){st='over';F.textContent=`Ouch, a bug! Score ${Math.floor(score/4)}. Press A to run again.`}
-   items=items.filter(o=>{if(o.x<34&&o.x+14>14&&o.y<top+26&&o.y+14>top){const [c]=OBS[o.k];got.add(o.k);try{localStorage.setItem('ub-obs-got',JSON.stringify([...got]))}catch(e){}mark();msg=c;flash=90;score+=200;F.innerHTML=`<b>${esc(c)}.</b> ${esc(OBS[o.k][2])}`;return false}return o.x>-10})}};
+   items=items.filter(o=>{if(o.x<34&&o.x+14>14&&o.y<top+26&&o.y+14>top){const [c]=OBS[o.k];got.add(o.k);try{localStorage.setItem('ub-obs-got2',JSON.stringify([...got]))}catch(e){}mark();msg=c;flash=90;score+=200;F.innerHTML=`<b>${esc(c)}.</b> ${esc(OBS[o.k][2])}`;return false}return o.x>-10})}};
  const key=e=>{if(!document.getElementById('gbCv')){removeEventListener('keydown',key);return}if([' ','ArrowUp','a','A','Enter'].includes(e.key)){e.preventDefault();jump()}if(e.key==='b'||e.key==='B'){st='idle';F.textContent='Press A to start.'}};
  addEventListener('keydown',key);cv.addEventListener('pointerdown',jump);
  ov.querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>{if(b.dataset.gb==='b'){st='idle';F.textContent='Press A to start.'}else jump()});

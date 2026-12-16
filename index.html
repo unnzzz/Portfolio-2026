@@ -2279,7 +2279,7 @@ relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
  const dp=grp(gb,-.08,-.11,.036);B(dp,.09,.03,.02,dk,0,0,0,.004).userData.act='obsessions';B(dp,.03,.09,.02,dk,0,0,0,.004).userData.act='obsessions';
  [[.06,-.1,'#c2185b'],[.11,-.07,'#c2185b']].forEach(([x,y,c])=>{const b=C(gb,.024,.024,.02,c,x,y,.04);b.rotation.x=Math.PI/2;b.userData.act='obsessions'});
  [-.03,.03].forEach(x=>{const b=B(gb,.04,.012,.01,'#d0698f',x,-.19,.037,.004);b.rotation.z=-.5;b.userData.act='obsessions'});
- gb.traverse(o=>{if(o.isMesh)o.userData.act='obsessions'});const W=['LINGUISTICS','FILM EDITING','HOW WE LEARN','MYTHOLOGY','FOLKLORE','SYMBOLS','DUNE'];let k=0,f=0;
+ gb.traverse(o=>{if(o.isMesh)o.userData.act='obsessions'});const W=['LINGUISTICS','FILM EDITING','HOW WE LEARN','SYMBOLS','DUNE'];let k=0,f=0;
  const draw=()=>{const x=ST.userData.x,w=ST.userData.w,h=ST.userData.h;x.fillStyle='#9bbc0f';x.fillRect(0,0,w,h);x.fillStyle='#0f380f';x.font='bold 15px monospace';x.textAlign='center';x.fillText('NOW OBSESSED',w/2,26);
   x.fillStyle='#306230';x.fillRect(14,36,w-28,2);x.fillStyle='#0f380f';x.font='bold '+(W[k].length>9?15:20)+'px monospace';x.fillText(W[k],w/2,80);x.font='13px monospace';x.fillText('obsessed lately',w/2,104);
   if(f%2){x.fillText('PRESS A ▶',w/2,140)}ST.needsUpdate=true;f++;if(f%6===0)k=(k+1)%W.length};draw();setInterval(draw,600)}
@@ -3681,5 +3681,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v158): the NYC Build for Humans hackathon card shows a photo of Unnati presenting Aegis.
   - 2026-12-16 (v161): idea tower: Gen Z slang research removed (done, see Rizz & Fall); added a learning app and a
     luck-surface-area app.
+  - 2026-12-16 (v161): obsessions: Indian mythology and folklore removed (list, game and gameboy screen).
 -->
 </html>
