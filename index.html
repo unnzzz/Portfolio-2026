@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v120)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v121)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -56,6 +56,7 @@ a{color:var(--cyan)}
 #morepop .mp-l a:hover,#morepop .mp-l button:hover{background:#ffd84d;color:#141418;border-color:#141418}
 #morepop .mp-l i{font-style:normal;font-size:16px;width:20px;text-align:center}
 </style>
+<style>/* (v121) social links on the last stop */.socials{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.socials .btn{display:inline-flex;align-items:center;gap:8px}</style>
 </head>
 <body>
 
@@ -394,6 +395,10 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div><button class="btn ghost" data-ubx="resume" style="margin-top:12px">🖨 Print my resume</button>
  </div></section>
 
+ <section class="st" data-stop="printer" id="s-printer"><div class="card">
+  <p class="k">Fresh off the printer</p><h2>My resume</h2><p>The little printer on my desk has my resume ready. Take a look, or download the PDF.</p><button class="btn" data-ubx="resume">🖨 Print my resume</button> <a class="btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a>
+ </div></section>
+
  <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
   <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: flip through my journal, my bucket list and the places I've been. The middle shelf holds what I read this year.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Trips map</button><button class="btn ghost" data-ubx="reading">Reading list</button></div>
  </div></section>
@@ -431,12 +436,16 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <p class="k">Music</p><h2>On repeat</h2><p>My top songs this week. Pick one: the record spins, its cover goes on the label and Spotify's player loads below.</p><div class="spot"><div class="spot-h"><span>#</span><span>Title</span><span>⏱</span></div><div id="pl"></div></div>
  </div></section>
 
+ <section class="st" data-stop="obsessions" id="s-obsessions"><div class="card">
+  <p class="k">Right now</p><h2>Current obsessions</h2><p>The handheld next to my record player keeps track of what I can't stop watching, listening to, reading, eating, making and wearing.</p><button class="btn" data-ubx="obsessions">Press A ▶</button>
+ </div></section>
+
  <section class="st" data-stop="games" id="s-games"><div class="card">
   <p class="k">The arcade</p><h2>Games</h2><p>Small games live here. The first one is the planter in the corner.</p>
  </div></section>
 
  <section class="st" data-stop="outro" id="s-outro"><div class="card">
-  <p class="k">Thanks for visiting</p><h2>Say hello</h2><p>Contact links go here.</p><button class="btn ghost" id="top">Back to the start</button>
+  <p class="k">Thanks for visiting</p><h2>Say hello</h2><p>I'd love to hear from you, about a role, a project or a film you think I should watch.</p><div class="socials"><a class="btn" href="https://www.linkedin.com/in/unnati-bukhariya-570b87117/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="mailto:ubukhar2@ncsu.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a></div><button class="btn ghost" id="top">Back to the start</button>
  </div></section>
 </main>
 
@@ -1987,7 +1996,7 @@ function relocate(g,from,to,ry=0,n,sc=1){const piv=new THREE.Group(),inner=new T
 
 hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
  /* (v119) printer with my resume in the tray */
- {const pr=grp(g,-.5,1.46,-3.92,-.5);const cr='#efe8da',cd='#dcd2c0';B(pr,.62,.26,.46,cr,0,.13,0,.05).userData.act='resume';B(pr,.56,.04,.3,cd,0,.27,-.02,.02).userData.act='resume';
+ {const pr=grp(g,-.5,1.46,-3.92,-.5);A.printer=pr;const cr='#efe8da',cd='#dcd2c0';B(pr,.62,.26,.46,cr,0,.13,0,.05).userData.act='resume';B(pr,.56,.04,.3,cd,0,.27,-.02,.02).userData.act='resume';
   B(pr,.5,.02,.16,'#c9bda9',0,.2,.27,.01);const RT=tex(256,330,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#1d1b20';x.font='700 22px "Instrument Sans", Inter';x.fillText('UNNATI',22,40);x.fillText('BUKHARIYA',22,64);x.fillStyle='#c7c2cc';for(let i=0;i<14;i++)x.fillRect(22,90+i*16,(i%4===0?120:200)-((i*37)%50),6);x.fillStyle='#d9402b';x.font='700 16px "Instrument Sans", Inter';x.fillText('RESUME',22,h-20)});
   const pap=grp(pr,0,.235,.26);pap.rotation.x=-1.25;const pm=pl(pap,.4,.52,RT,0,.24,0);pm.userData.act='resume';A.paper=pap;
   S(pr,.018,'#4c9a5e',.22,.27,.17,{e:'#5dff8a',ei:1.4});B(pr,.12,.02,.04,cd,-.16,.275,.17,.008)}
@@ -2175,8 +2184,8 @@ hotspot('hobbies','Rotary phone · hobbies',[.25,.55,1],g=>{
  const pts=[];for(let i=0;i<=80;i++){const t=i/80,a=t*Math.PI*18;pts.push([-.3-t*.2+Math.cos(a)*.03,.08+Math.sin(a)*.03,-.05+t*.25])}tube(ph,pts,.01,red);
 },2.2);
 relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
-/* (v120) a little retro handheld on the bed holds my current obsessions */
-{const gb=grp(H.hobbies,-3.62,.79,2.3,.5);gb.rotation.x=-Math.PI/2+.18;const bd='#e8e2f2',dk='#3a3550';
+/* (v121) a little retro handheld holds my current obsessions: it sits on the record cabinet leaning on the front of the speaker */
+{const gb=grp(H.music,4.03,1.11,-.66);gb.rotation.order='ZYX';gb.rotation.set(0,-Math.PI/2,-.22);gb.scale.setScalar(.8);A.gb=gb;const bd='#e8e2f2',dk='#3a3550';
  const body=B(gb,.34,.52,.07,bd,0,0,0,.05);body.userData.act='obsessions';B(gb,.27,.22,.072,'#5b5670',0,.1,0,.03).userData.act='obsessions';
  const ST=tex(200,160,(x,w,h)=>{});A.gbTex=ST;const scr=pl(gb,.2,.16,ST,0,.1,.038,0,true);scr.userData.act='obsessions';
  const dp=grp(gb,-.08,-.11,.036);B(dp,.09,.03,.02,dk,0,0,0,.004).userData.act='obsessions';B(dp,.03,.09,.02,dk,0,0,0,.004).userData.act='obsessions';
@@ -2468,6 +2477,10 @@ function computeViews(){const nar=innerWidth<760;const k=nar?1.45:1;
  {const PO=window.__PO||{x:-1.7,y:2.83,yn:3.45,z:-2.95,h:.86,hn:1.28};const Y=nar?PO.yn:PO.y,fd=(nar?PO.hn:PO.h)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));views.projOpen={pos:new THREE.Vector3(PO.x,Y-.08,PO.z+fd),tgt:new THREE.Vector3(PO.x,Y,PO.z)}}
  hot.forEach(g=>{const id=g.userData.id;if(id==='hero')return;const b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
   const d=(g.userData.dist||Math.max(2.4,s*1.3))*1.55*(nar?1.45:1);if(id==='hobbies')c.y+=.45;views[id]={pos:c.clone().add(g.userData.n.clone().multiplyScalar(d)).add(new THREE.Vector3(0,.25,0)),tgt:c}});}
+/* (v121) stops for the printer and the handheld, framed from where each object sits */
+{const _cv=computeViews;computeViews=function(){_cv();const nar=innerWidth<760;
+ const at=(o,n,d)=>{if(!o)return null;o.updateWorldMatrix(true,true);const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());return{pos:c.clone().add(new THREE.Vector3(...n).normalize().multiplyScalar(d*(nar?1.5:1))),tgt:c}};
+ const pv=at(A.printer,[.35,.75,1],1.9);if(pv)views.printer=pv;const gv=at(A.gb,[-1,.5,-.15],1.6);if(gv)views.obsessions=gv}}
 computeViews();
 $('#dots').innerHTML=secs.map((s,i)=>`<button aria-label="Go to ${s.dataset.stop}" data-i="${i}"></button>`).join('');
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)secs[b.dataset.i].scrollIntoView({behavior:'instant'})});
@@ -3067,7 +3080,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script src="assets/extras/extras.js" defer></script>
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
-(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf']]],
+(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf'],['🖨️','The printer','#s-printer'],['🎮','The handheld','#s-obsessions'],['👋','Say hello','#s-outro']]],
  ['Open up',[['📓','Journal','nb:journal'],['🗓️','Photo calendar','nb:calendar'],['✅','Bucket list','nb:bucket'],['✈️','Trips','nb:trips'],['📖','Reading list','ubx:reading'],['🖨️','Resume','ubx:resume'],['🖊️','Sign the slate','ubx:slate'],['🎮','Current obsessions','ubx:obsessions']]],
  ['Pages',[['🎞️','Films & plays page','films.html'],['💬','Rizz & Fall','projects/rizz-and-fall.html']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
@@ -3441,5 +3454,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  plays on the live site; "More" in every menu opens a pop-over with all the extra corners of the site;
                  all-projects covers without backdrops: Events Platform as a desktop screen + phone, Arc as the live
                  app's feed screen, Tinder Circles as just the three phones.
+  2026-12-15 (v121): the handheld now leans on the speaker by the record player; new scroll stops for the printer
+                 (resume) and the handheld (current obsessions); the tour ends with LinkedIn and email links; "More" lists
+                 the new stops; phone pictures added for the new stops.
 -->
 </html>
