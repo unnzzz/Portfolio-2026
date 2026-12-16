@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v141)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v142)
    Change history:
+   - 2026-12-16 (v142): Trips frame stays see-through in night mode (no white box).
    - 2026-12-16 (v141): Trips frame sized so the travel log fits without scrolling.
    - 2026-12-16 (v140): scrapbook calendar styles (.sb-*).
    - 2026-12-16 (v138): calendar photos are not clickable.
@@ -142,7 +143,7 @@
 #nb .nb-places{display:inline-block;margin:0 0 14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* (v137) Trips tab: the places page inside the notebook */
-#nb .nb-trips{display:block;width:100%;height:calc(100vh - 190px);min-height:320px;border:0;border-radius:18px;background:transparent}
+#nb .nb-trips{color-scheme:light;display:block;width:100%;height:calc(100vh - 190px);min-height:320px;border:0;border-radius:18px;background:transparent}
 /* (v137) scrapbook stickers over the photo calendar */
 #nb .cal-stk{position:absolute;width:15%;max-height:24%;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));z-index:3;cursor:pointer;transition:transform .2s}
 #nb .cal-stk:hover{transform:translate(-50%,-50%) rotate(0) scale(1.15);z-index:5}

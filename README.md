@@ -162,6 +162,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v139 | Removed look-alike photos (same setting, one after another): 630 → 409 photos and videos |
 | 2026-12-16 | v140 | Scrapbook photo calendar for Nov/Dec (paper, binder clip, photos filling days, stickers, doodles, polaroids, sticky note); hobby photos as snapshots, not stickers; no Current obsessions button on Hobbies; Trips: hover enlarge back, blue-and-cream map with pins, travel-journal sheet look |
 | 2026-12-16 | v141 | Travel log fits the notebook screen with no scrolling; city name removed from the calendar and About me |
+| 2026-12-16 | v142 | Travel log is an open passport (stamps, map, entry stamp per place), bigger photo shapes, no tape; no Places button on the calendar stop |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 
