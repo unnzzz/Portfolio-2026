@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v143)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v146)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -358,6 +358,7 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opacity:1}
 .catlab{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:600 11px/1 var(--mono);letter-spacing:.06em;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:999px;padding:4px 8px;transition:opacity .4s;opacity:0}
 .catlab::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;background:var(--card);border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
+.lede.intro{font:400 clamp(24px,2.6vw,32px)/1.15 'Instrument Serif',Georgia,serif;color:var(--ink);margin-top:14px;max-width:22ch}.lede.intro em{font-style:italic;color:var(--pink)}
 </style>
 <main>
  <section class="st" data-stop="hero" id="s-hero"><div class="card hero">
@@ -365,15 +366,14 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <h1 class="nm"><span>Unnati</span><span>Bukhariya</span></h1>
   <p class="roles2" aria-label="Product, tech and art"><span class="rw" data-cap="decides what gets built">Product</span><i>+</i><span class="rw" data-cap="builds it, end to end">Tech</span><i>+</i><span class="rw" data-cap="films, theatre and design">Art</span></p>
   <p class="cap" id="cap" aria-live="polite">Now: founding PM at WRTH</p>
-  <p class="lede">Founding PM at WRTH. This room is my portfolio: every object opens a part of my work.</p>
+  <p class="lede intro">I build things people can't put down. <em>Then I tell their story.</em></p>
   <div class="hint">Scroll for the tour · drag to look around · pinch or +/− to zoom · click the window for day or night</div>
  </div></section>
 
  <section class="st" data-stop="about" id="s-about"><div class="card">
   <p class="k">In the mirror</p><h2>About me</h2>
   <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I took the Events Platform from zero to six live events. Outside work I make films and direct theatre.</p>
-  <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div><div><b>Hometown</b><span>Indore, India</span></div></div>
-  <p class="note">The two cats at my feet are Null (the round one) and Void (the slim one). Press and stroke either of them to pet them; they purr.</p>
+  <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div></div>
  </div></section>
 
  <section class="st" data-stop="experience" id="s-experience"><div class="card">
@@ -3582,5 +3582,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v141): About me no longer names the city.
   - 2026-12-16 (v142): removed the Places I've been button from the photo calendar stop.
   - 2026-12-16 (v143): version bump (journal lock, book reviews, calendar range, travel log fixes live in their own files).
+  - 2026-12-16 (v146): short, catchy intro on the start page; About me drops the hometown and the cats note.
 -->
 </html>
