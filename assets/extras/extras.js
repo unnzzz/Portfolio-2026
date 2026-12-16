@@ -1,7 +1,8 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v120)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v140)
    Change history:
+   - 2026-12-16 (v140): Hobbies board uses the real photos as white-bordered snapshots instead of cut-out stickers.
    - 2026-12-16 (v136): Hobbies board: her eleven hobbies, each with photo stickers cut from her camera roll.
    - 2026-12-15 (v133): Unnati gets an email when someone pins a doodle or signs the slate.
    - 2026-12-15 (v130): The obsessions list sits beside the gameboy on wide screens.
@@ -58,7 +59,7 @@ const VIEWS={
   <div class="rs-act sl-sign"><input id="wbName" maxlength="60" placeholder="Your name" aria-label="Your name"><button class="ubx-btn" id="wbSend">Pin it to the whiteboard</button></div><p class="lv-note" id="wbNote" aria-live="polite"></p>
   <h3 class="lv-h">Pinned doodles</h3><div class="lv-wall wide" id="wbWall"><p class="lv-empty">No doodles yet. Yours could be first.</p></div>`,
  hobbies:()=>`<div class="ubx-hd"><p class="ubx-k">For fun</p><h2>Things I do when I'm not working</h2><p class="ubx-sub">Straight from my camera roll.</p></div>
-  <div class="hb-board">${HOBS.map(([k,t,d,n],i)=>`<article class="hb-c" style="--t:${((i*37)%9-4)*.6}deg;--c:${['#ffd84d','#ff9ec7','#8fb4ec','#b7e4a8','#ffb37a','#d7b8ff'][i%6]}"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="hb-st">${n?Array.from({length:n},(_,j)=>`<img src="assets/hobbies/${k}-${j}.webp" alt="" style="--r:${((i*17+j*23)%15-7)}deg;--x:${j*34-(n-1)*17}%;--z:${n-j}" loading="lazy">`).join(''):HOBSVG[k]||''}</div></article>`).join('')}</div>`,
+  <div class="hb-board">${HOBS.map(([k,t,d,n],i)=>`<article class="hb-c" style="--t:${((i*37)%9-4)*.6}deg;--c:${['#ffd84d','#ff9ec7','#8fb4ec','#b7e4a8','#ffb37a','#d7b8ff'][i%6]}"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="hb-st">${n?Array.from({length:n},(_,j)=>`<img src="assets/hobbies/${k}-${j}.webp" alt="" style="--r:${((i*17+j*23)%11-5)}deg;--x:${(j-(n-1)/2)*(n>3?36:n>2?48:62)}%;--z:${n-j}" loading="lazy">`).join(''):HOBSVG[k]||''}</div></article>`).join('')}</div>`,
  obsessions:()=>`<div class="ubx-hd"><p class="ubx-k">Right now</p><h2>Current obsessions</h2><p class="ubx-sub">${esc(OBS_PARA)}</p></div>
   <div class="gbx-wrap"><div class="gbx"><div class="gbx-screen"><canvas class="gbx-lcd" id="gbCv" width="160" height="144" aria-label="Pixel runner game: press A or tap to jump and catch the icons"></canvas><span class="gbx-bat">● POWER</span></div>
   <div class="gbx-found" id="gbFound" aria-live="polite">Press A to start. Jump the bugs, catch the icons.</div>
