@@ -157,6 +157,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v134 | Song switching fixed; site analytics (run supabase/analytics.sql once) with an Analytics tab in admin.html |
 | 2026-12-16 | v135 | Places I've been page (photos + videos by GPS, photo-swarm shapes), sticker recap calendar for Nov/Dec, no hover haze |
 | 2026-12-16 | v136 | Hobbies board with photo stickers; hometown Indore in About and on the Places page; Places shapes flow on their own |
+| 2026-12-16 | v137 | Trips tab = Places page; map always on the left, pick a pin to swap photos, dock-style hover magnify; Nov/Dec calendar filled with Ann Arbor photos + stickers |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

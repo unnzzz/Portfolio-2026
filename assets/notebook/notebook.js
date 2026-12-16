@@ -1,6 +1,9 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v135)
    Change history:
+   - 2026-12-16 (v137): November and December use the usual calendar look, filled with Ann Arbor photos and a few
+                        cut-out stickers over the grid (the recap layout is no longer used).
+   - 2026-12-16 (v137): The Trips tab shows the Places I've been page (map, photos that change with the place picked).
    - 2026-12-16 (v135): November and December 2026 show as recap calendars: photos from Unnati's camera roll on the day
                         they were taken, some cut out as stickers, some as photo squares, with little shapes on empty days.
    - 2026-12-15: Created. Entries live in the artifact's shared db (only the owner can write); on GitHub Pages it
@@ -57,7 +60,7 @@ function dayPhotos(){const map={};entries().forEach(e=>{const P=pics(e);if(P.len
 const pad=n=>String(n).padStart(2,'0');
 /* (v135) recap months: photos from Unnati's camera roll placed on the day they were taken, some cut out as stickers,
    some as plain photo squares, with little shapes on the empty days (assets/places/places.json → days) */
-let RECAP=null;fetch('assets/places/places.json').then(r=>r.json()).then(j=>{RECAP=j.days||{};if(S.tab==='calendar')render()}).catch(()=>{RECAP={}});
+let RECAP=null,A2=[];fetch('assets/places/places.json').then(r=>r.json()).then(j=>{RECAP=j.days||{};const a=(j.places||[]).find(p=>p.id==='a2');A2=a?a.items.filter(i=>!i[1]).map(i=>i[0]):[];if(S.tab==='calendar')render()}).catch(()=>{RECAP={}});
 const DECO=['<svg viewBox="0 0 40 40"><path d="M20 2l4 13 14-1-11 8 6 13-13-8-13 8 6-13L2 14l14 1z" fill="#8fb4ec"/></svg>','<svg viewBox="0 0 40 40"><g fill="#a3171c">'+[0,45,90,135].map(a=>`<ellipse cx="20" cy="20" rx="5" ry="17" transform="rotate(${a} 20 20)"/>`).join('')+'</g></svg>','<svg viewBox="0 0 40 40"><path d="M2 20a18 18 0 0 1 36 0z" fill="#a3171c"/><path d="M2 22a18 18 0 0 0 36 0z" fill="#8fb4ec"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20 12-2 18-8 20-20z" fill="#8fb4ec"/></svg>'];
 function recapMonth(y,m){if(!RECAP)return null;const pre=`${y}-${pad(m+1)}`;const ks=Object.keys(RECAP).filter(k=>k.startsWith(pre));return ks.length?ks:null}
 function renderRecap(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let cells='';
@@ -74,8 +77,20 @@ function renderRecap(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m
  <p class="nb-note">Photos from my camera roll, on the day I took them. Tap one to see it big.</p></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-big]');if(!t)return;const v=t.dataset.v==='1',id=t.dataset.big;const o=document.createElement('div');o.className='rc-lb';
  o.innerHTML=v?`<video src="assets/places/v/${id}.mp4" controls autoplay playsinline></video>`:`<img src="assets/places/p/${id}.webp" alt="">`;o.onclick=ev=>{if(ev.target===o)o.remove()};document.body.appendChild(o)});
-function renderCalendar(){const {y,m}=S.cal;if(recapMonth(y,m))return renderRecap(y,m);renderCalendarOld()}
-function renderCalendarOld(){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=dayPhotos();
+/* (v137) November and December 2026 keep the usual calendar look, filled with Ann Arbor photos, plus a few cut-out
+   stickers laid over the grid like a scrapbook page */
+function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.length))return renderCalendarOld();
+ const days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),off=m===11?30:0,map={},STK=Object.values(RECAP||{}).flat().filter(r=>r[1]==='cut').map(r=>r[0]);
+ const skip=d=>(d+off)%6===0;let k=off-Math.floor(off/6);
+ for(let d=1;d<=days;d++){if(skip(d))continue;const id=A2[k++%A2.length];map[`${y}-${pad(m+1)}-${pad(d)}`]={src:`assets/places/t/${id}.webp`,cap:'',id}}
+ renderCalendarOld(map);
+ const grid=body.querySelector('.cal-grid');if(!grid)return;grid.style.position='relative';
+ grid.querySelectorAll('.cal-d.has').forEach(c=>{const p=map[c.dataset.day];if(p){c.dataset.big=p.id;c.removeAttribute('data-entry')}});
+ const rows=Math.ceil((first+days)/7);let html='';let n=0;
+ for(let d=1;d<=days;d++){if(!skip(d))continue;const id=STK[(n+(m===11?5:0))%Math.max(1,STK.length)];if(!id)break;const i=first+d-1,c=i%7,r=i/7|0;
+  html+=`<img class="cal-stk" data-big="${id}" src="assets/places/s/${id}.webp" alt="" style="left:${(c+.5)/7*100}%;top:${(r+.5)/rows*100}%;--r:${((d*23)%17-8)}deg">`;n++}
+ grid.insertAdjacentHTML('beforeend',html)}
+function renderCalendarOld(OVR){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=OVR||dayPhotos();
  const keys=Object.keys(map).filter(k=>k.startsWith(`${y}-${pad(m+1)}`)).sort();const feat=keys.length?map[keys[keys.length-1]]:null;
  const nm=(m+1)%12,ny=m===11?y+1:y,nf=new Date(ny,nm,1).getDay(),nd=new Date(ny,nm+1,0).getDate();let mini='<tr>'+['S','M','T','W','T','F','S'].map(c=>`<td>${c}</td>`).join('')+'</tr><tr>';for(let i=0;i<nf;i++)mini+='<td></td>';for(let d=1;d<=nd;d++){mini+=`<td>${d}</td>`;if((nf+d)%7===0)mini+='</tr><tr>'}mini+='</tr>';
  let cells='';for(let i=0;i<first;i++)cells+='<div class="cal-d out"></div>';
@@ -92,7 +107,9 @@ function renderBucket(){const L=[...S.data.bucket].sort((a,b)=>(a.at||0)-(b.at||
  <div class="bk${S.owner?' own':''}"><h3>someday, I will…</h3>${L.length?L.map(b=>`<div class="bk-it${b.done?' done':''}"><span class="box" ${S.owner?`data-tog="${esc(b.id)}" role="checkbox" aria-checked="${!!b.done}" tabindex="0"`:''}></span><span class="t">${esc(b.t)}</span>${S.owner?`<button class="x" data-del="bucket/${esc(b.id)}">remove</button>`:''}</div>`).join(''):`<div class="bk-it"><span class="t" style="color:#7a6d5c">${S.owner?'Add your first item ✿':'The list is being written ✿'}</span></div>`}</div>`}
 /* ---------- trips ---------- */
 const xy=(lat,lng)=>[(Number(lng)+180)/360*100,(90-Number(lat))/180*100];
-function renderTrips(){const T=[...S.data.trips].sort((a,b)=>String(a.when||'').localeCompare(String(b.when||'')));
+/* (v137) Trips is the Places I've been page, inside the notebook */
+function renderTrips(){body.innerHTML=`<iframe class="nb-trips" src="places.html?embed=1" title="Trips I've taken" loading="lazy"></iframe>`}
+function renderTripsOld(){const T=[...S.data.trips].sort((a,b)=>String(a.when||'').localeCompare(String(b.when||'')));
  body.innerHTML=`<div class="nb-hd"><div><h2>Trips I've taken</h2><p>${T.length} place${T.length===1?'':'s'} so far. Tap a pin to see where.</p></div>${S.owner?'<button class="nb-btn" data-newt>+ Add a trip</button>':''}</div>
  <a class="nb-places" href="places.html">See every place I've been, with all the photos and videos →</a><div class="trips"><div class="map${S.pick?' pick':''}" id="map"><img src="assets/notebook/world.svg" alt="World map">${T.map(t=>{const [x,y]=xy(t.lat,t.lng);return `<span class="pin" style="left:${x}%;top:${y}%" data-pin="${esc(t.id)}" title="${esc(t.place)}"></span>`}).join('')}${S.pick&&S.pick.lat!=null?`<span class="pin temp" style="left:${xy(S.pick.lat,S.pick.lng)[0]}%;top:${xy(S.pick.lat,S.pick.lng)[1]}%"></span>`:''}<span class="pin-lbl" id="pinLbl" hidden></span></div>
  <div class="tlist"><h4>The list</h4>${T.length?T.map(t=>`<div class="trip" data-pin="${esc(t.id)}">${S.owner?`<button class="x" data-del="trips/${esc(t.id)}">remove</button>`:''}<b>${esc(t.place)}</b><small>${esc(t.when||'')}</small>${t.note?`<p>${esc(t.note)}</p>`:''}</div>`).join(''):`<p style="font:400 22px/1.3 Caveat,cursive;color:#7a6d5c">${S.owner?'Add your first trip, then click the map to drop its pin.':'Pins coming soon ✿'}</p>`}</div></div>`}

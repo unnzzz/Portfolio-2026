@@ -137,3 +137,10 @@
 .rc-lb{position:fixed;inset:0;z-index:1300;background:rgba(18,16,22,.9);display:grid;place-items:center;padding:20px;cursor:zoom-out}
 .rc-lb img,.rc-lb video{max-width:92vw;max-height:88vh;border-radius:12px;cursor:default}
 #nb .nb-places{display:inline-block;margin:0 0 14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* (v137) Trips tab: the places page inside the notebook */
+#nb .nb-trips{display:block;width:100%;height:calc(100vh - 140px);min-height:560px;border:0;border-radius:18px;background:#fbfaf7}
+/* (v137) scrapbook stickers over the photo calendar */
+#nb .cal-stk{position:absolute;width:15%;max-height:24%;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));z-index:3;cursor:pointer;transition:transform .2s}
+#nb .cal-stk:hover{transform:translate(-50%,-50%) rotate(0) scale(1.15);z-index:5}
+#nb .cal-d[data-big]{cursor:pointer}
