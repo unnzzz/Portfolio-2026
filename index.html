@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v151)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v152)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2706,12 +2706,12 @@ const pjMedia=(m,big)=>{if(!m)return '';
  if(m.img)return `<img loading="lazy" decoding="async" src="${m.img.includes('/')?m.img:RMI(m.img,big?1800:1200)}" alt="${esc(m.cap||'')}">`;
  const v=m.vid||(m.hls||m.mp4?m:null);if(v)return v.mp4?`<video muted loop playsinline preload="none" poster="${v.poster}" data-mp4="${v.mp4}"></video>`:`<video muted loop playsinline preload="none" poster="${v.poster}" data-hls="${v.hls}"></video>`;
  if(m.yt)return `<button class="cs-yt" data-yt="${m.yt}" aria-label="Play video"><img loading="lazy" src="https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></button>`;return ''};
-const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" decoding="async" src="${RMI(c.img,big?1600:900)}" alt="">`;if(c&&(c.hls||c.mp4))return `<img loading="lazy" decoding="async" src="${c.poster}" alt=""><span class="pj-play" aria-hidden="true">▶</span>`;
+const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" decoding="async" src="${c.img.includes('/')?c.img:RMI(c.img,big?1600:900)}" alt="">`;if(c&&(c.hls||c.mp4))return `<img loading="lazy" decoding="async" src="${c.poster}" alt=""><span class="pj-play" aria-hidden="true">▶</span>`;
  return `<span class="pj-art" aria-hidden="true"><b>${esc(p.t)}</b><i></i><i></i><i></i></span>`};
 const pjLum=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)/255};
 /* (v107) all-projects page: one clean cover graphic per project */
-const PJCOVER={'eo-platform':'assets/img/covers/eo-platform-cutout.webp','arc':'assets/img/covers/arc-screen.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/goal-digger/hero.svg','tinder-circles':'assets/img/circles/cover-cutout.webp'};
-const pjPapers=p=>{let u=PJCOVER[p.id]||(FOLDPICS[p.id]||[])[0];if(!u&&p.cover)u=p.cover.img?RMI(p.cover.img,900):p.cover.poster;
+const PJCOVER={'eo-platform':'assets/img/covers/eo-platform-cutout.webp','arc':'assets/img/covers/arc-screen.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/goal-digger/hero.svg','tinder-circles':'assets/img/circles/cover-cutout.webp','memoar':'assets/img/memoar/ui-home.webp'};
+const pjPapers=p=>{let u=PJCOVER[p.id]||(FOLDPICS[p.id]||[])[0];if(!u&&p.cover)u=p.cover.img?(p.cover.img.includes('/')?p.cover.img:RMI(p.cover.img,900)):p.cover.poster;
  if(!u)return `<span class="pp pp-art" style="--r:-3deg;--x:12%"><b>${esc(p.t)}</b><i></i><i></i></span>`;
  return `<span class="pp pp-cover" style="--r:-2deg;--x:6%"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`};
 const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${!p.inProgress?'':' wip'}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
@@ -3651,5 +3651,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v150): MemoAR home screen: Eva's hair redrawn without a fringe.
   - 2026-12-16 (v151): MemoAR is the last project; the All projects filters work again (a later style was keeping
     hidden cards visible).
+  - 2026-12-16 (v152): MemoAR's cover shows on the All projects page (local cover paths are no longer sent to the image CDN).
 -->
 </html>
