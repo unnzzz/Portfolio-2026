@@ -2,6 +2,7 @@
    current obsessions.
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v120)
    Change history:
+   - 2026-12-15 (v130): The obsessions list sits beside the gameboy on wide screens.
    - 2026-12-15 (v128): The gameboy is pink, the runner is a girl, and the obsessions are real topics, each with why
                         and a fun fact you unlock by catching its icon.
    - 2026-12-15 (v124): Pinning a doodle also refreshes the whiteboard on the bedroom wall.
@@ -52,11 +53,11 @@ const VIEWS={
   <div class="rs-act sl-sign"><input id="wbName" maxlength="60" placeholder="Your name" aria-label="Your name"><button class="ubx-btn" id="wbSend">Pin it to the whiteboard</button></div><p class="lv-note" id="wbNote" aria-live="polite"></p>
   <h3 class="lv-h">Pinned doodles</h3><div class="lv-wall wide" id="wbWall"><p class="lv-empty">No doodles yet. Yours could be first.</p></div>`,
  obsessions:()=>`<div class="ubx-hd"><p class="ubx-k">Right now</p><h2>Current obsessions</h2><p class="ubx-sub">${esc(OBS_PARA)}</p></div>
-  <div class="gbx"><div class="gbx-screen"><canvas class="gbx-lcd" id="gbCv" width="160" height="144" aria-label="Pixel runner game: press A or tap to jump and catch the icons"></canvas><span class="gbx-bat">● POWER</span></div>
+  <div class="gbx-wrap"><div class="gbx"><div class="gbx-screen"><canvas class="gbx-lcd" id="gbCv" width="160" height="144" aria-label="Pixel runner game: press A or tap to jump and catch the icons"></canvas><span class="gbx-bat">● POWER</span></div>
   <div class="gbx-found" id="gbFound" aria-live="polite">Press A to start. Jump the bugs, catch the icons.</div>
   <div class="gbx-ctl"><div class="gbx-pad"><button data-gb="up" aria-label="Jump">▲</button></div><div class="gbx-ab"><button data-gb="b" aria-label="B, restart">B</button><button data-gb="a" aria-label="A, jump">A</button></div></div>
   <div class="gbx-ss"><span>SELECT</span><span>START</span></div></div>
-  <ul class="gbx-list" id="gbList">${OBS.map(([c,w],i)=>`<li data-i="${i}"><b>${esc(c)}</b><span>${esc(w)}</span><em>Catch its icon in the game to unlock a fun fact.</em></li>`).join('')}</ul>`
+  <ul class="gbx-list" id="gbList">${OBS.map(([c,w],i)=>`<li data-i="${i}"><b>${esc(c)}</b><span>${esc(w)}</span><em>Catch its icon in the game to unlock a fun fact.</em></li>`).join('')}</ul></div>`
 };
 const AFTER={obsessions(){
  /* a tiny dino-style runner on a 160x144 green screen */

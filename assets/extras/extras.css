@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
    Change history:
+   - 2026-12-15 (v130): Obsessions list beside the gameboy on wide screens.
    - 2026-12-15 (v128): Pink gameboy and the obsessions list with fun facts.
    - 2026-12-15 (v123): Styles for the gameboy runner and the obsessions list.
    - 2026-12-15 (v122): Styles for signing the slate, the shared whiteboard and the walls of signatures and doodles.
@@ -100,3 +101,10 @@
 #ubx .gbx-list li b{font-size:15px}#ubx .gbx-list li span{font-size:14px}
 #ubx .gbx-list li em{font-style:normal;font-size:13px;color:#7a7385}
 #ubx .gbx-list li.on{background:#fff4f9}#ubx .gbx-list li.on em{color:#4a2440}
+
+/* (v130) obsessions beside the gameboy on wide screens */
+@media(min-width:900px){
+ #ubx .gbx-wrap{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:36px;align-items:start;max-width:1040px;margin:10px auto 0}
+ #ubx .gbx-wrap .gbx{margin:0;position:sticky;top:70px}
+ #ubx .gbx-wrap .gbx-list{margin:0;max-width:none}
+}
