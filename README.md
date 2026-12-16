@@ -167,7 +167,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v144 | Journal padlock is silver and 3D |
 | 2026-12-16 | v145 | Journal has thickness; strap wraps from the back cover over the pages, lock sits on the page edge |
 | 2026-12-16 | v146 | Catchy one-line intro on the start page; no hometown or cats note in About me; More menu trimmed to one link per thing in three groups |
-| 2026-12-16 | v147 | Van Gogh quote replaces the tagline on the start page |
+| 2026-12-16 | v147 | Van Gogh quote replaces the tagline on the start page; the y no longer clips; faster on phones (painted mirror, rarer shadows, no blur); one-sentence stop text on phones; mirror warmed up at load and redrawn every other frame on laptops |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

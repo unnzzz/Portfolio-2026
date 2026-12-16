@@ -73,7 +73,8 @@ a{color:var(--cyan)}
 <style>
 #gl{position:fixed;inset:0;z-index:0}
 #gl canvas{display:block;touch-action:pan-y}
-@media (pointer:coarse){html,body{touch-action:pan-x pan-y}}
+@media (pointer:coarse){html,body{touch-action:pan-x pan-y}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media (max-width:700px){.st .card .hint,.st .card .note{display:none!important}}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:30;font-weight:500;color:var(--mute);transition:opacity .5s}
 #load.done{opacity:0;pointer-events:none}
 .ld{display:grid;justify-items:center;gap:18px;width:min(320px,80vw)}
@@ -297,7 +298,7 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 .rw:hover::after,.rw.on::after{transform:scaleX(1);transform-origin:left}
 .cap{font-family:var(--mono);font-size:12px;color:var(--mute);margin:0 0 16px;min-height:1.4em}
 .cap::before{content:"↳ "}
-.nm span{display:block;overflow:hidden}
+.nm span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .st .nm span{clip-path:inset(0 0 100% 0);transform:translateY(30%);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.7,0,.2,1)}
 .st.on .nm span{clip-path:inset(0 0 -10% 0);transform:none}.st.on .nm span+span{transition-delay:.12s}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
@@ -1837,7 +1838,7 @@ neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
 let MIRROR=null;
 /* mirror leaning on the wall */
-{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:LITE?320:640,textureHeight:LITE?640:1280,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl;
+{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=LITE?(()=>{const c=document.createElement('canvas');c.width=64;c.height=200;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,64,200);gr.addColorStop(0,'#e9eef5');gr.addColorStop(.45,'#cfd7e3');gr.addColorStop(.55,'#f4d9e4');gr.addColorStop(1,'#b9c3d1');g.fillStyle=gr;g.fillRect(0,0,64,200);g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(8,0);g.lineTo(26,0);g.lineTo(6,200);g.lineTo(-12,200);g.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.Mesh(new THREE.PlaneGeometry(.54,1.83),new THREE.MeshBasicMaterial({map:t}))})():new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:LITE?320:512,textureHeight:LITE?640:1024,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl;
  /* (v81) the reflection needs a sky behind it now that the 3D view is see-through (otherwise it shows black) */
  {const ob=gl.onBeforeRender;gl.onBeforeRender=function(...a){const prev=scene.background;scene.background=window.__mirrorBG||null;try{ob.apply(this,a)}finally{scene.background=prev}}}}
 
@@ -2993,7 +2994,7 @@ renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('u
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
- if(++frameN%(SHOT?1:LITE||lowRes?40:20)===0)renderer.shadowMap.needsUpdate=true;
+ if(++frameN%(SHOT?1:SMALLTOUCH?240:LITE||lowRes?60:45)===0)renderer.shadowMap.needsUpdate=true;
  /* (v70) keep it smooth without going blurry: compare frame time with the screen's own refresh rate (a 60 Hz screen always
     shows ~16.7 ms), step down only when frames are clearly being missed, and step back up once it is smooth again */
  if(frameN>90&&!document.hidden&&!SHOT&&!STILLS){const d=Math.min(dt,.1);window.__vs=Math.min(window.__vs||1,Math.max(d,.004));if(frameN%600===0)window.__vs=d;slowT+=d;slowN++;const now=performance.now();
@@ -3004,6 +3005,8 @@ renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('u
    slowT=slowN=0}}
   (!SHOT&&!QS.has('nomerge')&&__mergeLive.tick(frameN)),(window.__halo&&__halo()),(window.__BAKE&&__BAKE.ok&&__syncSpots()),(window.__filesHold&&performance.now()-window.__filesHold>900||renderer.render(scene,camera))});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
+/* (v147) phones: every stop's description is cut to its first sentence, so scrolling the room stays short and sweet */
+if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.st .card > p').forEach(p=>{if(p.matches('.k,.cap,.hint,.note,.roles2')||p.children.length>2)return;const t=p.textContent.trim(),m=t.match(/^(.{20,140}?[.!?])(\s|$)/);if(m&&m[1].length<t.length-5){p.dataset.full=t;p.textContent=m[1]}});
 /* (v71) phones: pre-rendered stills of each stop instead of drawing the room live */
 let phoneTick=()=>{};
 function enableStills(){if(enableStills.done)return;enableStills.done=1;STILLS=true;{document.documentElement.classList.add('phone');const hn=document.querySelector('.hint');if(hn)hn.textContent='Scroll to explore · tap Day or Night below';const L=document.createElement('div');L.id='stills';L.innerHTML='<img alt=""><img alt="">';document.body.prepend(L);const im=[...L.querySelectorAll('img')];let cur=0,shown='';
@@ -3142,7 +3145,11 @@ window.__runBake=async(E_DAY=1,E_NIGHT=0)=>{const {MeshBVH}=await import('/node_
  window.__halo=()=>{const night=MODE!=='day';for(const h of H){let v=1;for(let p=h.o;p;p=p.parent)if(!p.visible){v=0;break}
   const a=h.kind===1?Math.min(1.3,h.m.emissiveIntensity/h.e0):h.m.opacity;h.sp.material.opacity=v*a*(night?(h.kind===2?.85:.95):.2)}};
  window.__haloN=H.length}
-if(!PHONE)try{renderer.compile(scene,camera)}catch(e){}
+if(!PHONE)try{const mv=MIRROR&&MIRROR.visible;if(MIRROR)MIRROR.visible=true;renderer.compile(scene,camera);
+ /* (v147) warm the mirror up while the loader is showing: draw its reflection once now, so arriving at the mirror
+    (screen 2) does not stall to set it up; afterwards it redraws its reflection every other frame only */
+ if(MIRROR&&MIRROR.isReflector){const ob=MIRROR.onBeforeRender.bind(MIRROR);try{ob(renderer,scene,camera)}catch(e){}let k=0;MIRROR.onBeforeRender=(r,sc,cam)=>{if((k++&1)===0)ob(r,sc,cam)}}
+ if(MIRROR)MIRROR.visible=mv}catch(e){}
 window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTimeout(()=>{const l=$('#load');if(l)l.style.display='none'},2500);
 
 
@@ -3588,6 +3595,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v146): short, catchy intro on the start page; About me drops the hometown and the cats note.
   - 2026-12-16 (v146): the More menu lists each thing once, in three short groups (Things I make, Peek inside, Say hi); Bucket list stays reachable from the notebook tabs.
   - 2026-12-16 (v146): intro line changed to "Product manager by day. Theatre director by night. Terrible at picking one."
+  - 2026-12-16 (v147): laptops: the mirror is warmed up during loading and redraws its reflection every other frame;
+    shadows refresh less often.
+  - 2026-12-16 (v147): phones: the y in Bukhariya no longer clips; the mirror is a painted reflection on phones (no
+    second render of the room), shadows refresh rarely, no panel blur, and every stop's text is cut to one sentence.
   - 2026-12-16 (v147): the start page shows Van Gogh's "It is good to love many things" quote instead of a tagline.
 -->
 </html>
