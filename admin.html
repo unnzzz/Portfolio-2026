@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  Owner dashboard for the portfolio: visits, messages, slate signatures, ideas and votes, whiteboard doodles.
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
+  Change history:
+    2026-12-15 (v122): first version. Sign in with the owner email (a one-time link is emailed); only that email can
+                       read the data, because of the database rules in supabase/setup.sql.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Portfolio dashboard · Unnati</title>
+<script src="assets/live/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+:root{--ink:#141418;--bg:#fbfaf7;--card:#fff;--hair:rgba(20,20,24,.1);--y:#ffd84d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(29,27,32,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,27,32,.05) 1px,transparent 1px);background-size:34px 34px;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}h1{font:400 44px/1.05 Georgia,serif;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}
+.sub{opacity:.65;margin:0 0 22px}.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px;margin:0 0 18px}
+input,button{font:inherit}input{padding:10px 12px;border:2px solid var(--ink);border-radius:999px;min-width:260px}
+button{cursor:pointer;padding:9px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--y);color:var(--ink);font-weight:600}
+button.ghost{background:#fff}button.sm{padding:4px 10px;font-size:12.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.tabs button{background:#fff}.tabs button.on{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}.kpi{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px}.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:12.5px;opacity:.7}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1.5px solid var(--hair);padding-top:8px}.bars i{flex:1;background:#1f5cff;border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;font-style:normal;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--hair);vertical-align:top}th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--hair)}.list{list-style:none;margin:0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.grid figure{margin:0;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px}.grid img{width:100%;border-radius:8px;display:block;background:#f4f1ea}
+.grid figcaption{font-size:12.5px;padding:6px 2px 4px}.hid{opacity:.45}.act{display:flex;gap:6px;flex-wrap:wrap}
+.msg{border-bottom:1px solid var(--hair);padding:12px 0}.msg p{white-space:pre-wrap;margin:6px 0}.muted{opacity:.6;font-size:12.5px}
+.note{min-height:1.2em;font-size:13.5px}a{color:inherit}
+</style></head><body><div class="wrap">
+<h1>Dashboard</h1><p class="sub">Who's been by, what they left, and what they said. Only you can see this page's data.</p>
+<div id="signin" class="card" hidden><h2>Sign in</h2><p>Enter your email. You'll get a one-time sign-in link.</p><form id="sf"><input id="em" type="email" required autocomplete="email"> <button>Email me a link</button></form><p class="note" id="sn"></p></div>
+<div id="app" hidden>
+ <div class="tabs" id="tabs"><button data-t="visits" class="on">Visitors</button><button data-t="messages">Messages</button><button data-t="slate">Slate</button><button data-t="ideas">Ideas &amp; votes</button><button data-t="doodles">Whiteboard</button><button class="ghost" id="out" style="margin-left:auto">Sign out</button></div>
+ <div id="view"></div>
+</div>
+<div id="nocfg" class="card" hidden><h2>Not connected yet</h2><p>Add the Supabase project URL and public key to <code>assets/live/config.js</code>, then reload.</p></div>
+</div>
+<script>
+const CFG=window.UB_LIVE||{};const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const safeImg=u=>/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(u||'')?u:'';
+if(!CFG.url||!CFG.key){$('#nocfg').hidden=false}else{
+const sb=supabase.createClient(CFG.url,CFG.key);let TAB='visits',NAMES={};
+async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){$('#signin').hidden=false;$('#app').hidden=true;return}$('#signin').hidden=true;$('#app').hidden=false;await names();show()}
+$('#sf').onsubmit=async e=>{e.preventDefault();$('#sn').textContent='Sending…';const {error}=await sb.auth.signInWithOtp({email:$('#em').value.trim(),options:{emailRedirectTo:location.href.split('#')[0]}});$('#sn').textContent=error?('Could not send: '+error.message):'Check your inbox for the sign-in link.'};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;TAB=b.dataset.t;document.querySelectorAll('#tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));show()};
+sb.auth.onAuthStateChange(()=>boot());
+/* names people gave anywhere (messages, slate, ideas, doodles), matched to their browser's random id */
+async function names(){NAMES={};for(const [t,f] of [['messages','name'],['slate','name'],['ideas','by'],['doodles','name']]){const {data}=await sb.from(t).select('vid,'+f).not(f,'is',null).limit(2000);(data||[]).forEach(r=>{if(r.vid&&r[f])NAMES[r.vid]=r[f]})}}
+const V=$('#view');
+async function show(){V.innerHTML='<p class="muted">Loading…</p>';try{await ({visits,messages,slate:()=>pics('slate'),ideas,doodles:()=>pics('doodles')})[TAB]()}catch(e){V.innerHTML=`<div class="card">Could not load: ${esc(e.message)}. If this is your first time, make sure you ran supabase/setup.sql and are signed in with the owner email.</div>`}}
+async function visits(){const since=new Date(Date.now()-90*864e5).toISOString();const {data,error}=await sb.from('visits').select('*').gte('at',since).order('at',{ascending:false}).limit(10000);if(error)throw error;
+ const R=data||[],uniq=new Set(R.map(r=>r.vid)),today=new Date().toDateString(),d7=Date.now()-7*864e5;
+ const days=[...Array(30)].map((_,i)=>{const d=new Date(Date.now()-(29-i)*864e5);return {k:d.toDateString(),l:d.toLocaleDateString(undefined,{month:'short',day:'numeric'}),n:0,u:new Set()}});const DI=Object.fromEntries(days.map((d,i)=>[d.k,i]));
+ R.forEach(r=>{const i=DI[new Date(r.at).toDateString()];if(i!=null){days[i].n++;days[i].u.add(r.vid)}});const mx=Math.max(1,...days.map(d=>d.u.size));
+ const count=(f,fb='—')=>{const m={};R.forEach(r=>{const k=f(r)||fb;m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10)};
+ const li=a=>`<ul class="list">${a.map(([k,n])=>`<li><span>${esc(k)}</span><b>${n}</b></li>`).join('')||'<li class="muted">Nothing yet</li>'}</ul>`;
+ const named=[...uniq].filter(v=>NAMES[v]);
+ V.innerHTML=`<div class="kpis"><div class="kpi"><b>${R.filter(r=>new Date(r.at).toDateString()===today).length}</b><span>visits today</span></div><div class="kpi"><b>${new Set(R.filter(r=>+new Date(r.at)>d7).map(r=>r.vid)).size}</b><span>visitors, last 7 days</span></div><div class="kpi"><b>${uniq.size}</b><span>visitors, last 90 days</span></div><div class="kpi"><b>${R.length}</b><span>visits, last 90 days</span></div><div class="kpi"><b>${named.length}</b><span>visitors who left a name</span></div></div>
+ <div class="card"><h2>Visitors per day · last 30 days</h2><div class="bars">${days.map(d=>`<i style="height:${d.u.size/mx*100}%" data-t="${d.l}: ${d.u.size} visitor${d.u.size===1?'':'s'}"></i>`).join('')}</div></div>
+ <div class="cols"><div class="card"><h2>Came from</h2>${li(count(r=>r.ref,'Direct or unknown'))}</div><div class="card"><h2>Where (time zone)</h2>${li(count(r=>(r.tz||'').replace(/_/g,' ')))}</div><div class="card"><h2>Devices</h2>${li(count(r=>r.device))}</div></div>
+ <div class="card"><h2>Recent visits</h2><table><tr><th>When</th><th>Visitor</th><th>Page</th><th>From</th><th>Where</th><th>Device</th></tr>${R.slice(0,150).map(r=>`<tr><td>${when(r.at)}</td><td>${NAMES[r.vid]?'<b>'+esc(NAMES[r.vid])+'</b>':'Visitor '+esc(r.vid.slice(0,4))}${r.returning?' <span class="muted">· back again</span>':''}</td><td>${esc(r.page)}</td><td>${esc(r.ref||'—')}</td><td>${esc((r.tz||'').replace(/_/g,' '))}</td><td>${esc(r.device)}</td></tr>`).join('')}</table>
+ <p class="muted">Visitors are counted by a random id kept in their browser, so the same person on two devices counts twice. Names appear when someone signed, doodled, planted an idea or wrote to you.</p></div>`}
+async function messages(){const {data,error}=await sb.from('messages').select('*').order('at',{ascending:false}).limit(500);if(error)throw error;
+ V.innerHTML=`<div class="card"><h2>Messages (${data.length})</h2>${data.map(m=>`<div class="msg" data-id="${m.id}"><b>${esc(m.name||'No name')}</b> ${m.email?`· <a href="${/^[^\s@]+@[^\s@]+$/.test(m.email)?'mailto:'+esc(m.email):'#'}">${esc(m.email)}</a>`:''} <span class="muted">· ${when(m.at)} · ${m.kind==='idea'?'from the idea tower':'contact form'}</span><p>${esc(m.body)}</p><button class="sm ghost" data-del="messages">Delete</button></div>`).join('')||'<p class="muted">No messages yet.</p>'}</div>`}
+async function pics(t){const {data,error}=await sb.from(t).select('*').order('at',{ascending:false}).limit(300);if(error)throw error;
+ V.innerHTML=`<div class="card"><h2>${t==='slate'?'Slate signatures':'Whiteboard doodles'} (${data.length})</h2><div class="grid">${data.map(r=>`<figure class="${r.hidden?'hid':''}" data-id="${r.id}"><img src="${safeImg(r.img)}" alt=""><figcaption><b>${esc(r.name||'A visitor')}</b> · ${when(r.at)}${r.hidden?' · hidden':''}</figcaption><div class="act"><button class="sm ghost" data-hide="${t}" data-h="${r.hidden?0:1}">${r.hidden?'Show':'Hide'}</button><button class="sm ghost" data-del="${t}">Delete</button></div></figure>`).join('')||'<p class="muted">Nothing yet.</p>'}</div></div>`}
+async function ideas(){const [{data:I,error},{data:Vt}]=await Promise.all([sb.from('ideas').select('*').order('at',{ascending:false}).limit(500),sb.from('votes').select('idea,voter,at').limit(10000)]);if(error)throw error;
+ const by={};(Vt||[]).forEach(v=>(by[v.idea]=by[v.idea]||[]).push(v));
+ const mine=[['u1','Visual research on Gen Z slang'],['u2','How the national mood shows up at the box office'],['u3','What changes in job posts after political news'],['u4','Rerouted: finding good stops on the way'],['u5','This portfolio room']];
+ const voters=a=>(a||[]).map(v=>esc(NAMES[v.voter]||'Visitor '+v.voter.slice(0,4))).join(', ');
+ V.innerHTML=`<div class="card"><h2>Your ideas · votes</h2><table><tr><th>Idea</th><th>Votes</th><th>Voted by</th></tr>${mine.map(([k,t])=>`<tr><td>${esc(t)}</td><td><b>${(by[k]||[]).length}</b></td><td>${voters(by[k])}</td></tr>`).join('')}</table></div>
+ <div class="card"><h2>Planted by visitors (${I.length})</h2><table><tr><th>Idea</th><th>By</th><th>When</th><th>Votes</th><th>Voted by</th><th></th></tr>${I.map(i=>`<tr data-id="${i.id}" class="${i.hidden?'hid':''}"><td>${esc(i.t)}</td><td>${esc(i.by||'—')}</td><td>${when(i.at)}</td><td><b>${(by[String(i.id)]||[]).length}</b></td><td>${voters(by[String(i.id)])}</td><td class="act"><button class="sm ghost" data-hide="ideas" data-h="${i.hidden?0:1}">${i.hidden?'Show':'Hide'}</button><button class="sm ghost" data-del="ideas">Delete</button></td></tr>`).join('')}</table></div>`}
+V.addEventListener('click',async e=>{const d=e.target.closest('[data-del]'),h=e.target.closest('[data-hide]');const b=d||h;if(!b)return;const id=b.closest('[data-id]').dataset.id;
+ if(d){if(!confirmDelete())return;await sb.from(d.dataset.del).delete().eq('id',id)}else{await sb.from(h.dataset.hide).update({hidden:h.dataset.h==='1'}).eq('id',id)}show()});
+function confirmDelete(){return window.confirm('Delete this for good? This cannot be undone.')}
+boot()}
+</script></body></html>

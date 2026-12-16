@@ -142,4 +142,28 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v119 | Tinder Circles 4th file, Goal-Digger last, Imprint/Applynk removed; bigger covers; chips in night mode; Goal-Digger videos cropped; cactus; spinning record + Spotify; book spines + reading list + Substack; journal opens and flips; printer resume; signable slate; current obsessions; Y2K cursor |
 | 2026-12-15 | v120 | Printer moved; cactus flicker fixed; books lit at night; obsessions as a retro handheld; Substack link removed; Spotify covers + preview player; "More" pop-over menu; backdrop-free covers for Events Platform, Arc and Tinder Circles |
 | 2026-12-15 | v121 | Handheld moved to the record cabinet; printer and handheld scroll stops; LinkedIn + email on the last stop; phone stills for new stops |
+| 2026-12-15 | v122 | Live features (Supabase): visit counts, contact form to email, shared slate signatures, ideas + votes, whiteboard doodles; owner dashboard admin.html; resume stop moved to the end |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
+
+
+## Live features (v122)
+
+Visitor counts, the contact form, slate signatures, ideas and votes, and whiteboard doodles are stored in a free
+Supabase project. They work on the GitHub Pages site; the Claude artifact can't reach other sites, so there they stay
+local (the contact form falls back to an email link).
+
+Setup, once:
+1. Create a free project at supabase.com.
+2. SQL Editor → New query → paste `supabase/setup.sql` → Run.
+3. Authentication → URL Configuration: set Site URL to `https://unnzzz.github.io/Portfolio-2026/admin.html` and add it
+   under Redirect URLs.
+4. Project Settings → API: copy the Project URL and the anon public key into `assets/live/config.js`.
+5. Send one test message from the contact form, then click the activation link FormSubmit emails to
+   ubukhariya@gmail.com. After that, every message arrives in that inbox.
+
+Dashboard: open `admin.html`, enter ubukhariya@gmail.com, and click the sign-in link that arrives. You can see visits
+(by day, where they came from, time zone, device; names when someone left one), messages, slate signatures, ideas with
+who voted, and doodles, and hide or delete anything.
+
+Privacy: visits are counted with a random id kept in the visitor's browser. No IP addresses or names are stored unless
+the visitor types a name.

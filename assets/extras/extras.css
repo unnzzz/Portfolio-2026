@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
    Change history:
+   - 2026-12-15 (v122): Styles for signing the slate, the shared whiteboard and the walls of signatures and doodles.
    - 2026-12-15 (v119): Created, in the portfolio's cream, grid-paper style. */
 #ubx{position:fixed;inset:0;z-index:1200;display:none;overflow:auto;background-color:#fbfaf7;background-image:linear-gradient(rgba(29,27,32,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,27,32,.06) 1px,transparent 1px);background-size:34px 34px;color:#1d1b20;font:400 16px/1.55 'Instrument Sans',Inter,system-ui,sans-serif}
 #ubx.on{display:block;animation:ubxin .35s ease-out}@keyframes ubxin{from{opacity:0;transform:translateY(10px)}}
@@ -56,3 +57,26 @@
 .gbx-ab{display:flex;gap:12px;transform:rotate(-18deg)}.gbx-ab button{width:50px;height:50px;border-radius:50%;border:0;background:#d6247a;color:#fff;font:700 16px sans-serif;cursor:pointer;box-shadow:0 4px 0 #9d1a5a}
 .gbx-ab button:active,.gbx-pad button:active{transform:translateY(2px)}
 .gbx-ss{display:flex;justify-content:center;gap:24px;margin-top:22px;font:700 10px/1 sans-serif;color:#8a849c;letter-spacing:.08em}.gbx-ss span:before{content:"";display:block;width:40px;height:10px;border-radius:8px;background:#8a849c;margin:0 auto 6px;transform:rotate(-20deg)}
+
+/* (v122) signing the slate, the shared whiteboard and the walls of signatures and doodles */
+#ubx .sl-sign{align-items:center;flex-wrap:wrap}
+#ubx .sl-sign input{font:inherit;font-size:14px;padding:9px 12px;border-radius:999px;border:2px solid #141418;background:#fff;color:#141418;min-width:180px}
+#ubx .lv-note{margin:6px 0 0;font-size:13px;min-height:1.2em;opacity:.8;text-align:center}
+#ubx .lv-h{font-size:15px;margin:22px 0 10px;letter-spacing:.02em}
+#ubx .lv-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#ubx .lv-wall.wide{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#ubx .lv-wall figure{margin:0;background:#fff;border:2px solid #141418;border-radius:10px;padding:6px 6px 4px;box-shadow:3px 3px 0 #141418;transform:rotate(var(--r,0deg))}
+#ubx .lv-wall figure:nth-child(3n){--r:-1.2deg}#ubx .lv-wall figure:nth-child(3n+1){--r:.9deg}
+#ubx .lv-wall img{width:100%;display:block;border-radius:6px}
+#ubx .lv-wall figcaption{font-size:12px;color:#141418;padding:5px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ubx .lv-empty{opacity:.6;font-size:13px;margin:0}
+#ubx .wb{background:#fdfdfb;border:3px solid #c9ccd3;border-radius:14px;box-shadow:0 2px 0 #9aa0ab,0 14px 30px rgba(0,0,0,.18);padding:10px;max-width:1000px;margin:0 auto}
+#ubx .wb canvas{width:100%;aspect-ratio:14/8;display:block;background:#fff;border-radius:8px;touch-action:none;cursor:crosshair}
+#ubx .wb-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+#ubx .wb-c{width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1.5px #c9ccd3}
+#ubx .wb-c.on{box-shadow:0 0 0 2.5px #141418}
+#ubx .wb-w{width:32px;height:32px;border-radius:8px;border:1.5px solid #c9ccd3;background:#fff;display:grid;place-items:center}
+#ubx .wb-w i{display:block;border-radius:50%;background:#141418}
+#ubx .wb-w.on,#ubx .wb-e.on{border-color:#141418;background:#ffd84d}
+#ubx .wb-e{font:inherit;font-size:12.5px;color:#141418;border:1.5px solid #c9ccd3;background:#fff;border-radius:8px;padding:6px 10px}
+#ubx .wb-sep{width:1px;height:22px;background:#c9ccd3;margin:0 4px}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v121)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v122)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -57,6 +57,8 @@ a{color:var(--cyan)}
 #morepop .mp-l i{font-style:normal;font-size:16px;width:20px;text-align:center}
 </style>
 <style>/* (v121) social links on the last stop */.socials{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.socials .btn{display:inline-flex;align-items:center;gap:8px}</style>
+<style>/* (v122) contact form on the last stop */.cf{display:grid;gap:8px;margin:0 0 12px}.cf label{display:grid;gap:4px;font-size:12.5px;opacity:.9}.cf input,.cf textarea{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;resize:vertical}.cf .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cf .cf-note{margin:0;font-size:12.5px;min-height:1em}.cf .cf-note a{color:inherit}</style>
+<script src="assets/live/config.js"></script><script src="assets/live/live.js"></script>
 </head>
 <body>
 
@@ -395,10 +397,6 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div><button class="btn ghost" data-ubx="resume" style="margin-top:12px">🖨 Print my resume</button>
  </div></section>
 
- <section class="st" data-stop="printer" id="s-printer"><div class="card">
-  <p class="k">Fresh off the printer</p><h2>My resume</h2><p>The little printer on my desk has my resume ready. Take a look, or download the PDF.</p><button class="btn" data-ubx="resume">🖨 Print my resume</button> <a class="btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a>
- </div></section>
-
  <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
   <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: flip through my journal, my bucket list and the places I've been. The middle shelf holds what I read this year.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Trips map</button><button class="btn ghost" data-ubx="reading">Reading list</button></div>
  </div></section>
@@ -444,8 +442,12 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <p class="k">The arcade</p><h2>Games</h2><p>Small games live here. The first one is the planter in the corner.</p>
  </div></section>
 
+ <section class="st" data-stop="printer" id="s-printer"><div class="card">
+  <p class="k">Before you go</p><h2>My resume</h2><p>The little printer on my desk has my resume ready. Take a look, or download the PDF.</p><button class="btn" data-ubx="resume">🖨 Print my resume</button> <a class="btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a>
+ </div></section>
+
  <section class="st" data-stop="outro" id="s-outro"><div class="card">
-  <p class="k">Thanks for visiting</p><h2>Say hello</h2><p>I'd love to hear from you, about a role, a project or a film you think I should watch.</p><div class="socials"><a class="btn" href="https://www.linkedin.com/in/unnati-bukhariya-570b87117/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="mailto:ubukhar2@ncsu.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a></div><button class="btn ghost" id="top">Back to the start</button>
+  <p class="k">Thanks for visiting</p><h2>Say hello</h2><p>I'd love to hear from you, about a role, a project or a film you think I should watch.</p><div class="socials"><a class="btn" href="https://www.linkedin.com/in/unnati-bukhariya-570b87117/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="mailto:ubukhar2@ncsu.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a></div><form id="contactForm" class="cf"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="cf-hp"><label>Your name<input name="name" maxlength="120" autocomplete="name"></label><label>Your email, so I can write back<input name="email" type="email" maxlength="200" autocomplete="email"></label><label>Message<textarea name="body" rows="2" maxlength="5000" required></textarea></label><button class="btn" type="submit">Send message</button><p class="cf-note" aria-live="polite"></p></form><button class="btn ghost" data-ubx="whiteboard">✏️ Leave a doodle on my whiteboard</button> <button class="btn ghost" id="top">Back to the start</button>
  </div></section>
 </main>
 
@@ -2249,21 +2251,27 @@ function makePod(idea,i,grow){const [x,y,z,a]=podPos(i);const p=grp(towerG,x,y,z
 let ideaDB=null,UID=null,shared=[],likeDocs=[],localIdeas=[],localLikes=[];
 try{const L=JSON.parse(localStorage.getItem('ub-ideas')||'{}');localIdeas=L.ideas||[];localLikes=L.likes||[]}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem('ub-ideas',JSON.stringify({ideas:localIdeas,likes:localLikes}))}catch(e){}};
-const allIdeas=()=>[...MYIDEAS.map(i=>({...i,mine:1})),...(ideaDB?shared:localIdeas)].slice(0,18);
-const myLikeSet=()=>new Set(ideaDB?((likeDocs.find(l=>l.id===UID)||{}).ids||[]):localLikes);
-const likeCount=id=>ideaDB?likeDocs.filter(l=>(l.ids||[]).includes(id)).length:(localLikes.includes(id)?1:0);
+const allIdeas=()=>[...MYIDEAS.map(i=>({...i,mine:1})),...((window.UBLIVE&&window.UBLIVE.on)||ideaDB?shared:localIdeas)].slice(0,18);
+/* (v122) on the live site, ideas and votes are shared through Supabase (assets/live/live.js) */
+const LIVE=window.UBLIVE&&window.UBLIVE.on?window.UBLIVE:null;let lvVotes=[];
+const myLikeSet=()=>LIVE?new Set(lvVotes.filter(v=>v.voter===LIVE.vid).map(v=>v.idea)):new Set(ideaDB?((likeDocs.find(l=>l.id===UID)||{}).ids||[]):localLikes);
+const likeCount=id=>LIVE?lvVotes.filter(v=>v.idea===String(id)).length:ideaDB?likeDocs.filter(l=>(l.ids||[]).includes(id)).length:(localLikes.includes(id)?1:0);
 let podKeys='';
 function renderIdeas(){const ideas=allIdeas(),mine=myLikeSet();
  const el=$('#ideas');el.textContent='';ideas.forEach(i=>{const row=document.createElement('div');row.className='idea';const b=document.createElement('b');b.textContent=i.t;const sm=document.createElement('small');sm.textContent=i.mine?'Unnati · working on it':'Planted by '+(i.by||'a visitor');const bt=document.createElement('button');bt.className='like'+(mine.has(i.id)?' on':'');bt.dataset.id=i.id;bt.setAttribute('aria-label','Like');bt.textContent='♥ '+likeCount(i.id);const tx=document.createElement('div');tx.append(b,sm);row.append(tx,bt);el.append(row)});
  const keys=ideas.map(i=>i.id).join('|');if(keys!==podKeys){const known=new Set(PODS.map(p=>p.userData.id));PODS.splice(0).forEach(p=>p.parent.remove(p));ideas.forEach((i,k)=>makePod(i,k,podKeys!==''&&!known.has(i.id)));podKeys=keys}}
-$('#ideas').addEventListener('click',async e=>{const bt=e.target.closest('.like');if(!bt)return;const id=bt.dataset.id;const set=myLikeSet();set.has(id)?set.delete(id):set.add(id);
+$('#ideas').addEventListener('click',async e=>{const bt=e.target.closest('.like');if(!bt)return;const id=bt.dataset.id;const set=myLikeSet();const on=!set.has(id);on?set.add(id):set.delete(id);
+ if(LIVE){lvVotes=on?[...lvVotes,{idea:id,voter:LIVE.vid}]:lvVotes.filter(v=>!(v.idea===id&&v.voter===LIVE.vid));renderIdeas();try{await LIVE.vote(id,on)}catch(err){$('#ideaNote').textContent='Could not save that vote.'}return}
  if(ideaDB){try{await ideaDB.doc('likes/'+UID).set({ids:[...set]})}catch(err){$('#ideaNote').textContent='Could not save that like.'}}else{localLikes=[...set];saveLocal();renderIdeas()}});
 $('#ideaForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,t=f.t.value.trim(),by=f.by.value.trim()||'A visitor',c=f.c.value.trim();if(!t)return;
+ if(LIVE){try{await LIVE.add('ideas',{t,by});if(c)LIVE.add('messages',{kind:'idea',name:by,email:c,body:'Idea: '+t}).catch(()=>{});f.reset();$('#ideaNote').textContent='Planted. Thank you!';lvLoad()}catch(err){$('#ideaNote').textContent='Could not plant it right now. Try again in a bit.'}return}
  if(ideaDB){try{await ideaDB.doc('ideas/'+UID).set({t,by,at:Date.now()});if(c)await ideaDB.doc('contacts/'+UID).set({c,by,t,at:Date.now()});$('#ideaNote').textContent='Planted. Thank you!'}catch(err){$('#ideaNote').textContent='Could not plant it here. You may need an invite to add ideas.'}}
  else{localIdeas.push({id:'l'+Date.now(),t,by});saveLocal();renderIdeas();$('#ideaNote').textContent='Planted in your browser. Shared planting needs a signed-in, invited visitor.'}
  f.reset();f.closest('details').open=false});
 renderIdeas();
-(async()=>{const timer=setTimeout(()=>{if(!ideaDB)$('#ideaNote').textContent='Ideas you plant are saved in your browser.'},10000);
+function lvLoad(){if(!LIVE)return;Promise.all([LIVE.get('ideas','select=id,t,by,at&order=at.asc&limit=60'),LIVE.get('votes','select=idea,voter&limit=5000')]).then(([I,V])=>{shared=I.map(i=>({...i,id:String(i.id)}));lvVotes=V;renderIdeas()}).catch(()=>{})}
+if(LIVE){lvLoad();setInterval(lvLoad,60000)}
+(async()=>{if(LV)return;const timer=setTimeout(()=>{if(!ideaDB)$('#ideaNote').textContent='Ideas you plant are saved in your browser.'},10000);
  try{const c=window.claude;if(!c||!c.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!u)return;UID=await u.id();if(!UID)return;ideaDB=db;clearTimeout(timer);$('#ideaNote').textContent='';
   db.collection('ideas').onSnapshot(q=>{shared=q.docs.map(d=>({id:d.id,...d.data()})).filter(i=>typeof i.t==='string').sort((a,b)=>(a.at||0)-(b.at||0));renderIdeas()},()=>{});
   db.collection('likes').onSnapshot(q=>{likeDocs=q.docs.map(d=>({id:d.id,...d.data()}));renderIdeas()},()=>{})}catch(e){ideaDB=null}})();
@@ -3080,8 +3088,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script src="assets/extras/extras.js" defer></script>
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
-(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf'],['🖨️','The printer','#s-printer'],['🎮','The handheld','#s-obsessions'],['👋','Say hello','#s-outro']]],
- ['Open up',[['📓','Journal','nb:journal'],['🗓️','Photo calendar','nb:calendar'],['✅','Bucket list','nb:bucket'],['✈️','Trips','nb:trips'],['📖','Reading list','ubx:reading'],['🖨️','Resume','ubx:resume'],['🖊️','Sign the slate','ubx:slate'],['🎮','Current obsessions','ubx:obsessions']]],
+(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf'],['🖨️','The printer','#s-printer'],['🎮','The handheld','#s-obsessions'],['👋','Contact me','#s-outro']]],
+ ['Open up',[['📓','Journal','nb:journal'],['🗓️','Photo calendar','nb:calendar'],['✅','Bucket list','nb:bucket'],['✈️','Trips','nb:trips'],['📖','Reading list','ubx:reading'],['🖨️','Resume','ubx:resume'],['🖊️','Sign the slate','ubx:slate'],['✏️','Whiteboard','ubx:whiteboard'],['🎮','Current obsessions','ubx:obsessions']]],
  ['Pages',[['🎞️','Films & plays page','films.html'],['💬','Rizz & Fall','projects/rizz-and-fall.html']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
  el.innerHTML=`<div class="mp-h"><b>More of me</b><button class="mp-x" aria-label="Close">×</button></div>`+G.map(([h,L])=>`<div class="mp-g"><p>${h}</p><div class="mp-l">${L.map(([i,t,v])=>v.startsWith('nb:')?`<button data-notebook="${v.slice(3)}"><i>${i}</i>${t}</button>`:v.startsWith('ubx:')?`<button data-ubx="${v.slice(4)}"><i>${i}</i>${t}</button>`:v.startsWith('#')?`<a href="${v}" data-mp-go><i>${i}</i>${t}</a>`:`<a href="${v}"><i>${i}</i>${t}</a>`).join('')}</div></div>`).join('');
@@ -3457,5 +3465,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v121): the handheld now leans on the speaker by the record player; new scroll stops for the printer
                  (resume) and the handheld (current obsessions); the tour ends with LinkedIn and email links; "More" lists
                  the new stops; phone pictures added for the new stops.
+  2026-12-15 (v122): live features through Supabase (assets/live/): anonymous visit counts, a contact form on the
+                 last stop that emails Unnati (FormSubmit) and saves the message, slate signatures and whiteboard doodles
+                 everyone can see, ideas and votes shared between visitors; owner dashboard at admin.html; new shared
+                 whiteboard (More menu and the last stop); the resume stop moved to the end, just before "Say hello".
 -->
 </html>
