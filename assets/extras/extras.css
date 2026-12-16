@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v149)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v150)
    Change history:
+   - 2026-12-16 (v150): poem and essay cards on the bookshelf (.rl-poems, .rl-essays).
    - 2026-12-16 (v149): reader for poems and essays (.wp).
    - 2026-12-16 (v143): book-opening review view (.rl-stage, .rl-tome).
    - 2026-12-16 (v140): Hobby photos as white-bordered snapshots instead of stickers.
@@ -161,3 +162,16 @@
 #ubx .wp-poem b{font-weight:700}
 #ubx .wp-pages{display:flex;flex-direction:column;gap:10px;margin:0 0 28px}#ubx .wp-pages img{width:100%;border-radius:12px;display:block}
 #ubx .wp-k{font:600 11px/1 Inter,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8a8590;margin:8px 0 16px!important}
+
+/* (v150) her poems on the bookshelf */
+#ubx .rl-poems{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
+#ubx .rl-poem{all:unset;cursor:pointer;display:flex;flex-direction:column;background:#14121a;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .25s}
+#ubx .rl-poem:hover{transform:translateY(-4px) rotate(-.6deg)}
+#ubx .rl-poem img{width:100%;height:220px;object-fit:cover;object-position:top;display:block}
+#ubx .rl-poem span{padding:14px 16px 16px;color:#fff}#ubx .rl-poem b{display:block;font:400 24px/1.1 'Instrument Serif',Georgia,serif}#ubx .rl-poem small{display:block;margin-top:6px;font:400 13px/1.4 Inter,sans-serif;opacity:.75}
+#ubx .rl-essays{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:8px}
+#ubx .rl-essay{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:20px 20px 22px;background:#fbf8f1;border-radius:14px;border:1.5px solid rgba(29,27,32,.12);box-shadow:0 8px 18px rgba(0,0,0,.12);transition:transform .25s;color:#1d1b20}
+#ubx .rl-essay:hover{transform:translateY(-4px) rotate(.5deg)}
+#ubx .rl-essay small{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8590}
+#ubx .rl-essay b{font:400 24px/1.1 'Instrument Serif',Georgia,serif}#ubx .rl-essay span{font:400 14px/1.45 Inter,sans-serif;color:#4a4650}
+#ubx .rl-soon{display:inline-block;margin:22px 0 0;padding:8px 14px;border-radius:999px;border:1.5px dashed currentColor;font:600 12px/1 Inter,sans-serif;opacity:.7}

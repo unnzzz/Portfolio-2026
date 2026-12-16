@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v149)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v150)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -157,7 +157,7 @@ nav a.on{color:var(--ink);background:var(--chip)}
  setTimeout(()=>{if(window.__modStarted&&!window.__ldDone)say('Building the room is taking longer than usual…')},20000);})();
 </script>
 <div id="gl"></div>
-<nav><span id="home" role="button" tabindex="0" title="Back to the start">unnati<i>.</i></span><span class="navl"><a href="#s-about">About</a><a href="#s-experience">Work</a><a href="#s-projects">Projects</a><a href="#s-achievements">Achievements</a><a href="#s-computer">Writing</a><a href="#s-film">More</a></span></nav>
+<nav><span id="home" role="button" tabindex="0" title="Back to the start">unnati<i>.</i></span><span class="navl"><a href="#s-about">About</a><a href="#s-experience">Work</a><a href="#s-projects">Projects</a><a href="#s-achievements">Achievements</a><a href="#s-computer">Research</a><a href="#s-film">More</a></span></nav>
 <div id="dots"></div>
 <div id="tip"></div><div id="flashfx" aria-hidden="true"></div>
 <div id="lights" role="group" aria-label="Day or night"><span id="modes"><button data-m="auto" title="Follows your local time">Auto</button><button data-m="day">Day</button><button data-m="night">Night</button></span><span id="ledrow" hidden><small>LED</small><span id="sws"></span></span></div>
@@ -405,11 +405,11 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="computer" id="s-computer"><div class="card">
-  <p class="k">Writing</p><h2>Writing and research</h2><p class="wsub">Research</p><div class="rows" id="art-r"></div><p class="wsub">Poems and essays</p><div class="rows" id="art"></div><p class="soon">Substack coming soon</p><button class="btn ghost" data-ubx="resume" style="margin-top:12px">Print my resume</button>
+  <p class="k">Research</p><h2>Research</h2><p>Published research and visual data stories.</p><div class="rows" id="art-r"></div><button class="btn ghost" data-ubx="resume" style="margin-top:12px">Print my resume</button>
  </div></section>
 
  <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
-  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: flip through my journal, my bucket list and the places I've been. The middle shelf holds what I read this year.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Trips map</button><button class="btn ghost" data-ubx="reading">Reading list</button></div>
+  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: my journal (locked for now), my bucket list and my travel log. The middle shelf holds the books I read this year, and my own poems and essays.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Travel log</button><button class="btn ghost" data-ubx="reading">Books and writing</button></div>
  </div></section>
 
  <section class="st" data-stop="movies" id="s-movies"><div class="card">
@@ -1690,8 +1690,8 @@ $('#exp').addEventListener('pointerover',e=>{const r=e.target.closest('.idrow');
 $('#exp').addEventListener('focusin',e=>{const r=e.target.closest('.idrow');if(r)expShow(+r.dataset.i)});
 /* (v149) Writing stop: one research paper (opens as a full case study) and her own poems and essays (open in a reader) */
 {const row=(n,t,d,attr)=>`<div class="wr" data-cur="read" role="button" tabindex="0" ${attr}><span class="n">${n}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="ar" aria-hidden="true">↗</span></div>`;
- $('#art-r').innerHTML=row('01','MemoAR: AR glasses for dementia care','Published paper, IJRASET 2022. Reminiscence therapy inside everyday glasses.','data-case="memoar"');
- const fill=()=>{const W=window.UB_WRITING||[];$('#art').innerHTML=W.map((w,i)=>row(String(i+1).padStart(2,'0'),w.t,w.kind+' · '+w.d,`data-read="${w.id}"`)).join('')};fill();addEventListener('load',fill);
+ $('#art-r').innerHTML=row('01','MemoAR: AR glasses for dementia care','Published paper, IJRASET 2022. Reminiscence therapy inside everyday glasses.','data-case="memoar"')+row('02','Rizz & Fall: where Gen Z slang comes from','Visual data story, 2026. Where about 300 words came from, and why some catch on.','data-case="rizz-and-fall"');
+ 
  const go=e=>{const r=e.target.closest('#s-computer [data-case],#s-computer [data-read]');if(!r)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(r.dataset.case)openCase(r.dataset.case);else window.UBX_READ&&UBX_READ(r.dataset.read)};
  document.addEventListener('click',go);document.addEventListener('keydown',go)}
 $('#mov').innerHTML=MOV.map((m,i)=>`<button data-i="${i}"${m[5]==='lb'?' class="fav"':''}${m[5]!=='lb'?' hidden':''}><b>${esc(m[0])}</b><small>${esc(m[1])}</small></button>`).join('');
@@ -3644,5 +3644,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v149): Writing stop rebuilt: one research paper (MemoAR, a new full case study with redesigned AR screens and
     two new diagrams) plus her own poems and essays in a reader, and "Substack coming soon". Polaroids and the wall
     calendar picture use her November and December photos.
+  - 2026-12-16 (v150): writing split: the computer holds research only (MemoAR and Rizz & Fall; nav link renamed Research); poems and essays live on the
+    bookshelf (My poems, My essays), with "Substack coming soon".
 -->
 </html>

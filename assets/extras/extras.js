@@ -1,7 +1,9 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v149)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v150)
    Change history:
+   - 2026-12-16 (v150): bookshelf tabs are Read this year, My poems and My essays (all her own writing, plus
+     "Substack coming soon"); empty tabs removed.
    - 2026-12-16 (v149): a reader for her own poems and essays (UBX_READ), from assets/writing/writing.js.
    - 2026-12-16 (v143): every book on the reading list comes off the shelf and opens to my review.
    - 2026-12-16 (v140): Hobbies board uses the real photos as white-bordered snapshots instead of cut-out stickers.
@@ -81,7 +83,7 @@ const ov=document.createElement('div');ov.id='ubx';ov.setAttribute('role','dialo
 let mode='';
 function open(kind){mode=kind;ov.className='on k-'+kind;ov.innerHTML=`<div class="ubx-in"><button class="ubx-x" data-x aria-label="Close">← Back to the room</button>${VIEWS[kind]()}</div>`;document.documentElement.classList.add('ubx-open');AFTER[kind]&&AFTER[kind]();ov.querySelector('[data-x]').focus({preventScroll:true})}
 function close(){ov.className='';ov.innerHTML='';mode='';document.documentElement.classList.remove('ubx-open')}
-ov.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close();const bk=e.target.closest('[data-book]');if(bk&&!ov.querySelector('.rl-stage')){openBook(+bk.dataset.book,bk);return}const t=e.target.closest('[data-rtab]');if(t){ov.querySelectorAll('[data-rtab]').forEach(b=>b.classList.toggle('on',b===t));ov.querySelectorAll('.rl-pane').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.rtab)}});
+ov.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close();const pm=e.target.closest('[data-poem]');if(pm){window.UBX_READ(pm.dataset.poem);return}const bk=e.target.closest('[data-book]');if(bk&&!ov.querySelector('.rl-stage')){openBook(+bk.dataset.book,bk);return}const t=e.target.closest('[data-rtab]');if(t){ov.querySelectorAll('[data-rtab]').forEach(b=>b.classList.toggle('on',b===t));ov.querySelectorAll('.rl-pane').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.rtab)}});
 addEventListener('keydown',e=>{const stg=ov.querySelector('.rl-stage');if(e.key==='Escape'&&stg){stg._shut();return}if(e.key==='Escape'&&mode)close();const bk=e.target.closest&&e.target.closest('[data-book]');if(bk&&(e.key==='Enter'||e.key===' ')&&!stg){e.preventDefault();openBook(+bk.dataset.book,bk)}});
 /* (v143) a book comes off the shelf: it lifts out of its gap, flies to the middle, and the cover swings open to
    show my review (verdict and title on the left page, the review on the right). Click outside or Close to put it back. */
@@ -99,10 +101,10 @@ function openBook(i,spine){const [t,a]=BOOKS[i],R=REV[t]||['','',''],c=[...spine
  st.addEventListener('click',e=>{if(e.target===st||e.target.closest('.rl-close'))shut()});st.querySelector('.rl-close').focus({preventScroll:true});st._shut=shut}
 
 const VIEWS={
- reading:()=>`<div class="ubx-hd"><p class="ubx-k">The bookshelf</p><h2>My reading list</h2><p class="ubx-sub">Pull a book off the shelf to read my review. Books I read this year, plus essays, articles and poetry I keep coming back to.</p></div>
-  <div class="rl-tabs">${[['books','Read this year'],['essays','Essays'],['articles','Articles'],['poetry','Poetry'],['more','Other books']].map(([k,l],i)=>`<button data-rtab="${k}" class="${i?'':'on'}">${l}</button>`).join('')}</div>
+ reading:()=>`<div class="ubx-hd"><p class="ubx-k">The bookshelf</p><h2>My reading list</h2><p class="ubx-sub">Pull a book off the shelf to read my review, or open my own poems and essays.</p></div>
+  <div class="rl-tabs">${[['books','Read this year'],['poetry','My poems'],['essays','My essays']].map(([k,l],i)=>`<button data-rtab="${k}" class="${i?'':'on'}">${l}</button>`).join('')}</div>
   <div class="rl-pane" data-pane="books"><div class="rl-spines">${BOOKS.map(([t,a],i)=>`<div class="rl-book c${i%6}" data-book="${i}" role="button" tabindex="0" aria-label="Read my review of ${esc(t)}"><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:''}</div>`).join('')}</div></div>
-  ${['essays','articles','poetry','more'].map(k=>`<div class="rl-pane" data-pane="${k}" hidden><div class="rl-empty">This list is coming soon ✿</div></div>`).join('')}
+  <div class="rl-pane" data-pane="poetry" hidden><div class="rl-poems">${(window.UB_WRITING||[]).filter(w=>w.kind==='Poetry').map(w=>`<button class="rl-poem" data-poem="${w.id}">${w.img?`<img src="${w.img[0]}" alt="" loading="lazy">`:''}<span><b>${esc(w.t)}</b><small>${esc(w.d)}</small></span></button>`).join('')}</div></div><div class="rl-pane" data-pane="essays" hidden><div class="rl-essays">${(window.UB_WRITING||[]).filter(w=>w.kind!=='Poetry').map(w=>`<button class="rl-essay" data-poem="${w.id}"><small>${esc(w.kind)}</small><b>${esc(w.t)}</b><span>${esc(w.d)}</span></button>`).join('')}</div><p class="rl-soon">Substack coming soon</p></div>
   ${SUBSTACK?`<a class="rl-sub" href="${SUBSTACK.url}" target="_blank" rel="noopener"><span class="rl-sub-k">Substack</span><b>${esc(SUBSTACK.name)}</b><span>${esc(SUBSTACK.blurb)}</span><i>Read on Substack ↗</i></a>`:''}`,
  piece:()=>{const w=(window.UB_WRITING||[]).find(x=>x.id===window.__piece)||{};const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>');
   return `<div class="ubx-hd"><p class="ubx-k">${esc(w.kind||'Writing')}</p><h2>${esc(w.t||'')}</h2><p class="ubx-sub">By Unnati Bukhariya</p></div><article class="wp ${w.id==='malleable'?'wp-hand':''}">${w.img?`<div class="wp-pages">${w.img.map(u=>`<img src="${u}" alt="${esc(w.t)}, as I made it" loading="lazy">`).join('')}</div><p class="wp-k">In type</p>`:''}${w.lines?`<div class="wp-poem">${w.lines.map(l=>l?`<p>${md(l)}</p>`:'<br>').join('')}</div>`:''}${(w.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</article>`},
