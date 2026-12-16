@@ -1,7 +1,8 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v150)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v160)
    Change history:
+   - 2026-12-16 (v160): the painting card leads with two of her paintings (assets/hobbies/paint-0, paint-1).
    - 2026-12-16 (v150): bookshelf tabs are Read this year, My poems and My essays (all her own writing, plus
      "Substack coming soon"); empty tabs removed.
    - 2026-12-16 (v149): a reader for her own poems and essays (UBX_READ), from assets/writing/writing.js.

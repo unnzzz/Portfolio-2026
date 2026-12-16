@@ -180,6 +180,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v157 | Logo (u + neon star), favicons, manifest and a share thumbnail of the room at night |
 | 2026-12-16 | v158 | Trophy shelf moved above the computer desk; photo on the NYC hackathon card |
 | 2026-12-16 | v159 | Travel map labels in the site's sans font |
+| 2026-12-16 | v160 | Sharper large travel photos; removed photos with guessed places and a few personal ones; two paintings moved to Hobbies |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

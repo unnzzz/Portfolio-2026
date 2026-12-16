@@ -1,12 +1,15 @@
 <!doctype html>
 <!--
   Places I've been: every trip pinned on a map, with all the photos and videos from it.
-  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v159)
+  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v160)
   Change history:
   - 2026-12-16 (v135): Page created. Locations read from each photo's and video's GPS data; photos and videos grouped
                        into 14 places; a canvas where every photo is a tile that gathers on the map or into a heart,
                        star, "hi!", camera, spiral or timeline; each place has its photos and videos (videos play on hover). Shapes flow on their own (no buttons), including India with
                        Indore, her hometown.
+  - 2026-12-16 (v160): large photos load their own 480px picture so they stay sharp; removed 33 photos whose place
+    was only guessed (no GPS and no place folder), two mirror selfies, two Miami mirror photos, and two paintings
+    (now on the Hobbies board) (places.json).
   - 2026-12-16 (v159): map pin labels use the site's sans font in small rounded tags.
   - 2026-12-16 (v143): map pins are easier to click (nearest pin within a wider reach); bigger photos are drawn from
     the sharper sheets; one more photo and 13 repeats removed (places.json).
@@ -140,7 +143,11 @@ const pinXY=p=>[MX+p.x*MS,MY+p.y*MS];
 const P=allIt.map((it,i)=>({it,a:IDX[it.id],x:FCX+(Math.random()-.5)*FW,y:Math.random()*H,tx:0,ty:0,vx:0,vy:0,s:12,ts:12,o:1,to:1,dx:0,dy:0,ds:1}));
 /* (v143) small tiles come from the 64px atlas; anything drawn bigger than 30px uses the sharper 160px sheets */
 const SHEETS=Array.from({length:D.sheets||0},(_,i)=>{const im=new Image();im.src=`assets/places/sheet${i}.webp`;return im});
-const draw=(q,x0,y0,s)=>{const sh=SHEETS[q.a/100|0];if(s>30&&sh&&sh.complete&&sh.naturalWidth){const j=q.a%100;x.drawImage(sh,(j%10)*160,(j/10|0)*160,160,160,x0,y0,s,s)}else x.drawImage(A,(q.a%AC)*64,(q.a/AC|0)*64,64,64,x0,y0,s,s)};
+/* (v160) photos shown large (a picked place, or enlarged on hover) load their own 480px picture, cropped square,
+   so they stay sharp; until it arrives (or if it can't load) the 160px sheet tile is used */
+const HI=new Map(),hi=id=>{let h=HI.get(id);if(!h){h={ok:false};const im=new Image();im.onload=()=>{h.ok=true};im.src=`assets/places/t/${id}.webp`;h.im=im;HI.set(id,h)}return h};
+const draw=(q,x0,y0,s)=>{if(s>70){const h=hi(q.it.id);if(h.ok){const im=h.im,m=Math.min(im.naturalWidth,im.naturalHeight);x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,x0,y0,s,s);return}}
+ const sh=SHEETS[q.a/100|0];if(s>30&&sh&&sh.complete&&sh.naturalWidth){const j=q.a%100;x.drawImage(sh,(j%10)*160,(j/10|0)*160,160,160,x0,y0,s,s)}else x.drawImage(A,(q.a%AC)*64,(q.a/AC|0)*64,64,64,x0,y0,s,s)};
 /* (v142) an open passport: navy cover edge, two pale pages with guilloche lines, a spine; the left page holds the
    holder line, rubber stamps and the map, the right page holds the photos */
 const INK=['#2d5bd1','#c8392b','#2f8a57','#7a3fb5','#d07a12'];
