@@ -114,7 +114,7 @@ document.addEventListener('mouseover',e=>{const v=e.target.closest('.it.vid');if
 document.addEventListener('mouseout',e=>{const v=e.target.closest('.it.vid');if(v&&!v.contains(e.relatedTarget)){const x=v.querySelector('video');x.pause()}});
 /* ---------- lightbox ---------- */
 let cur=-1;const lb=$('#lb');
-const show=i=>{cur=(i+allIt.length)%allIt.length;const it=allIt[cur];$('#lbm').innerHTML=it.v?`<video src="assets/places/v/${it.id}.mp4" poster="assets/places/t/${it.id}.webp" controls autoplay playsinline></video>`:`<img src="assets/places/p/${it.id}.webp" alt="">`;$('#lbc').textContent=`${it.p.name}, ${it.p.state}${it.d?' · '+fmtD(it.d):''}`;lb.classList.add('on')};
+const show=i=>{cur=(i+allIt.length)%allIt.length;const it=allIt[cur];$('#lbm').innerHTML=it.v?`<video src="assets/places/v/${it.id}.mp4" poster="assets/places/t/${it.id}.webp" controls autoplay playsinline onerror="this.outerHTML='<img src=&quot;assets/places/t/${it.id}.webp&quot; alt=&quot;&quot;>'"></video>`:`<img src="assets/places/p/${it.id}.webp" onerror="this.onerror=null;this.src='assets/places/t/${it.id}.webp'" alt="">`;$('#lbc').textContent=`${it.p.name}, ${it.p.state}${it.d?' · '+fmtD(it.d):''}`;lb.classList.add('on')};
 const close=()=>{lb.classList.remove('on');$('#lbm').innerHTML=''};
 document.addEventListener('click',e=>{const t=e.target.closest('.gal .it');if(t)show(allIt.findIndex(x=>x.id===t.dataset.id))});
 lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
