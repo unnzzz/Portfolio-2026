@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v146)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v147)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -359,6 +359,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 .catlab{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:600 11px/1 var(--mono);letter-spacing:.06em;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:999px;padding:4px 8px;transition:opacity .4s;opacity:0}
 .catlab::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;background:var(--card);border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
 .lede.intro{font:400 clamp(24px,2.6vw,32px)/1.15 'Instrument Serif',Georgia,serif;color:var(--ink);margin-top:14px;max-width:22ch}.lede.intro em{font-style:italic;color:var(--pink)}
+.intro-q{margin:16px 0 4px;padding-left:14px;border-left:2px solid var(--pink);max-width:34ch}.intro-q p{margin:0;font:italic 400 clamp(17px,1.5vw,20px)/1.35 'Instrument Serif',Georgia,serif;color:var(--ink)}.intro-q cite{display:block;margin-top:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--mute)}
 </style>
 <main>
  <section class="st" data-stop="hero" id="s-hero"><div class="card hero">
@@ -366,7 +367,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <h1 class="nm"><span>Unnati</span><span>Bukhariya</span></h1>
   <p class="roles2" aria-label="Product, tech and art"><span class="rw" data-cap="decides what gets built">Product</span><i>+</i><span class="rw" data-cap="builds it, end to end">Tech</span><i>+</i><span class="rw" data-cap="films, theatre and design">Art</span></p>
   <p class="cap" id="cap" aria-live="polite">Now: founding PM at WRTH</p>
-  <p class="lede intro">Product manager by day. Theatre director by night. <em>Terrible at picking one.</em></p>
+  <blockquote class="intro-q"><p>It is good to love many things, for therein lies the true strength, and whosoever loves much performs much, and can accomplish much, and what is done in love is well done.</p><cite>Vincent van Gogh</cite></blockquote>
   <div class="hint">Scroll for the tour · drag to look around · pinch or +/− to zoom · click the window for day or night</div>
  </div></section>
 
@@ -3587,5 +3588,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v146): short, catchy intro on the start page; About me drops the hometown and the cats note.
   - 2026-12-16 (v146): the More menu lists each thing once, in three short groups (Things I make, Peek inside, Say hi); Bucket list stays reachable from the notebook tabs.
   - 2026-12-16 (v146): intro line changed to "Product manager by day. Theatre director by night. Terrible at picking one."
+  - 2026-12-16 (v147): the start page shows Van Gogh's "It is good to love many things" quote instead of a tagline.
 -->
 </html>
