@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <!-- Unnati Bukhariya portfolio logo. Author: Unnati Bukhariya. Created 2026-12-16 (v157). -->
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2347"/><stop offset="1" stop-color="#070b18"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+ <path d="M150 170v120c0 52 30 82 78 82 30 0 54-12 70-36v30h60V170h-60v118c0 32-18 52-46 52s-42-18-42-50V170z" fill="#fff"/>
+ <g filter="url(#gl)"><path d="M392 92l15 33 36 4-27 24 8 36-32-19-32 19 8-36-27-24 36-4z" fill="none" stroke="#ff6fc0" stroke-width="12" stroke-linejoin="round"/></g>
+ <circle cx="394" cy="356" r="22" fill="#ff6fc0" filter="url(#gl)"/>
+</svg>
