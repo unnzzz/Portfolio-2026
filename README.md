@@ -164,6 +164,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v141 | Travel log fits the notebook screen with no scrolling; city name removed from the calendar and About me |
 | 2026-12-16 | v142 | Travel log is an open passport (stamps, map, entry stamp per place), bigger photo shapes, no tape; no Places button on the calendar stop |
 | 2026-12-16 | v143 | Locked Starry Night journal cover; reading list books open to reviews; calendar limited to Nov-Dec 2026; sharper travel photos, easier pins, repeats and one photo removed |
+| 2026-12-16 | v144 | Journal padlock is silver and 3D |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

@@ -1,6 +1,7 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v143)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v144)
    Change history:
+   - 2026-12-16 (v144): the journal padlock is silver and three-dimensional (shaded shackle, body, side and keyhole).
    - 2026-12-16 (v143): the calendar stays on November and December 2026 (arrows stop at both ends).
    - 2026-12-16 (v143): the journal is locked for visitors: a Starry Night cover in simple shapes, a strap and padlock,
      and a note that it unlocks soon.
@@ -76,7 +77,26 @@ const STARRY=`<svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" ar
 </svg>`;
 function renderLocked(){body.innerHTML=`<div class="nb-hd"><div><h2>Journal</h2><p>Some pages are just for me, for now.</p></div></div>
  <div class="jl"><div class="jl-book"><div class="jl-art">${STARRY}</div><div class="jl-label"><b>Journal</b><span>Unnati Bukhariya</span></div>
-  <div class="jl-strap"><div class="jl-lock" role="img" aria-label="Locked"><svg viewBox="0 0 60 70"><path d="M16 30V20a14 14 0 0 1 28 0v10" fill="none" stroke="#b8902e" stroke-width="7"/><rect x="6" y="28" width="48" height="38" rx="8" fill="#e2b84a"/><rect x="6" y="28" width="48" height="38" rx="8" fill="none" stroke="#9c7622" stroke-width="2"/><circle cx="30" cy="44" r="5" fill="#6b4f14"/><path d="M28 47h4l1 10h-6z" fill="#6b4f14"/></svg></div></div></div>
+  <div class="jl-strap"><div class="jl-lock" role="img" aria-label="Locked"><svg viewBox="0 0 80 100">
+ <defs>
+  <linearGradient id="jl-sh" x1="0" x2="1"><stop offset="0" stop-color="#6f757d"/><stop offset=".25" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#b9bec5"/><stop offset=".75" stop-color="#e3e6ea"/><stop offset="1" stop-color="#5d636b"/></linearGradient>
+  <linearGradient id="jl-bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafbfc"/><stop offset=".35" stop-color="#c9cdd3"/><stop offset=".6" stop-color="#9aa0a8"/><stop offset="1" stop-color="#5b6168"/></linearGradient>
+  <linearGradient id="jl-side" x1="0" x2="1"><stop offset="0" stop-color="#7d838b"/><stop offset="1" stop-color="#3f444a"/></linearGradient>
+  <radialGradient id="jl-kh" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#1c1f23"/><stop offset="1" stop-color="#05060a"/></radialGradient>
+ </defs>
+ <ellipse cx="40" cy="95" rx="30" ry="4" fill="rgba(0,0,0,.35)"/>
+ <path d="M20 46V30a20 20 0 0 1 40 0v16" fill="none" stroke="#4a4f55" stroke-width="11" stroke-linecap="round"/>
+ <path d="M20 46V30a20 20 0 0 1 40 0v16" fill="none" stroke="url(#jl-sh)" stroke-width="9" stroke-linecap="round"/>
+ <path d="M23 30a17 17 0 0 1 17-17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+ <path d="M66 46h4a4 4 0 0 1 4 4v34a8 8 0 0 1-8 8h-2z" fill="url(#jl-side)"/>
+ <rect x="8" y="44" width="60" height="48" rx="9" fill="url(#jl-bd)"/>
+ <rect x="8.5" y="44.5" width="59" height="47" rx="8.5" fill="none" stroke="#4d5359" stroke-width="1"/>
+ <rect x="12" y="48" width="52" height="8" rx="4" fill="#fff" opacity=".55"/>
+ <path d="M14 86h48" stroke="#3f444a" stroke-width="1.5" opacity=".5"/>
+ <circle cx="38" cy="64" r="6.5" fill="url(#jl-kh)"/><path d="M35 68h6l2 13h-10z" fill="url(#jl-kh)"/>
+ <circle cx="36.5" cy="62.5" r="1.6" fill="#fff" opacity=".35"/>
+ <circle cx="14" cy="88" r="1.3" fill="#5b6168"/><circle cx="62" cy="88" r="1.3" fill="#5b6168"/><circle cx="14" cy="50" r="1.3" fill="#8a9098"/><circle cx="62" cy="50" r="1.3" fill="#8a9098"/>
+</svg></div></div></div>
  <p class="jl-note">Journal unlocks soon.</p></div>`}
 function renderJournal(){if(!S.owner)return renderLocked();const E=entries(),N=npages();if(S.page>N)S.page=N;const [l,r]=spread(S.page);
  body.innerHTML=`<div class="nb-hd"><div><h2>Journal</h2><p>Flip through with the arrows, your arrow keys or a swipe.</p></div>${S.owner?'<button class="nb-btn" data-new>+ New entry</button>':''}</div>
