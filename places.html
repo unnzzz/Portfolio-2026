@@ -1,12 +1,13 @@
 <!doctype html>
 <!--
   Places I've been: every trip pinned on a map, with all the photos and videos from it.
-  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v157)
+  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v159)
   Change history:
   - 2026-12-16 (v135): Page created. Locations read from each photo's and video's GPS data; photos and videos grouped
                        into 14 places; a canvas where every photo is a tile that gathers on the map or into a heart,
                        star, "hi!", camera, spiral or timeline; each place has its photos and videos (videos play on hover). Shapes flow on their own (no buttons), including India with
                        Indore, her hometown.
+  - 2026-12-16 (v159): map pin labels use the site's sans font in small rounded tags.
   - 2026-12-16 (v143): map pins are easier to click (nearest pin within a wider reach); bigger photos are drawn from
     the sharper sheets; one more photo and 13 repeats removed (places.json).
   - 2026-12-16 (v142): the travel log is an open passport: holder and hometown, rubber stamps for the totals, the map
@@ -225,11 +226,12 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;const now=performan
  if(sel){x.save();stamp(x,W-110,118,58,INK[D.places.indexOf(sel)%INK.length],'admitted',sel.state.split(' · ')[0],fmtM(sel.from)||'entry','c',-.22);x.restore()}
  x.textAlign='center';x.font='600 11px "Instrument Sans",sans-serif';x.fillStyle='#6c6670';x.fillText(capT.toUpperCase(),FX+(W-FX)/2,H-40);
  /* pins */
- x.textAlign='center';D.places.forEach(p=>{const [px,py]=pinXY(p),on=sel===p||hovPin===p,R=on?10:7.5,cy=py-R*1.7;
+ x.textAlign='center';const LBL=[];D.places.forEach(p=>{const [px,py]=pinXY(p),on=sel===p||hovPin===p,R=on?10:7.5,cy=py-R*1.7;
   x.globalAlpha=sel&&!on?.5:1;x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(px,py+1,R*.7,R*.25,0,0,7);x.fill();
   x.fillStyle=on?'#c63d32':'#e8574a';x.beginPath();x.arc(px,cy,R,Math.PI*.82,Math.PI*.18);x.lineTo(px,py);x.closePath();x.fill();
   x.fillStyle='#fff';x.beginPath();x.arc(px,cy,R*.4,0,7);x.fill();x.globalAlpha=1;
-  if(on||(!sel&&p.items.length>25)){x.font='700 17px Caveat,"Instrument Sans",cursive';const w=x.measureText(p.name).width+14;x.fillStyle='#fff';x.beginPath();x.roundRect(px-w/2,cy-R-27,w,21,8);x.fill();x.fillStyle='#1d1b20';x.fillText(p.name,px,cy-R-11)}});
+  if(on||(!sel&&p.items.length>25))LBL.push([p.name,px,cy-R])});
+ LBL.forEach(([n,px,ty])=>{x.font='600 12px "Instrument Sans",Inter,sans-serif';const w=x.measureText(n).width+16;x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.roundRect(px-w/2,ty-24,w,20,10);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(px-w/2,ty-26,w,20,10);x.fill();x.fillStyle='#1d1b20';x.fillText(n,px,ty-12)});
  x.font='600 11px "Instrument Sans",sans-serif';x.fillStyle='#24407a';x.textAlign='left';x.fillText(sel?'Click another pin, or empty map to see everything':'Click a pin to open that page',MX-6,MY+610*MS+44);
  if(!sel&&SEQ[si][0]==='india'){const ix=FCX+(INDORE[0]-W/2)*FS,iy=H/2+(INDORE[1]-H/2)*FS;x.fillStyle='#e0342b';x.beginPath();x.arc(ix,iy-20,7,0,7);x.fill();x.fillStyle='rgba(255,255,255,.95)';x.font='600 13px "Instrument Sans",sans-serif';x.textAlign='center';const w=x.measureText('Indore').width+14;x.beginPath();x.roundRect(ix-w/2,iy-50,w,21,10);x.fill();x.fillStyle='#1d1b20';x.fillText('Indore',ix,iy-35)}}
 frame();
