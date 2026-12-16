@@ -173,6 +173,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v150 | Computer is research only (MemoAR, Rizz & Fall); poems and essays on the bookshelf (My poems, My essays) with Substack coming soon; no resume button on the Research stop |
 | 2026-12-16 | v151 | MemoAR last in the project list; All projects filters fixed |
 | 2026-12-16 | v152 | MemoAR cover image shows on its project card |
+| 2026-12-16 | v153 | Bucket list filled from her notebooks: 2027, things to do (grouped, rewritten as an adult), places to see |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

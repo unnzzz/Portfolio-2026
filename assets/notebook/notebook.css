@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v145)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v153)
    Change history:
+   - 2026-12-16 (v153): bucket list tabs, groups and two columns.
    - 2026-12-16 (v145): journal with thickness: back cover, page edge, strap over the edge, lock on the edge.
    - 2026-12-16 (v144): silver 3D padlock and a metal clasp on the strap.
    - 2026-12-16 (v143): locked journal cover (.jl-*).
@@ -207,3 +208,15 @@
 #nb .jl-lock svg{width:100%;height:100%}#nb .jl-wrap:hover .jl-lock{animation:jl-shake .5s}
 @keyframes jl-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
 #nb .jl-note{margin:0;font:700 34px/1 Caveat,cursive;color:#fff}
+
+/* (v153) bucket list: tabs, groups, two columns */
+#nb .bk-tabs{display:flex;gap:8px;justify-content:center;margin:0 0 18px;flex-wrap:wrap}
+#nb .bk-tabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 Inter,sans-serif}
+#nb .bk-tabs button.on{background:#fdf7e8;color:#2a2522}
+#nb .bk{max-width:980px}
+#nb .bk h4{font:700 30px/1 Caveat,cursive;color:#3a6fd6;margin:22px 0 6px;background:#fdf7e8;display:inline-block;padding-right:8px}
+#nb .bk-cols{columns:2;column-gap:40px}#nb .bk-cols .bk-it{break-inside:avoid}
+#nb .bk-it{font-size:22px;line-height:1.35;min-height:40px;align-items:flex-start;padding-top:6px}#nb .bk-it .box{margin-top:4px}
+#nb .bk-been{font:400 22px/1.4 'Patrick Hand',Caveat,cursive;color:#2f9a5a;margin:0 0 10px;background:#fdf7e8;display:inline}
+@media(max-width:760px){#nb .bk-cols{columns:1}#nb .bk-it{font-size:19px}}
+#nb .bk h3,#nb .bk h4{display:table}#nb .bk-been{display:table;margin-bottom:14px}
