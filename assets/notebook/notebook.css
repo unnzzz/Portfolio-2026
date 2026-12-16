@@ -106,3 +106,14 @@
 .nb-form .err{color:#c8432b;font-size:13px;margin:0}
 @media(max-width:860px){.book{aspect-ratio:auto;height:auto}.book .nbp{position:relative;width:100%;height:auto;min-height:420px;border-radius:16px!important}.book .nbp.nl{margin-bottom:12px}.leaf{display:none}.nbp-in{position:relative}.pols{height:300px}.j-text{max-height:none}
  .cal{grid-template-columns:1fr;padding:16px}.cal-side{display:none}.cal-wd{font-size:12px}.cal-d b{font-size:12px}.trips{grid-template-columns:1fr}.nb-tabs button{padding:0 10px;font-size:12.5px}.bk{padding:30px 22px 30px 50px}}
+
+/* (v119) closed book sits centred; the cover swings open */
+.book{transition:transform .85s cubic-bezier(.45,.05,.2,1)}.book.closed{transform:translateX(-25%)}
+.book .nbp.nghost{background:transparent!important;box-shadow:none!important}
+.book.closed .ncover{cursor:pointer}.book.closed .ncover:hover{filter:brightness(1.05)}
+.ninside{background:#2f49b8!important;color:#fff}.ninside .nbp-in{display:grid;place-items:center;text-align:center}
+.j-own-name{font:600 15px/1.4 Inter,sans-serif;opacity:.85}.j-own-name b{display:block;font:700 54px/1 Caveat,cursive;margin-top:6px}
+.ninside .j-empty{color:#fff;opacity:.75}
+.pol.ph{display:grid;place-items:center;background:#fffdf7}.pol.ph span{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b8afa0}
+.j-text.ph{opacity:.55;font-style:italic}
+@media(max-width:860px){.book.closed{transform:none}.book .nbp.nghost{display:none}}

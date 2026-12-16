@@ -2,14 +2,16 @@
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
    Change history:
    - 2026-12-15: Created. Entries live in the artifact's shared db (only the owner can write); on GitHub Pages it
-                 reads assets/notebook/notebook.json. Photos are uploaded with the assets capability. */
+                 reads assets/notebook/notebook.json. Photos are uploaded with the assets capability.   - 2026-12-15 (v119): Journal starts closed and opens when you tap the cover; inside cover and a hello page;
+                 blank dated pages to flip through until real entries are added.
+   */
 (()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{u=String(u||'');return /^https:\/\//.test(u)||/^\/_blob\//.test(u)||/^assets\//.test(u)?u:''};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
-const S={db:null,assets:null,owner:false,data:{journal:[],bucket:[],trips:[],days:[]},tab:'journal',page:-1,cal:null,pick:null};
+const S={db:null,assets:null,owner:false,data:{journal:[],bucket:[],trips:[],days:[]},tab:'journal',page:-2,cal:null,pick:null};
 const today=new Date();S.cal={y:today.getFullYear(),m:today.getMonth()};
 const root=document.createElement('div');root.id='nb';root.setAttribute('role','dialog');root.setAttribute('aria-label','Notebook');document.body.appendChild(root);
 root.innerHTML=`<div class="nb-top"><button data-nb-close>← Back to the room</button><div class="nb-tabs">${[['journal','Journal'],['calendar','Calendar'],['bucket','Bucket list'],['trips','Trips']].map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('')}</div><span class="nb-own" hidden>Editing as Unnati</span></div><div class="nb-wrap" id="nbBody"></div>`;
@@ -25,15 +27,24 @@ function pageHTML(kind,e,side){
  const f=fmt(e.date);
  if(kind==='pics'){const P=pics(e);return `<div class="nbp ${side} ngrid"><div class="nbp-in"><div class="j-date">${esc(f.nice)}</div><div class="j-day">${esc(f.wd)}</div><div class="pols">${P.slice(0,3).map((u,k)=>`<figure class="pol p${k}"><img loading="lazy" src="${esc(u)}" alt=""></figure>`).join('')||'<span class="stk" style="left:30%;top:30%">✿ no photos today ✿</span>'}</div></div></div>`}
  return `<div class="nbp ${side} nlined"><div class="nbp-in"><div class="j-title">${esc(e.title||'Untitled')}</div><div class="j-text">${esc(e.text||'')}</div>${S.owner?`<div class="j-own"><button data-edit="${esc(e.id)}">Edit</button><button data-del="journal/${esc(e.id)}">Delete</button></div>`:''}</div></div>`}
-function spread(i){const E=entries();if(i<0)return [pageHTML('inside',null,'nl'),pageHTML('cover',null,'nr')];if(i>=E.length)return [pageHTML('blank',null,'nl'),pageHTML('blank',null,'nr')];return [pageHTML('pics',E[i],'nl'),pageHTML('text',E[i],'nr')]}
-function renderJournal(){const E=entries();if(S.page>=E.length)S.page=E.length-1;const [l,r]=spread(S.page);
+/* (v119) the journal starts closed; open the cover, then flip. Without entries yet it shows blank dated pages. */
+const PH=[['January','A new notebook. First page, first line.'],['March','Things I want to remember from this year.'],['June','Notes from the road, tickets, little drawings.']];
+function phPages(i,side){const [m,t]=PH[i];return side==='nl'?`<div class="nbp nl ngrid"><div class="nbp-in"><div class="j-date">${m} 2026</div><div class="j-day">soon</div><div class="pols"><figure class="pol p0 ph"><span>photo</span></figure><figure class="pol p1 ph"><span>photo</span></figure></div></div></div>`:`<div class="nbp nr nlined"><div class="nbp-in"><div class="j-title">${esc(t)}</div><div class="j-text ph">This page is still blank. Come back soon ✿</div></div></div>`}
+const npages=()=>{const n=entries().length;return n||PH.length};
+function spread(i){const E=entries();
+ if(i<=-2)return ['<div class="nbp nl nghost"></div>',pageHTML('cover',null,'nr')];
+ if(i===-1)return [`<div class="nbp nl ninside"><div class="nbp-in"><div class="j-own-name">this journal belongs to<br><b>unnati</b></div><div class="j-empty">if found, please return ✿</div></div></div>`,`<div class="nbp nr nlined"><div class="nbp-in"><div class="j-title">hi, you found my journal</div><div class="j-text">Days, photos and small things I want to keep. Flip with the arrows, your arrow keys or a swipe.</div></div></div>`];
+ if(i>=npages())return [pageHTML('blank',null,'nl'),pageHTML('blank',null,'nr')];
+ if(!E.length)return [phPages(i,'nl'),phPages(i,'nr')];
+ return [pageHTML('pics',E[i],'nl'),pageHTML('text',E[i],'nr')]}
+function renderJournal(){const E=entries(),N=npages();if(S.page>N)S.page=N;const [l,r]=spread(S.page);
  body.innerHTML=`<div class="nb-hd"><div><h2>Journal</h2><p>Flip through with the arrows, your arrow keys or a swipe.</p></div>${S.owner?'<button class="nb-btn" data-new>+ New entry</button>':''}</div>
- <div class="book" id="book">${l}${r}</div>
- <div class="j-ctl"><button data-turn="-1" aria-label="Previous page" ${S.page<0?'disabled':''}>‹</button><span>${S.page<0?'Cover':`${S.page+1} / ${E.length}`}</span><button data-turn="1" aria-label="Next page" ${S.page>=E.length-1?'disabled':''}>›</button></div>`}
+ <div class="book${S.page<=-2?' closed':''}" id="book">${l}${r}</div>
+ <div class="j-ctl"><button data-turn="-1" aria-label="Previous page" ${S.page<=-2?'disabled':''}>‹</button><span>${S.page<=-2?'Tap the cover to open':S.page===-1?'Inside cover':S.page>=N?'The end':`${S.page+1} / ${N}`}</span><button data-turn="1" aria-label="Next page" ${S.page>=N?'disabled':''}>›</button></div>`}
 let turning=false;
-function turn(d){const E=entries();const to=S.page+d;if(turning||to<-1||to>E.length-1)return;
+function turn(d){const to=S.page+d;if(turning||to<-2||to>npages())return;
  if(matchMedia('(max-width:860px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches){S.page=to;renderJournal();return}
- turning=true;const book=$('#book');const cur=spread(S.page),nxt=spread(to);const leaf=document.createElement('div');
+ turning=true;const book=$('#book');if(S.page<=-2||to<=-2)book.classList.toggle('closed',to<=-2);const cur=spread(S.page),nxt=spread(to);const leaf=document.createElement('div');
  if(d>0){leaf.className='leaf fw';leaf.innerHTML=cur[1].replace('nbp nr','nbp nfront')+nxt[0].replace('nbp nl','nbp nback');book.querySelector('.nbp.nr').outerHTML=nxt[1]}
  else{leaf.className='leaf bw';leaf.innerHTML=cur[0].replace('nbp nl','nbp nfront')+nxt[1].replace('nbp nr','nbp nback');book.querySelector('.nbp.nl').outerHTML=nxt[0]}
  book.appendChild(leaf);requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('go')));
@@ -86,6 +97,7 @@ root.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('[data-nb-close]')){close();return}
  const tab=t.closest('[data-tab]');if(tab){S.tab=tab.dataset.tab;S.pick=null;render();return}
  const tr=t.closest('[data-turn]');if(tr){turn(+tr.dataset.turn);return}
+ if(S.tab==='journal'&&S.page<=-2&&t.closest('#book .ncover')){turn(1);return}
  if(t.closest('[data-new]')){entryForm(null);return}
  const ed=t.closest('[data-edit]');if(ed){entryForm(S.data.journal.find(x=>x.id===ed.dataset.edit));return}
  const del=t.closest('[data-del]');if(del){if(!S.db)return;if(!del.dataset.armed){del.dataset.armed=1;const o=del.textContent;del.textContent='Sure? tap again';setTimeout(()=>{if(del.isConnected){delete del.dataset.armed;del.textContent=o}},3000);return}try{await S.db.doc(del.dataset.del).delete()}catch(err){}return}

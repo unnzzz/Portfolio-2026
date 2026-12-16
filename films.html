@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Films and stage: Unnati Bukhariya's short films and the QuickSCRIPTS plays she directed and wrote.
-  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v111)
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v119)
   Change history:
   - 2026-12-15: Page created with the films and plays from the Readymag portfolio (YouTube embeds, click to play).
   - 2026-12-15: Restyled with a cinema feel (marquee, showreel screen, film strip, ticket stubs).
@@ -9,6 +9,7 @@
                        the same top bar, a big serif title with the yellow hand-drawn underline, filter chips, and every
                        film and play as a coloured folder with a film frame peeking out (like the projects page).
                        A folder opens a clean player panel with the details, prev/next and a YouTube link.
+  - 2026-12-15 (v119): Retro yellow cursor; Projects link goes through the room.
 -->
 <html lang="en">
 <head>
@@ -88,6 +89,12 @@ h2{font:400 clamp(34px,4vw,48px)/1 var(--serif);margin:70px 0 6px}
 @media(max-width:860px){.pv-card{grid-template-columns:1fr}.pv-tx h3{font-size:32px}}
 @media(max-width:560px){.top{padding:12px 14px}.nav{display:none}.wrap{padding:18px 14px 70px}.grid{grid-template-columns:1fr;gap:34px}.fold{aspect-ratio:1/1.08}.pv{padding:10px}}
 @media(prefers-reduced-motion:reduce){.fold,.frame,.fd-front{transition:none}}
+
+/* (v119) retro Y2K yellow cursor (replaces the dot-and-ring cursor) */
+#cur,#ring{display:none!important}
+@media (pointer:fine){html,html *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2732%27%20viewBox%3D%270%200%2028%2032%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M4%203v22l6-6%204%209%204-2-4-9h8z%27%20fill%3D%27%23141418%27%20transform%3D%27translate%282%202%29%27/%3E%3Cpath%20d%3D%27M3%202v22l6-6%204%209%204-2-4-9h8z%27%20fill%3D%27%23ffd400%27%20stroke%3D%27%23141418%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27miter%27/%3E%3C/svg%3E") 3 2,auto!important}
+ a,a *,button,button *,[role=button],[role=button] *,label,select,summary,.sp,.pj-card,.fold,[data-to],[data-ubx],[data-notebook],canvas[style*="pointer"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M3%202v22l6-6%204%209%204-2-4-9h8z%27%20fill%3D%27%23ffd400%27%20stroke%3D%27%23141418%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M25%203l1.6%203.4L30%208l-3.4%201.6L25%2013l-1.6-3.4L20%208l3.4-1.6z%27%20fill%3D%27%23ff4fa3%27%20stroke%3D%27%23141418%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") 3 2,pointer!important}
+ input,textarea,[contenteditable]{cursor:text!important}#slCanvas{cursor:crosshair!important}}
 </style>
 </head>
 <body>

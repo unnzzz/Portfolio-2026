@@ -138,4 +138,6 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v115 | Rizz & Fall contents rail; folder tab fix; Events we ran (WRTH MRKT flyers) in the Events Platform case study |
 | 2026-12-15 | v116 | Removed the Events we ran flyer section |
 | 2026-12-15 | v117 | Events Platform in green; Projects in the menu shows the room folders, then the all-projects page |
+| 2026-12-15 | v118 | Events Platform contents rail shortened to 10 entries |
+| 2026-12-15 | v119 | Tinder Circles 4th file, Goal-Digger last, Imprint/Applynk removed; bigger covers; chips in night mode; Goal-Digger videos cropped; cactus; spinning record + Spotify; book spines + reading list + Substack; journal opens and flips; printer resume; signable slate; current obsessions; Y2K cursor |
 | 2026-12-14 | v99: letter stickers removed from the project folders |

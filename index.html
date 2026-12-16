@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v117)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v119)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -27,6 +27,7 @@ a{color:var(--cyan)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/notebook/notebook.css">
+<link rel="stylesheet" href="assets/extras/extras.css">
 </head>
 <body>
 
@@ -284,6 +285,12 @@ nav a:hover{opacity:1}nav a.on{opacity:1}
 @media (pointer:fine){html.hascur,html.hascur *{cursor:none!important}}
 @media (pointer:coarse),(prefers-reduced-motion:reduce){#cur,#ring{display:none}}
 @media (prefers-reduced-motion:reduce){.st .nm span,.w>span{transform:none!important;clip-path:none!important}}
+
+/* (v119) retro Y2K yellow cursor (replaces the dot-and-ring cursor) */
+#cur,#ring{display:none!important}
+@media (pointer:fine){html.hascur,html.hascur *,html,html *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2732%27%20viewBox%3D%270%200%2028%2032%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M4%203v22l6-6%204%209%204-2-4-9h8z%27%20fill%3D%27%23141418%27%20transform%3D%27translate%282%202%29%27/%3E%3Cpath%20d%3D%27M3%202v22l6-6%204%209%204-2-4-9h8z%27%20fill%3D%27%23ffd400%27%20stroke%3D%27%23141418%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27miter%27/%3E%3C/svg%3E") 3 2,auto!important}
+ a,a *,button,button *,[role=button],[role=button] *,label,select,summary,.sp,.pj-card,.fold,[data-to],[data-ubx],[data-notebook],canvas[style*="pointer"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M3%202v22l6-6%204%209%204-2-4-9h8z%27%20fill%3D%27%23ffd400%27%20stroke%3D%27%23141418%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M25%203l1.6%203.4L30%208l-3.4%201.6L25%2013l-1.6-3.4L20%208l3.4-1.6z%27%20fill%3D%27%23ff4fa3%27%20stroke%3D%27%23141418%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") 3 2,pointer!important}
+ input,textarea,[contenteditable]{cursor:text!important}#slCanvas{cursor:crosshair!important}}
 </style>
 <style>
 /* ---- v14: smaller panels so the room shows, editorial serif for the name and titles, no outline ---- */
@@ -340,6 +347,8 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 
  <section class="st" data-stop="projects" data-proj="2" id="s-proj-3"><div class="card pc" id="pc2"></div></section>
 
+ <section class="st" data-stop="projects" data-proj="3" id="s-proj-4"><div class="card pc" id="pc3"></div></section>
+
  <section class="st" data-stop="projects" data-proj="all" id="s-projects-all"><div class="card"><p class="k">All projects</p><h2>Everything in the folders</h2><p>Every project on one clean page, with a short summary and a link to each case study.</p><button class="btn" data-grid>See all projects →</button><div class="plist" id="pall" hidden></div></div></section>
 
  <section class="st" data-stop="achievements" id="s-achievements"><div class="card">
@@ -354,11 +363,11 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="computer" id="s-computer"><div class="card">
-  <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div>
+  <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div><button class="btn ghost" data-ubx="resume" style="margin-top:12px">🖨 Print my resume</button>
  </div></section>
 
  <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
-  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: flip through my journal, my bucket list and the places I've been.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Trips map</button></div>
+  <p class="k">The bookshelf</p><h2>Journal and books</h2><p>Diaries on the top shelf: flip through my journal, my bucket list and the places I've been. The middle shelf holds what I read this year.</p><div class="nbbtns"><button class="btn" data-notebook="journal">Open my journal</button><button class="btn ghost" data-notebook="bucket">Bucket list</button><button class="btn ghost" data-notebook="trips">Trips map</button><button class="btn ghost" data-ubx="reading">Reading list</button></div>
  </div></section>
 
  <section class="st" data-stop="movies" id="s-movies"><div class="card">
@@ -370,11 +379,11 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="film" id="s-film"><div class="card">
-  <p class="k">More about me · Films</p><h2>Films and stage</h2><p>Two short films shot, edited and directed in 24 and 48 hours, and five QuickSCRIPTS plays I directed or wrote.</p><a class="btn" href="films.html">Watch films &amp; plays →</a><p class="note">Click the camera to take a photo.</p>
+  <p class="k">More about me · Films</p><h2>Films and stage</h2><p>Two short films shot, edited and directed in 24 and 48 hours, and five QuickSCRIPTS plays I directed or wrote.</p><a class="btn" href="films.html">Watch films &amp; plays →</a> <button class="btn ghost" data-ubx="slate">Sign the slate</button><p class="note">Click the camera to take a photo, or the slate to write on it.</p>
  </div></section>
 
  <section class="st" data-stop="hobbies" id="s-hobbies"><div class="card">
-  <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my bed is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button><div class="rows" id="hob"></div>
+  <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my bed is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button> <button class="btn ghost" data-ubx="obsessions">Current obsessions</button><div class="rows" id="hob"></div>
  </div></section>
 
  <section class="st" data-stop="photos" id="s-photos"><div class="card">
@@ -391,7 +400,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="music" id="s-music"><div class="card">
-  <p class="k">Music</p><h2>On repeat</h2><p>My top songs this week. Pick one and the record spins.</p><div class="spot"><div class="spot-h"><span>#</span><span>Title</span><span>⏱</span></div><div id="pl"></div></div>
+  <p class="k">Music</p><h2>On repeat</h2><p>My top songs this week. Pick one: the record spins, its cover goes on the label and Spotify's player loads below.</p><div class="spot"><div class="spot-h"><span>#</span><span>Title</span><span>⏱</span></div><div id="pl"></div></div>
  </div></section>
 
  <section class="st" data-stop="games" id="s-games"><div class="card">
@@ -1132,6 +1141,19 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 @media(max-width:860px){.stg{grid-template-columns:1fr;gap:22px;padding:30px 0 0 24px;border-radius:22px;min-height:0}.stg-t{padding:0 24px 0 0;max-width:none}.stg-t h3{font-size:28px}.stg.two .stg-m{flex-direction:column;gap:10px}.cs-demo iframe{height:78vh}}
 /* (v115) folder tab sits flush with the folder body (it stuck out 2px once the outlines were removed) */
 .fd-back{border:0!important;border-radius:0 22px 22px 22px!important}.fd-back::before{left:0!important;top:calc(-11% + 1px)!important;border:0!important}
+/* (v119) Goal-Digger phone videos: cropped to the phone, corners rounded so no white shows */
+video[poster*="video/gd-"],img[src*="video/gd-"]{border-radius:12% / 5.7%!important;background:transparent!important;object-fit:contain}
+.cs-fig:has(video[poster*="video/gd-"]),.f-m:has(video[poster*="video/gd-"]),.cs-fig:has(img[src*="video/gd-"]),.f-m:has(img[src*="video/gd-"]){background:transparent!important;box-shadow:none!important;border:0!important}
+/* (v119) category chips stay readable in night mode */
+.f-cats span{color:#141418!important}
+/* (v119) all-projects page: much bigger cover in each folder */
+.pj-card.fold{aspect-ratio:1/1.32!important}
+.fd-papers{top:0!important;left:4%!important;right:4%!important;height:62%!important}
+.pp.pp-cover{width:100%!important;left:0!important;aspect-ratio:16/11!important;top:0!important}
+.fd-back{top:20%!important}
+.fd-front{height:50%!important}
+.pj-card.fold:hover .pp.pp-cover{transform:translateY(-6%) rotate(-1deg)!important}
+#spEmbed iframe{display:block;margin-top:12px;border-radius:12px;border:0}.sp-open{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:inherit}
 /* (v107) all-projects page: category chips under each title */
 .pp.pp-cover{width:88%;aspect-ratio:3/2;top:0}
 .pj-card.fold:hover .pp.pp-cover{transform:translateY(-10%) rotate(-1deg)}
@@ -1305,7 +1327,7 @@ function drawID(x,w,h,e){const r=h*.06;x.clearRect(0,0,w,h);x.save();x.beginPath
 const RMI=(n,w=1400)=>`https://i-p.rmcdn.net/688a7e81e8c7bb876f833a20/5721270/${n}?w=${w}&e=webp&nll=true`;
 const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/playlist.m3u8`,poster:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/poster.jpg`});
 const LV=n=>({mp4:`assets/video/${n}.mp4`,poster:`assets/video/${n}.jpg`});
-const SHOWN=3;/* (v107) only events, arc and rizz & fall get a stop in the room */const FINISHED=6;/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
+const SHOWN=4;/* (v119) events, arc, rizz & fall and tinder circles get a stop in the room */const FINISHED=6;const WIP=new Set(['rerouted']);/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
 const PROJ=[
  {id:'eo-platform',t:'Events Platform',full:'WRTH Events Platform: organizer app + vendor portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder · designer',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#4c9a5e',cat:['PM','Design','Data'],
   hi:['Founding PM, product builder and designer: zero to core-complete in two months','Designed the organizer platform and the vendor portal end to end','6 live events, 5 large-scale organizers, 500+ vendors, 20,000+ attendees','Grounded in 26 organizer interviews, 30 vendor interviews and 4 focus groups'],
@@ -1322,35 +1344,35 @@ const PROJ=[
     quote:'One platform as the single system of record for every event.'},
    {h:'The problem',nav:'Problem',media:[{img:'assets/img/eo/gfx/before-after.svg',cap:'Before and after: five disconnected tools vs one system of record'}],p:['An organizer running a 150-vendor card show juggles a ticketing site, a CRM, spreadsheets of vendors and booths, email threads about payments, and every vendor\'s own card reader. When the doors close, nobody can say what sold, for how much, or who still needs paying.','Vendors had it no better: invites by email, payments set up somewhere else, inventory in a spreadsheet, no idea what to do next. For WRTH, it meant the most valuable resale data in the market was invisible.'],
     feat:[['Organizers','Need one place to plan, invite vendors, run the floor and settle up, without learning five tools.'],['Vendors','Need to get set up to take payments fast, know their booth, and get paid in full.'],['Attendees','Need tickets that work at the door and checkout that is quick on a busy floor.']]},
-   {h:'What the platform solves',nav:'Solves',media:[{img:'assets/img/eo/events.webp',cap:'Every event in one place'},{img:'assets/img/eo/settle.webp',cap:'Close the event with one set of numbers'}],p:['Collectibles events are a cash-heavy, offline economy. Before WRTH, the business of a show lived in five places that never talked to each other, so the people running it were flying blind and the people selling at it were guessing.'],
+   {h:'What the platform solves',nav:'Solves',sub:1,media:[{img:'assets/img/eo/events.webp',cap:'Every event in one place'},{img:'assets/img/eo/settle.webp',cap:'Close the event with one set of numbers'}],p:['Collectibles events are a cash-heavy, offline economy. Before WRTH, the business of a show lived in five places that never talked to each other, so the people running it were flying blind and the people selling at it were guessing.'],
     feat:[['No system of record','Tickets, vendors, booths, inventory and payments sat in separate tools and spreadsheets. WRTH puts the whole event in one place.'],['Invisible sales','Cash and vendors\' own card readers meant nobody knew what sold or for how much. Every sale now lands in one live GMV number.'],['No trusted price','Collectibles prices swing; vendors and organizers had no shared reference. Live market pricing now sits beside every item.'],['Vendor onboarding by email','Invites, payment setup and tax forms were chased by hand. Vendors now get one guided flow from invite to ready-to-sell.'],['Settling up took weeks','Fees, booth rent and payouts were reconciled after the fact. The event now closes with one set of numbers and Stripe payouts.'],['Staff paid off-platform','Event staff hours were tracked separately. Shifts and clocked hours now flow to the organizer\'s payroll in Gusto.']]},
-   {h:'Research: who I talked to',nav:'Research',media:[{img:'assets/img/eo/gfx/research.svg'}],p:['Before and between events I spent most of my time with the people who run and sell at these shows. Every feature on the roadmap traces back to something we heard more than once.'],
+   {h:'Research: who I talked to',nav:'Research & process',media:[{img:'assets/img/eo/gfx/research.svg'}],p:['Before and between events I spent most of my time with the people who run and sell at these shows. Every feature on the roadmap traces back to something we heard more than once.'],
     stats:[['26','event organizer interviews'],['30','vendor interviews'],['4','focus groups'],['56','one-on-one interviews in total']],
     feat:[['Organizers','How they plan a show today, which tools they juggle, where money and time leak, and what they need to see on show day.'],['Vendors','How they get invited, set up payments, price and track inventory, and get paid after the doors close.'],['Focus groups','Mixed sessions to test flows and the dashboard with organizers and vendors in the same room, so both sides used the same words for the same thing.']]},
-   {h:'How we prioritized',nav:'Priorities',media:[{img:'assets/img/eo/gfx/priorities.svg',cap:'How features landed on the impact vs effort matrix'}],p:['We were a small team with a live event always on the calendar, so the hardest product call was deciding what was absolutely critical. I scored features with RICE, plotted them on an impact vs effort matrix, and then cut the list against the next event date: if a show could not run without it, it shipped first.'],
+   {h:'How we prioritized',nav:'Priorities',sub:1,media:[{img:'assets/img/eo/gfx/priorities.svg',cap:'How features landed on the impact vs effort matrix'}],p:['We were a small team with a live event always on the calendar, so the hardest product call was deciding what was absolutely critical. I scored features with RICE, plotted them on an impact vs effort matrix, and then cut the list against the next event date: if a show could not run without it, it shipped first.'],
     feat:[['RICE','Reach, impact, confidence and effort scores for every request from interviews, sales and customer success.'],['Impact vs effort','Quick wins went into the next event; big bets were split into the smallest piece a real show could use.'],['Live-event deadlines','The next event date was the final filter. Anything an organizer did not need to open the doors waited.']],
     quote:'If a show cannot run without it, it ships first. Everything else waits for the next event.'},
-   {h:'The team',nav:'Team',media:[{img:'assets/img/eo/gfx/team.svg'}],p:['I worked with one senior PM, the engineering team, sales, and customer success and outreach. Sales and customer success brought organizers and vendors to the table and fed requests back; engineering built straight from my specs and designs; the senior PM and I shared the roadmap.'],
+   {h:'The team',nav:'Team',sub:1,media:[{img:'assets/img/eo/gfx/team.svg'}],p:['I worked with one senior PM, the engineering team, sales, and customer success and outreach. Sales and customer success brought organizers and vendors to the table and fed requests back; engineering built straight from my specs and designs; the senior PM and I shared the roadmap.'],
     feat:[['Senior PM','Shared roadmap and prioritization calls.'],['Engineering','Built from field-level specs, designs and acceptance criteria.'],['Sales','Brought in organizers and fed back what closed deals.'],['Customer success and outreach','Onboarded organizers and vendors and ran event-day support.']]},
-   {h:'What was hard',nav:'Hard parts',media:[{img:'assets/img/eo/event-inventory.webp',cap:'Live market prices beside every item, from Databricks with Oracle pricing data'}],p:['Two problems took the most work.'],
+   {h:'What was hard',nav:'Hard parts',sub:1,media:[{img:'assets/img/eo/event-inventory.webp',cap:'Live market prices beside every item, from Databricks with Oracle pricing data'}],p:['Two problems took the most work.'],
     feat:[['Deciding what was critical','With only a few people and an event coming up, every week was a trade-off. RICE and the impact vs effort matrix made the calls explicit, and the event date made them final.'],['Finding product price data','There was no clean source of collectible prices to price and review inventory against. We solved it with a Databricks partnership, using pricing data from Oracle, so every item could be checked against the market.']]},
    {h:'What we shipped',nav:'Shipped',media:[{vid:LV('eo-new'),cap:'Creating an event (sample data)'}],p:['In two months we went from nothing to a core-complete platform covering the whole event, for organizers and vendors. I set the order by one question: what has to exist for an organizer to run a real event end to end on WRTH?'],
     feat:[['Ticketing','General admission and VIP tickets, synced with Ticketmaster so sales and door scans land in one place.'],['Vendor onboarding','Personal invite links, Stripe and tax setup, readiness checklists and reminders before the deadline.'],['Inventory and pricing','Vendors upload items; organizers approve them against live collectible prices from Databricks.'],['Auctions','Items locked for auction from the same inventory, so nothing sells twice.'],['Live GMV dashboards','Sales from card readers, cash and online orders, updating through the day, by vendor and by event.'],['Settle up','Fees, booth fees and ticket revenue in one wallet, per-vendor reports and payouts through Stripe.']]},
-   {h:'Why the dashboard looks this way',nav:'Dashboard',p:['I designed the organizer dashboard around GMV, because captured sales are both the organizer\'s revenue and the data WRTH exists for. On show day an organizer is on the floor, not at a desk, so the dashboard answers three questions at a glance: how much is selling, which vendors are not ready, and what needs me now.','Everything else (tickets, check-ins, inventory flags, payouts) sits one tap away, grouped by the phase of the event instead of by database object.'],
+   {h:'Why the dashboard looks this way',nav:'Dashboard',sub:1,p:['I designed the organizer dashboard around GMV, because captured sales are both the organizer\'s revenue and the data WRTH exists for. On show day an organizer is on the floor, not at a desk, so the dashboard answers three questions at a glance: how much is selling, which vendors are not ready, and what needs me now.','Everything else (tickets, check-ins, inventory flags, payouts) sits one tap away, grouped by the phase of the event instead of by database object.'],
     feat:[['GMV first','One live number, broken down by vendor and by card reader, cash and online, so the most important figure is never more than a glance away.'],['Readiness, not records','Vendors are shown by what stands between them and their first sale, not as a list to scroll.'],['"Needs you"','A short queue of what blocks the doors, each with a one-tap action, so the dashboard tells organizers what to do next.']],
     stages:[{k:'Organizer dashboard',t:'Built for show day',d:'Projected GMV, vendor readiness, tickets and items, and the event lifecycle in one view.',m:[{vid:LV('eo-today')}]}]},
-   {h:'How features were introduced',nav:'Rollout',media:[{img:'assets/img/eo/gfx/rollout.svg'}],p:['Every feature was sequenced by what an event needs first, so each one could be used at a real show as soon as it landed, and each live event told us what to fix before the next.'],
+   {h:'How features were introduced',nav:'Rollout',sub:1,media:[{img:'assets/img/eo/gfx/rollout.svg'}],p:['Every feature was sequenced by what an event needs first, so each one could be used at a real show as soon as it landed, and each live event told us what to fix before the next.'],
     feat:[['1 · Set up the event','Event details, venue, booths, fees and tickets: nothing else works without them.'],['2 · Bring vendors in','Invites, Stripe and tax setup, readiness checks: a vendor who cannot take payments cannot sell.'],['3 · Approve what sells','Inventory upload and review with live market prices, plus auction locks.'],['4 · Run the floor','Card reader, cash and online sales flowing into live GMV dashboards.'],['5 · Close the books','Wallet, payouts and per-vendor reports, so the event ends with one set of numbers.'],['6 · Plan the next one','The AI planning assistant, once the core event loop was solid.']]},
-   {h:'Product metrics',nav:'Metrics',media:[{vid:LV('eo-settle'),cap:'GMV, fees and payouts per event (sample data)'}],p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
+   {h:'Product metrics',nav:'Metrics & impact',media:[{vid:LV('eo-settle'),cap:'GMV, fees and payouts per event (sample data)'}],p:['GMV captured on the platform is the north star: it is both the organizer\'s revenue and the data WRTH exists to capture. Everything else is an input to it.'],
     feat:[['North star','GMV captured on WRTH per event: every card-reader, cash and online sale counted once.'],['Vendor readiness','Share of invited vendors who can sell by doors: Stripe connected, tax done, items approved.'],['Inventory review','Items approved before doors, and how many are flagged as priced far from market.'],['Data accuracy','Ticket, registration and sales syncs matching the source systems, checked before go-live.'],['Organizer effort','Steps from "new event" to doors, and time spent reconciling after.']]},
-   {h:'How it changed the events business',nav:'Impact',media:[{img:'assets/img/eo/live.webp',cap:'Offline sales, captured live'}],p:['WRTH turned collectibles events from a cash-and-spreadsheet business into a data business. The money that changes hands at sneaker conventions, card shows and art fairs was captured, priced and settled in one place.','That changed the economics for everyone in the room: organizers could see and grow their revenue in real time, vendors got paid in full through one flow, and WRTH gained the offline resale data the rest of the market could not see. Events are a huge source of revenue for WRTH, and now they run on WRTH\'s own platform.'],
+   {h:'How it changed the events business',nav:'Impact',sub:1,media:[{img:'assets/img/eo/live.webp',cap:'Offline sales, captured live'}],p:['WRTH turned collectibles events from a cash-and-spreadsheet business into a data business. The money that changes hands at sneaker conventions, card shows and art fairs was captured, priced and settled in one place.','That changed the economics for everyone in the room: organizers could see and grow their revenue in real time, vendors got paid in full through one flow, and WRTH gained the offline resale data the rest of the market could not see. Events are a huge source of revenue for WRTH, and now they run on WRTH\'s own platform.'],
     feat:[['For organizers','One system of record for every event: live GMV, fees and payouts instead of reconciling for weeks after.'],['For vendors','From an emailed invite to ready-to-sell in one flow, with market prices beside their items and payouts through Stripe.'],['For WRTH','6 live events, 5 organizers, 500+ vendors and 20,000+ attendees on one platform, turning offline sales into data and revenue.'],['For the market','Collectibles prices and sales from physical events, visible and comparable in one place.']],
     quote:'Events went from cash and spreadsheets to one live number.'},
-   {h:'Integrations, specced to the field',nav:'Integrations',media:[{img:'assets/img/eo/integrations.webp',cap:'Integrations: Databricks, Ticketmaster, HubSpot, plus ticket cross-posting'}],p:['Integrations made the platform the system of record instead of one more tool. I wrote each spec myself: endpoints, field-level mappings, sample JSON payloads and acceptance criteria, as Jira tickets engineering could build from directly.','Before anything went live, I validated every sync against real event data in SQL, Excel and Postman, and triaged the bugs, data and config issues that came out of it.'],
+   {h:'Integrations, specced to the field',nav:'Integrations & AI',media:[{img:'assets/img/eo/integrations.webp',cap:'Integrations: Databricks, Ticketmaster, HubSpot, plus ticket cross-posting'}],p:['Integrations made the platform the system of record instead of one more tool. I wrote each spec myself: endpoints, field-level mappings, sample JSON payloads and acceptance criteria, as Jira tickets engineering could build from directly.','Before anything went live, I validated every sync against real event data in SQL, Excel and Postman, and triaged the bugs, data and config issues that came out of it.'],
     feat:[['Databricks · live pricing','Market prices for cards, sneakers and watches, with pricing data from Oracle, used to price and review inventory.'],['Ticketmaster · ticketing data','Ticket sales and scans flowing into the event, so attendance and revenue match.'],['HubSpot · registration sync','Vendor and attendee registrations kept in step with the organizer\'s CRM.']]},
-   {h:'An AI planning assistant',nav:'AI',p:['Planning an event is dozens of small calls and emails: find a venue, line up logistics, get catering quotes. I spearheaded a voice-based assistant that collapses that into one conversational workflow, with one-click venue and vendor coordination.'],
+   {h:'An AI planning assistant',nav:'AI',sub:1,p:['Planning an event is dozens of small calls and emails: find a venue, line up logistics, get catering quotes. I spearheaded a voice-based assistant that collapses that into one conversational workflow, with one-click venue and vendor coordination.'],
     stages:[{k:'Plan with AI · chat',t:'A few details in, a plan out',d:'Enter the city, dates, booths, attendees and budget, and get venues, freight, rentals, security and catering that fit. Then keep chatting: "cheaper catering", "closer to downtown". Sample data.',m:[{vid:LV('eo-plan')}]},{k:'Plan with AI · voice',t:'Or just say it',d:'"Find a venue in Atlanta for 130 booths and get catering quotes" comes back as one plan you can confirm in a click.',m:[{vid:LV('eo-ai')}]}]},
-   {h:'Designing the organizer side',nav:'Organizer',p:['From the organizer interviews, the shape of the work was clear. Organizers do not think in objects (vendors, inventory, wallet); they think in phases: plan, invite, approve, run, settle. A tool organised by object spreads the answer to "what do I do next?" across seven tabs.','So I designed the platform around the event lifecycle. The screens here use sample numbers and names.'],
+   {h:'Designing the organizer side',nav:'Design',p:['From the organizer interviews, the shape of the work was clear. Organizers do not think in objects (vendors, inventory, wallet); they think in phases: plan, invite, approve, run, settle. A tool organised by object spreads the answer to "what do I do next?" across seven tabs.','So I designed the platform around the event lifecycle. The screens here use sample numbers and names.'],
     feat:[['Organize by phase, not object','The event workspace is a five-step path with a readiness bar on each step.'],['One queue for what blocks doors','"Needs you" ranks every task by how much it blocks the event opening, each with a one-tap action.'],['Bulk over single clicks','With 186 vendors, every column and queue has a bulk action.'],['Every ticket, one total','Ticketmaster, Eventbrite, Luma and Partiful cross-posting, with all sales in one number.']],
     stages:[
      {k:'Today',t:'A command centre, not a dashboard',d:'Projected GMV, vendor readiness, tickets and items; the event lifecycle in one bar; and "Needs you", sorted by what blocks doors.',m:[{vid:LV('eo-today')}]},
@@ -1361,7 +1383,7 @@ const PROJ=[
      {k:'Live floor',t:'The event, as it happens',d:'Sales from card readers, cash and online, your fee, check-ins and top vendors, updating every few seconds.',m:[{vid:LV('eo-live')}]},
      {k:'New event',t:'Four steps, live landing page',d:'The public page builds itself beside the form, with projected earnings and cross-posting before you commit.',m:[{vid:LV('eo-new')}]},
      {k:'Settle up',t:'Close the event in one pass',d:'What you earned and from where, payouts and holds, and vendor reports in one click.',m:[{vid:LV('eo-settle')}]}]},
-   {h:'Designing the vendor side: one flow',nav:'Vendors',p:['Vendors have the same problem from the other side: invites by email, payments and tax set up somewhere else, inventory in a spreadsheet, and no clear idea of what comes next.','So I designed it as one guided flow. Five steps, in order, only the current one open, one button that says exactly what comes next. It uses the same design and the same status names as the organizer side, so "Needs Stripe" means the same thing to both.'],
+   {h:'Designing the vendor side: one flow',nav:'Vendors',sub:1,p:['Vendors have the same problem from the other side: invites by email, payments and tax set up somewhere else, inventory in a spreadsheet, and no clear idea of what comes next.','So I designed it as one guided flow. Five steps, in order, only the current one open, one button that says exactly what comes next. It uses the same design and the same status names as the organizer side, so "Needs Stripe" means the same thing to both.'],
     feat:[['One step open at a time','Done steps collapse to a one-line summary; future steps stay locked with "unlocks after step N". No tangled views.'],['Say why, then ask','Every step opens with one line on why it matters, so nothing feels like paperwork.'],['Mirror the organizer','A card shows exactly what the organizer sees for you right now, in their words.'],['Everything in one place','Messages from the organizer, deadlines, register, orders to ship, payouts, tax forms and reports.']],
     stages:[
      {k:'The whole journey',t:'Invite to ready-to-sell',d:'Accept, connect Stripe and tax, add items (with a reprice request from the organizer), pick a load-in slot, and you are ready. Sample data.',m:[{vid:LV('vd-journey')}]},
@@ -1369,7 +1391,7 @@ const PROJ=[
      {k:'Step 3',t:'Items, with the market beside them',d:'Add items or import a CSV, see the market price as you type, and act on the organizer\'s reprice request in one tap.',m:[{img:'assets/img/eo/v-items.webp'}]},
      {k:'Event day',t:'Sell at the booth, then ship and get paid',d:'Tap items, see exactly what the buyer pays and what you keep, take card or cash; afterwards, ship online orders and download reports.',m:[{vid:LV('vd-sell')}]},
      {k:'On a phone',t:'Built for the booth',phone:1,d:'The flow and the register work one-handed on a phone.',m:[{img:'assets/img/eo/m-v-journey.webp'},{img:'assets/img/eo/m-v-register.webp'}]}]},
-   {h:'My design style for organizers and vendors',nav:'Design',p:['I designed both sides myself, and gave them one visual language so an organizer and a vendor looking at the same booth see the same thing. The look is calm and outdoorsy on purpose: event days are loud, so the software should feel quiet.'],
+   {h:'My design style for organizers and vendors',nav:'Design',sub:1,p:['I designed both sides myself, and gave them one visual language so an organizer and a vendor looking at the same booth see the same thing. The look is calm and outdoorsy on purpose: event days are loud, so the software should feel quiet.'],
     media:[{img:'assets/img/eo/gfx/design-language.svg',cap:'Colour, type, status words and flow rules shared by the organizer app and the vendor portal'}],
     feat:[['Colour with a job','Sage glass for surfaces, forest green for progress, lime only for the one action that moves you forward, gold for money and coral only for things that block the doors. If it is coloured, it means something.'],['Type that separates moments from work','Instrument Serif names where you are ("Miami floor", "Settle up"); Inter carries every number, label and button, set in tabular figures so money lines up.'],['Glass on a landscape','Soft frosted cards over a sage landscape keep long, data-heavy days easy on the eyes and give each screen a sense of place, without competing with the numbers.'],['Flows built on phases','Organizers move plan → invite → approve → run → settle; vendors get one step open at a time. The same status words (Invited, Needs Stripe, Needs items, Ready to sell) appear on both sides.'],['Dials, grids and timelines','Readiness as a dot grid, the event as a node timeline, shifts on a time dial and payouts on a month grid: each chart is the shape of the question it answers.'],['Mobile for the booth','The vendor register and journey work one-handed on a phone, with big targets and the price the buyer pays always visible.']]},
    {h:'The digital gallery',nav:'Gallery',p:['Art shows needed a different shape of event, so the platform runs a Gallery event type, first used for a gallery at Miami Art Week during Art Basel. It reuses the existing modules (events, vendor portal, inventory, payments) and adds what a gallery needs: a public gallery site, NFC item pages with provenance, a walkable 3D floor plan and a phone checkout.','I designed the public site and the buyer flow end to end. The organizer keeps running the event in the platform; artists add works and provenance from the vendor portal; buyers never need an account.'],
@@ -1388,7 +1410,6 @@ const PROJ=[
    {h:'What I learned',nav:'Learnings',p:['Shipping fast came from cutting to what an organizer needs to run one real event end to end, then adding the rest only when a live event asked for it.'],
     feat:[['Specs are the product','Field-level mappings and sample payloads saved more time than any meeting: engineering built straight from them.'],['Validate with real data','Testing syncs against real event data in SQL and Postman caught issues no demo would.'],['Two sides, one language','Organizers and vendors see the same statuses, so nobody has to translate between them.']],
     quote:'Run one real event end to end first. Everything else is a feature request.'}]},
-
  {id:'arc',t:'Arc',full:'Arc (AR Consent) · AR privacy-based social media',org:'NC State · independent research',year:'Jan – May 2025',role:'Researcher · Developer · Designer',type:'Face recognition · AR web platform',status:'Research project',c:'#1f5cff',cat:['Research','Software','Design'],
   hi:['Independent research under Dr. Anupam Das at NC State','Real-time face recognition that blurs anyone who hasn\'t consented'],
   tag:'A face-recognition consent platform for ethical sharing from AR devices like Meta Ray-Ban or Microsoft HoloLens. "Tag" becomes "Ask."',
@@ -1477,7 +1498,6 @@ const PROJ=[
     chart:[{t:'Face recognition',bars:[['Accuracy',95,100,'%'],['Speed (fps)',18,30,'']]},{t:'Consent outcomes (10 requests)',bars:[['Approved',7,10,''],['Declined',3,10,'']]},{t:'Response time',bars:[['Within 1 hour',80,100,'%'],['Within 4 hours',100,100,'%']]},{t:'Change in recording behaviour',bars:[['More mindful recording',60,100,'%'],['Asked for consent out loud',40,100,'%']]}],
     feat:[['Robustness','Worked at many angles and distances (faces from 50×50 px). Struggled with motion blur, extreme angles and low light. No false positives in normal settings.'],['Consent','4 videos, 6 students, 10 requests. The 3 declines were about appearance, and those faces were never shared. People valued the control.'],['Usability','Clear dashboard and notifications. Thumbnails in requests built trust. People asked for auto-consent within trusted groups.'],['Limitations','Unregistered people cannot consent after the fact, low light hurts detection, and a missed face means no request (that person is effectively anonymised).']]},
    {h:'What\'s next',nav:'Next',p:['Arc could scale to concerts, festivals and stadiums, where people pre-enrol and set their visibility. Next steps: recognition across thousands of faces, group or blanket consent, consent checks inside social apps before posting, anti-spoofing, liveness detection and federated learning, and working with policymakers on standards for ethical recording.'],quote:'Technology is good at speed. Consent asks for pause. Arc lives in that pause.'}]},
-
  {id:'rizz-and-fall',t:'Rizz & Fall',full:'Rizz & Fall · where Gen Z slang comes from',org:'Visual data story',year:'Dec 2026',role:'Research · data · design · code',type:'Exploratory visual data story',status:'Live story',c:'#ff6fb5',cat:['Visual journalism','Data','Research'],
   hi:['336 US slang words followed through 3.1 million songs and 100,000 scripts','Where words are born, where they blow up and whether they live'],
   tag:'An exploratory visual data story following 336 US slang words through songs, screens and the internet: where each was born, where it blew up and whether it lived.',
@@ -1495,7 +1515,35 @@ const PROJ=[
    {h:'Play with it',feat:[['Find your word','Search any of the words and see its whole journey.'],['Slay Score','Invent a word and get a score for how likely it is to catch on.'],['Slang Time Machine','See what people were saying in another year.']]},
    {h:'How I did it',list:['Collected and matched lyrics, scripts, comments, searches and page views for every word.','Checked each match in context before plotting, and documented where lyric matching went wrong and how I fixed it.','Defined what "took off" means, and wrote up what the data can\'t show.','Every notebook and source is listed at the end of the story.']},
    {h:'The story',embed:'projects/rizz-and-fall.html'}]},
-
+ {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · a feature',org:'Tinder · hackathon winner',year:'Jul 2024',role:'UI/UX designer · user researcher · PM',type:'Dating app feature',status:'Hackathon winner (team of 4)',c:'#ff5864',cat:['PM','Design'],
+  hi:['Won the 2024 Tindership hackathon with a team of 4','In-person dating through interest-based events for Gen Z'],
+  tag:'In-person dating reimagined for Gen Z through interest-based events. A hackathon winner during my Tinder internship.',
+  problem:'Gen Z is drifting away from dating apps: swipe fatigue, stigma and a wish to meet people in real life.',
+  cover:LV('tc-cover'),
+  meta:[['Timeline','Jul 2024 · 3 days'],['Role','UI/UX designer, user researcher, product manager'],['Discipline','Dating app feature'],['Type','Hackathon winner (team of 4)']],
+  skills:['UI/UX design','User research','Prototyping','Product vision'],
+  did:['Scraped 10+ subreddits and surveyed 100+ Gen Z users to understand dating fatigue.','Designed Circles: interest-based events, pre-event chats and post-event matching, with safety and success metrics.'],
+  secs:[
+   {h:'Overview',p:['The 2024 Tindership hackathon gave birth to Tinder Circles, a feature that moves beyond the swipe. Circles invites people to real-world events and activities that match their interests, so they can find love and build connections while swiping right on moments.'],media:[{img:'image-72338bd2-f66d-4e61-8192-4b25c43c398a.png'},{img:'image-f33e57d7-35a5-4944-bba0-90c40e4ed732.png'}]},
+   {h:'The problem',p:['Despite being digital natives, Gen Z is disengaging from traditional dating apps, driven by fatigue, stigma and a desire for authenticity. Tinder, Hinge and Bumble have all seen users drop off. Gen Z users often feel awkward stating serious intentions online, and half would rather meet someone while shopping than swipe on an app.'],media:[{img:'image-cb1fa12c-172b-4490-bdbd-bacdc8a85a41.png'}]},
+   {h:'Understanding users',p:['My team built a Reddit scraper across 10+ subreddits, ran sentiment analysis, clustered the patterns, and surveyed 100+ Gen Z participants.'],
+    stats:[['52.2%','feel there is a lack of genuine connection on the apps'],['71.5%','have experienced swipe fatigue'],['67.8%','agree dating apps feed hookup culture'],['80.5%','struggle to turn matches into real dates'],['72.8%','think organised events would lead to more meaningful connections'],['85.4%','prefer meeting people through friends, events or parties']],
+    media:[{img:'image-6ad961bf-216c-4674-a79c-93c66820c3c0.png'}],quote:'Gen Z\'s focus is self-improvement, and they want to meet people while doing the things they love.'},
+   {h:'Wireframes',p:['With three days, we moved fast and wireframed everything on a whiteboard.'],media:[{vid:LV('tc-wireframes'),cap:'User flow and low-fidelity wireframes'}]},
+   {h:'The vision',p:['Circles breaks the cycle of superficial swiping, hookup fatigue and endless chatting with curated, interest-based events that create natural, in-person meet-cutes.'],
+    feat:[['Interest-based events','Pick circles like indie music nights, hiking, cooking classes, book swaps or board games. Events are personalised from swipes, bios, Spotify and interest tags.'],['Discovery & RSVP','A swipeable feed of event cards: theme, verified host, size, distance, and a preview of who is going.'],['Safety first','Every attendee is ID-verified before an RSVP is confirmed, with an optional friend check. Hosts get extra verification.'],['Group chats','A temporary event chat opens 48 hours before, with polls, icebreakers and AI moderation.'],['No profile superficiality','Bios and photos stay hidden until after the event. Afterwards you can "Reveal & Match" with people you clicked with.'],['In and after the event','Hosts run activities in Circle Mode; QR check-in earns Circle Points; a recap and a mutual "Circle Match" follow.']],
+    media:[{vid:RMV('689baaf1a83bfc0692b02f9b/rze4m4_YR8QYdtprejiGa'),cap:'High-fidelity flow'}]},
+   {h:'Success metrics',stats:[['20%+','event discovery → RSVP'],['80%+','RSVP → attendance'],['40%+','post-event match rate'],['+15%','day-30 retention lift']],
+    list:['Adoption: 30%+ of active users try it within 90 days; interest circles grow 10% a month.','Engagement: 25%+ repeat attendance; 8+ messages per attendee; 60%+ join icebreakers.','Connections: 50%+ still messaging after a week; 20%+ meet again offline.','Trust: event satisfaction 8/10+, NPS 50+, incident rate under 0.5%.','Business: +10% subscription revenue.'],media:[{vid:LV('tc-metrics')}]},
+   {h:'Revenue',feat:[['Event partners','Partner with platforms like Eventbrite or Meetup.'],['Paid events','Premium speed-dating nights, mixers or travel events bundled with Tinder Gold or Platinum.'],['Venues','Venues pay for featured placement, or Tinder curates premium listings behind a paywall.']],media:[{vid:LV('tc-prototype'),cap:'Prototype'}]}]},
+ {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design'],
+  hi:['Designed for both phone and in-car screens','Accessible, uncluttered interface with colourful 3D onboarding'],
+  tag:'A map app for discovering stops along your route, designed for phone and car.',
+  problem:'Navigation gets you there fast, but finding good stops on the way is hard.',
+  meta:[['Timeline','In progress'],['Role','Product designer'],['Discipline','Mobile and in-car UX'],['Type','Personal project']],
+  skills:['UX design','Maps','Automotive','Accessibility'],
+  did:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.'],
+  secs:[{h:'The problem',p:['Navigation gets you there fast, but finding good stops on the way is hard.']},{h:'What I\'m doing',list:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.']},{h:'Coming up',p:['Screens and prototypes to add as the design comes together.']}]},
  {id:'goal-digger',t:'Goal-Digger',full:'Goal-Digger · your AI-driven path to any goal',org:'Personal project',year:'Feb – Jun 2025',role:'Founder · designer · developer · PM',type:'AI productivity app',status:'Launched on Product Hunt',c:'#ffbf1f',cat:['PM','Software','Design'],
   hi:['Gemini turns any goal into a roadmap of daily quests','#60 Product of the Day on Product Hunt, 70% day-one quest completion'],
   tag:'An AI-powered productivity app that cuts screen time and helps you reach your goals, whatever they are.',
@@ -1522,63 +1570,7 @@ const PROJ=[
    {h:'Final screens',
     feat:[['Onboarding','Explains how the app works and asks for permissions, one step at a time.'],['AI goal clarifier','Type a goal in plain English; the AI turns it into a SMART objective.'],['App flow','An AI scraper pulls top-rated free tutorials into quests. Each morning brings 1–3 micro-quests; gold buys screen-time credits.'],['Edit quests','Skip AI tasks, add your own with links to free resources, or delete them.'],['Daily quests','Videos, links, blogs, podcasts and e-books; finishing them earns gold.'],['Dynamic Island buddy','A draggable mascot nudges you; nudges get rarer as you finish quests and more frequent if you over-scroll.']],
     media:[{vid:RMV('6898063cbd06bc7bb3bc7015/L7QihuuDCQAJ61E2X4O-g'),cap:'Onboarding'},{vid:RMV('68980909de2705e7a5bc1c99/rSpiFdAv31IsaZ7faKQTT'),cap:'AI goal addition'},{vid:LV('gd-app-flow'),cap:'App flow'},{vid:LV('gd-edit-quests'),cap:'Edit quests'},{vid:LV('gd-daily-quests'),cap:'Daily quests'},{vid:LV('gd-buddy'),cap:'Dynamic Island buddy'}]},
-   {h:'Light mode',media:[{img:'image-ddd0a1de-8ef0-47b7-adbf-0e1d406aa662.png'},{img:'image-34386032-7be0-4054-bcd0-44ccaa2e9c88.png'}],quote:'The mobile app is still in development.'}]},
-
- {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · a feature',org:'Tinder · hackathon winner',year:'Jul 2024',role:'UI/UX designer · user researcher · PM',type:'Dating app feature',status:'Hackathon winner (team of 4)',c:'#ff5864',cat:['PM','Design'],
-  hi:['Won the 2024 Tindership hackathon with a team of 4','In-person dating through interest-based events for Gen Z'],
-  tag:'In-person dating reimagined for Gen Z through interest-based events. A hackathon winner during my Tinder internship.',
-  problem:'Gen Z is drifting away from dating apps: swipe fatigue, stigma and a wish to meet people in real life.',
-  cover:LV('tc-cover'),
-  meta:[['Timeline','Jul 2024 · 3 days'],['Role','UI/UX designer, user researcher, product manager'],['Discipline','Dating app feature'],['Type','Hackathon winner (team of 4)']],
-  skills:['UI/UX design','User research','Prototyping','Product vision'],
-  did:['Scraped 10+ subreddits and surveyed 100+ Gen Z users to understand dating fatigue.','Designed Circles: interest-based events, pre-event chats and post-event matching, with safety and success metrics.'],
-  secs:[
-   {h:'Overview',p:['The 2024 Tindership hackathon gave birth to Tinder Circles, a feature that moves beyond the swipe. Circles invites people to real-world events and activities that match their interests, so they can find love and build connections while swiping right on moments.'],media:[{img:'image-72338bd2-f66d-4e61-8192-4b25c43c398a.png'},{img:'image-f33e57d7-35a5-4944-bba0-90c40e4ed732.png'}]},
-   {h:'The problem',p:['Despite being digital natives, Gen Z is disengaging from traditional dating apps, driven by fatigue, stigma and a desire for authenticity. Tinder, Hinge and Bumble have all seen users drop off. Gen Z users often feel awkward stating serious intentions online, and half would rather meet someone while shopping than swipe on an app.'],media:[{img:'image-cb1fa12c-172b-4490-bdbd-bacdc8a85a41.png'}]},
-   {h:'Understanding users',p:['My team built a Reddit scraper across 10+ subreddits, ran sentiment analysis, clustered the patterns, and surveyed 100+ Gen Z participants.'],
-    stats:[['52.2%','feel there is a lack of genuine connection on the apps'],['71.5%','have experienced swipe fatigue'],['67.8%','agree dating apps feed hookup culture'],['80.5%','struggle to turn matches into real dates'],['72.8%','think organised events would lead to more meaningful connections'],['85.4%','prefer meeting people through friends, events or parties']],
-    media:[{img:'image-6ad961bf-216c-4674-a79c-93c66820c3c0.png'}],quote:'Gen Z\'s focus is self-improvement, and they want to meet people while doing the things they love.'},
-   {h:'Wireframes',p:['With three days, we moved fast and wireframed everything on a whiteboard.'],media:[{vid:LV('tc-wireframes'),cap:'User flow and low-fidelity wireframes'}]},
-   {h:'The vision',p:['Circles breaks the cycle of superficial swiping, hookup fatigue and endless chatting with curated, interest-based events that create natural, in-person meet-cutes.'],
-    feat:[['Interest-based events','Pick circles like indie music nights, hiking, cooking classes, book swaps or board games. Events are personalised from swipes, bios, Spotify and interest tags.'],['Discovery & RSVP','A swipeable feed of event cards: theme, verified host, size, distance, and a preview of who is going.'],['Safety first','Every attendee is ID-verified before an RSVP is confirmed, with an optional friend check. Hosts get extra verification.'],['Group chats','A temporary event chat opens 48 hours before, with polls, icebreakers and AI moderation.'],['No profile superficiality','Bios and photos stay hidden until after the event. Afterwards you can "Reveal & Match" with people you clicked with.'],['In and after the event','Hosts run activities in Circle Mode; QR check-in earns Circle Points; a recap and a mutual "Circle Match" follow.']],
-    media:[{vid:RMV('689baaf1a83bfc0692b02f9b/rze4m4_YR8QYdtprejiGa'),cap:'High-fidelity flow'}]},
-   {h:'Success metrics',stats:[['20%+','event discovery → RSVP'],['80%+','RSVP → attendance'],['40%+','post-event match rate'],['+15%','day-30 retention lift']],
-    list:['Adoption: 30%+ of active users try it within 90 days; interest circles grow 10% a month.','Engagement: 25%+ repeat attendance; 8+ messages per attendee; 60%+ join icebreakers.','Connections: 50%+ still messaging after a week; 20%+ meet again offline.','Trust: event satisfaction 8/10+, NPS 50+, incident rate under 0.5%.','Business: +10% subscription revenue.'],media:[{vid:LV('tc-metrics')}]},
-   {h:'Revenue',feat:[['Event partners','Partner with platforms like Eventbrite or Meetup.'],['Paid events','Premium speed-dating nights, mixers or travel events bundled with Tinder Gold or Platinum.'],['Venues','Venues pay for featured placement, or Tinder curates premium listings behind a paywall.']],media:[{vid:LV('tc-prototype'),cap:'Prototype'}]}]},
-
- {id:'applynk',t:'Applynk',full:'Applynk · my personal job application tracker',org:'Personal project',year:'2025',role:'Researcher · developer',type:'Productivity app',status:'Not live yet',c:'#f6a5c0',cat:['Software','AI'],
-  hi:['Vibecoded in 30 minutes with Next.js, TypeScript and Gemini','Reads Gmail to track applications, and rewards goals with fun facts'],
-  tag:'My personal job-application tracker, with a gamified fun-fact garden to keep the hunt motivating.',
-  problem:'Job hunting is messy: lost track of applications, duplicates, copy-pasting into Notion, no idea which resume works, and zero reward along the way.',
-  cover:RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy'),
-  meta:[['Timeline','Vibecoded in 30 minutes'],['Role','Researcher, software developer'],['Discipline','Application tracker'],['Type','Productivity app']],
-  skills:['Vibecoding','Next.js','Gemini AI','Product design'],
-  did:['Connected Gmail to pull in application emails automatically, with no duplicates.','Built goals that unlock confetti and random fun facts, and planned resume A/B testing.'],
-  secs:[
-   {h:'Overview',p:['Applynk is my personal app (not live yet) that I vibecoded in 30 minutes to make the job hunt more motivating, and honestly more fun. It connects to Gmail, pulls in application emails and turns them into a clean, calm dashboard.','Hit your daily goal and Applynk celebrates with confetti and a random fun fact: space one day, history the next, cats the day after. Progress is rewarded with curiosity, not just metrics.'],media:[{vid:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y')}]},
-   {h:'The problem',p:['It started with my own late-night rants with friends about job hunting:'],list:['constantly losing track of applications','applying twice to the same job','copy-pasting details into a Notion board every time','not knowing which resume version was working','burning out because there was no reward in the process'],quote:'Something that feels like a coach cheering me on, not another to-do list.'},
-   {h:'Tech stack',p:['Built with Next.js and TypeScript in Cursor, powered by Gemini, and connected to Gmail to pull in job application emails automatically.']},
-   {h:'Core features',feat:[['Gmail parsing','Detects application emails and extracts company, role, date and status. Follow-ups update the existing entry, so there are no duplicates.'],['Goals & fun facts','Daily or weekly goals with shimmering progress bars, confetti, AI compliments and a fun fact for every goal met.'],['Calm UI','Soft, floral-inspired design with smooth animations: Today\'s list, a calendar view and a searchable master list, with simple status tags.']],
-    media:[{vid:RMV('68d63d240667d865a2395100/KmXFjyH2ckZikzUxdWYJ8')},{img:'image-69539bb9-ecd4-4075-9c9f-bfe6a6c7ea80.png'},{vid:RMV('68d63e5b0667d865a2398f89/y5UTlPovdCelAKSssLEFB')}]},
-   {h:'Roadmap',feat:[['Phase 1 · The fun-fact garden','Gmail sync, dashboard, daily goals and resume A/B testing. Facts grow like flowers in a personal garden every time you hit a goal.'],['Phase 2 · The knowledge quest','Facts link into mini quests, rare "golden facts", and resumes that race each other for callbacks.'],['Phase 3 · The curiosity club','Trade facts with friends who are also job hunting, and keep a personal Factbook of everything you learned along the way.']]},
-   {h:'Risks',list:['Trusting Gmail access → clear, privacy-first messaging','Parsing errors → manual editing as a fallback','Adoption → quick, rewarding onboarding','Competition → design and gamification as the difference']}]},
-
- {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design'],
-  hi:['Designed for both phone and in-car screens','Accessible, uncluttered interface with colourful 3D onboarding'],
-  tag:'A map app for discovering stops along your route, designed for phone and car.',
-  problem:'Navigation gets you there fast, but finding good stops on the way is hard.',
-  meta:[['Timeline','In progress'],['Role','Product designer'],['Discipline','Mobile and in-car UX'],['Type','Personal project']],
-  skills:['UX design','Maps','Automotive','Accessibility'],
-  did:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.'],
-  secs:[{h:'The problem',p:['Navigation gets you there fast, but finding good stops on the way is hard.']},{h:'What I\'m doing',list:['Designing for phone and in-car screens with an accessible, uncluttered, UX-first interface.','Planning colourful 3D onboarding and motion.','Weighing a standalone app against building it as a Google Maps feature.']},{h:'Coming up',p:['Screens and prototypes to add as the design comes together.']}]},
-
- {id:'imprint',t:'Imprint',org:'Personal project',year:'Coming up',role:'UI/UX designer · researcher',type:'Sustainability social media',status:'Coming up',c:'#3fae6a',cat:['Design'],
-  hi:['Inspired by the UN\'s 17 sustainable development goals','UI/UX, user research, flows and prototyping'],
-  tag:'A sustainability-driven social media website, inspired by the 17 sustainable development goals set by the United Nations.',
-  problem:'Coming up.',
-  meta:[['Timeline','Coming up'],['Role','UI/UX designer, researcher'],['Discipline','Social media'],['Type','Personal project']],
-  skills:['UI/UX design','User research','User flows','Prototyping'],
-  did:['Coming up.'],secs:[{h:'Coming up',p:['A sustainability-driven social media website, inspired by the 17 sustainable development goals set by the United Nations. The case study is on its way.']}]}
+   {h:'Light mode',media:[{img:'image-ddd0a1de-8ef0-47b7-adbf-0e1d406aa662.png'},{img:'image-34386032-7be0-4054-bcd0-44ccaa2e9c88.png'}],quote:'The mobile app is still in development.'}]}
 ];
 
 const ART=[{t:'Gen Z slang',d:'Where ~300 US words from 2010–2026 came from, and why some catch on.'},{t:'News, politics and the movies',d:'How national mood and the news shape what films get made and watched.'},{t:'Jobs and political events',d:'Job descriptions, layoffs and LinkedIn posting after the news. In progress.'}];
@@ -1586,6 +1578,7 @@ const HOB=[['Filmmaking','Making short films.'],['Directing theatre','Staging pl
 /* (v108) Letterboxd favourites first (b3atrix_kiddo), then the rest of the wall; posters are my own title cards */
 const MOV=[['The Omen','1976','#120b0b','#e0262b',4,'lb'],['Punch-Drunk Love','2002','#2a4bd7','#ff4f6d',1,'lb'],['Tumbbad','2018','#2b1a10','#d9a441',3,'lb'],['The Shining','1980','#b8322a','#f4d35e',2,'lb'],['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9],['Letterboxd','b3atrix_kiddo','#14181c','#ff8000',10]];
 const LBX={url:'https://letterboxd.com/b3atrix_kiddo/',films:99,year:32,recent:[['Godzilla Minus Zero','★★★★'],['You Can See Everything','★★★★½'],['A Nightmare on Elm Street','★★★★'],['Se7en','★★★★']]};
+const SPID=['5RYbKJ3psLCFGKEqyJ931Y','1W0OCrMsRP1SLTEdw3JwEz','4xBFKgS6VAmpmeoG0WJ9Pl','2eYioW6oELrn623Sm2c8Dm','3Ty7OTBNSigGEpeW2PqcsC'];
 const PLS=[['Blackest Eyes - 2017 Remaster','Porcupine Tree','In Absentia (Remastered)','4:25',['#dfe8ee','#6e8ca3']],['Sweet Dreams, TN','The Last Shadow Puppets','Everything You\'ve Come To Expect','3:56',['#e3a33a','#5a3412'],1],['Found God in a Tomato','Psychedelic Porn Crumpets','High Visceral, Pt. 1','8:54',['#3fb7b0','#c2462b']],['Must Be a Dream','Tempesst','Must Be a Dream','3:58',['#e2423a','#f3c64e']],['Glory Box','Portishead','Dummy','5:09',['#1c3d8f','#0b1430']]];
 $('#exp').innerHTML=EXP.map((e,i)=>`<div class="idrow" data-i="${i}" tabindex="0"><div class="idtop"><span class="idlogo" style="background:${e.org==='WRTH'?e.c:'#fff'};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"><img src="${e.logo}" alt="${esc(e.org)} logo" loading="lazy"></span><span><b>${esc(e.org)}</b><small>${esc(e.role)}${e.when?' · '+esc(e.when):''}</small></span></div><div class="iddet"><ul>${(e.pts||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>`).join('')+`<p class="idhint">${matchMedia('(pointer:coarse)').matches?'Tap a card or row':'Hover a card or row'} for details.</p>`;
 /* (v110) hovering an ID card (or a row) opens that job's details in the written panel */
@@ -1718,6 +1711,16 @@ B(room,10.4,.3,.36,'#e3dccf',0,.15,-4.98,.06);B(room,.36,.3,10.4,'#ddd5c6',-4.98
 const grd=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.35}));grd.rotation.x=-Math.PI/2;grd.position.y=-.41;grd.receiveShadow=true;scene.add(grd);
 {const rt=tex(256,256,(x,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)%2?'#efb21c':'#f3ede0';x.fillRect(i*32,j*32,32,32)}});const rug=new THREE.Mesh(new RoundedBoxGeometry(3.6,.03,3.6,2,.01),new THREE.MeshStandardMaterial({map:rt,roughness:.95}));rug.position.set(0,.016,.75);rug.receiveShadow=true;room.add(rug)}
 
+/* (v119) tall floor cactus (replaces the money plant by the arcade) */
+function floorCactus(p,x,y,z,s=1,pot='#ffbf1f'){const g=grp(p,x,y,z);g.scale.setScalar(s);g.rotation.y=.5;
+ lathe(g,[[0,0],[.2,0],[.24,.36],[.26,.38],[.26,.42],[0,.42]],pot);C(g,.235,.235,.02,'#5a3b2a',0,.41,0);
+ const gm='#3f8f4a',dk='#2f6a3c';const body=add(g,new THREE.CapsuleGeometry(.11,.62,8,18),gm,0,.84,0);
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const r=add(g,new THREE.CapsuleGeometry(.018,.6,4,8),dk,Math.cos(a)*.1,.84,Math.sin(a)*.1)}
+ const arm=(sx,y0,h)=>{const e=add(g,new THREE.CapsuleGeometry(.06,.12,6,12),gm,sx*.16,y0,0);e.rotation.z=sx*Math.PI/2;add(g,new THREE.CapsuleGeometry(.06,h,6,12),gm,sx*.24,y0+h/2+.02,0)};
+ arm(1,.78,.22);arm(-1,.95,.16);
+ S(g,.035,'#ff7ab0',0,1.27,0,{});S(g,.028,'#ff9fc5',.035,1.25,.02,{});
+ for(let i=0;i<40;i++){const a=rnd()*Math.PI*2,yy=.55+rnd()*.6;S(g,.006,'#f3efe8',Math.cos(a)*.118,yy,Math.sin(a)*.118,{})}
+ return g}
 /* (v71) snake plant: tall upright sword leaves, dark green with yellow edges */
 function snakePlant(p,x,y,z,s=1,pot='#f3efe8'){for(let i=0;i<108;i++)rnd();const g=grp(p,x,y,z);g.scale.setScalar(s);
  lathe(g,[[0,.001],[.15,0],[.19,.27],[.205,.29],[.2,.3],[.17,.28]],pot);C(g,.17,.17,.02,'#5a3b28',0,.27,0);
@@ -1926,9 +1929,19 @@ window.__lp&&__lp(.45);await new Promise(r=>setTimeout(r,0));
 /* ---------- hotspots ---------- */
 const hot=[],H={},A={};
 function hotspot(id,label,n,build,dist){const g=new THREE.Group();g.userData={id,label,n:new THREE.Vector3(...n).normalize(),dist};build(g);scene.add(g);hot.push(g);H[id]=g;return g}
+function drawSlate(x,w,h,ink){x.fillStyle='#141418';x.fillRect(0,0,w,h);x.strokeStyle='#f6f1e6';x.lineWidth=3;x.fillStyle='#f6f1e6';x.font='600 15px "Instrument Sans", Inter';
+ x.strokeRect(14,12,w-28,38);x.fillText('PROD.',24,37);x.font='400 26px "Instrument Serif", Georgia';x.fillText('unnati’s room',110,40);
+ [['SCENE','01'],['TAKE','1'],['ROLL','A']].forEach(([k,v],i)=>{const X=14+i*((w-28)/3);x.strokeRect(X+(i?4:0),58,(w-28)/3-(i?4:0),38);x.font='600 13px "Instrument Sans", Inter';x.fillText(k,X+12,82);x.font='400 24px "Instrument Serif", Georgia';x.fillText(v,X+(w-28)/3-40,84)});
+ x.fillStyle='#f6f1e6';x.fillRect(14,104,w-28,h-118);if(ink)x.drawImage(ink,14,104,w-28,h-118);else{x.fillStyle='rgba(20,16,20,.35)';x.font='400 30px "Instrument Serif", Georgia';x.textAlign='center';x.fillText('click to sign the slate ✎',w/2,104+(h-118)/2+10);x.textAlign='left'}}
+window.UBX_slateDrawn=c=>{const T=A.slateTex;if(!T)return;drawSlate(T.userData.x,T.userData.w,T.userData.h,c);T.needsUpdate=true};
 function relocate(g,from,to,ry=0,n,sc=1){const piv=new THREE.Group(),inner=new THREE.Group();piv.position.set(...to);piv.rotation.y=ry;piv.scale.setScalar(sc);inner.position.set(-from[0],-from[1],-from[2]);[...g.children].forEach(c=>inner.add(c));piv.add(inner);g.add(piv);if(n)g.userData.n=new THREE.Vector3(...n).normalize()}
 
 hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
+ /* (v119) printer with my resume in the tray */
+ {const pr=grp(g,-3.72,1.46,-4.5,.35);const cr='#efe8da',cd='#dcd2c0';B(pr,.62,.26,.46,cr,0,.13,0,.05).userData.act='resume';B(pr,.56,.04,.3,cd,0,.27,-.02,.02).userData.act='resume';
+  B(pr,.5,.02,.16,'#c9bda9',0,.2,.27,.01);const RT=tex(256,330,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#1d1b20';x.font='700 22px "Instrument Sans", Inter';x.fillText('UNNATI',22,40);x.fillText('BUKHARIYA',22,64);x.fillStyle='#c7c2cc';for(let i=0;i<14;i++)x.fillRect(22,90+i*16,(i%4===0?120:200)-((i*37)%50),6);x.fillStyle='#d9402b';x.font='700 16px "Instrument Sans", Inter';x.fillText('RESUME',22,h-20)});
+  const pap=grp(pr,0,.235,.26);pap.rotation.x=-1.25;const pm=pl(pap,.4,.52,RT,0,.24,0);pm.userData.act='resume';A.paper=pap;
+  S(pr,.018,'#4c9a5e',.22,.27,.17,{e:'#5dff8a',ei:1.4});B(pr,.12,.02,.04,cd,-.16,.275,.17,.008)}
  const c=grp(g,-2.75,1.46,-4.4);const cr='#efe8da',cd='#dcd2c0';
  B(c,.5,.08,.45,cr,0,.04,0,.03);C(c,.08,.12,.1,cd,0,.12,0);
  B(c,1.05,.82,.78,cr,0,.6,0,.08);B(c,.82,.66,.5,cd,0,.6,-.45,.1);B(c,.9,.7,.05,cd,0,.6,.39,.04);
@@ -2005,6 +2018,11 @@ hotspot('film','Camera + VHS · films',[.35,.5,1],g=>{
  const gl=C(lens,.085,.085,.01,'#203060',0,0,.205,{m:.6,r:.1,env:1.4});gl.rotation.x=Math.PI/2;A.lens=gl;
  [-1,1].forEach(s=>T(c,.025,.006,sv,s*.3,.12,0,Math.PI*2,SILVER).rotation.y=Math.PI/2);
  const fl=new THREE.PointLight('#fff3c4',0,3);fl.position.set(.2,1.9,-3.7);g.add(fl);A.flash=fl;
+ /* (v119) clapperboard slate: click it to write on it */
+ {const sl=grp(g,-.02,1.78,-4.92,0);sl.rotation.x=-.22;const ST=tex(640,420,(x,w,h)=>drawSlate(x,w,h,null));A.slateTex=ST;
+  const face=pl(sl,.62,.4,ST,0,0,.012);face.userData.act='slate';B(sl,.64,.42,.02,'#141418',0,0,0,.01).userData.act='slate';
+  const cl=grp(sl,-.31,.21,.0);cl.rotation.z=.18;const ct=tex(256,32,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#f6f1e6':'#141418';x.beginPath();x.moveTo(i*36-10,h);x.lineTo(i*36+26,0);x.lineTo(i*36+62,0);x.lineTo(i*36+26,h);x.fill()}});
+  const clb=B(cl,.64,.06,.03,'#141418',.32,.03,0,.006);clb.userData.act='slate';pl(cl,.62,.05,ct,.32,.03,.017).userData.act='slate'}
  for(let i=0;i<3;i++){const v=grp(g,-.55,1.51+i*.105,-4.62,i*.06-.05);B(v,.56,.1,.34,'#1c1b20',0,0,0,.02);B(v,.32,.012,.2,i===1?'#d9402b':'#f3efe8',.02,.052,0,.004);B(v,.12,.012,.06,'#3a383f',-.18,.052,.1,.004);A['vhs'+i]=v}
 },2.4);
 /* bedside stand for the camera and tapes */
@@ -2027,8 +2045,11 @@ hotspot('experience','ID cards · experience',[0,0,1],g=>{
  const mg=grp(b,0,3.4,-.5);lathe(mg,[[0,.001],[.07,0],[.075,.16],[.065,.16],[.06,.01],[0,.012]],'#d9402b');T(mg,.045,.012,'#d9402b',0,.08,.075,Math.PI*2).rotation.y=Math.PI/2}
 hotspot('shelf','Bookshelf · journal + books',[1,.25,.15],g=>{
  A.books=[];const P=['#1f1d22','#d9402b','#ffbf1f','#1f5cff','#2b2a2f','#f3efe8','#efe8da','#4f86ff'];
- [[2.3,1,5],[1.2,0,9],[.1,0,8]].forEach(([y,diary,n],s)=>{let z=-3.02;for(let i=0;i<n;i++){const h=diary?.66:.6+((i*37+s*11)%5)*.06,w=diary?.15:.08+((i*13)%3)*.035;const c=P[(i+s*3)%P.length];const b=B(g,.5,h,w,c,-4.55,y+h/2,z+w/2,diary?.05:.018);b.userData.y0=b.position.y;A.books.push(b);
-  if(diary){B(g,.52,.06,w+.004,'#f3efe8',-4.55,y+h*.7,z+w/2,.01)}else if(i%3===0){B(g,.505,.03,w+.002,'#1f5cff',-4.55,y+h*.8,z+w/2,.008)}z+=w+(diary?.07:.025)}});
+ const RB=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unlocking the Moon',''],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
+ const spine=(t,a,c,w,h)=>tex(Math.round(w*900),Math.round(h*900),(x,W,Hh)=>{x.fillStyle=c;x.fillRect(0,0,W,Hh);const dark=['#1f1d22','#2b2a2f','#d9402b','#1f5cff','#4f86ff'].includes(c);const ink=dark?'#f6f1e6':'#1d1b20';x.fillStyle=ink;x.globalAlpha=.85;x.fillRect(0,Hh*.06,W,3);x.fillRect(0,Hh*.94,W,3);x.globalAlpha=1;x.save();x.translate(W/2,Hh*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.textBaseline='middle';let fs=Math.min(W*.42,46);x.font=`400 ${fs}px "Instrument Serif", Georgia, serif`;while(x.measureText(t).width>Hh*.66&&fs>12){fs--;x.font=`400 ${fs}px "Instrument Serif", Georgia, serif`}x.fillText(t,0,a?-W*.12:0);if(a){x.font=`600 ${Math.min(W*.18,18)}px "Instrument Sans", Inter`;x.globalAlpha=.75;x.fillText(a.toUpperCase(),0,W*.26)}x.restore()});
+ [[2.3,1,5],[1.2,0,9],[.1,0,8]].forEach(([y,diary,n],s)=>{let z=-3.02;for(let i=0;i<n;i++){const rb=s===1?RB[i]:null;const h=diary?.66:rb?.74+((i*37)%3)*.05:.6+((i*37+s*11)%5)*.06,w=diary?.15:rb?.15+((i*13)%3)*.015:.08+((i*13)%3)*.035;const c=P[(i+s*3)%P.length];const b=B(g,.5,h,w,c,-4.55,y+h/2,z+w/2,diary?.05:.018);b.userData.y0=b.position.y;A.books.push(b);
+  if(diary)b.userData.act='journal';if(rb){b.userData.act='reading';const sp=pl(g,w-.012,h-.02,spine(rb[0],rb[1],c,w,h),-4.55+.252,y+h/2,z+w/2,Math.PI/2);sp.userData.act='reading';b.userData.sp=sp}
+  if(diary){B(g,.52,.06,w+.004,'#f3efe8',-4.55,y+h*.7,z+w/2,.01)}else if(rb){}else if(i%3===0){B(g,.505,.03,w+.002,'#1f5cff',-4.55,y+h*.8,z+w/2,.008)}z+=w+(diary?.07:.025)}});
 },2.8);
 
 hotspot('photos','Calendar + polaroids · photos',[1,.1,0],g=>{
@@ -2080,7 +2101,7 @@ hotspot('games','Arcade · games',[-.35,.3,1],g=>{
 hotspot('music','Turntable · music',[-.55,.75,.7],g=>{
  const tt=grp(g,3.0,.9,-1.62);B(tt,1.05,.09,.85,'#1f1d22',0,.045,0,.03);B(tt,1.05,.07,.85,'#fbf8f4',0,.12,0,.03);C(tt,.36,.36,.03,'#3a383f',-.12,.17,0,{m:.5,r:.35});
  const rt=tex(256,256,(x,w,h)=>{x.fillStyle='#141418';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.07)';for(let r=40;r<126;r+=4){x.beginPath();x.arc(128,128,r,0,7);x.stroke()}x.fillStyle='#ff5a4a';x.beginPath();x.arc(128,128,38,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(128,128,4,0,7);x.fill()});
- const rec=grp(tt,-.12,.19,0);const rm=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.012,64),[mat('#141418',{r:.3}),new THREE.MeshStandardMaterial({map:rt,roughness:.3}),mat('#141418')]);rm.castShadow=true;rec.add(rm);A.rec=rec;
+ A.recTex=rt;const rec=grp(tt,-.12,.19,0);const rm=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.012,64),[mat('#141418',{r:.3}),new THREE.MeshStandardMaterial({map:rt,roughness:.3}),mat('#141418')]);rm.castShadow=true;rec.add(rm);A.rec=rec;
  C(tt,.045,.045,.07,'#c9cbd1',.38,.19,-.28,SILVER,16);const arm=grp(tt,.38,.22,-.28);tube(arm,[[0,0,0],[-.04,0,.22],[-.12,0,.4]],.011,'#c9cbd1',SILVER);B(arm,.045,.03,.07,'#1f1d22',-.12,-.01,.43,.01);A.arm=arm;
  const sp=grp(g,4.25,.9,-1.68);B(sp,.78,.5,.42,'#f6f0e3',0,.25,0,.05);pl(sp,.62,.32,tex(128,64,(x,w,h)=>{x.fillStyle='#3a383f';x.fillRect(0,0,w,h);x.strokeStyle='#55525c';for(let i=0;i<w;i+=4){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}}),0,.22,.212);
  [-.15,0,.15].forEach(x=>C(sp,.028,.028,.03,'#e3c98f',x,.5,.08,{m:.6,r:.3}));
@@ -2102,6 +2123,10 @@ hotspot('hobbies','Rotary phone · hobbies',[.25,.55,1],g=>{
  const pts=[];for(let i=0;i<=80;i++){const t=i/80,a=t*Math.PI*18;pts.push([-.3-t*.2+Math.cos(a)*.03,.08+Math.sin(a)*.03,-.05+t*.25])}tube(ph,pts,.01,red);
 },2.2);
 relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
+/* (v119) "currently obsessed" lightbox on the wall by the bed */
+{const ob=grp(H.hobbies,-4.86,1.62,2.05,Math.PI/2);ob.scale.setScalar(.85);const OT=tex(640,420,(x,w,h)=>{const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#fff6d6');gr.addColorStop(1,'#ffe1f0');x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle='#141418';x.textAlign='center';x.font='700 30px "Instrument Sans", Inter';x.fillText('CURRENTLY',w/2,90);x.font='400 96px "Instrument Serif", Georgia';x.fillStyle='#d6247a';x.fillText('obsessed',w/2,190);x.fillStyle='#141418';x.font='700 30px "Instrument Sans", Inter';x.fillText('WITH ↓',w/2,250);['✦','♫','❦','✿','✎','☾'].forEach((g,i)=>{x.font='34px serif';x.fillText(g,w/2-175+i*70,330)});x.font='600 20px "Instrument Sans", Inter';x.fillStyle='rgba(20,20,24,.55)';x.fillText('tap to see the list',w/2,385)});
+ B(ob,1.12,.78,.06,'#141418',0,0,-.02,.03).userData.act='obsessions';const f=pl(ob,1.02,.68,OT,0,0,.015,0,true);f.userData.act='obsessions';A.obs=f;
+ const gl=new THREE.PointLight('#ffd6ea',.6,1.6);gl.position.set(.0,0,.5);ob.add(gl)}
 
 /* movie poster wall: original title-card designs */
 function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{let sd=7+motif*131;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.strokeStyle=fg;
@@ -2203,7 +2228,7 @@ warmLight(2.3,3.1,-4.5,'#ffb347',1.8,3);warmLight(-1.45,.5,3.95,'#ffb347',1.4,2.
  const sh=grp(fl,1.1,2.2,.55);add(sh,new THREE.SphereGeometry(.22,32,16,0,Math.PI*2,0,Math.PI/2),'#ffbf1f',0,0,0,{ds:true});const fb=S(sh,.07,'#fff3d0',0,-.02,0,{e:'#ffd27a',ei:0});A0.floorBulb=fb;
  warmLight(-2.5,2.0,1.6,'#ffc27a',5,6)}
 /* plants everywhere */
-snakePlant(room,-4.35,0,.45,2.3,'#f3efe8');moneyPlant(room,3.55,0,-3.2,1.8,'#ffbf1f');snakePlant(room,3.0,0,-4.55,1.4,'#f3efe8');
+snakePlant(room,-4.35,0,.45,2.3,'#f3efe8');floorCactus(room,3.55,0,-3.2,1.25,'#ffbf1f');snakePlant(room,3.0,0,-4.55,1.4,'#f3efe8');
 plant(room,2.1,2.74,-4.78,.45,false,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,false,'#f3efe8');
 {const hp=grp(room,3.65,4.8,-4.6);C(hp,.012,.012,.6,'#1f1d22',0,.3,0);plant(hp,0,-.3,0,.7,true,'#f3efe8')}
 
@@ -2391,7 +2416,16 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 /* ---------- interactions ---------- */
 const pl2=$('#pl');let cur=-1;
 const drawPl=()=>pl2.innerHTML=PLS.map((p,i)=>`<button data-i="${i}" class="sp${i===cur?' on':''}"><span class="sp-n">${i===cur?'❚❚':i+1}</span><span class="sp-a" style="background:linear-gradient(135deg,${p[4][0]},${p[4][1]})"></span><span class="sp-t"><b>${esc(p[0])}</b><small>${p[5]?'<i>E</i>':''}${esc(p[1])}</small></span><span class="sp-d">${esc(p[3])}</span></button>`).join('');drawPl();
-pl2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cur=cur===i?-1:i;drawPl()});
+window.SONG=-1;
+/* (v119) picking a song spins the record, loads Spotify's player and puts the song's cover on the label */
+const spEl=document.createElement('div');spEl.id='spEmbed';pl2.after(spEl);
+function recLabel(img){const T=A.recTex;if(!T)return;const x=T.userData.x,w=T.userData.w,h=T.userData.h;x.fillStyle='#141418';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.07)';for(let r=70;r<126;r+=4){x.beginPath();x.arc(128,128,r,0,7);x.stroke()}
+ x.save();x.beginPath();x.arc(128,128,66,0,7);x.clip();if(img)x.drawImage(img,62,62,132,132);else{x.fillStyle='#ff5a4a';x.fillRect(0,0,w,h)}x.restore();x.fillStyle='#fff';x.beginPath();x.arc(128,128,4,0,7);x.fill();T.needsUpdate=true}
+const COV={};function songCover(i){const id=SPID[i];if(COV[id]){recLabel(COV[id]);return}recLabel(null);
+ fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+id)).then(r=>r.json()).then(j=>{if(!j.thumbnail_url)return;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{COV[id]=im;if(window.SONG===i)recLabel(im)};im.src=j.thumbnail_url}).catch(()=>{})}
+pl2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cur=cur===i?-1:i;window.SONG=cur;drawPl();
+ if(cur<0){spEl.innerHTML='';recLabel(null);return}
+ spEl.innerHTML=`<iframe title="Spotify player: ${esc(PLS[cur][0])}" src="https://open.spotify.com/embed/track/${SPID[cur]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="sp-open" href="https://open.spotify.com/track/${SPID[cur]}" target="_blank" rel="noopener">Open in Spotify ↗</a>`;songCover(cur)});
 let ans=false,ansT=0,ansW=0,timers=[];const ansBtn=$('#answer'),hobEl=$('#hob');
 function setCall(on){ans=on;ansT=clock.elapsedTime;ansBtn.textContent=on?'Hang up':'Answer';ansBtn.classList.toggle('on',on);timers.forEach(clearTimeout);timers=[];hobEl.innerHTML='';
  if(on)HOB.forEach((h,i)=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className='pop';d.innerHTML=`<b>${esc(h[0])}</b><small>${esc(h[1])}</small>`;hobEl.appendChild(d)},400+i*550)))}
@@ -2472,8 +2506,8 @@ const caseHTML=(p,i)=>{const nx=PROJ[(i+1)%PROJ.length];const S=p.secs||[];const
  ${S.map((s,k)=>pjSec(s,k,S)).join('')}
  <div class="cs-end"><span class="gl-k">End of ${esc(p.t)}</span><div class="cs-endb"><button class="cs-btn" data-totop>↑ Back to top</button><button class="cs-btn" data-allp>All projects</button><button class="cs-btn" data-close>← Back</button></div></div>
  <button class="cs-next" data-go="${nx.id}" style="--pcol:${nx.c}"><span class="pj-tab">Next project</span><b>${esc(nx.t)}</b><span>${esc(nx.tag)}</span><i>→</i></button></div>
- ${S.length>1?`<aside class="cs-rail" aria-label="Contents"><div class="rail-in"><div class="rail-h"><span class="gl-k">Contents</span><span class="rail-pos"><b>00</b> / ${pad(S.length)}</span></div><div class="rail-bar"><i></i></div>
-  <ol>${S.map((s,k)=>`<li><button data-to="${k}"><i>${pad(k+1)}</i><span>${esc(s.nav||s.h)}</span></button></li>`).join('')}</ol>
+ ${S.length>1?`<aside class="cs-rail" aria-label="Contents"><div class="rail-in"><div class="rail-h"><span class="gl-k">Contents</span><span class="rail-pos"><b>00</b> / ${pad(S.filter(s=>!s.sub).length)}</span></div><div class="rail-bar"><i></i></div>
+  <ol>${(()=>{let n=0;return S.map((s,k)=>{if(!s.sub)n++;return `<li${s.sub?' hidden':''}><button data-to="${k}"><i>${pad(n)}</i><span>${esc(s.nav||s.h)}</span></button></li>`}).join('')})()}</ol>
   <span class="rail-ph"></span></div></aside>`:''}</div>`};
 /* top bar: site menu, burger, all projects, back */
 document.addEventListener('click',e=>{const bg=e.target.closest('.ct-burger');if(bg){const c=bg.closest('.ct');const o=!c.classList.contains('open');c.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);return}
@@ -2494,11 +2528,11 @@ const PJCOVER={'eo-platform':'assets/img/covers/eo-platform.webp','arc':'assets/
 const pjPapers=p=>{let u=PJCOVER[p.id]||(FOLDPICS[p.id]||[])[0];if(!u&&p.cover)u=p.cover.img?RMI(p.cover.img,900):p.cover.poster;
  if(!u)return `<span class="pp pp-art" style="--r:-3deg;--x:12%"><b>${esc(p.t)}</b><i></i><i></i></span>`;
  return `<span class="pp pp-cover" style="--r:-2deg;--x:6%"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`};
-const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${i<FINISHED?'':' wip'}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
+const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${WIP.has(p.id)?' wip':''}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
  <div class="fd-back"></div><div class="fd-papers">${pjPapers(p)}</div>
  <div class="fd-front"><span class="fd-n">${pad(i+1)}</span><h3>${esc(p.t)}</h3><p class="fd-cat">${(p.cat||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</p><p>${esc(p.tag)}</p>
   <div class="fd-foot"><span>${esc(p.year)} · ${n>1?n+' sections':esc(p.status)}</span><b>${p.story?'Open the story':'Open'} →</b></div></div>
- ${i<FINISHED?'':'<span class="fd-wip">In progress</span>'}</article>`};
+ ${WIP.has(p.id)?'<span class="fd-wip">In progress</span>':''}</article>`};
 $('#pgrid').innerHTML=`${ctTop('grid')}<div class="pj-wrap"><div class="pj-head"><div><p class="k">The folders</p><h2 class="pj-title">Projects</h2><p class="pj-sub">Things I've built, researched and designed: products, research, data stories and side projects. Each folder opens a full case study.</p></div><span class="pj-count">${PROJ.length} folders</span></div>
  <div class="pj-filters" role="group" aria-label="Filter projects">${PJCATS.map((c,i)=>`<button class="pj-f${i?'':' on'}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="pj-grid" id="pg">${PROJ.map(pjCard).join('')}</div></div>`;
@@ -2583,7 +2617,7 @@ function wireCase(root,p){
  const go=k=>{const s=secs[k];if(s)root.scrollTo({top:s.offsetTop-(top?top.offsetHeight:0)-8,behavior:'smooth'})};
  root.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){e.preventDefault();go(+b.dataset.to)}});
  let last=-2;const onScroll=()=>{const st=root.scrollTop,mx=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(mx>0?st/mx*100:0)+'%';const off=(top?top.offsetHeight:0)+innerHeight*.3;let cur=-1;secs.forEach((s,k)=>{if(s.offsetTop-off<=st)cur=k});
-  if(cur===last)return;last=cur;[chips,rail].forEach(L=>L.forEach((c,k)=>{c.classList.toggle('on',k===cur);c.classList.toggle('done',k<cur);c.toggleAttribute('aria-current',k===cur)}));if(rpos)rpos.textContent=pad(Math.max(0,cur+1));if(rbar)rbar.style.width=((cur+1)/secs.length*100)+'%';if(rph)rph.textContent=cur<0?'Start reading ↓':'Phase · '+secs[cur].dataset.ph;const cs=root.querySelector('.ct-cs');if(cs)cs.textContent=' / '+(cur<0?'Intro':secs[cur].dataset.nav);
+  if(cur===last)return;last=cur;let rc=cur;while(rc>0&&rail[rc]&&rail[rc].parentElement.hidden)rc--;[[chips,cur],[rail,rc]].forEach(([L,cc])=>L.forEach((c,k)=>{c.classList.toggle('on',k===cc);c.classList.toggle('done',k<cc);c.toggleAttribute('aria-current',k===cc)}));if(rpos)rpos.textContent=pad(rail.length?rail.slice(0,Math.max(0,rc)+1).filter(b=>!b.parentElement.hidden).length*(cur<0?0:1):Math.max(0,cur+1));if(rbar)rbar.style.width=((cur+1)/secs.length*100)+'%';if(rph)rph.textContent=cur<0?'Start reading ↓':'Phase · '+secs[cur].dataset.ph;const cs=root.querySelector('.ct-cs');if(cs)cs.textContent=' / '+(cur<0?'Intro':secs[cur].dataset.nav);
   if(now)now.innerHTML=cur<0?`<b>Intro</b><span> · ${secs.length} sections</span>`:`<b>${cur+1} of ${secs.length}</b><span> · ${esc(secs[cur].dataset.ph)}</span>`;
   const c=chips[Math.max(0,cur)];if(c){const sc=c.parentElement;sc.scrollTo({left:c.offsetLeft-sc.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}};
  root.addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -2638,8 +2672,8 @@ function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.ha
  const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCase();return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1;
-function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;while(o&&!o.userData.id){if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'Current obsessions'};
+function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;hitA='';while(o&&!o.userData.id){if(o.userData.act&&!hitA)hitA=o.userData.act;if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
 cnv.addEventListener('pointerdown',e=>{if(window.EXPON||(e.pointerType==='touch'&&(window.__touches>1||window.__pinchLock)))return;drag={x:e.clientX,y:e.clientY,yaw:yawT,pitch:pitchT,pan:e.button===2||e.shiftKey,p0:PANT.clone(),touch:e.pointerType==='touch'};dragged=false;cnv.setPointerCapture(e.pointerId)});
@@ -2698,12 +2732,12 @@ document.querySelectorAll('main .card').forEach(c=>{const b=document.createEleme
 renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const g=pick(e);
  if(g&&g.userData.id==='projects'){fHover=hitF;glow(hover,0);hover=g;tip.style.display=hitF>=0?'block':'none';if(hitF>=0){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=PROJ[hitF].t}renderer.domElement.style.cursor=hitF>=0?'pointer':'default';return}
  fHover=-1;pHover=g&&g.userData.id==='movies'?hitP:-1;if(g&&g.userData.id==='experience'&&hitC>=0)expShow(hitC);if(g!==hover){glow(hover,0);hover=g;glow(g,1)}
- tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=pHover>=0?MOV[pHover][0]:(g.userData.id==='experience'&&hitC>=0?EXP[hitC].org+' · '+EXP[hitC].role:g.userData.label)}renderer.domElement.style.cursor=g?'pointer':'default'});
+ tip.style.display=g?'block':'none';if(g){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=hitA?ACTL[hitA]:pHover>=0?MOV[pHover][0]:(g.userData.id==='experience'&&hitC>=0?EXP[hitC].org+' · '+EXP[hitC].role:g.userData.label)}renderer.domElement.style.cursor=g?'pointer':'default'});
 /* (v111) the room's hover label never sticks: hide it as soon as the pointer leaves the 3D canvas or the page scrolls */
 {const hideTip=()=>{if(tip.style.display!=='none'){tip.style.display='none';fHover=-1;pHover=-1;glow(hover,0);hover=null;renderer.domElement.style.cursor='default'}};
  renderer.domElement.addEventListener('pointerleave',hideTip);addEventListener('scroll',hideTip,{passive:true});
  addEventListener('pointermove',e=>{if(e.target!==renderer.domElement)hideTip()},{passive:true})}
-renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(id==='experience'&&hitC>=0)expShow(hitC);if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
+renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(hitA){if(hitA==='journal'){const b=document.querySelector('[data-notebook="journal"]');b&&b.click()}else if(hitA==='resume'){A.printT=clock.elapsedTime;setTimeout(()=>window.UBX&&UBX.open('resume'),700)}else window.UBX&&UBX.open(hitA);return}if(id==='experience'&&hitC>=0)expShow(hitC);if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
 
 /* ---------- scroll + loop ---------- */
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
@@ -2777,7 +2811,8 @@ renderer.setAnimationLoop(()=>{if(idleSkip())return;const dt=SHOT?.25:Math.min(c
  A.lens.rotation.z=t*W.film;[0,1,2].forEach(i=>A['vhs'+i].position.x=-.5+Math.sin(t*3+i)*.05*W.film);
  if(W.computer>.05){A.scr.userData.f(A.scr.userData.x,320,240,Math.floor((t*18)%90));A.scr.needsUpdate=true}
  A.pol.forEach((p,i)=>p.rotation.x=Math.sin(t*2+i)*.15*W.photos);
- A.rec.rotation.y-=dt*5*Math.max(cur>=0?1:0,W.music*.6);A.arm.rotation.y=.45*W.music;
+ A.rec.rotation.y-=dt*(window.SONG>=0?3.6:W.music*3);A.arm.rotation.y=window.SONG>=0?.62:.45*W.music;
+ if(A.paper){const pt=clock.elapsedTime-(A.printT??-99),k=pt<0||pt>6?0:pt<1.2?pt/1.2:pt<4.8?1:1-(pt-4.8)/1.2;A.paper.position.z=.26+k*.22;A.paper.rotation.x=-1.25+k*.55}
  if(active!=='hobbies'&&ans)setCall(false);
  ansW+=((ans?1:0)-ansW)*Math.min(1,dt*6);const ringing=!ans&&W.hobbies>.5,burst=Math.sin(t*3.2)>0?1:0;
  A.hand.position.set(0,.37+.5*ansW+(ringing?Math.abs(Math.sin(t*45))*.025*burst:0),-.12+.2*ansW);A.hand.rotation.set(-.7*ansW,0,ringing?Math.sin(t*45)*.07*burst:0);
@@ -2964,6 +2999,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   requestAnimationFrame(loop)})()})();
 </script>
 <script src="assets/notebook/notebook.js" defer></script>
+<script src="assets/extras/extras.js" defer></script>
 </body>
 <!-- CHANGE HISTORY
   Unnati Bukhariya — portfolio (3D scroll room)
@@ -3306,5 +3342,12 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v115): Rizz & Fall story gets the contents rail on the left like the other case studies. Folder tab on the all-projects page no longer juts out. Events Platform case study gets an "Events we ran" section with WRTH MRKT flyers from WRTH's LinkedIn.
   2026-12-15 (v116): Removed the "Events we ran" flyer section from the Events Platform case study.
   2026-12-15 (v117): Events Platform folder and pages are WRTH green. Clicking Projects in any menu now flies to the folders in the room, then opens the all-projects page (also from the Rizz & Fall and Films pages).
+  2026-12-15 (v118): Events Platform contents rail shortened from 20 entries to 10 (related sections grouped under one entry; all content kept).
+  2026-12-15 (v119): Tinder Circles is the fourth file in the room; Goal-Digger moves to the end; Imprint and Applynk
+                 removed. All-projects covers much bigger. Category chips readable in night mode. Goal-Digger phone
+                 videos cropped to the phone (no white). Cactus by the arcade. Record spins when a song is picked, with
+                 Spotify's player and the song's cover on the label. Book spines for this year's reads, a reading list
+                 with my Substack. Journal opens from a closed cover and flips. Printer with my resume. A film slate
+                 visitors can sign with a black marker. Current obsessions lightbox. Retro yellow Y2K cursor.
 -->
 </html>
