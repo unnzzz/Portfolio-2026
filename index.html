@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v147)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v148)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -360,7 +360,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 .catlab{position:fixed;left:0;top:0;z-index:5;pointer-events:none;font:600 11px/1 var(--mono);letter-spacing:.06em;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:999px;padding:4px 8px;transition:opacity .4s;opacity:0}
 .catlab::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;background:var(--card);border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
 .lede.intro{font:400 clamp(24px,2.6vw,32px)/1.15 'Instrument Serif',Georgia,serif;color:var(--ink);margin-top:14px;max-width:22ch}.lede.intro em{font-style:italic;color:var(--pink)}
-.intro-q{margin:16px 0 4px;padding-left:14px;border-left:2px solid var(--pink);max-width:34ch}.intro-q p{margin:0;font:italic 400 clamp(17px,1.5vw,20px)/1.35 'Instrument Serif',Georgia,serif;color:var(--ink)}.intro-q cite{display:block;margin-top:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.intro-q{margin:16px 0 4px;padding-left:14px;border-left:2px solid var(--pink);max-width:34ch}.intro-q p{margin:0;font:400 15px/1.55 Inter,system-ui,sans-serif;color:var(--ink)}.intro-q cite{display:block;margin-top:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--mute)}
 </style>
 <main>
  <section class="st" data-stop="hero" id="s-hero"><div class="card hero">
@@ -1838,7 +1838,7 @@ neonStar(-4.86,4.05,2.55,Math.PI/2,.32,'#ffe3f6','#ff4fc8');
 neonStar(-2.2,4.3,-4.86,0,.3,'#ffe3f6','#ff4fc8');
 let MIRROR=null;
 /* mirror leaning on the wall */
-{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=LITE?(()=>{const c=document.createElement('canvas');c.width=64;c.height=200;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,64,200);gr.addColorStop(0,'#e9eef5');gr.addColorStop(.45,'#cfd7e3');gr.addColorStop(.55,'#f4d9e4');gr.addColorStop(1,'#b9c3d1');g.fillStyle=gr;g.fillRect(0,0,64,200);g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(8,0);g.lineTo(26,0);g.lineTo(6,200);g.lineTo(-12,200);g.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.Mesh(new THREE.PlaneGeometry(.54,1.83),new THREE.MeshBasicMaterial({map:t}))})():new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:LITE?320:512,textureHeight:LITE?640:1024,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl;
+{const m=grp(room,2.0,0,-4.68);m.rotation.x=-.1;m.scale.set(1.6,1.35,1);add(m,frameGeo(.66,1.95,.06,.08,.06),'#17151c',0,.98,0);const gl=new Reflector(new THREE.PlaneGeometry(.54,1.83),{textureWidth:SMALLTOUCH?256:512,textureHeight:SMALLTOUCH?512:1024,color:0xd8dde6,clipBias:.003});gl.position.set(0,.98,.04);m.add(gl);MIRROR=gl;
  /* (v81) the reflection needs a sky behind it now that the 3D view is see-through (otherwise it shows black) */
  {const ob=gl.onBeforeRender;gl.onBeforeRender=function(...a){const prev=scene.background;scene.background=window.__mirrorBG||null;try{ob.apply(this,a)}finally{scene.background=prev}}}}
 
@@ -2465,12 +2465,12 @@ function makeCat(name,fat,eye){const root=grp(scene,0,0,0);const body=grp(root,0
  const pawB=[-1,1].map(s=>E(body,.05,1,.55,1.5,fat?wh:ck,s*.1*bw,.022,.04,{r:.8})),pawF=[-1,1].map(s=>E(body,.045,1,.55,1.2,fat?wh:ck,s*.065*bw,.02,.3,{r:.8}));
  const neck=grp(hip,0,.12,.42);
  const head=grp(neck,0,.12,.05);
- E(head,.13,fat?1.12:1.02,.9,.92,ck,0,0,0,{r:.65});
- [-1,1].forEach(s=>E(head,.065,1,.85,.9,ck,s*.07,-.045,.045,{r:.65}));
- E(head,.045,1.3,.72,.9,ck2,0,-.055,.095,{r:.7});
- const nose=add(head,new THREE.ConeGeometry(.016,.018,3),'#e98a9e',0,-.03,.132);nose.rotation.x=Math.PI;nose.rotation.y=Math.PI;
- add(head,new THREE.TorusGeometry(.012,.0028,6,12,Math.PI),'#0d0c10',-.012,-.062,.128).rotation.z=Math.PI;add(head,new THREE.TorusGeometry(.012,.0028,6,12,Math.PI),'#0d0c10',.012,-.062,.128).rotation.z=Math.PI;
- const ears=[-1,1].map(s=>{const eg=grp(head,s*.075,.095,-.01);eg.rotation.z=-s*.28;const e=add(eg,new THREE.ConeGeometry(.048,.1,12),ck,0,.045,0,{r:.65});e.scale.z=.55;const ie=add(eg,new THREE.ConeGeometry(.03,.07,12),'#f0a3b3',0,.035,.012,{r:.8});ie.scale.z=.35;return eg});
+ /* (v148) one smooth head: no separate cheek bumps or muzzle */
+ E(head,.13,fat?1.2:1.1,.9,.92,ck,0,0,0,{r:.65});
+ const nose=add(head,new THREE.ConeGeometry(.016,.018,3),'#e98a9e',0,-.03,.119);nose.rotation.x=Math.PI;nose.rotation.y=Math.PI;
+ add(head,new THREE.TorusGeometry(.012,.0028,6,12,Math.PI),'#0d0c10',-.012,-.058,.104).rotation.z=Math.PI;add(head,new THREE.TorusGeometry(.012,.0028,6,12,Math.PI),'#0d0c10',.012,-.058,.104).rotation.z=Math.PI;
+ /* (v148) ears sit down into the head so there is no gap at their base */
+ const ears=[-1,1].map(s=>{const eg=grp(head,s*.072,.07,-.012);eg.rotation.z=-s*.28;const e=add(eg,new THREE.ConeGeometry(.052,.13,14),ck,0,.06,0,{r:.65});e.scale.z=.62;const ie=add(eg,new THREE.ConeGeometry(.03,.075,12),'#f0a3b3',0,.07,.016,{r:.8});ie.scale.z=.35;return eg});
  const lids=[];[-1,1].forEach(s=>{const eg=grp(head,s*.052,.005,.105);eg.rotation.y=s*.32;eg.rotation.z=s*.12;
   const ew=E(eg,.032,1.15,.82,.45,eye,0,0,0,{e:eye,ei:.3,r:.15});const p=E(eg,.022,.28,1.05,.4,'#050507',0,0,.008,{r:.1});S(eg,.0065,'#ffffff',.009,.01,.016);lids.push(ew,p)});
  [-1,1].forEach(s=>[-.01,.008].forEach(dy=>{const w=C(head,.0016,.0016,.16,'#ece8df',s*.085,-.06+dy,.085,{},3);w.rotation.z=Math.PI/2+s*dy*6;w.rotation.y=-s*.3}));
@@ -3148,7 +3148,7 @@ window.__runBake=async(E_DAY=1,E_NIGHT=0)=>{const {MeshBVH}=await import('/node_
 if(!PHONE)try{const mv=MIRROR&&MIRROR.visible;if(MIRROR)MIRROR.visible=true;renderer.compile(scene,camera);
  /* (v147) warm the mirror up while the loader is showing: draw its reflection once now, so arriving at the mirror
     (screen 2) does not stall to set it up; afterwards it redraws its reflection every other frame only */
- if(MIRROR&&MIRROR.isReflector){const ob=MIRROR.onBeforeRender.bind(MIRROR);try{ob(renderer,scene,camera)}catch(e){}let k=0;MIRROR.onBeforeRender=(r,sc,cam)=>{if((k++&1)===0)ob(r,sc,cam)}}
+ if(MIRROR&&MIRROR.isReflector){const ob=MIRROR.onBeforeRender.bind(MIRROR);try{ob(renderer,scene,camera)}catch(e){}let k=0;const every=SMALLTOUCH?3:2;MIRROR.onBeforeRender=(r,sc,cam)=>{if(k++%every===0)ob(r,sc,cam)}}
  if(MIRROR)MIRROR.visible=mv}catch(e){}
 window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTimeout(()=>{const l=$('#load');if(l)l.style.display='none'},2500);
 
@@ -3600,5 +3600,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v147): phones: the y in Bukhariya no longer clips; the mirror is a painted reflection on phones (no
     second render of the room), shadows refresh rarely, no panel blur, and every stop's text is cut to one sentence.
   - 2026-12-16 (v147): the start page shows Van Gogh's "It is good to love many things" quote instead of a tagline.
+  - 2026-12-16 (v148): the mirror is a real reflection again everywhere (the painted stand-in had switched on for laptops
+    too); phones use a smaller reflection redrawn every third frame; laptops get a sharper one. Cats: ears sit into the head (no gap), and each face is one smooth
+    shape (no cheek bumps or separate muzzle). The Van Gogh quote uses the
+    plain sans font so it is easier to read.
 -->
 </html>
