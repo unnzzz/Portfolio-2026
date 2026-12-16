@@ -28,6 +28,18 @@ a{color:var(--cyan)}
 </style>
 <link rel="stylesheet" href="assets/notebook/notebook.css">
 <link rel="stylesheet" href="assets/extras/extras.css">
+<style>
+[data-open="goal-digger"] .pp.pp-cover,.lb.gd-view img{background:transparent!important;box-shadow:none!important}
+[data-open="goal-digger"] .pp.pp-cover img{object-fit:contain}
+#case .gd-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 5%}
+#case .gd-gallery .cs-fig{text-align:center;min-width:0}
+#case .gd-gallery .cs-fig video,.lb.gd-view video{border-radius:15% / 7.15%!important;clip-path:inset(0 round 15% / 7.15%);background:none!important;cursor:zoom-in}
+#case .gd-gallery .cs-fig video{max-height:none!important;aspect-ratio:580/1226!important;object-fit:cover!important;display:block}
+#case .gd-gallery .cs-exp{position:absolute;top:auto;bottom:0;right:0;background:none;color:var(--ink);width:28px;height:38px}
+#case .gd-gallery figcaption{padding:10px 28px 10px 0;text-align:left;min-height:38px}
+#case .gd-gallery figcaption:before{content:none}
+@media(max-width:680px){#case .gd-gallery{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
+</style>
 </head>
 <body>
 
@@ -355,7 +367,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
   <p class="k">Achievements</p><h2>Hackathon wins</h2>
   <div class="achs">
    <a class="ach" href="https://lnkd.in/p/ggBU-TXW" target="_blank" rel="noopener"><img src="assets/img/ach/aegis.svg" alt="" loading="lazy"><span><b>1st Place, Build for Humans Hackathon</b><small>NYC Tech Week · Aegis, on-device AI scam protection for seniors</small><i>View post ↗</i></span></a>
-   <a class="ach" href="https://lnkd.in/p/gFQr3Yc7" target="_blank" rel="noopener"><img src="assets/img/covers/tinder-circles.webp" alt="" loading="lazy"><span><b>1st Place, Tindership Hackathon</b><small>Tinder, 2024 · Tinder Circles, offline interest-based events for Gen Z</small><i>View post ↗</i></span></a>
+   <a class="ach" href="https://lnkd.in/p/gFQr3Yc7" target="_blank" rel="noopener"><img src="assets/img/circles/trophy.png" alt="Tindership winners holding the trophy" loading="lazy"><span><b>1st Place, Tindership Hackathon</b><small>Tinder, 2024 · Tinder Circles, offline interest-based events for Gen Z</small><i>View post ↗</i></span></a>
    <div class="ach"><img src="assets/img/ach/wingbuddy.svg" alt="" loading="lazy"><span><b>1st Place, Core Optimization Hackathon</b><small>Tinder, 2024 · WingBuddy, AI-powered NLP smart tags, later shipped on Hinge</small></span></div>
    <a class="ach" href="https://lnkd.in/p/gqT4SHeA" target="_blank" rel="noopener"><img src="assets/img/ach/techxr.svg" alt="" loading="lazy"><span><b>3rd Place &amp; $1,000 prize, National TechXR Gaming Hackathon</b><small>iHub, IIT Roorkee, India</small><i>View post ↗</i></span></a>
   </div>
@@ -1142,7 +1154,7 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 /* (v115) folder tab sits flush with the folder body (it stuck out 2px once the outlines were removed) */
 .fd-back{border:0!important;border-radius:0 22px 22px 22px!important}.fd-back::before{left:0!important;top:calc(-11% + 1px)!important;border:0!important}
 /* (v119) Goal-Digger phone videos: cropped to the phone, corners rounded so no white shows */
-video[poster*="video/gd-"],img[src*="video/gd-"]{border-radius:12% / 5.7%!important;background:transparent!important;object-fit:contain}
+video[poster*="video/gd-"],img[src*="video/gd-"]{border-radius:15% / 7.15%!important;background:transparent!important;object-fit:contain}
 .cs-fig:has(video[poster*="video/gd-"]),.f-m:has(video[poster*="video/gd-"]),.cs-fig:has(img[src*="video/gd-"]),.f-m:has(img[src*="video/gd-"]){background:transparent!important;box-shadow:none!important;border:0!important}
 /* (v119) category chips stay readable in night mode */
 .f-cats span{color:#141418!important}
@@ -1300,14 +1312,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- content (draft copy from Unnati's notes) ---------- */
 /* (v98) each badge shows the work done there instead of a placeholder cat */
 const BADGEPIC={'WRTH':{src:'assets/img/eo/today.webp',cap:'Events Platform',sub:'Founding PM · 6 events'},'VibeSea':{src:'https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy/poster.jpg',cap:'Applynk',sub:'AI hiring'},
- 'Tinder':{src:'assets/video/tc-cover.jpg',cap:'Tinder Circles',sub:'Hackathon winner'},'NC State':{src:'assets/img/arc/v2/home.webp',cap:'Arc',sub:'Consent for AR'},'IIT Roorkee':{mono:'AR',cap:'AR for dementia care',sub:'Published, IJRASET'}};
+ 'Tinder':{src:'assets/img/circles/cover.webp',cap:'Tinder Circles',sub:'Hackathon winner'},'NC State':{src:'assets/img/arc/v2/home.webp',cap:'Arc',sub:'Consent for AR'},'IIT Roorkee':{mono:'AR',cap:'AR for dementia care',sub:'Published, IJRASET'}};
 const EXP=[
  {org:'WRTH',head:'WRTH',role:'Founding Product Manager · Events',sub:'Events platform, vendor portal, digital gallery',when:'Jun 2026 – now',c:'#111014',ink:'#d3b16e',logo:'assets/img/logos/wrth.png',lw:.24,
   pts:['Took the organizer platform from zero to client-ready in 2 months; ran 6 live events for 5 large organizers.','Owned the Miami Art Week digital gallery; added Databricks, Ticketmaster and HubSpot.']},
  {org:'VibeSea',head:'VIBESEA',role:'Founding Product Manager',sub:'AI interview platform',when:'Aug 2025 – Apr 2026',c:'#0047AB',ink:'#fff',logo:'assets/img/logos/vibesea.png',lw:.3,
   pts:['Led an AI interview platform end to end; completion rose from 34% to 71%.','Talked to 80+ recruiters; cut time-to-hire 30–40% and helped close a $300K round.']},
  {org:'Tinder',head:'TINDER',role:'Product Manager Intern',sub:'Tinder Circles, Astrology Mode, WingBuddy',when:'Jun – Aug 2024',c:'#fd3a5c',ink:'#fff',logo:'assets/img/logos/tinder.svg',lw:.3,
-  pts:['Led Tinder Circles from hackathon win to Tinder Events, now in 10 cities.','Piloted Astrology Mode (20%+ of 18–22s adopted it) and WingBuddy, later shipped on Hinge.']},
+  pts:['Won the 2024 Tindership Hackathon with Circles, later launched as Tinder Events.','Piloted Astrology Mode (20%+ of 18–22s adopted it) and WingBuddy, later shipped on Hinge.']},
  {org:'NC State',head:'NC STATE',role:'Student Manager, Hiring · Rave! Events',sub:'Campus Enterprises · MS Computer Science',when:'Aug 2023 – May 2025',c:'#e01e3c',ink:'#fff',logo:'assets/img/logos/ncstate.png',lw:.34,
   pts:['Built a scheduling and onboarding tool for ~120 student staff, cutting scheduling time by 90%.']},
  {org:'IIT Roorkee',head:'IIT ROORKEE',role:'Research Intern',sub:'AR for dementia care · IJRASET',when:'Mar – Aug 2022',c:'#1b2654',ink:'#fff',logo:'assets/img/logos/iitr.png',lw:.3,
@@ -1327,7 +1339,7 @@ function drawID(x,w,h,e){const r=h*.06;x.clearRect(0,0,w,h);x.save();x.beginPath
 const RMI=(n,w=1400)=>`https://i-p.rmcdn.net/688a7e81e8c7bb876f833a20/5721270/${n}?w=${w}&e=webp&nll=true`;
 const RMV=id=>({hls:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/playlist.m3u8`,poster:`https://v-p.rmcdn1.net/688a7e81e8c7bb876f833a20/688a814e147510bf465b178e/${id}/poster.jpg`});
 const LV=n=>({mp4:`assets/video/${n}.mp4`,poster:`assets/video/${n}.jpg`});
-const SHOWN=4;/* (v119) events, arc, rizz & fall and tinder circles get a stop in the room */const FINISHED=6;const WIP=new Set(['rerouted']);/* (v91) the six finished projects get a folder and a stop in the room; the rest are on the projects page */
+const SHOWN=4;/* (v119) events, arc, rizz & fall and tinder circles get a stop in the room */
 const PROJ=[
  {id:'eo-platform',t:'Events Platform',full:'WRTH Events Platform: organizer app + vendor portal · shipped',org:'WRTH',year:'2026',role:'Founding PM · product builder · designer',type:'0→1 B2B platform · shipped',status:'Shipped · 6 live events',c:'#4c9a5e',cat:['PM','Design','Data'],
   hi:['Founding PM, product builder and designer: zero to core-complete in two months','Designed the organizer platform and the vendor portal end to end','6 live events, 5 large-scale organizers, 500+ vendors, 20,000+ attendees','Grounded in 26 organizer interviews, 30 vendor interviews and 4 focus groups'],
@@ -1515,28 +1527,49 @@ const PROJ=[
    {h:'Play with it',feat:[['Find your word','Search any of the words and see its whole journey.'],['Slay Score','Invent a word and get a score for how likely it is to catch on.'],['Slang Time Machine','See what people were saying in another year.']]},
    {h:'How I did it',list:['Collected and matched lyrics, scripts, comments, searches and page views for every word.','Checked each match in context before plotting, and documented where lyric matching went wrong and how I fixed it.','Defined what "took off" means, and wrote up what the data can\'t show.','Every notebook and source is listed at the end of the story.']},
    {h:'The story',embed:'projects/rizz-and-fall.html'}]},
- {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · a feature',org:'Tinder · hackathon winner',year:'Jul 2024',role:'UI/UX designer · user researcher · PM',type:'Dating app feature',status:'Hackathon winner (team of 4)',c:'#ff5864',cat:['PM','Design'],
-  hi:['Won the 2024 Tindership hackathon with a team of 4','In-person dating through interest-based events for Gen Z'],
-  tag:'In-person dating reimagined for Gen Z through interest-based events. A hackathon winner during my Tinder internship.',
-  problem:'Gen Z is drifting away from dating apps: swipe fatigue, stigma and a wish to meet people in real life.',
-  cover:LV('tc-cover'),
-  meta:[['Timeline','Jul 2024 · 3 days'],['Role','UI/UX designer, user researcher, product manager'],['Discipline','Dating app feature'],['Type','Hackathon winner (team of 4)']],
-  skills:['UI/UX design','User research','Prototyping','Product vision'],
-  did:['Scraped 10+ subreddits and surveyed 100+ Gen Z users to understand dating fatigue.','Designed Circles: interest-based events, pre-event chats and post-event matching, with safety and success metrics.'],
+ {id:'tinder-circles',t:'Tinder Circles',full:'Tinder Circles · From hackathon to Tinder Events',org:'Tinder · Product internship',year:'Summer 2024',role:'Product management · research · interaction design',type:'Mobile product · Hackathon winner',status:'1st place · Tindership Hackathon 2024',c:'#ff4862',cat:['PM','Design'],
+  hi:['Our five-person team won first place at the 2024 Tindership Hackathon.','Tinder Events reached 10 cities and featured more than 60 events by August 2026.'],
+  tag:'What if the first swipe was on a plan? During my Tinder internship, our team built Circles around that question. We won the hackathon, and the idea later became Tinder Events.',
+  problem:'In our survey, 80.5% of respondents struggled to turn a match into a date. We wanted to find out whether choosing an activity together could make the first meeting easier.',
+  cover:{img:'assets/img/circles/cover.webp',cap:'The Circles event feed, opening animation and attendee grid'},
+  meta:[['Original sprint','4 days · Summer 2024'],['Team','5 people · Campfires'],['My role','Product, research and UX'],['Launch','Tinder Events · 2026']],
+  links:[['My hackathon post','https://lnkd.in/p/gFQr3Yc7'],['Tinder’s launch announcement','https://www.tinderpressroom.com/2026-03-16-Tinder-Launches-Events,-a-New-In-App-Feature,-Bringing-Online-Sparks-Into-Real-Life']],
+  skills:['Product strategy','User research','Interaction design','Experiment design'],
+  did:['Worked with my team to turn patterns from dating forums and a Gen Z survey into a product hypothesis.','Mapped when guests could see the venue, talk to the group and view full profiles.','Rebuilt the original pitch as an interactive prototype for this case study.'],
   secs:[
-   {h:'Overview',p:['The 2024 Tindership hackathon gave birth to Tinder Circles, a feature that moves beyond the swipe. Circles invites people to real-world events and activities that match their interests, so they can find love and build connections while swiping right on moments.'],media:[{img:'image-72338bd2-f66d-4e61-8192-4b25c43c398a.png'},{img:'image-f33e57d7-35a5-4944-bba0-90c40e4ed732.png'}]},
-   {h:'The problem',p:['Despite being digital natives, Gen Z is disengaging from traditional dating apps, driven by fatigue, stigma and a desire for authenticity. Tinder, Hinge and Bumble have all seen users drop off. Gen Z users often feel awkward stating serious intentions online, and half would rather meet someone while shopping than swipe on an app.'],media:[{img:'image-cb1fa12c-172b-4490-bdbd-bacdc8a85a41.png'}]},
-   {h:'Understanding users',p:['My team built a Reddit scraper across 10+ subreddits, ran sentiment analysis, clustered the patterns, and surveyed 100+ Gen Z participants.'],
-    stats:[['52.2%','feel there is a lack of genuine connection on the apps'],['71.5%','have experienced swipe fatigue'],['67.8%','agree dating apps feed hookup culture'],['80.5%','struggle to turn matches into real dates'],['72.8%','think organised events would lead to more meaningful connections'],['85.4%','prefer meeting people through friends, events or parties']],
-    media:[{img:'image-6ad961bf-216c-4674-a79c-93c66820c3c0.png'}],quote:'Gen Z\'s focus is self-improvement, and they want to meet people while doing the things they love.'},
-   {h:'Wireframes',p:['With three days, we moved fast and wireframed everything on a whiteboard.'],media:[{vid:LV('tc-wireframes'),cap:'User flow and low-fidelity wireframes'}]},
-   {h:'The vision',p:['Circles breaks the cycle of superficial swiping, hookup fatigue and endless chatting with curated, interest-based events that create natural, in-person meet-cutes.'],
-    feat:[['Interest-based events','Pick circles like indie music nights, hiking, cooking classes, book swaps or board games. Events are personalised from swipes, bios, Spotify and interest tags.'],['Discovery & RSVP','A swipeable feed of event cards: theme, verified host, size, distance, and a preview of who is going.'],['Safety first','Every attendee is ID-verified before an RSVP is confirmed, with an optional friend check. Hosts get extra verification.'],['Group chats','A temporary event chat opens 48 hours before, with polls, icebreakers and AI moderation.'],['No profile superficiality','Bios and photos stay hidden until after the event. Afterwards you can "Reveal & Match" with people you clicked with.'],['In and after the event','Hosts run activities in Circle Mode; QR check-in earns Circle Points; a recap and a mutual "Circle Match" follow.']],
-    media:[{vid:RMV('689baaf1a83bfc0692b02f9b/rze4m4_YR8QYdtprejiGa'),cap:'High-fidelity flow'}]},
-   {h:'Success metrics',stats:[['20%+','event discovery → RSVP'],['80%+','RSVP → attendance'],['40%+','post-event match rate'],['+15%','day-30 retention lift']],
-    list:['Adoption: 30%+ of active users try it within 90 days; interest circles grow 10% a month.','Engagement: 25%+ repeat attendance; 8+ messages per attendee; 60%+ join icebreakers.','Connections: 50%+ still messaging after a week; 20%+ meet again offline.','Trust: event satisfaction 8/10+, NPS 50+, incident rate under 0.5%.','Business: +10% subscription revenue.'],media:[{vid:LV('tc-metrics')}]},
-   {h:'Revenue',feat:[['Event partners','Partner with platforms like Eventbrite or Meetup.'],['Paid events','Premium speed-dating nights, mixers or travel events bundled with Tinder Gold or Platinum.'],['Venues','Venues pay for featured placement, or Tinder curates premium listings behind a paywall.']],media:[{vid:LV('tc-prototype'),cap:'Prototype'}]}]},
- {id:'rerouted',t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design'],
+   {h:'Four days at Tinder',ph:'Hackathon',nav:'The win',p:['I spent part of my 2024 Tinder internship working with a team of five on a different first move. Our team, Campfires, pitched a way to meet through a shared activity before deciding whether to match.','We took first place at the Tindership Hackathon. It was my second win at Tinder that summer, after the Core Optimization Hackathon.'],
+    media:[{img:'assets/img/circles/trophy.png',cap:'Team Campfires with the first-place trophy at the 2024 Tindership Hackathon.'},{img:'assets/img/circles/win.webp',cap:'Hearing our team called. Still from Tinder’s 2024 hackathon recap.'},{img:'assets/img/circles/team.webp',cap:'Celebrating with the trophy. Still from the recap I shared on LinkedIn.'}],
+    sources:[['Read my first-place announcement and watch Tinder’s recap','https://lnkd.in/p/gFQr3Yc7']]},
+   {h:'How far did Tinder Events reach?',ph:'Reported results · August 2026',nav:'Product metrics',p:['After the Los Angeles beta, Tinder expanded Events to nine more cities. Match Group also reported strong engagement among younger users in LA.','The engagement figure covers the new sections in the app. It tells us how many people interacted with them, but leaves a more important question open. How many showed up and met someone they wanted to see again?'],
+    stats:[['71%','of active Tinder users aged 18–24 in LA engaged with the new sections'],['60+','events featured since the launch'],['10','cities with Events, including Los Angeles']],
+    sources:[['TechCrunch · August 5, 2026 rollout report','https://techcrunch.com/2026/08/05/as-gen-z-reconsiders-dating-apps-tinders-irl-events-expand-to-dozens-more-cities/']]},
+   {h:'A match still leaves a lot to plan',ph:'Research',nav:'Research',p:['Someone has to suggest a place, find a time and risk being the only one who wants to meet. Our research pointed to a familiar way around that awkwardness. People already liked meeting through friends and social gatherings.','These figures come from our hackathon survey. They describe the people who answered it. We still needed to learn whether those people would show up to an event alone.'],
+    chart:[{t:'Friction in dating apps',bars:[['Trouble getting to a date',80.5,100,'%'],['Swipe fatigue',71.1,100,'%'],['Lack of genuine connection',52.2,100,'%']]},{t:'Interest in meeting offline',bars:[['Prefer social introductions',85.4,100,'%'],['See promise in events',72.8,100,'%']]}]},
+   {h:'A karaoke night instead of an opening line',ph:'Product',nav:'The pitch',p:['Imagine that you both want to sing on Saturday. The time, place and first conversation are already there. Even if you never match, you still get a night out.','The first clip shows our team mapping the journey. The second is the short film we made to show what it would feel like to meet this way.'],
+    media:[{vid:LV('tc-wireframes'),cap:'Working through the first event flow on the whiteboard · 26 seconds'},{vid:LV('tc-prototype'),cap:'Our original Circles pitch film · 28 seconds'}]},
+   {h:'When should a stranger see your profile?',ph:'Interaction design',nav:'Access rules',p:['We chose to reveal information in stages. Try both answers below to see why checking in matters.','A guest needs enough information to feel comfortable going alone. Showing full profiles at RSVP would also let someone browse a room they never entered. We kept the pre-event conversation focused on interests.'],
+    flow:{steps:[['◎','Discover','Choose an activity by time, distance and interest after photo verification.'],['♡','RSVP','A right swipe reserves a spot. The original proposal allowed two free reservations each week.'],['◷','48 hours','The location and group chat open together. A host prompt gives everyone a first topic.']],q:'Checked in?',yes:['✓','Attendees','At the venue, check-in opens the attendee grid and full profiles.'],no:['⌁','Private','Guests who miss the event cannot browse the people who attended.'],after:['↗','Afterward','Attendees can rate the experience and reconnect. Only a mutual like opens a private conversation.']}},
+   {h:'Try a night out',ph:'Prototype',nav:'Live demo',p:['Watch the opening, tap Explore Circles and simulate photo verification. Open Saturday Night Karaoke. Tap through the photos, swipe right, then open the locked conversation to skip ahead. Tap the group icon in chat to check in. Rate the event and host, then swipe right on Chelsea to try a mutual match.','This frontend uses sample events and fictional profiles. Verification, time, attendance and matching are simulated. Reload to start over.'],
+    demo:{src:'projects/circles/',u:'Circles · Mobile demo',t:'Tinder Circles mobile prototype',mobile:true}},
+   {h:'From discovery to a second conversation',ph:'Design',nav:'Screen tour',p:['The same event changes shape as the evening unfolds. Each screen answers the question that matters at that point.'],
+    tour:[
+     {t:'Swiping right on moments',d:'The icons move to the center one by one. When the Circles mark returns, the next tap brings up verification.',img:['assets/img/circles/opening.webp']},
+     {t:'Would I go even without a match?',d:'After verification, filters show a live count of events by interest, distance, age and intent. The event card leads with the activity, distance and start time. Tap through the photos to see who is going. Swiping right reserves a place, with two free RSVPs per week.',img:['assets/img/circles/discover.webp']},
+     {t:'What happens when I arrive alone?',d:'The venue and group chat unlock together 48 hours before the event. Guests can answer the host’s karaoke question and browse shared interests while full profiles stay hidden until check-in.',img:['assets/img/circles/join.webp']},
+     {t:'Can we talk again?',d:'Checking in reveals the attendee grid. Afterward, guests rate the event and host separately, browse photos and swipe on people they met. A one-sided like stays private. Two likes open a conversation with a shared memory to start from.',img:['assets/img/circles/after.webp']}
+    ]},
+   {h:'Did people keep talking after the event?',ph:'Measurement plan',nav:'Pilot funnel',p:['My primary metric is the seven-day conversation rate. Of everyone who checked in, how many exchanged messages both ways with a new mutual match from the event within a week?','In this illustrative pilot, 45 of 180 attendees did so. That’s 25% of attendees and 4.5% of the original 1,000 viewers. All funnel counts are hypothetical. Tinder has not reported these results.','The 60 missed reservations are the first place I’d test a change. I’d randomize a day-before reminder with one-tap cancellation and track whether a waitlist fills the freed seats.'],
+    chart:[{t:'Illustrative funnel · 1,000 unique viewers',bars:[['Viewed an event',1000,1000,''],['Reserved a spot',240,1000,''],['Checked in',180,1000,''],['Made a mutual match',72,1000,''],['Exchanged messages',45,1000,'']]},{t:'Conversion at each step',bars:[['Viewer to RSVP',24,100,'%'],['RSVP to check-in',75,100,'%'],['Check-in to match',40,100,'%'],['Match to conversation',62.5,100,'%']]}],
+    feat:[['Retention','Track the share of first-time attendees who check in again within 30 days. Compare cohorts by event format and city.'],['Safety','Monitor reports and blocks per 1,000 attendees alongside post-event comfort ratings. Pause expansion if safety deteriorates.']]},
+   {h:'Inside the original pitch deck',ph:'Archive',nav:'Pitch deck',p:['We built the presentation around a pixel-art campfire. Browse the original slides to see how we went from the research to the product, safety rules and business model.'],
+    reel:[[1,'Campfires · Tinder Circles'],[2,'The dating conversation we started with'],[5,'Swipe fatigue'],[7,'From a match to a date'],[9,'Meeting through social circles'],[11,'What a better first meeting should offer'],[12,'Introducing Circles'],[13,'The original product screens'],[15,'Success measures we proposed'],[16,'Safety and verification'],[17,'Potential revenue models'],[19,'Hosting and attendee visibility']].map(([n,cap])=>({img:'assets/img/circles/'+(n===13?'pitch':n===16?'safety':'slide-'+n)+'.webp',cap}))},
+   {h:'What shipped as Tinder Events',ph:'Launch',nav:'Tinder Events',p:['In March 2026, Tinder announced Events, starting in Los Angeles. The part of our pitch I recognized immediately was the first decision. A person could open a tab and choose a real plan, from beach tennis in Santa Monica to a ceramics class in Culver City.','The original Circles prototype above represents our internship work and my later redesign. Tinder’s launch announcement describes the production experience below.'],
+    media:[{img:'assets/img/circles/launch.webp',cap:'The released Events tab, event details and ticket handoff. Source · Tinder Newsroom, March 16, 2026.'}],
+    feat:[['What carried through','A dedicated event feed, local activities and photo verification before expressing interest.'],['What changed','In Circles, a swipe reserved a spot and attendance unlocked full profiles. Events lets verified users see who is interested and complete their RSVP through a ticketing partner.']],
+    sources:[['Tinder · How Events works','https://www.tinderpressroom.com/2026-03-16-Tinder-Launches-Events,-a-New-In-App-Feature,-Bringing-Online-Sparks-Into-Real-Life'],['TechCrunch · The Los Angeles beta, March 12','https://techcrunch.com/2026/03/12/tinder-tries-to-lure-people-back-to-online-dating-with-irl-events-virtual-speed-dating/'],['TechCrunch · Expansion beyond LA, August 5','https://techcrunch.com/2026/08/05/as-gen-z-reconsiders-dating-apps-tinders-irl-events-expand-to-dozens-more-cities/']]},
+   {h:'The outcome I’d keep measuring',ph:'Reflection',nav:'Takeaways',p:['A full room can still leave someone feeling alone. If I ran the next pilot, I’d watch what happens in the first five minutes for someone who comes solo. Can they find the host? Does the group prompt help them join a conversation?','I’d pair those observations with repeat attendance and two-way conversations after the event. Those measures would help distinguish a popular activity from one that actually helps people meet.']}
+  ]},
+ {id:'rerouted',inProgress:true,t:'Rerouted',org:'Personal project',year:'In progress',role:'Product designer',type:'Mobile · in-car UX',status:'In design',c:'#4f86ff',cat:['Design'],
   hi:['Designed for both phone and in-car screens','Accessible, uncluttered interface with colourful 3D onboarding'],
   tag:'A map app for discovering stops along your route, designed for phone and car.',
   problem:'Navigation gets you there fast, but finding good stops on the way is hard.',
@@ -1548,7 +1581,7 @@ const PROJ=[
   hi:['Gemini turns any goal into a roadmap of daily quests','#60 Product of the Day on Product Hunt, 70% day-one quest completion'],
   tag:'An AI-powered productivity app that cuts screen time and helps you reach your goals, whatever they are.',
   problem:'Millions of people spend hours on their phones without intention. What if just 30 to 60 minutes a day went to goals they actually care about?',
-  cover:{img:'image-c8023ccf-b33b-4f53-bba1-7ea4142e7c29.png'},
+  cover:{img:'assets/img/goal-digger/hero.svg',cap:'Goal-Digger roadmap, daily goals and progress'},
   meta:[['Timeline','Feb – Jun 2025'],['Role','Founder, designer, developer, product manager'],['Discipline','AI productivity app'],['Type','Personal project']],
   links:[['Use it on the web','https://goal-digger-tau.vercel.app/'],['Product Hunt','https://www.producthunt.com/products/goal-digger?launch=goal-digger'],['Case study doc','https://docs.google.com/document/d/1MssO8Loh9I-rQx8yt61JQDEXO8nEtvS8MoUY6FT-_9o/edit?tab=t.4ghugubeoncx']],
   skills:['UI/UX design','User research','User flows','Prototyping','Gemini AI'],
@@ -1557,7 +1590,7 @@ const PROJ=[
    {h:'Overview',p:['Goal-Digger turns any ambition, like learning a language, mastering a skill or finishing a creative project, into a personalised, gamified journey. AI scrapes the best free resources on the internet and hands them to you in one place, so the time you would spend scrolling goes into your goals.'],media:[{img:'image-bcbfc09e-fa97-492f-9095-8e66012acddb.png'},{yt:'KV2TJIA9RD4',cap:'Goal-Digger walkthrough'}]},
    {h:'Tech stack',p:['I built Goal-Digger by vibecoding for a month in Cursor, around 800 prompts. React with Tailwind CSS on the front end; Node.js with Express and Prisma on the back end; designs in Figma; custom Python scrapers for goal resources; and Gemini as the LLM behind the smart features.']},
    {h:'Launch day',stats:[['#60','Product of the Day'],['3,000+','LinkedIn impressions'],['70+','new sign-ups on day one'],['70%','quest completion on day one']],p:['We launched on Product Hunt on 16 September 2025 to build in public and see if people cared. We didn\'t crack the top 10, but users didn\'t just sign up: they created 100+ roadmaps and followed through. Ranking is nice; engagement matters more.']},
-   {h:'Mobile vs web',p:['The mobile app was built around screen-time rewards: unlock distracting apps only after finishing key tasks. iOS restrictions made that impossible, so it became a game instead: finish tasks, earn gold, spend it in a shop to dress up your avatar. The web app is built for focus: no avatar, no shop, just clean goal planning, weekly reviews and longer work sessions.'],media:[{img:'image-a2b2416f-6378-406d-b8c2-26ec1b606aab.png',cap:'Mobile app'}]},
+   {h:'Mobile vs web',p:['The mobile app was built around screen-time rewards: unlock distracting apps only after finishing key tasks. iOS restrictions made that impossible, so it became a game instead: finish tasks, earn gold, spend it in a shop to dress up your avatar. The web app is built for focus: no avatar, no shop, just clean goal planning, weekly reviews and longer work sessions.'],media:[{img:'assets/img/goal-digger/screens.svg',cap:'Mobile app'}]},
    {h:'The problem',p:['Reclaiming purposeful time in a distracted world.'],stats:[['2h 24m','average daily time on social media'],['5h+','for many students and young professionals'],['87%','of Gen Z and Millennials wish they used their phones more productively'],['$14.4B','productivity app market expected by 2026']]},
    {h:'Understanding users',p:['I interviewed 20 people about how they set and organise goals, find and judge free learning resources, feel about reminders and mascots, and what rewards keep them going.'],media:[{vid:RMV('6897bacc415047208d9f8ef4/MfpIxL3aCFwCVRkiIZzzd'),cap:'Interview results'}],
     feat:[['Goal-setting gaps','People set skill or creative goals but struggle with structure, time estimates and sticking to plans; most apps feel rigid.'],['Free-resource frustration','YouTube dominates, but quality is uncertain, links go stale and there is too much choice. Ratings and recency build trust.'],['Nudges','Friendly, timely reminders with snooze are welcome; loud or frequent alerts are not. A casual, empathetic mascot works.'],['Rewards','Visual milestones, screen-time credits and unlockables motivate most.']]},
@@ -1569,7 +1602,7 @@ const PROJ=[
    {h:'Visual design',media:[{img:'image-a08ed2b0-eb6b-4b0b-8fc5-11e12e3567e6.png',cap:'Moodboard and style board'},{img:'image-3bcd6373-79a8-4af8-85e5-92c8760a8c12.png',cap:'Typography'},{img:'image-8a87a36d-0dc0-4cff-afd7-aedc8466ef95.png',cap:'Colour palette'},{img:'image-93123b89-d8f5-4216-86d2-ceccc8ec3f30.png',cap:'Initial iterations'}]},
    {h:'Final screens',
     feat:[['Onboarding','Explains how the app works and asks for permissions, one step at a time.'],['AI goal clarifier','Type a goal in plain English; the AI turns it into a SMART objective.'],['App flow','An AI scraper pulls top-rated free tutorials into quests. Each morning brings 1–3 micro-quests; gold buys screen-time credits.'],['Edit quests','Skip AI tasks, add your own with links to free resources, or delete them.'],['Daily quests','Videos, links, blogs, podcasts and e-books; finishing them earns gold.'],['Dynamic Island buddy','A draggable mascot nudges you; nudges get rarer as you finish quests and more frequent if you over-scroll.']],
-    media:[{vid:RMV('6898063cbd06bc7bb3bc7015/L7QihuuDCQAJ61E2X4O-g'),cap:'Onboarding'},{vid:RMV('68980909de2705e7a5bc1c99/rSpiFdAv31IsaZ7faKQTT'),cap:'AI goal addition'},{vid:LV('gd-app-flow'),cap:'App flow'},{vid:LV('gd-edit-quests'),cap:'Edit quests'},{vid:LV('gd-daily-quests'),cap:'Daily quests'},{vid:LV('gd-buddy'),cap:'Dynamic Island buddy'}]},
+    media:[{vid:LV('gd-onboarding'),cap:'Onboarding'},{vid:LV('gd-goal'),cap:'AI goal addition'},{vid:LV('gd-app-flow'),cap:'App flow'},{vid:LV('gd-edit-quests'),cap:'Edit quests'},{vid:LV('gd-daily-quests'),cap:'Daily quests'},{vid:LV('gd-buddy'),cap:'Dynamic Island buddy'}]},
    {h:'Light mode',media:[{img:'image-ddd0a1de-8ef0-47b7-adbf-0e1d406aa662.png'},{img:'image-34386032-7be0-4054-bcd0-44ccaa2e9c88.png'}],quote:'The mobile app is still in development.'}]}
 ];
 
@@ -1960,7 +1993,7 @@ hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
 /* project pictures: drawn illustrations of each project (swap for real screenshots later) */
 /* (v91) real screens from each project on its folder pages (the drawing shows until the image arrives) */
 const FOLDPICS={'eo-platform':['assets/img/eo/today.webp','assets/img/eo/live.webp'],'arc':['assets/img/arc/v2/home.webp','assets/img/arc/v2/consent.webp'],'rizz-and-fall':['assets/img/rizz/story.webp','assets/img/rizz/chart.webp'],
- 'goal-digger':['assets/video/gd-daily-quests.jpg','assets/video/gd-app-flow.jpg'],'tinder-circles':['assets/video/tc-cover.jpg','assets/video/tc-prototype.jpg'],
+ 'goal-digger':['assets/video/gd-daily-quests.jpg','assets/video/gd-app-flow.jpg'],'tinder-circles':['assets/img/circles/cover.webp','assets/img/circles/after.webp'],
  'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy').poster,RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster]};
 function foldTex(pj,k){const T=projPic(pj,k);const src=(FOLDPICS[pj.id]||[])[k];if(src&&!SHOT){const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
  im.onload=()=>{try{const {x,w,h}=T.userData;x.setTransform(1,0,0,1,0,0);x.fillStyle='#fffdf8';x.fillRect(0,0,w,h);const s2=Math.max(w/im.width,h/im.height),dw=im.width*s2,dh=im.height*s2;x.drawImage(im,(w-dw)/2,Math.min(0,(h-dh)*.15),dw,dh);T.needsUpdate=true}catch(e){}};im.src=src}return T}
@@ -2470,7 +2503,7 @@ const ctTop=(mode,p,i)=>{const N=PROJ.length,secs=(p&&p.secs)||[];const nx=p&&PR
  <button class="ct-burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
  ${mode==='case'&&secs.length?`<div class="ct-ch"><span class="ct-now" aria-live="polite"><b>Intro</b><span> · ${secs.length} sections</span></span><div class="ct-chips">${secs.map((s,k)=>`<button data-to="${k}"><i>${pad(k+1)}</i>${esc(s.nav||s.h)}</button>`).join('')}</div></div><div class="cs-prog" aria-hidden="true"><i></i></div>`:''}</div>`};
 const isVid=m=>!!(m.vid||m.hls||m.mp4||m.yt);
-const pjGal=M=>{const n=M.length,cls=M.every(m=>m.pst)?'gP':n===1?'g1':n===2?'g2':n===4?'g4':'gN';
+const pjGal=M=>{const n=M.length,cls=M.every(m=>m.vid?.mp4?.startsWith("assets/video/gd-"))?"gd-gallery":M.every(m=>m.pst)?'gP':n===1?'g1':n===2?'g2':n===4?'g4':'gN';
  return `<div class="cs-gal2 ${cls}">${M.map((m,j)=>`<figure class="cs-fig${(cls==='gN')&&j===0?' wide':''}${isVid(m)?' is-vid':''}">${pjMedia(m,n<=2||j===0)}${(m.vid&&m.vid.mp4)||m.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`).join('')}</div>`};
 const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s.tour||s.chart||s.reel||s.stages||s.demo,nxt=all[k+1];
  const media=s.media&&s.media.length?pjGal(s.media):'';
@@ -2484,6 +2517,7 @@ const pjSec=(s,k,all)=>{const n=all.length,ph=phaseOf(s),inter=s.blur||s.flow||s
  ${s.feat?`<div class="cs-feat">${s.feat.map(([h,t])=>`<div><b>${esc(h)}</b><p>${esc(t)}</p></div>`).join('')}</div>`:''}
  ${inter?media:''}
  ${s.embed?`<div class="cs-embed"><iframe loading="lazy" src="${s.embed}" title="Interactive story"></iframe><a class="cs-btn pri" href="${s.embed}" target="_blank" rel="noopener">Open full screen ↗</a></div>`:''}
+ ${s.sources?`<div class="cs-links">${s.sources.map(([label,url])=>`<a class="cs-btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}</div>`:''}
  ${s.quote?`<blockquote class="cs-q">${esc(s.quote)}</blockquote>`:''}</div>
  ${nxt?`<button class="cs-upnext" data-to="${k+1}"><span>Up next</span><b><i>${pad(k+2)}</i> ${esc(nxt.h)}</b><em>${esc(phaseOf(nxt))}</em><u aria-hidden="true">↓</u></button>`:''}</section>`};
 const csMins=p=>{let w=(p.problem||'').split(' ').length;(p.secs||[]).forEach(s=>{w+=JSON.stringify([s.p,s.list,s.feat,s.stats]).split(' ').length+(s.media?s.media.length*25:0)+(s.tour?150:0)});return Math.max(2,Math.round(w/200))};
@@ -2524,15 +2558,15 @@ const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" 
  return `<span class="pj-art" aria-hidden="true"><b>${esc(p.t)}</b><i></i><i></i><i></i></span>`};
 const pjLum=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)/255};
 /* (v107) all-projects page: one clean cover graphic per project */
-const PJCOVER={'eo-platform':'assets/img/covers/eo-platform.webp','arc':'assets/img/covers/arc.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/covers/goal-digger.webp','tinder-circles':'assets/img/covers/tinder-circles.webp'};
+const PJCOVER={'eo-platform':'assets/img/covers/eo-platform.webp','arc':'assets/img/covers/arc.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/goal-digger/hero.svg','tinder-circles':'assets/img/circles/cover.webp'};
 const pjPapers=p=>{let u=PJCOVER[p.id]||(FOLDPICS[p.id]||[])[0];if(!u&&p.cover)u=p.cover.img?RMI(p.cover.img,900):p.cover.poster;
  if(!u)return `<span class="pp pp-art" style="--r:-3deg;--x:12%"><b>${esc(p.t)}</b><i></i><i></i></span>`;
  return `<span class="pp pp-cover" style="--r:-2deg;--x:6%"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`};
-const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${WIP.has(p.id)?' wip':''}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
+const pjCard=(p,i)=>{const fg=pjLum(p.c)<.55?'#fffaf0':'#141418';const n=(p.secs||[]).length;return `<article class="pj-card fold${!p.inProgress?'':' wip'}" style="--pcol:${p.c};--fg:${fg}" data-open="${p.id}" data-cat="${(p.cat||[]).join('|')}" tabindex="0" role="link" aria-label="${esc(p.t)}, open case study">
  <div class="fd-back"></div><div class="fd-papers">${pjPapers(p)}</div>
  <div class="fd-front"><span class="fd-n">${pad(i+1)}</span><h3>${esc(p.t)}</h3><p class="fd-cat">${(p.cat||[]).map(c=>`<span>${esc(c)}</span>`).join('')}</p><p>${esc(p.tag)}</p>
   <div class="fd-foot"><span>${esc(p.year)} · ${n>1?n+' sections':esc(p.status)}</span><b>${p.story?'Open the story':'Open'} →</b></div></div>
- ${WIP.has(p.id)?'<span class="fd-wip">In progress</span>':''}</article>`};
+ ${!p.inProgress?'':'<span class="fd-wip">In progress</span>'}</article>`};
 $('#pgrid').innerHTML=`${ctTop('grid')}<div class="pj-wrap"><div class="pj-head"><div><p class="k">The folders</p><h2 class="pj-title">Projects</h2><p class="pj-sub">Things I've built, researched and designed: products, research, data stories and side projects. Each folder opens a full case study.</p></div><span class="pj-count">${PROJ.length} folders</span></div>
  <div class="pj-filters" role="group" aria-label="Filter projects">${PJCATS.map((c,i)=>`<button class="pj-f${i?'':' on'}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="pj-grid" id="pg">${PROJ.map(pjCard).join('')}</div></div>`;
@@ -2550,7 +2584,7 @@ const wireMedia=root=>{root.querySelectorAll('video[data-hls],video[data-mp4]').
 const FILEMEDIA={'eo-platform':[LV('eo-today'),{img:'assets/img/eo/event-vendors.webp'}],'arc':[LV('arc-flow-tour'),{img:'assets/img/arc/v2/home.webp'}],
  'rizz-and-fall':[LV('rz-tour'),{img:'assets/img/rizz/chart.webp'}],
  'goal-digger':[LV('gd-daily-quests'),{img:'assets/video/gd-app-flow.jpg'}],
- 'tinder-circles':[LV('tc-prototype'),{img:'assets/video/tc-cover.jpg'}],
+ 'tinder-circles':[{img:'assets/img/circles/discover.webp'},{img:'assets/img/circles/trophy.png'}],
  'applynk':[RMV('68d6382a92cb417930091587/MVLtOMLwqVFIfQlWChVdy'),{img:RMV('68d639e9211f306292afa4c9/Y-obFGJrl11sPKRpTt_5y').poster}]};
 const filesEl=document.createElement('div');filesEl.id='files';filesEl.setAttribute('aria-hidden','true');document.body.appendChild(filesEl);
 const fMed=(m,k)=>{if(m.mp4||m.hls)return `<video muted loop playsinline preload="none" poster="${m.poster}" ${m.mp4?`data-fmp4="${m.mp4}"`:`data-fhls="${m.hls}"`}></video>`;return `<img loading="lazy" decoding="async" src="${m.img}" alt="">`};
@@ -2582,9 +2616,9 @@ const fShowNow=i=>{if(i===fCur)return;const prev=fCur;fCur=i;filesEl.classList.t
 const IMGSRC=s=>s.includes('/')?s:RMI(s,1600);
 const STG_T=['#eef0ff','#e9f5ee','#fff0e6','#f3eeff','#fcf5dc','#e8f3fb'];
 const pjStages=(L)=>`<div class="cs-stages">${L.map((g,k)=>{const ms=g.m||[];return `<figure class="stg${ms.length>1?' two':''}${g.phone?' phones':''}" style="--tint:${g.tint||STG_T[k%STG_T.length]}"><figcaption class="stg-t">${g.k?`<span class="stg-k">${esc(g.k)}</span>`:''}<h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${g.a?`<a class="stg-a" href="${g.a[1]}" target="_blank" rel="noopener">${esc(g.a[0])} →</a>`:''}</figcaption><div class="stg-m">${ms.map(m=>`<div class="stg-s${m.vid?' is-vid':''}">${pjMedia(m,true)}</div>`).join('')}</div></figure>`}).join('')}</div>`;
-const pjDemo=(d)=>`<div class="cs-demo"><div class="dm-bar"><i></i><i></i><i></i><span>${esc(d.u)}</span><a href="${d.src}" target="_blank" rel="noopener">Open full screen ↗</a></div><div class="dm-view"><iframe loading="lazy" src="${d.src}" title="${esc(d.t||'Live demo')}"></iframe></div></div>`;
+const pjDemo=(d)=>`<div class="cs-demo"><div class="dm-bar"><i></i><i></i><i></i><span>${esc(d.u)}</span><a href="${d.src}" target="_blank" rel="noopener">Open full screen ↗</a></div><div class="dm-view${d.mobile?' mobile':''}"><iframe loading="lazy" src="${d.src}" title="${esc(d.t||'Live demo')}"></iframe></div></div>`;
 /* (v109) the live demo renders at a real desktop size (1440×900) and is scaled to fit, so it never shows a squeezed in-between layout */
-const fitDemos=root=>{root.querySelectorAll('.dm-view').forEach(v=>{const f=v.querySelector('iframe');const fit=()=>{const w=v.clientWidth;if(!w)return;if(innerWidth<760){f.style.cssText='';v.style.height='';return}const k=w/1440;f.style.cssText=`width:1440px;height:900px;transform:scale(${k});transform-origin:0 0`;v.style.height=(900*k)+'px'};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(v)})};
+const fitDemos=root=>{root.querySelectorAll('.dm-view:not(.mobile)').forEach(v=>{const f=v.querySelector('iframe');const fit=()=>{const w=v.clientWidth;if(!w)return;if(innerWidth<760){f.style.cssText='';v.style.height='';return}const k=w/1440;f.style.cssText=`width:1440px;height:900px;transform:scale(${k});transform-origin:0 0`;v.style.height=(900*k)+'px'};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(v)})};
 const pjTour=(T)=>`<div class="cs-tour2">${T.map(t=>`<figure class="tv"><figcaption><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></figcaption><div class="tv-shots${t.img.length>1?' two':''}">${t.img.map(u=>`<img loading="lazy" decoding="async" src="${IMGSRC(u)}" alt="${esc(t.t)} screen">`).join('')}</div></figure>`).join('')}</div>`;
 const pjReel=(L)=>`<div class="cs-reel"><div class="rl-track" tabindex="0" aria-label="Scroll sideways through the flow">${L.map(m=>`<figure class="rl-item${m.vid?' is-vid':''}">${pjMedia(m,true)}${m.vid&&m.vid.mp4?'<button class="cs-exp" aria-label="Watch bigger">⤢</button>':''}<figcaption>${esc(m.cap||'')}</figcaption></figure>`).join('')}</div>
  <div class="rl-ctl"><button class="rl-b" data-rl="-1" aria-label="Previous">←</button><button class="rl-b" data-rl="1" aria-label="Next">→</button></div></div>`;
@@ -2657,7 +2691,7 @@ function wireCase(root,p){
 }
 function countUp(el,to,unit){const t0=performance.now(),dec=String(to).includes('.')?1:0;const tick=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+unit;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 const LB=document.createElement('div');LB.className='lb';LB.setAttribute('role','dialog');LB.setAttribute('aria-label','Image viewer');LB.innerHTML='<button class="lb-x" aria-label="Close">✕</button><button class="lb-p" aria-label="Previous">←</button><figure><img alt=""><video controls playsinline loop></video><figcaption></figcaption></figure><button class="lb-n" aria-label="Next">→</button>';document.body.appendChild(LB);
-let LBL=[],LBI=0;const lbShow=()=>{const im=LBL[LBI],LI=LB.querySelector('img'),LV=LB.querySelector('video'),isV=im.tagName==='VIDEO';LB.classList.toggle('vid',isV);if(isV){LV.poster=im.poster||'';LV.src=im.dataset.mp4;LV.muted=false;LV.play().catch(()=>{LV.muted=true;LV.play().catch(()=>{})});LI.removeAttribute('src')}else{LV.pause();LV.removeAttribute('src');LV.load();LI.src=im.currentSrc||im.src}LB.querySelector('figcaption').textContent=(im.closest('figure')?.querySelector('figcaption')?.textContent||im.alt||'')+`  ·  ${LBI+1} / ${LBL.length}`};
+let LBL=[],LBI=0;const lbShow=()=>{const im=LBL[LBI],LI=LB.querySelector('img'),LV=LB.querySelector('video'),isV=im.tagName==='VIDEO';LB.classList.toggle('vid',isV);LB.classList.toggle('gd-view',!!im.closest('.gd-gallery')||(!isV&&!!im.closest('.cs-main')?.querySelector('img[src*="goal-digger/hero"]')));if(isV){LV.poster=im.poster||'';LV.src=im.dataset.mp4;LV.muted=false;LV.play().catch(()=>{LV.muted=true;LV.play().catch(()=>{})});LI.removeAttribute('src')}else{LV.pause();LV.removeAttribute('src');LV.load();LI.src=im.currentSrc||im.src}LB.querySelector('figcaption').textContent=(im.closest('figure')?.querySelector('figcaption')?.textContent||im.alt||'')+`  ·  ${LBI+1} / ${LBL.length}`};
 function openLB(L,i){LBL=L;LBI=i;lbShow();LB.classList.add('on')}
 LB.addEventListener('click',e=>{if(e.target.closest('.lb-p')){LBI=(LBI-1+LBL.length)%LBL.length;lbShow();return}if(e.target.closest('.lb-n')){LBI=(LBI+1)%LBL.length;lbShow();return}if(e.target.closest('.lb-x')||e.target===LB||e.target.tagName==='FIGURE'){LB.classList.remove('on');const v=LB.querySelector('video');v.pause()}});
 addEventListener('keydown',e=>{if(!LB.classList.contains('on'))return;if(e.key==='Escape'){LB.classList.remove('on');LB.querySelector('video').pause();e.stopImmediatePropagation()}if(e.key==='ArrowRight'){LBI=(LBI+1)%LBL.length;lbShow()}if(e.key==='ArrowLeft'){LBI=(LBI-1+LBL.length)%LBL.length;lbShow()}},true);
