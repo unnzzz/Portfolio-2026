@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v135)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v136)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -372,7 +372,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  <section class="st" data-stop="about" id="s-about"><div class="card">
   <p class="k">In the mirror</p><h2>About me</h2>
   <p>I'm a product manager who still thinks like an artist and builds like an engineer. I built an AR tool for dementia patients at IIT Roorkee, studied computer science at NC State, and worked on product at Tinder and VibeSea. Now I'm the founding PM for events at WRTH, where I took the Events Platform from zero to six live events. Outside work I make films and direct theatre.</p>
-  <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div></div>
+  <div class="facts"><div><b>Now</b><span>Founding PM, Events · WRTH</span></div><div><b>Before</b><span>VibeSea · Tinder · IIT Roorkee</span></div><div><b>Studied</b><span>MS, NC State</span></div><div><b>Hometown</b><span>Indore, India</span></div></div>
   <p class="note">The two cats at my feet are Null (the round one) and Void (the slim one). Press and stroke either of them to pet them; they purr.</p>
  </div></section>
 
@@ -422,7 +422,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="hobbies" id="s-hobbies"><div class="card">
-  <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my bed is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button> <button class="btn ghost" data-ubx="obsessions">Current obsessions</button><div class="rows" id="hob"></div>
+  <p class="k">Incoming call</p><h2>Hobbies</h2><p>The phone on my bed is ringing. Pick up to hear what I do for fun.</p><button class="btn call" id="answer">Answer</button> <button class="btn ghost" data-ubx="hobbies">See them all</button> <button class="btn ghost" data-ubx="obsessions">Current obsessions</button><div class="rows" id="hob"></div>
  </div></section>
 
  <section class="st" data-stop="photos" id="s-photos"><div class="card">
@@ -1644,7 +1644,7 @@ const PROJ=[
 ];
 
 const ART=[{t:'Gen Z slang',d:'Where ~300 US words from 2010–2026 came from, and why some catch on.'},{t:'News, politics and the movies',d:'How national mood and the news shape what films get made and watched.'},{t:'Jobs and political events',d:'Job descriptions, layoffs and LinkedIn posting after the news. In progress.'}];
-const HOB=[['Filmmaking','Making short films.'],['Directing theatre','Staging plays.'],['My two cats','Life with two cats.'],['Movie nights','Rewatching everything on the poster wall.']];
+const HOB=[['Filmmaking','Short films, from the slate to the edit.'],['Tattooing','Designing ink.'],['Painting','Florals, portraits, whole skies.'],['Sketching','Pencil, faces, anatomy.'],['Cooking','Feeding everyone I love.'],['Making cool apps','Ideas I can\'t stop building.'],['Creative cat games','Games starring my two cats.'],['Writing','Journals, scripts, plays.'],['Reading','Whatever is on my shelf right now.'],['Rabbit holes','One question, six hours later.'],['Winning board games','Catan especially.']];
 /* (v108) Letterboxd favourites first (b3atrix_kiddo), then the rest of the wall; posters are my own title cards */
 const MOV=[['The Omen','1976','#120b0b','#e0262b',4,'lb'],['Punch-Drunk Love','2002','#2a4bd7','#ff4f6d',1,'lb'],['Tumbbad','2018','#2b1a10','#d9a441',3,'lb'],['The Shining','1980','#b8322a','#f4d35e',2,'lb'],['Kill Bill','2003','#ff2d55','#ffffff',0],['La La Land','2016','#2b2fd9','#ffd25e',1],['Arrival','2016','#e7e3da','#141418',2],['Taxi Driver','1976','#141a3a','#ffd25e',3],['Barbarian','2022','#141418','#ff2d55',4],['Mulholland Drive','2001','#1d2a8f','#ff8fc4',5],['V for Vendetta','2005','#141418','#ff2d55',6],['Fleabag','2016 – 2019','#ff8fc4','#141418',7],['Breaking Bad','2008 – 2013','#1f7a4d','#d7ff5e',8],['Better Call Saul','2015 – 2022','#ffd25e','#1d2a8f',9],['Letterboxd','b3atrix_kiddo','#14181c','#ff8000',10]];
 const LBX={url:'https://letterboxd.com/b3atrix_kiddo/',films:99,year:32,recent:[['Godzilla Minus Zero','★★★★'],['You Can See Everything','★★★★½'],['A Nightmare on Elm Street','★★★★'],['Se7en','★★★★']]};
@@ -3576,5 +3576,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  room clicks, tour stops, extras, songs, links, time on site) for the dashboard.
   2026-12-16 (v135): no grey wash on hover in the room; new Places I've been page (places.html, linked from the photos
                  stop and the More menu); November and December recap calendars with photo stickers.
+  2026-12-16 (v136): hobbies list is her own eleven hobbies, with a hobbies board of photo stickers (See them all);
+                 hometown Indore, India in About.
 -->
 </html>

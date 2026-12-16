@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
    Change history:
+   - 2026-12-16 (v136): Hobbies board styles.
    - 2026-12-15 (v130): Obsessions list beside the gameboy on wide screens.
    - 2026-12-15 (v128): Pink gameboy and the obsessions list with fun facts.
    - 2026-12-15 (v123): Styles for the gameboy runner and the obsessions list.
@@ -108,3 +109,14 @@
  #ubx .gbx-wrap .gbx{margin:0;position:sticky;top:70px}
  #ubx .gbx-wrap .gbx-list{margin:0;max-width:none}
 }
+
+/* (v136) hobbies board: pastel cards with photo stickers */
+#ubx .hb-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;max-width:1100px;margin:10px auto 0}
+#ubx .hb-c{position:relative;background:var(--c);border-radius:20px;padding:20px 20px 0;min-height:330px;transform:rotate(var(--t));box-shadow:0 14px 30px -14px rgba(0,0,0,.35);transition:transform .3s;overflow:visible;color:#141418}
+#ubx .hb-c:hover{transform:rotate(0) translateY(-4px)}
+#ubx .hb-c h3{font:400 30px/1.05 'Instrument Serif',Georgia,serif;margin:0}
+#ubx .hb-c p{margin:6px 0 0;font-size:14px}
+#ubx .hb-st{position:relative;height:210px;margin-top:8px}
+#ubx .hb-st img{position:absolute;left:50%;bottom:6px;max-width:78%;max-height:200px;transform:translateX(calc(-50% + var(--x))) rotate(var(--r));z-index:var(--z);filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));transition:transform .25s}
+#ubx .hb-st img:hover{transform:translateX(calc(-50% + var(--x))) rotate(0) scale(1.12);z-index:9}
+#ubx .hb-svg{position:absolute;left:50%;bottom:10px;width:80%;transform:translateX(-50%)}

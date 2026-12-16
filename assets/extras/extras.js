@@ -2,6 +2,7 @@
    current obsessions.
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v120)
    Change history:
+   - 2026-12-16 (v136): Hobbies board: her eleven hobbies, each with photo stickers cut from her camera roll.
    - 2026-12-15 (v133): Unnati gets an email when someone pins a doodle or signs the slate.
    - 2026-12-15 (v130): The obsessions list sits beside the gameboy on wide screens.
    - 2026-12-15 (v128): The gameboy is pink, the runner is a girl, and the obsessions are real topics, each with why
@@ -21,6 +22,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const BOOKS=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unlocking the Moon',''],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
 const SUBSTACK=null;/* (v120) the earlier link wasn't Unnati's; add hers here as {name,url,blurb} */
 /* (v128) Unnati's current obsessions: [topic, why I'm into it, a fun fact, icon used in the game] */
+/* (v136) hobbies board: [file key, title, line, number of photo stickers] */
+const HOBS=[['film','Filmmaking','Short films, from the slate to the edit.',3],['tattoo','Tattooing','Designing ink.',0],['paint','Painting','Florals, portraits, whole skies.',4],['sketch','Sketching','Pencil, faces, anatomy.',2],['cook','Cooking','Feeding everyone I love.',3],['apps','Making cool apps','Ideas I can\'t stop building.',1],['cats','Creative cat games','Games starring my two cats.',2],['write','Writing','Journals, scripts and plays.',1],['read','Reading','Whatever is on my shelf right now.',2],['rabbit','Going down rabbit holes','One question, six hours later.',2],['board','Winning board games','Catan especially.',2]];
+const HOBSVG={tattoo:'<svg viewBox="0 0 200 160" class="hb-svg"><g fill="none" stroke="#141418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 120c30-60 90-70 120-40"/><path d="M100 40l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" fill="#ff9ec7"/><path d="M150 30l-40 40"/><rect x="146" y="14" width="14" height="30" rx="4" transform="rotate(45 153 29)" fill="#ffd84d"/><path d="M30 60c10-10 20 0 10 10s-20 0-10-10z" fill="#8fb4ec"/><path d="M60 130h80"/></g></svg>'};
 const OBS=[
  ['Linguistics','I fell for it watching Arrival, and I\'ve been reading up on it ever since.','Some languages have no words for left and right. Speakers of Guugu Yimithirr in Australia say things like "the cup is north of the plate", so they always know which way they\'re facing.','talk'],
  ['Film shots and editing','I\'m learning to color grade in DaVinci Resolve.','Resolve began life as a high-end color grading system before Blackmagic Design bought it and gave a free version to everyone. And the Kuleshov effect shows the same face reads as hungry, sad or in love depending on the shot cut next to it.','film'],
@@ -53,6 +57,8 @@ const VIEWS={
   <canvas id="wbCanvas" width="1400" height="800" aria-label="Whiteboard drawing area"></canvas></div>
   <div class="rs-act sl-sign"><input id="wbName" maxlength="60" placeholder="Your name" aria-label="Your name"><button class="ubx-btn" id="wbSend">Pin it to the whiteboard</button></div><p class="lv-note" id="wbNote" aria-live="polite"></p>
   <h3 class="lv-h">Pinned doodles</h3><div class="lv-wall wide" id="wbWall"><p class="lv-empty">No doodles yet. Yours could be first.</p></div>`,
+ hobbies:()=>`<div class="ubx-hd"><p class="ubx-k">For fun</p><h2>Things I do when I'm not working</h2><p class="ubx-sub">Straight from my camera roll.</p></div>
+  <div class="hb-board">${HOBS.map(([k,t,d,n],i)=>`<article class="hb-c" style="--t:${((i*37)%9-4)*.6}deg;--c:${['#ffd84d','#ff9ec7','#8fb4ec','#b7e4a8','#ffb37a','#d7b8ff'][i%6]}"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="hb-st">${n?Array.from({length:n},(_,j)=>`<img src="assets/hobbies/${k}-${j}.webp" alt="" style="--r:${((i*17+j*23)%15-7)}deg;--x:${j*34-(n-1)*17}%;--z:${n-j}" loading="lazy">`).join(''):HOBSVG[k]||''}</div></article>`).join('')}</div>`,
  obsessions:()=>`<div class="ubx-hd"><p class="ubx-k">Right now</p><h2>Current obsessions</h2><p class="ubx-sub">${esc(OBS_PARA)}</p></div>
   <div class="gbx-wrap"><div class="gbx"><div class="gbx-screen"><canvas class="gbx-lcd" id="gbCv" width="160" height="144" aria-label="Pixel runner game: press A or tap to jump and catch the icons"></canvas><span class="gbx-bat">● POWER</span></div>
   <div class="gbx-found" id="gbFound" aria-live="polite">Press A to start. Jump the bugs, catch the icons.</div>
