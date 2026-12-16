@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v123)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v124)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -1157,6 +1157,8 @@ h1,h2,h3,.f-title,.hx-t,.card h2,.pj-title,.cs-next b,.fd-front h3,.tr-copy h3,.
 @media(min-width:1101px){.cs-rail .rail-in{left:30px!important;right:auto!important;top:118px!important;bottom:auto!important;width:210px!important}}
 /* product tour: every screen, one after another */
 .cs-stages{display:flex;flex-direction:column;gap:26px;margin:14px 0 6px}
+/* (v124) stage panels are light pastel in both themes, so their text stays dark */
+.stg{--ink:#1c1a17;color:#1c1a17}
 .stg{position:relative;margin:0;display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.5fr);gap:40px;align-items:center;background:var(--tint);border-radius:30px;padding:52px 0 0 52px;overflow:hidden;min-height:400px}
 .stg-t{align-self:center;padding:0 0 52px;max-width:340px}
 .stg-k{display:block;font:600 12px/1 var(--sans,'Instrument Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--ink,#1c1a17) 55%,transparent);margin-bottom:14px}
@@ -1614,23 +1616,23 @@ const PROJ=[
   skills:['UI/UX design','User research','User flows','Prototyping','Gemini AI'],
   did:['Built it in a month of vibecoding with Cursor: React and Tailwind, Node and Express, Prisma, Python scrapers and Gemini.','Launched on Product Hunt: #60 Product of the Day, 70+ day-one signups and a 70% day-one quest completion rate.'],
   secs:[
-   {h:'Overview',p:['Goal-Digger turns any ambition, like learning a language, mastering a skill or finishing a creative project, into a personalised, gamified journey. AI scrapes the best free resources on the internet and hands them to you in one place, so the time you would spend scrolling goes into your goals.'],media:[{img:'image-bcbfc09e-fa97-492f-9095-8e66012acddb.png'},{yt:'KV2TJIA9RD4',cap:'Goal-Digger walkthrough'}]},
+   {h:'Overview',p:['Goal-Digger turns any ambition, like learning a language, mastering a skill or finishing a creative project, into a personalised, gamified journey. AI scrapes the best free resources on the internet and hands them to you in one place, so the time you would spend scrolling goes into your goals.'],media:[{img:'assets/img/goal-digger/bcbfc09e.webp'},{yt:'KV2TJIA9RD4',cap:'Goal-Digger walkthrough'}]},
    {h:'Tech stack',p:['I built Goal-Digger by vibecoding for a month in Cursor, around 800 prompts. React with Tailwind CSS on the front end; Node.js with Express and Prisma on the back end; designs in Figma; custom Python scrapers for goal resources; and Gemini as the LLM behind the smart features.']},
    {h:'Launch day',stats:[['#60','Product of the Day'],['3,000+','LinkedIn impressions'],['70+','new sign-ups on day one'],['70%','quest completion on day one']],p:['We launched on Product Hunt on 16 September 2025 to build in public and see if people cared. We didn\'t crack the top 10, but users didn\'t just sign up: they created 100+ roadmaps and followed through. Ranking is nice; engagement matters more.']},
    {h:'Mobile vs web',p:['The mobile app was built around screen-time rewards: unlock distracting apps only after finishing key tasks. iOS restrictions made that impossible, so it became a game instead: finish tasks, earn gold, spend it in a shop to dress up your avatar. The web app is built for focus: no avatar, no shop, just clean goal planning, weekly reviews and longer work sessions.'],media:[{img:'assets/img/goal-digger/screens.svg',cap:'Mobile app'}]},
    {h:'The problem',p:['Reclaiming purposeful time in a distracted world.'],stats:[['2h 24m','average daily time on social media'],['5h+','for many students and young professionals'],['87%','of Gen Z and Millennials wish they used their phones more productively'],['$14.4B','productivity app market expected by 2026']]},
    {h:'Understanding users',p:['I interviewed 20 people about how they set and organise goals, find and judge free learning resources, feel about reminders and mascots, and what rewards keep them going.'],media:[{vid:RMV('6897bacc415047208d9f8ef4/MfpIxL3aCFwCVRkiIZzzd'),cap:'Interview results'}],
     feat:[['Goal-setting gaps','People set skill or creative goals but struggle with structure, time estimates and sticking to plans; most apps feel rigid.'],['Free-resource frustration','YouTube dominates, but quality is uncertain, links go stale and there is too much choice. Ratings and recency build trust.'],['Nudges','Friendly, timely reminders with snooze are welcome; loud or frequent alerts are not. A casual, empathetic mascot works.'],['Rewards','Visual milestones, screen-time credits and unlockables motivate most.']]},
-   {h:'Affinity mapping',media:[{img:'image-f949f8c4-b705-489a-b3f6-eba32aec2d75.jpg'},{img:'image-a3d56f13-1374-4619-94d7-788ea8ac2440.jpg'},{img:'image-a5dbef26-d4b1-49e3-a095-a9ce7da7c078.jpg'},{img:'image-07deae5f-46a4-4097-8384-db57586bf0f6.jpg'},{img:'image-4f73f8e1-b52a-46b0-8292-427d17e5e410.jpg'}],
+   {h:'Affinity mapping',media:[{img:'assets/img/goal-digger/f949f8c4.webp'},{img:'assets/img/goal-digger/a3d56f13.webp'},{img:'assets/img/goal-digger/a5dbef26.webp'},{img:'assets/img/goal-digger/07deae5f.webp'},{img:'assets/img/goal-digger/4f73f8e1.webp'}],
     list:['Users want low-effort, high-guidance structure: set a goal and be led gently.','Gamification works best when it is tangible and useful, like screen-time credits.','AI-generated, customisable short-term quests beat static task lists.','Resource overwhelm is real, so curation is a big value-add.','The companion should feel like a supportive friend, not a digital boss.']},
-   {h:'Personas & market',media:[{img:'image-3d718482-c0aa-47e6-863e-461ed2270550.png',cap:'User personas'},{img:'image-470c1f02-d360-4292-abeb-602ef62d49db.png'},{img:'image-dc6d5e02-4736-4dac-bb05-59c75b996f65.png',cap:'Five productivity apps compared'}]},
-   {h:'Flows & wireframes',media:[{img:'image-eae450d9-d6aa-4f89-a542-11d037d2071c.png'},{img:'image-57904ff6-af35-4514-abab-72a83e3f26ba.png'},{img:'image-6f5b3ba8-a7d1-49ef-b836-49e62bdcf53a.png'}],
+   {h:'Personas & market',media:[{img:'assets/img/goal-digger/3d718482.webp',cap:'User personas'},{img:'assets/img/goal-digger/470c1f02.webp'},{img:'assets/img/goal-digger/dc6d5e02.webp',cap:'Five productivity apps compared'}]},
+   {h:'Flows & wireframes',media:[{img:'assets/img/goal-digger/eae450d9.webp'},{img:'assets/img/goal-digger/57904ff6.webp'},{img:'assets/img/goal-digger/6f5b3ba8.webp'}],
     list:['Sign up, pick an avatar, meet your buddy','Set screen time (social apps are monitored)','Enter a goal: the AI clarifies it and builds a roadmap','Complete quests, earn gold, spend it on rewards','Permissions: screen time, activity, and the buddy on the Dynamic Island']},
-   {h:'Visual design',media:[{img:'image-a08ed2b0-eb6b-4b0b-8fc5-11e12e3567e6.png',cap:'Moodboard and style board'},{img:'image-3bcd6373-79a8-4af8-85e5-92c8760a8c12.png',cap:'Typography'},{img:'image-8a87a36d-0dc0-4cff-afd7-aedc8466ef95.png',cap:'Colour palette'},{img:'image-93123b89-d8f5-4216-86d2-ceccc8ec3f30.png',cap:'Initial iterations'}]},
+   {h:'Visual design',media:[{img:'assets/img/goal-digger/a08ed2b0.webp',cap:'Moodboard and style board'},{img:'assets/img/goal-digger/3bcd6373.webp',cap:'Typography'},{img:'assets/img/goal-digger/8a87a36d.webp',cap:'Colour palette'},{img:'assets/img/goal-digger/93123b89.webp',cap:'Initial iterations'}]},
    {h:'Final screens',
     feat:[['Onboarding','Explains how the app works and asks for permissions, one step at a time.'],['AI goal clarifier','Type a goal in plain English; the AI turns it into a SMART objective.'],['App flow','An AI scraper pulls top-rated free tutorials into quests. Each morning brings 1–3 micro-quests; gold buys screen-time credits.'],['Edit quests','Skip AI tasks, add your own with links to free resources, or delete them.'],['Daily quests','Videos, links, blogs, podcasts and e-books; finishing them earns gold.'],['Dynamic Island buddy','A draggable mascot nudges you; nudges get rarer as you finish quests and more frequent if you over-scroll.']],
     media:[{vid:LV('gd-onboarding'),cap:'Onboarding'},{vid:LV('gd-goal'),cap:'AI goal addition'},{vid:LV('gd-app-flow'),cap:'App flow'},{vid:LV('gd-edit-quests'),cap:'Edit quests'},{vid:LV('gd-daily-quests'),cap:'Daily quests'},{vid:LV('gd-buddy'),cap:'Dynamic Island buddy'}]},
-   {h:'Light mode',media:[{img:'image-ddd0a1de-8ef0-47b7-adbf-0e1d406aa662.png'},{img:'image-34386032-7be0-4054-bcd0-44ccaa2e9c88.png'}],quote:'The mobile app is still in development.'}]}
+   {h:'Light mode',media:[{img:'assets/img/goal-digger/ddd0a1de.webp'},{img:'assets/img/goal-digger/34386032.webp'}],quote:'The mobile app is still in development.'}]}
 ];
 
 const ART=[{t:'Gen Z slang',d:'Where ~300 US words from 2010–2026 came from, and why some catch on.'},{t:'News, politics and the movies',d:'How national mood and the news shape what films get made and watched.'},{t:'Jobs and political events',d:'Job descriptions, layoffs and LinkedIn posting after the news. In progress.'}];
@@ -2232,7 +2234,7 @@ hotspot('lamp','Desk lamp · click to switch',[0,.3,1],g=>{const m=new THREE.Mes
 
 /* hydroponic idea tower: every pod is an idea */
 const MYIDEAS=[{id:'u1',t:'Visual research on Gen Z slang',by:'Unnati'},{id:'u2',t:'How the national mood shows up at the box office',by:'Unnati'},{id:'u3',t:'What changes in job posts after political news',by:'Unnati'},{id:'u4',t:'Rerouted: finding good stops on the way',by:'Unnati'},{id:'u5',t:'This portfolio room',by:'Unnati'}];
-const WBP=[2.35,2.75,.55];let TOWERL=null;const TW=new THREE.Vector3(3.75,0,.7);const PODS=[];let towerG;
+let TOWERL=null;const TW=new THREE.Vector3(3.75,0,.7);const PODS=[];let towerG;
 const podPos=i=>{const a=i*2.39996,y=.78+i*.12;return [Math.cos(a)*.17,y,Math.sin(a)*.17,a]};
 hotspot('garden','Idea tower · plant an idea',[-.5,.5,1],g=>{towerG=grp(g,TW.x,0,TW.z);const t=towerG;
  C(t,.46,.5,.14,'#ffffff',0,.07,0);C(t,.42,.42,.36,'#1f5cff',0,.32,0);C(t,.44,.44,.04,'#ffffff',0,.5,0);
@@ -2314,20 +2316,28 @@ plant(room,2.1,2.74,-4.78,.45,false,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,fa
 window.__lp&&__lp(.65);await new Promise(r=>setTimeout(r,0));
 /* ---------- character: you (original chunky cartoon style: big round head, big eyes, round glasses) ---------- */
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
-/* (v123) a rolling whiteboard on the floor: click it to leave a doodle (it has no stop in the scroll tour) */
-hotspot('whiteboard','Whiteboard · leave a doodle',[.5,.35,1],g=>{const wb=grp(g,WBP[0],0,WBP[1],WBP[2]);const al='#c9cbd1',act=o=>{o.userData.act='whiteboard';return o};
- [-.78,.78].forEach(x=>{act(B(wb,.05,1.95,.05,al,x,.98,0,.01,SILVER));act(B(wb,.06,.04,.5,al,x,.05,0,.01,SILVER));[-.2,.2].forEach(z=>act(S(wb,.035,'#1f1d22',x,.035,z)))});
- act(B(wb,1.62,1.02,.05,'#e9ebef',0,1.42,0,.02,SILVER));
- const WT=tex(640,400,(x,w,h)=>{x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';
-  x.strokeStyle='#1f5cff';x.lineWidth=5;x.font='italic 600 46px "Comic Sans MS","Marker Felt",cursive';x.fillStyle='#1f5cff';x.textAlign='center';x.fillText('leave a doodle!',w/2,70);
-  x.strokeStyle='#e0342b';x.beginPath();x.moveTo(170,86);x.quadraticCurveTo(320,104,470,86);x.stroke();
-  x.strokeStyle='#141418';x.lineWidth=4;x.beginPath();x.arc(140,220,52,0,7);x.stroke();x.beginPath();x.arc(122,206,5,0,7);x.arc(158,206,5,0,7);x.fill();x.beginPath();x.arc(140,226,26,.2,Math.PI-.2);x.stroke();
-  x.strokeStyle='#1a9a52';x.beginPath();x.moveTo(300,290);for(let i=0;i<6;i++)x.lineTo(300+i*40+20,i%2?250:330);x.stroke();
-  x.fillStyle='#f2a20c';x.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?22:50;x.lineTo(520+Math.cos(a)*r,210+Math.sin(a)*r)}x.closePath();x.fill();
-  x.fillStyle='#c043c9';x.font='600 26px "Comic Sans MS",cursive';x.fillText('♡ your name here',w/2,370)});
- A.wbTex=WT;{const bm=act(pl(wb,1.54,.94,WT,0,1.42,.027));bm.material.emissive=new THREE.Color('#ffffff');bm.material.emissiveMap=WT;bm.material.emissiveIntensity=.35}
- act(B(wb,1.3,.035,.1,al,0,.88,.06,.01,SILVER));['#141418','#e0342b','#1f5cff'].forEach((c,i)=>{const m=act(C(wb,.016,.016,.16,c,-.3+i*.12,.915,.07,{},10));m.rotation.z=Math.PI/2});
-},3.2);
+/* (v124) a whiteboard on the wall by the bed, under the pink star and next to the calendar. It shows the latest
+   doodles visitors pinned (live site) and opens the whiteboard when clicked. No stop in the scroll tour. */
+hotspot('whiteboard','Whiteboard · leave a doodle',[1,.15,0],g=>{const wb=grp(g,-4.84,3.12,1.6,Math.PI/2);const al='#c9cbd1',act=o=>{o.userData.act='whiteboard';return o};
+ act(B(wb,1.5,.98,.05,'#e9ebef',0,0,0,.02,SILVER));
+ const draw0=(x,w,h)=>{x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';x.fillStyle='#1f5cff';x.textAlign='center';x.font='italic 600 44px "Comic Sans MS","Marker Felt",cursive';x.fillText('leave a doodle!',w/2,64);
+  x.strokeStyle='#e0342b';x.lineWidth=5;x.beginPath();x.moveTo(170,80);x.quadraticCurveTo(320,98,470,80);x.stroke();
+  x.strokeStyle='#141418';x.lineWidth=4;x.beginPath();x.arc(150,220,50,0,7);x.stroke();x.fillStyle='#141418';x.beginPath();x.arc(132,206,5,0,7);x.arc(168,206,5,0,7);x.fill();x.beginPath();x.arc(150,224,25,.2,Math.PI-.2);x.stroke();
+  x.strokeStyle='#1a9a52';x.beginPath();x.moveTo(280,290);for(let i=0;i<6;i++)x.lineTo(300+i*36,i%2?250:320);x.stroke();
+  x.fillStyle='#f2a20c';x.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?20:46;x.lineTo(520+Math.cos(a)*r,210+Math.sin(a)*r)}x.closePath();x.fill();
+  x.fillStyle='#c043c9';x.font='600 24px "Comic Sans MS",cursive';x.fillText('click me ♡',w/2,370)};
+ const WT=tex(640,400,draw0);A.wbTex=WT;{const bm=act(pl(wb,1.42,.9,WT,0,0,.027));bm.material.emissive=new THREE.Color('#ffffff');bm.material.emissiveMap=WT;bm.material.emissiveIntensity=.35}
+ act(B(wb,1.2,.035,.09,al,0,-.5,.06,.01,SILVER));['#141418','#e0342b','#1f5cff'].forEach((c,i)=>{const m=act(C(wb,.016,.016,.15,c,-.3+i*.12,-.47,.07,{},10));m.rotation.z=Math.PI/2});
+ /* pinned doodles, newest first, as little sheets taped to the board */
+ window.UBWB_refresh=()=>{const L=window.UBLIVE;if(!L||!L.on)return;L.get('doodles','select=name,img,at&order=at.desc&limit=6').then(R=>{R=R.filter(r=>/^data:image\/(webp|jpeg|png);base64,/.test(r.img||''));if(!R.length)return;
+  Promise.all(R.map(r=>new Promise(ok=>{const im=new Image();im.onload=()=>ok([im,r.name]);im.onerror=()=>ok(null);im.src=r.img}))).then(P=>{P=P.filter(Boolean);const x=WT.userData.x,w=WT.userData.w,h=WT.userData.h;
+   x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);const cols=P.length>4?3:Math.min(2,P.length),rows=Math.ceil(P.length/cols),cw=(w-30)/cols,chh=(h-30)/rows;
+   P.forEach(([im,n],i)=>{const c=i%cols,r=Math.floor(i/cols),bx=15+c*cw,by=15+r*chh,sw=cw-14,sh=chh-34,k=Math.min(sw/im.width,sh/im.height),dw=im.width*k,dh=im.height*k;
+    x.save();x.translate(bx+cw/2,by+chh/2);x.rotate(((i*37)%7-3)*.012);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=6;x.fillRect(-dw/2-5,-dh/2-14,dw+10,dh+30);x.shadowBlur=0;
+    x.drawImage(im,-dw/2,-dh/2-9,dw,dh);x.fillStyle='#ffd84d';x.globalAlpha=.8;x.fillRect(-18,-dh/2-20,36,10);x.globalAlpha=1;x.fillStyle='#141418';x.font='600 13px Inter,sans-serif';x.textAlign='center';x.fillText((n||'a visitor').slice(0,22),0,dh/2+11);x.restore()});
+   WT.needsUpdate=true})}).catch(()=>{})};
+ setTimeout(()=>window.UBWB_refresh&&UBWB_refresh(),2500);
+},2.6);
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
 /* (v41) soft warm spotlight that follows her at night so she isn't lost in the dark */
 {const L=new THREE.SpotLight('#fff3e8',0,7,.36,.8,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__projL=L}
@@ -3486,5 +3496,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v123): a rolling whiteboard on the floor (click it to leave a doodle; not a scroll stop); current
                  obsessions is now a pixel runner game on the gameboy with a short paragraph and list of obsessions;
                  no brand name on the handheld.
+  2026-12-15 (v124): whiteboard moved onto the bedroom wall under the pink star, next to the calendar, and it shows
+                 the latest pinned doodles; Goal-Digger's pictures are now hosted with the site (they came from the old
+                 portfolio's image host, which the Claude version can't reach), sticky-note photos turned upright; the
+                 Arc redesign panels keep dark text at night; Arc's all-projects cover is the onboarding screen.
 -->
 </html>

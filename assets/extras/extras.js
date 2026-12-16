@@ -2,6 +2,7 @@
    current obsessions.
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v120)
    Change history:
+   - 2026-12-15 (v124): Pinning a doodle also refreshes the whiteboard on the bedroom wall.
    - 2026-12-15 (v123): Current obsessions is now a little pixel runner on the gameboy: jump the bugs, catch the icons,
                         each one shows an obsession; a short paragraph lists them all. No brand name on the handheld.
    - 2026-12-15 (v122): Signing the slate now saves your signature (with your name) for everyone to see on the live site;
@@ -111,7 +112,7 @@ const AFTER={obsessions(){
  const up=()=>{draw=false;x.globalCompositeOperation='source-over'};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  const L=window.UBLIVE,N=document.getElementById('wbNote');wall('doodles','wbWall');if(!L||!L.on)N.textContent='Pinning doodles works on the live site (unnzzz.github.io).';
  document.getElementById('wbSend').onclick=async()=>{if(!L||!L.on){N.textContent='Pinning works on the live site (unnzzz.github.io).';return}if(!hist.length){N.textContent='Draw something first.';return}
-  N.textContent='Pinning…';try{await L.add('doodles',{name:document.getElementById('wbName').value.trim(),img:shrink(c,700,'#ffffff')});N.textContent='Pinned! Thank you.';hist.length=0;x.clearRect(0,0,c.width,c.height);wall('doodles','wbWall')}catch(e){N.textContent='Could not pin it right now. Try again in a bit.'}}}};
+  N.textContent='Pinning…';try{await L.add('doodles',{name:document.getElementById('wbName').value.trim(),img:shrink(c,700,'#ffffff')});N.textContent='Pinned! Thank you.';window.UBWB_refresh&&UBWB_refresh();hist.length=0;x.clearRect(0,0,c.width,c.height);wall('doodles','wbWall')}catch(e){N.textContent='Could not pin it right now. Try again in a bit.'}}}};
 /* (v122) shared walls for the slate and the whiteboard */
 function shrink(c,W,bg){const k=W/c.width,t=document.createElement('canvas');t.width=W;t.height=Math.round(c.height*k);const x=t.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0,t.width,t.height);let u=t.toDataURL('image/webp',.8);if(!u.startsWith('data:image/webp'))u=t.toDataURL('image/jpeg',.8);return u}
 function wall(table,id){const L=window.UBLIVE,el=document.getElementById(id);if(!L||!L.on||!el)return;
