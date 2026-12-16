@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v131)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v132)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -3167,8 +3167,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
 (()=>{const G=[['In the room',[['','Films & stage','#s-film'],['','Movies I love','#s-movies'],['','Music','#s-music'],['','Arcade games','#s-games'],['','Idea tower','#s-garden'],['','Hobbies','#s-hobbies'],['','Photos','#s-photos'],['','The bookshelf','#s-shelf'],['','The printer','#s-printer'],['','The gameboy','#s-obsessions'],['','Contact me','#s-outro']]],
- ['Open up',[['','Journal','nb:journal'],['','Photo calendar','nb:calendar'],['','Bucket list','nb:bucket'],['','Trips','nb:trips'],['','Reading list','ubx:reading'],['','Resume','ubx:resume'],['','Sign the slate','ubx:slate'],['','Whiteboard','ubx:whiteboard'],['','Current obsessions','ubx:obsessions']]],
- ['Pages',[['','Films & plays page','films.html'],['','Rizz & Fall','projects/rizz-and-fall.html']]]];
+ ['Open up',[['','Journal','nb:journal'],['','Photo calendar','nb:calendar'],['','Bucket list','nb:bucket'],['','Trips','nb:trips'],['','Reading list','ubx:reading'],['','Resume','ubx:resume'],['','Sign the slate','ubx:slate'],['','Whiteboard','ubx:whiteboard'],['','Current obsessions','ubx:obsessions']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
  el.innerHTML=`<div class="mp-h"><b>More of me</b><button class="mp-x" aria-label="Close">×</button></div>`+G.map(([h,L])=>`<div class="mp-g"><p>${h}</p><div class="mp-l">${L.map(([i,t,v])=>v.startsWith('nb:')?`<button data-notebook="${v.slice(3)}"><i>${i}</i>${t}</button>`:v.startsWith('ubx:')?`<button data-ubx="${v.slice(4)}"><i>${i}</i>${t}</button>`:v.startsWith('#')?`<a href="${v}" data-mp-go><i>${i}</i>${t}</a>`:`<a href="${v}"><i>${i}</i>${t}</a>`).join('')}</div></div>`).join('');
  document.body.appendChild(el);
@@ -3569,5 +3568,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  fewer shadow refreshes); songs start playing on click through Spotify's own player (GitHub Pages);
                  the calendar shows this month with today circled and a photo slot (assets/photos/calendar.webp);
                  polaroids use assets/photos/polaroid-1/2/3.webp when added.
+  2026-12-15 (v132): removed the "Pages" group from the More menu (Films & stage is listed once).
 -->
 </html>
