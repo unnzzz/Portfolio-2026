@@ -154,6 +154,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v131 | Phone layout for project files; no reload when switching to/from Rizz & Fall; smoother scrolling; songs play on click; real calendar; photo slots for polaroids |
 | 2026-12-15 | v132 | More menu: Pages group removed |
 | 2026-12-15 | v133 | Email alerts for new doodles, slate signatures and ideas |
+| 2026-12-16 | v134 | Song switching fixed; site analytics (run supabase/analytics.sql once) with an Analytics tab in admin.html |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 
@@ -165,7 +166,7 @@ local (the contact form falls back to an email link).
 
 Setup, once:
 1. Create a free project at supabase.com.
-2. SQL Editor → New query → paste `supabase/setup.sql` → Run.
+2. SQL Editor → New query → paste `supabase/setup.sql` → Run. Then do the same with `supabase/analytics.sql`.
 3. Authentication → URL Configuration: set Site URL to `https://unnzzz.github.io/Portfolio-2026/admin.html` and add it
    under Redirect URLs.
 4. Project Settings → API: copy the Project URL and the anon public key into `assets/live/config.js`.
