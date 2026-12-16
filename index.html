@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v158)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v161)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2317,7 +2317,8 @@ hotspot('window','Window · switch day and night',[0,.1,1],g=>{const m=new THREE
 hotspot('lamp','Desk lamp · click to switch',[0,.3,1],g=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.5,1,.6),new THREE.MeshBasicMaterial({visible:false}));m.position.set(-3.3,1.95,-4.3);g.add(m)});
 
 /* hydroponic idea tower: every pod is an idea */
-const MYIDEAS=[{id:'u1',t:'Visual research on Gen Z slang',by:'Unnati'},{id:'u2',t:'How the national mood shows up at the box office',by:'Unnati'},{id:'u3',t:'What changes in job posts after political news',by:'Unnati'},{id:'u4',t:'Rerouted: finding good stops on the way',by:'Unnati'},{id:'u5',t:'This portfolio room',by:'Unnati'}];
+/* (v161) Gen Z slang research is done (it is Rizz & Fall), so its pod is gone; two app ideas take its place */
+const MYIDEAS=[{id:'u6',t:'A learning app that tracks everything I learn, so I revise and never forget',by:'Unnati'},{id:'u7',t:'An app that grows your luck surface area: make more, share more, meet more people',by:'Unnati'},{id:'u2',t:'How the national mood shows up at the box office',by:'Unnati'},{id:'u3',t:'What changes in job posts after political news',by:'Unnati'},{id:'u4',t:'Rerouted: finding good stops on the way',by:'Unnati'},{id:'u5',t:'This portfolio room',by:'Unnati'}];
 let TOWERL=null;const TW=new THREE.Vector3(3.75,0,.7);const PODS=[];let towerG;
 const podPos=i=>{const a=i*2.39996,y=.78+i*.12;return [Math.cos(a)*.17,y,Math.sin(a)*.17,a]};
 hotspot('garden','Idea tower · plant an idea',[-.5,.5,1],g=>{towerG=grp(g,TW.x,0,TW.z);const t=towerG;
@@ -3678,5 +3679,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v157): logo, favicons, web manifest and a share thumbnail (Open Graph and Twitter tags).
   - 2026-12-16 (v158): the trophy shelf hangs on the wall above the computer desk.
   - 2026-12-16 (v158): the NYC Build for Humans hackathon card shows a photo of Unnati presenting Aegis.
+  - 2026-12-16 (v161): idea tower: Gen Z slang research removed (done, see Rizz & Fall); added a learning app and a
+    luck-surface-area app.
 -->
 </html>
