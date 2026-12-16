@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v130)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v131)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -59,6 +59,14 @@ a{color:var(--cyan)}
 <style>/* (v121) social links on the last stop */.socials{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.socials .btn{display:inline-flex;align-items:center;gap:8px}</style>
 <style>/* (v122) contact form on the last stop */.cf{display:grid;gap:8px;margin:0 0 12px}.cf label{display:grid;gap:4px;font-size:12.5px;opacity:.9}.cf input,.cf textarea{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;resize:vertical}.cf .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cf .cf-note{margin:0;font-size:12.5px}.cf .cf-note:empty{display:none}.cf button[type=submit],#s-outro [data-ubx=whiteboard]{display:block;width:100%;text-align:center}.cf{margin-bottom:8px!important}.cf .cf-note a{color:inherit}</style>
 <script src="assets/live/config.js"></script><script src="assets/live/live.js"></script>
+<style>/* (v131) story projects in a frame over the room */
+#storyfr{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:#fbfaf7;display:none}#storyfr.on{display:block}</style>
+<style>/* (v131) phones: the project file keeps its button in view and the zoom buttons step aside */
+@media(max-width:860px){body.files-on #zoombtns{opacity:0!important;pointer-events:none!important}
+ .f-lab span+span{display:none}.f-facts>div:not(:first-child){display:none!important}.f-facts{order:2;margin:0!important}
+ .f-paper{overflow:auto!important;-webkit-overflow-scrolling:touch}.f-cta{order:4}}
+@media(pointer:coarse) and (max-width:860px){#zoombtns{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -2118,10 +2126,25 @@ hotspot('shelf','Bookshelf · journal + books',[1,.25,.15],g=>{
 },2.8);
 
 hotspot('photos','Calendar + polaroids · photos',[1,.1,0],g=>{
- const t=tex(256,320,(x,w,h)=>{x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle='#efe8da';x.fillRect(0,0,w,58);x.fillStyle='#fff';x.font='700 38px "Instrument Sans", Inter';x.textAlign='center';x.fillText('DEC',w/2,44);x.fillStyle='#2b2556';x.fillRect(20,72,w-40,100);catSil(x,w/2,128,40,'#141418');starC(x,50,100,10,'#1f5cff');starC(x,206,150,8,'#1f5cff');x.fillStyle='#141418';x.font='500 18px Inter';for(let d=0;d<31;d++){if(d===11){x.fillStyle='#d9402b';x.beginPath();x.arc(30+(d%7)*32,200+Math.floor(d/7)*24,12,0,7);x.fill();x.fillStyle='#fff'}x.fillText(d+1,30+(d%7)*32,206+Math.floor(d/7)*24);x.fillStyle='#141418'}});
+ /* (v131) a real calendar: this month, the right weekdays, today circled, and the photo of the month on top
+    (assets/photos/calendar.webp when it exists; until then the night-cat picture) */
+ const CAL={img:null};const calDraw=(x,w,h)=>{const D=new Date(),Y=D.getFullYear(),M=D.getMonth(),T=D.getDate(),first=new Date(Y,M,1).getDay(),days=new Date(Y,M+1,0).getDate();
+  x.fillStyle='#f3efe8';x.fillRect(0,0,w,h);x.fillStyle='#d9402b';x.fillRect(0,0,w,52);x.fillStyle='#fff';x.font='700 30px "Instrument Sans", Inter';x.textAlign='center';
+  x.fillText(D.toLocaleString('en-US',{month:'long'}).toUpperCase()+' '+Y,w/2,37);
+  if(CAL.img){const im=CAL.img,bw=w-32,bh=98,k=Math.max(bw/im.width,bh/im.height),sw=bw/k,sh=bh/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,16,60,bw,bh)}
+  else{x.fillStyle='#2b2556';x.fillRect(16,60,w-32,98);catSil(x,w/2,112,38,'#141418');starC(x,46,86,9,'#1f5cff');starC(x,212,132,7,'#1f5cff')}
+  x.fillStyle='#8a8390';x.font='600 12px Inter';['S','M','T','W','T','F','S'].forEach((c,i)=>x.fillText(c,32+i*32,180));
+  x.font='500 16px Inter';for(let d=1;d<=days;d++){const k=first+d-1,cx=32+(k%7)*32,cy=200+Math.floor(k/7)*21;
+   if(d===T){x.fillStyle='#d9402b';x.beginPath();x.arc(cx,cy-5,11,0,7);x.fill();x.strokeStyle='#d9402b';x.lineWidth=1.5;x.beginPath();x.arc(cx,cy-5,14,0,7);x.stroke();x.fillStyle='#fff'}else x.fillStyle=d<T?'#9a93a0':'#141418';x.fillText(d,cx,cy)}};
+ const t=tex(256,320,calDraw);A.calTex=t;
+ {const im=new Image();im.onload=()=>{CAL.img=im;calDraw(t.userData.x,t.userData.w,t.userData.h);t.needsUpdate=true};im.src='assets/photos/calendar.webp'}
+ setInterval(()=>{if(A.calDay!==new Date().getDate()){A.calDay=new Date().getDate();calDraw(t.userData.x,t.userData.w,t.userData.h);t.needsUpdate=true}},60000);A.calDay=new Date().getDate();
  B(g,.05,1.42,1.12,'#f3efe8',-4.86,1.85,-.5,.03);pl(g,1.04,1.32,t,-4.83,1.85,-.5,Math.PI/2);S(g,.035,'#d9402b',-4.82,2.58,-.5);
  const s=C(g,.008,.008,1.9,'#1f1d22',-4.84,2.25,1.05,{},6);s.rotation.x=Math.PI/2;
  A.pol=[.4,1.05,1.7].map((z,i)=>{const pv=grp(g,-4.82,2.25,z);B(pv,.04,.06,.03,'#1f5cff',0,-.02,0,.008);const q=polaroid(pv,0,-.26,0,Math.PI/2,0,['#d9402b','#ffbf1f','#1f5cff'][i],1.3);return pv});
+ /* (v131) the polaroids show Unnati's own photos when assets/photos/polaroid-1/2/3.webp exist */
+ A.pol.forEach((pv,i)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),k=Math.max(256/im.width,256/im.height),sw=256/k,sh=256/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,256,256);
+  const T=new THREE.CanvasTexture(c);T.colorSpace=THREE.SRGBColorSpace;pv.traverse(o=>{if(o.isMesh&&o.geometry.type==='PlaneGeometry'){o.material=o.material.clone();o.material.map=T;o.material.needsUpdate=true}})};im.src=`assets/photos/polaroid-${i+1}.webp`});
 
 },2.8);
 relocate(H.photos,[-4.86,1.85,.6],[-4.86,2.3,3.78],0,[1,.1,0],.85);
@@ -2533,8 +2556,20 @@ function songCover(i){const id=SPID[i];if(COV[id]){recLabel(COV[id]);return}recL
 function rowCovers(){PLS.forEach((_,i)=>coverUrl(i).then(u=>{if(!u)return;const a=pl2.querySelector(`[data-i="${i}"] .sp-a`);if(a){a.style.backgroundImage=`url("${u}")`;a.style.backgroundSize='cover'}}).catch(()=>{}))}
 window.__covReady=true;rowCovers();
 pl2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cur=cur===i?-1:i;window.SONG=cur;drawPl();
- if(cur<0){spEl.innerHTML='';recLabel(null);return}
- spEl.innerHTML=(CANEMBED?`<iframe title="Spotify player: ${esc(PLS[cur][0])}" src="https://open.spotify.com/embed/track/${SPID[cur]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><small class="sp-note">Plays a 30-second preview, or the whole song if you're signed in to Spotify.</small>`:'')+`<a class="sp-open" href="https://open.spotify.com/track/${SPID[cur]}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`;songCover(cur)});
+ if(cur<0){if(SPC)try{SPC.pause()}catch(e){}spEl.hidden=true;recLabel(null);return}
+ spEl.hidden=false;songCover(cur);
+ const open=`<a class="sp-open" href="https://open.spotify.com/track/${SPID[cur]}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`;
+ if(!CANEMBED){spEl.innerHTML=open;return}
+ /* (v131) Spotify's own player, started straight from the click: a 30-second preview, or the whole song for signed-in Spotify listeners */
+ const uri='spotify:track:'+SPID[cur];
+ if(!spEl.querySelector('#spHost'))spEl.innerHTML=`<div id="spHost"></div><small class="sp-note">Plays a 30-second preview, or the whole song if you're signed in to Spotify. If it doesn't start, press play in the player.</small><span id="spOpen"></span>`;
+ spEl.querySelector('#spOpen').innerHTML=open;
+ if(SPC){try{SPC.loadUri(uri);SPC.play()}catch(e){}return}
+ SPWANT=uri;loadSpotifyApi()});
+let SPC=null,SPWANT='',SPAPI=null;
+function loadSpotifyApi(){if(SPAPI){mkSP();return}if(document.getElementById('spApi'))return;
+ window.onSpotifyIframeApiReady=api=>{SPAPI=api;mkSP()};const sc=document.createElement('script');sc.id='spApi';sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc)}
+function mkSP(){const h=document.getElementById('spHost');if(!h||SPC)return;SPAPI.createController(h,{uri:SPWANT,width:'100%',height:152},c=>{SPC=c;let played=false;c.addListener('ready',()=>{if(!played){played=true;try{c.play()}catch(e){}}})})}
 let ans=false,ansT=0,ansW=0,timers=[];const ansBtn=$('#answer'),hobEl=$('#hob');
 function setCall(on){ans=on;ansT=clock.elapsedTime;ansBtn.textContent=on?'Hang up':'Answer';ansBtn.classList.toggle('on',on);timers.forEach(clearTimeout);timers=[];hobEl.innerHTML='';
  if(on)HOB.forEach((h,i)=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className='pop';d.innerHTML=`<b>${esc(h[0])}</b><small>${esc(h[1])}</small>`;hobEl.appendChild(d)},400+i*550)))}
@@ -2551,6 +2586,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 const pgrid=$('#pgrid');const openGrid=()=>{pgrid.classList.add('on');pgrid.scrollTop=0;pgrid.querySelector('[data-gclose]').focus({preventScroll:true})};
 /* (v117) "Projects" in a menu: travel to the folders in the room first, then open the all-projects page */
 let projTourT=0;const projTour=()=>{clearTimeout(projTourT);pgrid.classList.remove('on');document.querySelectorAll('.ct.open').forEach(c=>c.classList.remove('open'));
+window.projTour=projTour;
  if(location.hash!=='#s-projects'){history.pushState(null,'','#s-projects');try{route()}catch(_){}}
  setTimeout(()=>{const el=document.getElementById('s-projects');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},80);
  projTourT=setTimeout(openGrid,1900)};
@@ -2772,8 +2808,18 @@ function openLB(L,i){LBL=L;LBI=i;lbShow();LB.classList.add('on')}
 LB.addEventListener('click',e=>{if(e.target.closest('.lb-p')){LBI=(LBI-1+LBL.length)%LBL.length;lbShow();return}if(e.target.closest('.lb-n')){LBI=(LBI+1)%LBL.length;lbShow();return}if(e.target.closest('.lb-x')||e.target===LB||e.target.tagName==='FIGURE'){LB.classList.remove('on');const v=LB.querySelector('video');v.pause()}});
 addEventListener('keydown',e=>{if(!LB.classList.contains('on'))return;if(e.key==='Escape'){LB.classList.remove('on');LB.querySelector('video').pause();e.stopImmediatePropagation()}if(e.key==='ArrowRight'){LBI=(LBI+1)%LBL.length;lbShow()}if(e.key==='ArrowLeft'){LBI=(LBI-1+LBL.length)%LBL.length;lbShow()}},true);
 
-function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){try{sessionStorage.setItem('ubFrom',/^#project-/.test(location.hash)?'':location.hash)}catch(e){}location.href=p.story;return}if(!/^#project-/.test(location.hash)){CSFROM=location.hash;window.__csY=scrollY;window.__csGrid=!!document.querySelector('#pgrid.on')}location.hash='project-'+id}
-function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;if(i>=0&&PROJ[i].story){location.replace(PROJ[i].story);return}
+function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){try{sessionStorage.setItem('ubFrom',/^#project-/.test(location.hash)?'':location.hash)}catch(e){}}if(!/^#project-/.test(location.hash)){CSFROM=location.hash;window.__csY=scrollY;window.__csGrid=!!document.querySelector('#pgrid.on')}location.hash='project-'+id}
+/* (v131) a story project (Rizz & Fall) opens in a full-screen frame over the room, so moving between projects never reloads the room */
+function storyFrame(p){let f=document.getElementById('storyfr');if(!f){f=document.createElement('iframe');f.id='storyfr';f.setAttribute('allow','autoplay; fullscreen; encrypted-media');document.body.appendChild(f)}
+ const u=p.story+'?embed=1';if(!f.src.endsWith(u))f.src=u;f.title=p.t;f.classList.add('on');document.documentElement.classList.add('story-open');document.documentElement.style.overflow='hidden';setTimeout(()=>{try{f.focus()}catch(e){}},50)}
+function storyClose(){const f=document.getElementById('storyfr');if(f&&f.classList.contains('on')){f.classList.remove('on');document.documentElement.classList.remove('story-open');document.documentElement.style.overflow=''}}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.ub)return;const d=e.data;
+ if(d.ub==='back'){storyClose();closeCase();return}
+ if(d.ub==='go'&&typeof d.hash==='string'&&/^#[a-z0-9-]+$/.test(d.hash)){if(d.hash==='#more'){storyClose();closeCase();setTimeout(()=>window.UBMORE&&UBMORE.open(),80);return}
+  if(d.hash==='#projects-tour'){storyClose();closeCase();setTimeout(()=>window.projTour&&projTour(),200);return}
+  if(/^#project-/.test(d.hash)){location.hash=d.hash;return}storyClose();caseEl.classList.remove('open');location.hash=d.hash;const el=document.getElementById(d.hash.slice(1));el&&el.scrollIntoView({block:'start'})}});
+function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;
+ if(i>=0&&PROJ[i].story){if(caseEl.classList.contains('open'))caseEl.classList.remove('open');storyFrame(PROJ[i]);return}storyClose();
  if(i<0){document.querySelectorAll('.cs-toc').forEach(x=>x.remove());if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
  caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);fitDemos(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
 addEventListener('hashchange',route);
@@ -2859,7 +2905,9 @@ renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;retur
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
 /* (v91) a project stop zooms right into that project's open folder */
 const vkey=sec=>sec.dataset.proj!==undefined&&sec.dataset.proj!=='all'?'projOpen':sec.dataset.stop;
-function scrollState(){const y=scrollY+innerHeight/2;const c=secs.map(s=>s.offsetTop+s.offsetHeight/2);let i=0;while(i<c.length-1&&y>c[i+1])i++;
+/* (v131) section centres are measured once (and on resize), not on every frame, so scrolling never forces a layout */
+let SCC=null,SCT=0;addEventListener('resize',()=>SCC=null);
+function scrollState(){const y=scrollY+innerHeight/2;const now=performance.now();if(!SCC||now-SCT>3000){SCC=secs.map(s=>s.offsetTop+s.offsetHeight/2);SCT=now}const c=SCC;let i=0;while(i<c.length-1&&y>c[i+1])i++;
  let t=i<c.length-1?(y-c[i])/(c[i+1]-c[i]):0;t=Math.min(1,Math.max(0,t));const e0=Math.min(1,Math.max(0,(t-.3)/.4));const e=e0*e0*(3-2*e0);
  const a=views[vkey(secs[i])],b=views[vkey(secs[Math.min(i+1,secs.length-1)])];
  return {pos:a.pos.clone().lerp(b.pos,e),tgt:a.tgt.clone().lerp(b.tgt,e),act:t<.5?i:Math.min(i+1,secs.length-1)}}
@@ -2905,7 +2953,7 @@ renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('u
  if(s.act!==actIdx){actIdx=s.act;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act))}
  if(id!==active){active=id;yawT=pitchT=0;ZT=1;PANT.set(0,0,0);secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id));if(id==='outro'){cats[0].userData.hop=1;setTimeout(()=>cats[1].userData.hop=1,250)}}
  for(const k in W)W[k]+=((k===id?1:0)-W[k])*Math.min(1,dt*4);
- if(SHOT&&window.__shotId!==id){window.__shotId=id;first=true}const k=first?1:1-Math.exp(-dt*5);first=false;
+ if(SHOT&&window.__shotId!==id){window.__shotId=id;first=true}const k=first?1:1-Math.exp(-dt*7.5);first=false;
  yawC+=(yawT-yawC)*Math.min(1,dt*8);pitchC+=(pitchT-pitchC)*Math.min(1,dt*8);ZC+=(ZT-ZC)*Math.min(1,dt*8);PANC.lerp(PANT,Math.min(1,dt*8));
  {s.tgt=s.tgt.clone().add(PANC);const off=s.pos.clone().add(PANC).sub(s.tgt),sp=new THREE.Spherical().setFromVector3(off);sp.theta+=yawC;sp.radius*=ZC;sp.phi=Math.max(.2,Math.min(1.5,sp.phi+pitchC));s.pos=s.tgt.clone().add(new THREE.Vector3().setFromSpherical(sp))}
  camera.position.lerp(s.pos.add(new THREE.Vector3(SHOT?0:mx*.4,SHOT?0:-my*.3,0)),k);camT.lerp(s.tgt,k);camera.lookAt(camT);
@@ -2942,7 +2990,7 @@ renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('u
  PODS.forEach((p,k)=>{if(p.userData.g<1){p.userData.g=Math.min(1,p.userData.g+dt*1.2);const g=p.userData.g,e=1+2.7*(g-1)**3+1.7*(g-1)**2;p.scale.setScalar(Math.max(.01,e))}p.rotation.z=Math.sin(t*1.3+k)*.05*(1+W.garden)});
  tickCats(t,dt,id);window.__petTick(t,dt);
  if(MIRROR)MIRROR.visible=W.about>.02;if(window.__beam)__beam.visible=W.about<.25;
- if(++frameN%(SHOT?1:LITE||lowRes?24:8)===0)renderer.shadowMap.needsUpdate=true;
+ if(++frameN%(SHOT?1:LITE||lowRes?40:20)===0)renderer.shadowMap.needsUpdate=true;
  /* (v70) keep it smooth without going blurry: compare frame time with the screen's own refresh rate (a 60 Hz screen always
     shows ~16.7 ms), step down only when frames are clearly being missed, and step back up once it is smooth again */
  if(frameN>90&&!document.hidden&&!SHOT&&!STILLS){const d=Math.min(dt,.1);window.__vs=Math.min(window.__vs||1,Math.max(d,.004));if(frameN%600===0)window.__vs=d;slowT+=d;slowN++;const now=performance.now();
@@ -3515,5 +3563,11 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  unlockable fun fact each; the 3D room pauses while an overlay is open so the game runs smoothly.
   2026-12-15 (v129): Supabase setup fix and live features connected.
   2026-12-15 (v130): obsessions list sits beside the gameboy on wide screens.
+  2026-12-15 (v131): phones: project files keep their buttons in view (fewer facts, org label hidden), zoom buttons
+                 hidden on touch screens; Rizz & Fall opens in a frame over the room, so switching projects never
+                 reloads the room (no loader); smoother scrolling (section positions cached, quicker camera follow,
+                 fewer shadow refreshes); songs start playing on click through Spotify's own player (GitHub Pages);
+                 the calendar shows this month with today circled and a photo slot (assets/photos/calendar.webp);
+                 polaroids use assets/photos/polaroid-1/2/3.webp when added.
 -->
 </html>

@@ -682,6 +682,7 @@ html.hl-still mark.hl { transition: none; }
   <details>
     <summary>Change history</summary>
     <ul>
+      <li>December 15, 2026: inside the portfolio, the story now opens in a frame over the room, so going back or to another project no longer reloads the room.</li>
       <li>December 3, 2026: added step 3b, Twitch. I counted all 336 words across 56 million messages from 16 public Twitch chat datasets, which replaces the old chart built from one streamer on one day.</li>
       <li>December 3, 2026: dropped Discord. The dataset I planned to count words in has been withdrawn from Zenodo (“410: Record deleted”), so the methods now say that rather than pretending it was never considered.</li>
       <li>December 3, 2026: renamed the screen row “Movies,” because my TV subtitle set (6,964 episodes) gave no word a clear rise; every screen number on the page comes from the 88,204 film files.</li>
@@ -3000,4 +3001,9 @@ body{padding-top:64px!important}
  document.getElementById('ubxBack').addEventListener('click',()=>{let f='';try{f=sessionStorage.getItem('ubFrom')||''}catch(e){}location.href='../index.html'+(f&&!/^#project-/.test(f)?f:'#s-projects')});
  const bar=document.getElementById('ubxBar'),bg=document.getElementById('ubxBurger');bg.addEventListener('click',()=>{const o=!bar.classList.contains('open');bar.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)});})();
 </script>
+<script>/* (v131) when this story is shown inside the portfolio's frame, links back to the room are handled by the room itself (no reload) */
+(()=>{if(window.parent===window||!/[?&]embed=1/.test(location.search))return;document.documentElement.classList.add('embedded');
+ document.addEventListener('click',e=>{if(e.target.closest('#ubxBack')){e.preventDefault();e.stopImmediatePropagation();parent.postMessage({ub:'back'},location.origin);return}
+  const a=e.target.closest('a[href^="../index.html"]');if(!a)return;const h=(a.getAttribute('href').split('#')[1]||'s-hero');e.preventDefault();e.stopImmediatePropagation();parent.postMessage({ub:'go',hash:'#'+h},location.origin)},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage({ub:'back'},location.origin)})})();</script>
 </body></html>
