@@ -182,6 +182,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v159 | Travel map labels in the site's sans font |
 | 2026-12-16 | v160 | Sharper large travel photos; removed photos with guessed places and a few personal ones; two paintings moved to Hobbies |
 | 2026-12-16 | v161 | Idea tower: slang research removed (done); learning app and luck surface area app added; mythology and folklore removed from obsessions |
+| 2026-12-16 | v162 | Fixed flicker: the room is hidden and paused while a project is open; top bar buttons solid instead of blurred; room sharpness no longer bounces while scrolling |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 
