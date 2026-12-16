@@ -1,6 +1,7 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v140)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v141)
    Change history:
+   - 2026-12-16 (v141): no mention of the city on the calendar (title, polaroid, sticky note).
    - 2026-12-16 (v140): November and December are a scrapbook calendar: paper sheet, binder clip, thin dark grid,
      photos filling most days, stickers and doodles on the rest, a paper-clipped polaroid and a sticky note.
    - 2026-12-16 (v138): calendar photos and stickers no longer open big when clicked.
@@ -80,14 +81,14 @@ function renderRecap(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m
  <p class="nb-note">Photos from my camera roll, on the day I took them. Tap one to see it big.</p></div>`}
 /* (v138) photos never open big: no lightbox */
 /* (v140) November and December 2026: a scrapbook calendar like a printed photo calendar. A paper sheet with a
-   binder clip, thin dark grid, Ann Arbor photos filling most days, cut-out stickers and little hand-drawn doodles on
+   binder clip, thin dark grid, photos filling most days, cut-out stickers and little hand-drawn doodles on
    the rest, a paper-clipped polaroid and a sticky note. Photos are not clickable. */
 const DOOD=[`<svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-16 11 6-19L5 23l19-1z" fill="#1d1b20"/></svg>`,
  `<svg viewBox="0 0 60 60" fill="none" stroke="#e0342b" stroke-width="4" stroke-linecap="round"><path d="M30 52C8 36 6 18 18 13c7-3 12 3 12 8 0-5 5-11 12-8 12 5 10 23-12 39z"/></svg>`,
  `<svg viewBox="0 0 80 40" fill="none" stroke="#1d1b20" stroke-width="3" stroke-linecap="round"><path d="M4 30C20 8 44 6 70 18"/><path d="M60 8l11 10-14 4"/></svg>`,
  `<svg viewBox="0 0 60 60" fill="none" stroke="#3a6fd6" stroke-width="3.5" stroke-linecap="round"><path d="M30 6v48M6 30h48M13 13l34 34M47 13L13 47"/></svg>`,
  `<svg viewBox="0 0 70 40" fill="none" stroke="#1d1b20" stroke-width="3" stroke-linecap="round"><path d="M4 22c6-14 12 14 18 0s12 14 18 0 12 14 18 0"/></svg>`];
-const NOTE={10:['cozy season','slow days in ann arbor','more soon'],11:['december dump','slow days in ann arbor','more soon']};
+const NOTE={10:['cozy season','slow days','more soon'],11:['december dump','slow days','more soon']};
 function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.length))return renderCalendarOld();
  const days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),off=m===11?30:0,STK=Object.values(RECAP||{}).flat().filter(r=>r[1]==='cut').map(r=>r[0]);
  const blank=d=>(d*7+off)%9<2||(d+off)%11===0;let k=off,n=0,cells='';
@@ -97,14 +98,14 @@ function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.
   else{const id=A2[k++%A2.length];cells+=`<div class="sb-d ph"><img loading="lazy" src="assets/places/t/${id}.webp" alt=""><b>${d}</b></div>`}}
  const tail=(7-((first+days)%7))%7;for(let i=0;i<tail;i++)cells+='<div class="sb-d out"></div>';
  const pol=A2[(off+7)%A2.length],pol2=A2[(off+19)%A2.length],nt=NOTE[m];
- body.innerHTML=`<div class="nb-hd"><div><h2>Photo calendar</h2><p>A little scrapbook of my months in Ann Arbor.</p></div></div>
+ body.innerHTML=`<div class="nb-hd"><div><h2>Photo calendar</h2><p>A little scrapbook of my months.</p></div></div>
  <div class="sb"><div class="sb-paper"><i class="sb-clip"></i>
   <div class="sb-hd"><button data-cal="-1" aria-label="Previous month">‹</button><span class="sb-n">${pad(m+1)}</span><span class="sb-sp"></span><span class="sb-m">${MONTHS[m].toLowerCase()}</span><button data-cal="1" aria-label="Next month">›</button></div>
   <div class="sb-wd">${WD.map(w=>`<span>${w.slice(0,3).toLowerCase()}</span>`).join('')}</div>
   <div class="sb-grid">${cells}</div>
   <span class="sb-hw sb-hw1">${nt[0]}</span>
  </div>
- <figure class="sb-pol"><i class="sb-pc"></i><img src="assets/places/t/${pol}.webp" alt=""><figcaption>ann arbor</figcaption></figure>
+ <figure class="sb-pol"><i class="sb-pc"></i><img src="assets/places/t/${pol}.webp" alt=""><figcaption>lately</figcaption></figure>
  <figure class="sb-pol sb-pol2"><img src="assets/places/t/${pol2}.webp" alt=""></figure>
  <div class="sb-note">${nt[1]}<br><small>${nt[2]}</small></div></div>`}
 function renderCalendarOld(OVR){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=OVR||dayPhotos();
