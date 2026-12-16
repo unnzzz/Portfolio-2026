@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v143)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v149)
    Change history:
+   - 2026-12-16 (v149): reader for poems and essays (.wp).
    - 2026-12-16 (v143): book-opening review view (.rl-stage, .rl-tome).
    - 2026-12-16 (v140): Hobby photos as white-bordered snapshots instead of stickers.
    - 2026-12-16 (v136): Hobbies board styles.
@@ -152,3 +153,11 @@
 .rl-stage.in .rl-close{opacity:1}
 @media(max-width:700px){.rl-stage{--P:46vw;--H:70vh}.rl-right p{font-size:13px}.rl-back h3{font-size:24px}.rl-verdict{font-size:16px}.rl-pg,.rl-back{padding:14px}}
 @media(prefers-reduced-motion:reduce){.rl-tome,.rl-cover{transition:none}}
+
+/* (v149) reading her poems and essays */
+#ubx .wp{max-width:680px;margin:6px auto 40px;font:400 18px/1.7 'Instrument Serif',Georgia,serif;color:var(--ink,#1d1b20)}
+#ubx .wp>p{margin:0 0 18px;font-size:19px}
+#ubx .wp-poem{margin:0 0 10px}#ubx .wp-poem p{margin:0 0 4px;font-size:20px;line-height:1.5}#ubx .wp-poem br{display:block;content:"";margin:14px 0}
+#ubx .wp-poem b{font-weight:700}
+#ubx .wp-pages{display:flex;flex-direction:column;gap:10px;margin:0 0 28px}#ubx .wp-pages img{width:100%;border-radius:12px;display:block}
+#ubx .wp-k{font:600 11px/1 Inter,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8a8590;margin:8px 0 16px!important}

@@ -1,7 +1,8 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v143)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v149)
    Change history:
+   - 2026-12-16 (v149): a reader for her own poems and essays (UBX_READ), from assets/writing/writing.js.
    - 2026-12-16 (v143): every book on the reading list comes off the shelf and opens to my review.
    - 2026-12-16 (v140): Hobbies board uses the real photos as white-bordered snapshots instead of cut-out stickers.
    - 2026-12-16 (v136): Hobbies board: her eleven hobbies, each with photo stickers cut from her camera roll.
@@ -103,6 +104,8 @@ const VIEWS={
   <div class="rl-pane" data-pane="books"><div class="rl-spines">${BOOKS.map(([t,a],i)=>`<div class="rl-book c${i%6}" data-book="${i}" role="button" tabindex="0" aria-label="Read my review of ${esc(t)}"><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:''}</div>`).join('')}</div></div>
   ${['essays','articles','poetry','more'].map(k=>`<div class="rl-pane" data-pane="${k}" hidden><div class="rl-empty">This list is coming soon ✿</div></div>`).join('')}
   ${SUBSTACK?`<a class="rl-sub" href="${SUBSTACK.url}" target="_blank" rel="noopener"><span class="rl-sub-k">Substack</span><b>${esc(SUBSTACK.name)}</b><span>${esc(SUBSTACK.blurb)}</span><i>Read on Substack ↗</i></a>`:''}`,
+ piece:()=>{const w=(window.UB_WRITING||[]).find(x=>x.id===window.__piece)||{};const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  return `<div class="ubx-hd"><p class="ubx-k">${esc(w.kind||'Writing')}</p><h2>${esc(w.t||'')}</h2><p class="ubx-sub">By Unnati Bukhariya</p></div><article class="wp ${w.id==='malleable'?'wp-hand':''}">${w.img?`<div class="wp-pages">${w.img.map(u=>`<img src="${u}" alt="${esc(w.t)}, as I made it" loading="lazy">`).join('')}</div><p class="wp-k">In type</p>`:''}${w.lines?`<div class="wp-poem">${w.lines.map(l=>l?`<p>${md(l)}</p>`:'<br>').join('')}</div>`:''}${(w.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</article>`},
  resume:()=>`<div class="ubx-hd"><p class="ubx-k">Fresh off the printer</p><h2>My resume</h2></div><div class="rs-paper"><img src="assets/resume/page-1.webp" alt="Unnati Bukhariya's resume"></div><div class="rs-act"><a class="ubx-btn" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a><a class="ubx-btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a></div>`,
  slate:()=>`<div class="ubx-hd"><p class="ubx-k">Films and stage</p><h2>Sign the slate</h2><p class="ubx-sub">Grab the black marker and leave a note, a doodle or your name, then sign it so it joins the wall below.</p></div>
   <div class="sl-board"><div class="sl-clap"><i></i></div><div class="sl-face"><div class="sl-row"><span>PROD.</span><b>unnati’s room</b></div><div class="sl-row three"><span>SCENE<b>01</b></span><span>TAKE<b id="slTake">1</b></span><span>ROLL<b>A</b></span></div><div class="sl-row"><span>DIRECTOR</span><b>Unnati Bukhariya</b></div><canvas id="slCanvas" width="1200" height="520" aria-label="Drawing area"></canvas></div></div>
@@ -188,6 +191,6 @@ const AFTER={obsessions(){
 function shrink(c,W,bg){const k=W/c.width,t=document.createElement('canvas');t.width=W;t.height=Math.round(c.height*k);const x=t.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0,t.width,t.height);let u=t.toDataURL('image/webp',.8);if(!u.startsWith('data:image/webp'))u=t.toDataURL('image/jpeg',.8);return u}
 function wall(table,id){const L=window.UBLIVE,el=document.getElementById(id);if(!L||!L.on||!el)return;
  L.get(table,'select=name,img,at&order=at.desc&limit=48').then(R=>{if(!R.length)return;el.textContent='';R.forEach(r=>{if(!/^data:image\/(webp|jpeg|png);base64,/.test(r.img||''))return;const f=document.createElement('figure');const im=document.createElement('img');im.src=r.img;im.alt=(r.name?r.name+'’s':'A visitor’s')+' drawing';im.loading='lazy';const cap=document.createElement('figcaption');cap.textContent=(r.name||'A visitor')+' · '+new Date(r.at).toLocaleDateString(undefined,{month:'short',day:'numeric'});f.append(im,cap);el.append(f)})}).catch(()=>{})}
-window.UBX={open,close};
+window.UBX={open,close};window.UBX_READ=id=>{window.__piece=id;open('piece')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ubx]');if(b){e.preventDefault();open(b.dataset.ubx)}});
 })();
