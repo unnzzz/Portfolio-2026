@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v126)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v127)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -54,10 +54,10 @@ a{color:var(--cyan)}
 #morepop .mp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 #morepop .mp-l a,#morepop .mp-l button{display:flex;gap:8px;align-items:center;text-align:left;font:inherit;font-size:13.5px;color:inherit;text-decoration:none;background:transparent;border:1.5px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:12px;padding:8px 10px}
 #morepop .mp-l a:hover,#morepop .mp-l button:hover{background:#ffd84d;color:#141418;border-color:#141418}
-#morepop .mp-l i{font-style:normal;font-size:16px;width:20px;text-align:center}
+#morepop .mp-l i:empty{display:none}#morepop .mp-l i{font-style:normal;font-size:16px;width:20px;text-align:center}
 </style>
 <style>/* (v121) social links on the last stop */.socials{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.socials .btn{display:inline-flex;align-items:center;gap:8px}</style>
-<style>/* (v122) contact form on the last stop */.cf{display:grid;gap:8px;margin:0 0 12px}.cf label{display:grid;gap:4px;font-size:12.5px;opacity:.9}.cf input,.cf textarea{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;resize:vertical}.cf .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cf .cf-note{margin:0;font-size:12.5px}.cf .cf-note:empty{display:none}.cf{margin-bottom:8px!important}.cf .cf-note a{color:inherit}</style>
+<style>/* (v122) contact form on the last stop */.cf{display:grid;gap:8px;margin:0 0 12px}.cf label{display:grid;gap:4px;font-size:12.5px;opacity:.9}.cf input,.cf textarea{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;resize:vertical}.cf .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cf .cf-note{margin:0;font-size:12.5px}.cf .cf-note:empty{display:none}.cf button[type=submit],#s-outro [data-ubx=whiteboard]{display:block;width:100%;text-align:center}.cf{margin-bottom:8px!important}.cf .cf-note a{color:inherit}</style>
 <script src="assets/live/config.js"></script><script src="assets/live/live.js"></script>
 </head>
 <body>
@@ -394,7 +394,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="computer" id="s-computer"><div class="card">
-  <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div><button class="btn ghost" data-ubx="resume" style="margin-top:12px">🖨 Print my resume</button>
+  <p class="k">Writing</p><h2>Research and essays</h2><p>Visual research on language, culture and media.</p><div class="rows" id="art"></div><button class="btn ghost" data-ubx="resume" style="margin-top:12px">Print my resume</button>
  </div></section>
 
  <section class="st" data-stop="shelf" id="s-shelf"><div class="card">
@@ -431,7 +431,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="music" id="s-music"><div class="card">
-  <p class="k">Music</p><h2>On repeat</h2><p>My top songs this week. Pick one: the record spins, its cover goes on the label and Spotify's player loads below.</p><div class="spot"><div class="spot-h"><span>#</span><span>Title</span><span>⏱</span></div><div id="pl"></div></div>
+  <p class="k">Music</p><h2>On repeat</h2><p>My top songs this week. Pick one: the record spins, its cover goes on the label and Spotify's player loads below.</p><div class="spot"><div class="spot-h"><span>#</span><span>Title</span><span>Time</span></div><div id="pl"></div></div>
  </div></section>
 
  <section class="st" data-stop="obsessions" id="s-obsessions"><div class="card">
@@ -443,11 +443,11 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="printer" id="s-printer"><div class="card">
-  <p class="k">Before you go</p><h2>My resume</h2><p>The little printer on my desk has my resume ready. Take a look, or download the PDF.</p><button class="btn" data-ubx="resume">🖨 Print my resume</button> <a class="btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a>
+  <p class="k">Before you go</p><h2>My resume</h2><p>The little printer on my desk has my resume ready. Take a look, or download the PDF.</p><button class="btn" data-ubx="resume">Print my resume</button> <a class="btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a>
  </div></section>
 
  <section class="st" data-stop="outro" id="s-outro"><div class="card">
-  <p class="k">Thanks for visiting</p><h2>Say hello</h2><p>I'd love to hear from you, about a role, a project or a film you think I should watch.</p><div class="socials"><a class="btn" href="https://www.linkedin.com/in/unnati-bukhariya-570b87117/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="mailto:ubukhar2@ncsu.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a></div><form id="contactForm" class="cf"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="cf-hp"><label>Your name<input name="name" maxlength="120" autocomplete="name"></label><label>Your email, so I can write back<input name="email" type="email" maxlength="200" autocomplete="email"></label><label>Message<textarea name="body" rows="2" maxlength="5000" required></textarea></label><button class="btn" type="submit">Send message</button><p class="cf-note" aria-live="polite"></p></form><button class="btn ghost" data-ubx="whiteboard">✏️ Leave a doodle on my whiteboard</button>
+  <p class="k">Thanks for visiting</p><h2>Say hello</h2><p>I'd love to hear from you, about a role, a project or a film you think I should watch.</p><div class="socials"><a class="btn" href="https://www.linkedin.com/in/unnati-bukhariya-570b87117/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="mailto:ubukhar2@ncsu.edu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a></div><form id="contactForm" class="cf"><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="cf-hp"><label>Your name<input name="name" maxlength="120" autocomplete="name"></label><label>Your email, so I can write back<input name="email" type="email" maxlength="200" autocomplete="email"></label><label>Message<textarea name="body" rows="2" maxlength="5000" required></textarea></label><button class="btn" type="submit">Send message</button><p class="cf-note" aria-live="polite"></p></form><button class="btn ghost" data-ubx="whiteboard">Leave a doodle on my whiteboard</button>
  </div></section>
 </main>
 
@@ -1577,7 +1577,7 @@ const PROJ=[
    {h:'A karaoke night instead of an opening line',ph:'Product',nav:'The pitch',p:['Imagine that you both want to sing on Saturday. The time, place and first conversation are already there. Even if you never match, you still get a night out.','The first clip shows our team mapping the journey. The second is the short film we made to show what it would feel like to meet this way.'],
     media:[{vid:LV('tc-wireframes'),cap:'Working through the first event flow on the whiteboard · 26 seconds'},{vid:LV('tc-prototype'),cap:'Our original Circles pitch film · 28 seconds'}]},
    {h:'When should a stranger see your profile?',ph:'Interaction design',nav:'Access rules',p:['We chose to reveal information in stages. Try both answers below to see why checking in matters.','A guest needs enough information to feel comfortable going alone. Showing full profiles at RSVP would also let someone browse a room they never entered. We kept the pre-event conversation focused on interests.'],
-    flow:{steps:[['◎','Discover','Choose an activity by time, distance and interest after photo verification.'],['♡','RSVP','A right swipe reserves a spot. The original proposal allowed two free reservations each week.'],['◷','48 hours','The location and group chat open together. A host prompt gives everyone a first topic.']],q:'Checked in?',yes:['✓','Attendees','At the venue, check-in opens the attendee grid and full profiles.'],no:['⌁','Private','Guests who miss the event cannot browse the people who attended.'],after:['↗','Afterward','Attendees can rate the experience and reconnect. Only a mutual like opens a private conversation.']}},
+    flow:{steps:[['','Discover','Choose an activity by time, distance and interest after photo verification.'],['','RSVP','A right swipe reserves a spot. The original proposal allowed two free reservations each week.'],['◷','48 hours','The location and group chat open together. A host prompt gives everyone a first topic.']],q:'Checked in?',yes:['','Attendees','At the venue, check-in opens the attendee grid and full profiles.'],no:['','Private','Guests who miss the event cannot browse the people who attended.'],after:['','Afterward','Attendees can rate the experience and reconnect. Only a mutual like opens a private conversation.']}},
    {h:'Try a night out',ph:'Prototype',nav:'Live demo',p:['Watch the opening, tap Explore Circles and simulate photo verification. Open Saturday Night Karaoke. Tap through the photos, swipe right, then open the locked conversation to skip ahead. Tap the group icon in chat to check in. Rate the event and host, then swipe right on Chelsea to try a mutual match.','This frontend uses sample events and fictional profiles. Verification, time, attendance and matching are simulated. Reload to start over.'],
     demo:{src:'projects/circles/',u:'Circles · Mobile demo',t:'Tinder Circles mobile prototype',mobile:true}},
    {h:'From discovery to a second conversation',ph:'Design',nav:'Screen tour',p:['The same event changes shape as the evening unfolds. Each screen answers the question that matters at that point.'],
@@ -1934,11 +1934,11 @@ window.__setWeather=s=>setWeather(s);[skyDay,skyNight].forEach((t,k)=>{const u=t
  const st=c<=1?'clear':c===2?'partly':c===3?'cloudy':c<=48?'fog':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'rain';
  WX.live={st,city:TZ[tz]?tz.split('/').pop().replace(/_/g,' '):'',temp:Math.round(cur.temperature_2m),unit:US?'°F':'°C'};if(!WX.preview)setWeather(st);window.__wxChip&&__wxChip()}catch(e){}})();
 /* (v77) weather chip: says the sky is the visitor's live local weather, and lets anyone try rain, snow or a thunderstorm */
-{const NAME={clear:'Clear',partly:'Partly cloudy',cloudy:'Cloudy',fog:'Foggy',rain:'Rain',snow:'Snow',storm:'Thunderstorm'},ICON={clear:'☀',partly:'⛅',cloudy:'☁',fog:'〰',rain:'☂',snow:'❄',storm:'⚡'};
+{const NAME={clear:'Clear',partly:'Partly cloudy',cloudy:'Cloudy',fog:'Foggy',rain:'Rain',snow:'Snow',storm:'Thunderstorm'},ICON={clear:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',partly:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v1M3.5 8.5h1M4.8 4.8l.8.8M12 7.5A4 4 0 0 0 5.2 10"/><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z"/></svg>',cloudy:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z"/></svg>',fog:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M3 13h18M5 17h14"/></svg>',rain:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>',snow:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>',storm:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg>'};
  const el=document.createElement('div');el.id='wxchip';el.innerHTML='<button type="button" id="wxbtn" aria-expanded="false"><span class="ic" aria-hidden="true"></span><span class="tx"></span><span class="tr" aria-hidden="true">▾</span></button><div id="wxmenu" role="menu" hidden><small>Try another sky</small>'+
   ['live','clear','rain','snow','storm','fog','cloudy'].map(k=>`<button type="button" role="menuitem" data-wx="${k}">${k==='live'?'↺ Back to live weather':ICON[k]+' '+NAME[k]}</button>`).join('')+'</div>';document.body.append(el);
  const btn=el.querySelector('#wxbtn'),menu=el.querySelector('#wxmenu');
- window.__wxChip=()=>{const L=WX.live,pv=WX.preview;const st=pv||(L?L.st:WX.state);el.querySelector('.ic').textContent=ICON[st]||'☁';
+ window.__wxChip=()=>{const L=WX.live,pv=WX.preview;const st=pv||(L?L.st:WX.state);el.querySelector('.ic').innerHTML=ICON[st]||ICON.cloudy;
   el.querySelector('.tx').textContent=pv?`Preview: ${NAME[pv]}`:L?`Live: ${NAME[L.st]}${L.city?' in '+L.city:' where you are'}${isFinite(L.temp)?' · '+L.temp+L.unit:''}`:`${NAME[WX.state]} · weather`;
   btn.title=pv?'Showing a preview. Pick “Back to live weather” to see the real sky again.':'The sky and window follow the real weather where you are right now (from your time zone, via Open-Meteo)';el.classList.toggle('pv',!!pv)};
  btn.addEventListener('click',()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',String(o))});
@@ -2003,7 +2003,7 @@ hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
  {const pr=grp(g,-.5,1.46,-3.92,-.5);A.printer=pr;const cr='#efe8da',cd='#dcd2c0';B(pr,.62,.26,.46,cr,0,.13,0,.05).userData.act='resume';B(pr,.56,.04,.3,cd,0,.27,-.02,.02).userData.act='resume';
   B(pr,.5,.02,.16,'#c9bda9',0,.2,.27,.01);const RT=tex(256,330,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#1d1b20';x.font='700 22px "Instrument Sans", Inter';x.fillText('UNNATI',22,40);x.fillText('BUKHARIYA',22,64);x.fillStyle='#c7c2cc';for(let i=0;i<14;i++)x.fillRect(22,90+i*16,(i%4===0?120:200)-((i*37)%50),6);x.fillStyle='#d9402b';x.font='700 16px "Instrument Sans", Inter';x.fillText('RESUME',22,h-20)});
   const pap=grp(pr,0,.235,.26);pap.rotation.x=-1.25;const pm=pl(pap,.4,.52,RT,0,.24,0);pm.userData.act='resume';A.paper=pap;
-  S(pr,.018,'#4c9a5e',.22,.27,.17,{e:'#5dff8a',ei:1.4});B(pr,.12,.02,.04,cd,-.16,.275,.17,.008)}
+  S(pr,.018,'#4c9a5e',.22,.27,.17,{e:'#5dff8a',ei:1.4});B(pr,.12,.02,.04,cd,-.16,.275,.17,.008);pr.traverse(o=>{if(o.isMesh)o.userData.act='resume'})}
  const c=grp(g,-2.75,1.46,-4.4);const cr='#efe8da',cd='#dcd2c0';
  B(c,.5,.08,.45,cr,0,.04,0,.03);C(c,.08,.12,.1,cd,0,.12,0);
  B(c,1.05,.82,.78,cr,0,.6,0,.08);B(c,.82,.66,.5,cd,0,.6,-.45,.1);B(c,.9,.7,.05,cd,0,.6,.39,.04);
@@ -2195,7 +2195,7 @@ relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
  const dp=grp(gb,-.08,-.11,.036);B(dp,.09,.03,.02,dk,0,0,0,.004).userData.act='obsessions';B(dp,.03,.09,.02,dk,0,0,0,.004).userData.act='obsessions';
  [[.06,-.1,'#d6247a'],[.11,-.07,'#d6247a']].forEach(([x,y,c])=>{const b=C(gb,.024,.024,.02,c,x,y,.04);b.rotation.x=Math.PI/2;b.userData.act='obsessions'});
  [-.03,.03].forEach(x=>{const b=B(gb,.04,.012,.01,'#8a849c',x,-.19,.037,.004);b.rotation.z=-.5;b.userData.act='obsessions'});
- const W=['LISTENING','READING','WATCHING','MAKING'];let k=0,f=0;
+ gb.traverse(o=>{if(o.isMesh)o.userData.act='obsessions'});const W=['LISTENING','READING','WATCHING','MAKING'];let k=0,f=0;
  const draw=()=>{const x=ST.userData.x,w=ST.userData.w,h=ST.userData.h;x.fillStyle='#9bbc0f';x.fillRect(0,0,w,h);x.fillStyle='#0f380f';x.font='bold 15px monospace';x.textAlign='center';x.fillText('NOW OBSESSED',w/2,26);
   x.fillStyle='#306230';x.fillRect(14,36,w-28,2);x.fillStyle='#0f380f';x.font='bold 20px monospace';x.fillText(W[k],w/2,80);x.font='13px monospace';x.fillText('coming soon',w/2,104);
   if(f%2){x.fillText('PRESS A ▶',w/2,140)}ST.needsUpdate=true;f++;if(f%6===0)k=(k+1)%W.length};draw();setInterval(draw,600)}
@@ -2782,7 +2782,7 @@ function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.ha
  const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCase();return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'Current obsessions · press A',whiteboard:'Leave a doodle on my whiteboard'};
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'The gameboy · current obsessions',whiteboard:'Leave a doodle on my whiteboard'};
 function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;hitA='';while(o&&!o.userData.id){if(o.userData.act&&!hitA)hitA=o.userData.act;if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
@@ -3118,9 +3118,9 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script src="assets/extras/extras.js" defer></script>
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
-(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf'],['🖨️','The printer','#s-printer'],['🎮','The gameboy','#s-obsessions'],['👋','Contact me','#s-outro']]],
- ['Open up',[['📓','Journal','nb:journal'],['🗓️','Photo calendar','nb:calendar'],['✅','Bucket list','nb:bucket'],['✈️','Trips','nb:trips'],['📖','Reading list','ubx:reading'],['🖨️','Resume','ubx:resume'],['🖊️','Sign the slate','ubx:slate'],['✏️','Whiteboard','ubx:whiteboard'],['🎮','Current obsessions','ubx:obsessions']]],
- ['Pages',[['🎞️','Films & plays page','films.html'],['💬','Rizz & Fall','projects/rizz-and-fall.html']]]];
+(()=>{const G=[['In the room',[['','Films & stage','#s-film'],['','Movies I love','#s-movies'],['','Music','#s-music'],['','Arcade games','#s-games'],['','Idea tower','#s-garden'],['','Hobbies','#s-hobbies'],['','Photos','#s-photos'],['','The bookshelf','#s-shelf'],['','The printer','#s-printer'],['','The gameboy','#s-obsessions'],['','Contact me','#s-outro']]],
+ ['Open up',[['','Journal','nb:journal'],['','Photo calendar','nb:calendar'],['','Bucket list','nb:bucket'],['','Trips','nb:trips'],['','Reading list','ubx:reading'],['','Resume','ubx:resume'],['','Sign the slate','ubx:slate'],['','Whiteboard','ubx:whiteboard'],['','Current obsessions','ubx:obsessions']]],
+ ['Pages',[['','Films & plays page','films.html'],['','Rizz & Fall','projects/rizz-and-fall.html']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
  el.innerHTML=`<div class="mp-h"><b>More of me</b><button class="mp-x" aria-label="Close">×</button></div>`+G.map(([h,L])=>`<div class="mp-g"><p>${h}</p><div class="mp-l">${L.map(([i,t,v])=>v.startsWith('nb:')?`<button data-notebook="${v.slice(3)}"><i>${i}</i>${t}</button>`:v.startsWith('ubx:')?`<button data-ubx="${v.slice(4)}"><i>${i}</i>${t}</button>`:v.startsWith('#')?`<a href="${v}" data-mp-go><i>${i}</i>${t}</a>`:`<a href="${v}"><i>${i}</i>${t}</a>`).join('')}</div></div>`).join('');
  document.body.appendChild(el);
@@ -3509,5 +3509,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v125): whiteboard moved to the empty wall left of the pink star, above the polaroids and the calendar.
   2026-12-15 (v126): "Leave a doodle" sits right under Send message; removed the Back to the start button; scrolling on
                  past the last stop loops back to the start.
+  2026-12-15 (v127): every part of the printer now says "Print my resume" on hover; Send message and Leave a doodle
+                 are the same width; emojis removed (More menu, resume buttons, playlist header, weather chip now uses line icons).
 -->
 </html>
