@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v140)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v143)
    Change history:
+   - 2026-12-16 (v143): book-opening review view (.rl-stage, .rl-tome).
    - 2026-12-16 (v140): Hobby photos as white-bordered snapshots instead of stickers.
    - 2026-12-16 (v136): Hobbies board styles.
    - 2026-12-15 (v130): Obsessions list beside the gameboy on wide screens.
@@ -123,3 +124,31 @@
 #ubx .hb-svg{position:absolute;left:50%;bottom:10px;width:80%;transform:translateX(-50%)}
 
 /* (v140) hobby photos are plain snapshots with a white border (no cut-out stickers) */
+
+/* (v143) a book off the shelf, opened to my review */
+.rl-book{cursor:pointer;transition:transform .25s,opacity .2s}.rl-book.out{opacity:0;transform:translateY(-30px)}
+.rl-stage{--P:min(400px,44vw);--H:min(560px,76vh);position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(20,18,26,0);transition:background .5s;perspective:2200px}
+.rl-stage.in{background:rgba(20,18,26,.55)}
+.rl-tome{position:relative;width:calc(var(--P)*2);height:var(--H);transform-origin:75% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1);translate:calc(var(--P)*-.5) 0;transform-style:preserve-3d;background:none!important}
+.rl-stage.open .rl-tome{translate:0 0}
+.rl-pg,.rl-back{background:#fbf8f1;color:#1d1b20;padding:clamp(18px,3vw,38px);overflow:auto;box-sizing:border-box}
+.rl-right{position:absolute;left:var(--P);top:0;width:var(--P);height:100%;border-radius:2px 10px 10px 2px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 14px 0 18px -14px rgba(0,0,0,.25);opacity:0;transition:opacity .2s .1s}
+.rl-stage.in .rl-right{opacity:1}
+.rl-right p{font:400 clamp(14px,1.25vw,16.5px)/1.6 'Instrument Serif',Georgia,serif;margin:0 0 14px;font-size:clamp(15px,1.35vw,18px)}
+.rl-k{font:600 10.5px/1 'Instrument Sans',sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#8a8590;margin:0 0 16px!important}
+.rl-stay{border-top:1px solid rgba(29,27,32,.15);padding-top:14px;font-style:italic}.rl-stay span{display:block;font:600 10px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#8a8590;margin-bottom:8px}
+.rl-cover{position:absolute;left:var(--P);top:0;width:var(--P);height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.rl-stage.open .rl-cover{transform:rotateY(-180deg)}
+.rl-front,.rl-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 12px 12px 4px}
+.rl-front{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 10px 0 0 rgba(0,0,0,.12)}
+.rl-front b{font:400 clamp(30px,3.4vw,46px)/1.05 'Instrument Serif',Georgia,serif}.rl-front small{font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.rl-front i{width:40%;height:2px;background:currentColor;opacity:.5}
+.rl-back{transform:rotateY(180deg);border-radius:10px 2px 2px 10px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset -14px 0 18px -14px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:center}
+.rl-back h3{font:400 clamp(34px,3.6vw,52px)/1 'Instrument Serif',Georgia,serif;margin:0}
+.rl-au{font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6c6670;margin:10px 0 26px}
+.rl-verdict{font:italic 400 clamp(20px,2vw,27px)/1.25 'Instrument Serif',Georgia,serif;margin:0;padding-left:16px;border-left:3px solid #f0a500}
+.rl-sig{font:700 26px/1 Caveat,cursive;color:#3a6fd6;margin:28px 0 0}
+.rl-close{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);font:600 13px/1 'Instrument Sans',sans-serif;background:#fff;border:0;border-radius:999px;padding:13px 20px;cursor:pointer;opacity:0;transition:opacity .3s .6s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.rl-stage.in .rl-close{opacity:1}
+@media(max-width:700px){.rl-stage{--P:46vw;--H:70vh}.rl-right p{font-size:13px}.rl-back h3{font-size:24px}.rl-verdict{font-size:16px}.rl-pg,.rl-back{padding:14px}}
+@media(prefers-reduced-motion:reduce){.rl-tome,.rl-cover{transition:none}}

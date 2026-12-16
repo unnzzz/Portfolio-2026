@@ -1,7 +1,8 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v140)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v143)
    Change history:
+   - 2026-12-16 (v143): every book on the reading list comes off the shelf and opens to my review.
    - 2026-12-16 (v140): Hobbies board uses the real photos as white-bordered snapshots instead of cut-out stickers.
    - 2026-12-16 (v136): Hobbies board: her eleven hobbies, each with photo stickers cut from her camera roll.
    - 2026-12-15 (v133): Unnati gets an email when someone pins a doodle or signs the slate.
@@ -35,17 +36,71 @@ const OBS=[
  ['Symbolic systems','How minds and machines use symbols to think and talk.','It\'s a whole field: Stanford\'s Symbolic Systems program mixes computer science, linguistics, philosophy and psychology, and its graduates include Reid Hoffman and Marissa Mayer.','sym'],
  ['World building','Studying how it\'s done by reading the Dune books.','Frank Herbert got the idea for Dune while researching a government project to stop sand dunes from moving near Florence, Oregon. Around twenty publishers turned the book down before a publisher of car repair manuals took it.','dune']];
 const OBS_PARA='Right now I\'m deep in linguistics (blame Arrival), film shots and editing while I learn to color grade in DaVinci Resolve, how different people learn and think, Indian mythology, folklore, symbolic systems, and world building, which I\'m studying by reading Dune.';
+/* (v143) Unnati's reviews, shown inside each book when it comes off the shelf: [one-line verdict, review paragraphs, the line that stays] */
+const REV={
+ 'The Vegetarian':['A quiet refusal that turns into a scream.',
+  ['Yeong-hye stops eating meat, and that is the whole plot, the way a single crack is the whole earthquake. Han Kang never lets her speak for herself. We hear her through a husband who wanted an unremarkable wife, a brother-in-law who wants a canvas, a sister who wants everyone to just be all right.',
+   'Each of them is sure they are looking at her. Each of them is looking at a mirror. The book is short, cold and very beautiful, like a knife left out in the snow, and it asks a question I have not stopped turning over: how much of a body belongs to the person living in it?'],
+  'She wanted to become a tree. By the end I understood why.'],
+ 'Dracula':['A horror novel told entirely in paperwork, and somehow that is the scariest part.',
+  ['Diaries, letters, telegrams, a ship\'s log, a newspaper clipping: Stoker builds his monster out of documents, so the dread arrives the way real dread does, in pieces, from people who do not yet know what they are describing.',
+   'Under the cape and the castle it is a story about the terror of being changed by something from outside, and about a group of ordinary, slightly ridiculous people who decide to stay up all night and fight it anyway. The Count is barely on the page. He does not need to be. The gaps between the letters are where he lives.'],
+  'Nothing is as frightening as a careful man writing down what he cannot explain.'],
+ 'The Book Thief':['Death narrates, and he is the gentlest voice in the book.',
+  ['Liesel steals her first book before she can read it. That is the heart of this novel: words as contraband, as shelter, as the one thing a war cannot ration. Zusak lets Death tell the story, and Death is tired, curious, a little in love with the colours of the sky.',
+   'The sentences do strange, lovely things. Some of them hurt on purpose. Hans Hubermann and his accordion, Rudy and his lemon-coloured hair, a basement where a man paints over a book to write a new one. I knew how it would end. It still undid me.'],
+  'Words can be stolen. They can also be the thing that saves you.'],
+ 'Unlocking the Moon':['A book I read slowly, the way you open a window at night.',
+  ['Some books are loud about what they mean. This one is not. It works in the half-light, trusting the reader to sit with an image a little longer than is comfortable and to find the door in it on their own.',
+   'I came to it tired and left it rested, which is the rarest thing I can say about any book. It reminded me that wonder is a practice, not a mood, and that the moon has been there every night, waiting for someone to look up properly.'],
+  'Look up. Then look again.'],
+ 'Mahabharata':['Not a book so much as a whole sky of stories.',
+  ['Everyone is right and everyone is wrong. That is what makes the Mahabharata feel more modern than most modern novels. Duty pulls against love, love pulls against justice, and even the gods cheat at dice. There are no clean heroes here, only people choosing, and paying.',
+   'I grew up hearing these stories in pieces. Reading them whole is like stepping back far enough to see that the scattered stars were a constellation all along. In the middle of the battlefield sits the Gita, a pause in the war to ask what a person owes the world. It is still the best question I know.'],
+  'Whatever is here is found elsewhere. What is not here is nowhere.'],
+ 'The God of Small Things':['A family tragedy written like a fever, in a language that rearranges itself to survive.',
+  ['Roy breaks English and builds something better from the pieces: Capital Letters for Things That Matter, words run together, words said backwards by twins who share one mind between two bodies. In Ayemenem, the small things, a pickle factory, a boat, a moth, carry the weight of the large ones, caste, love, history, the Love Laws that decide who may be loved, and how, and how much.',
+   'The plot is told from both ends at once, so you know the wound before you see the knife. It does not soften anything. It is furious and tender in the same breath, and it made me homesick for a place I have never lived.'],
+  'Things can change in a day.'],
+ 'Fahrenheit 451':['A warning that arrived early and is still waiting at the door.',
+  ['Bradbury imagined a world that burns books, and then the sharper idea underneath it: that people stopped reading first, and the fire only finished the job. Montag is a fireman who starts to wonder what is inside the things he destroys, which is how every rebellion starts, with a small, dangerous curiosity.',
+   'The parlour walls that talk back, the seashell radios, the endless noise: it reads less like science fiction every year. It is a short book with a long shadow. I closed it and put my phone face down.'],
+  'Stop reading, and the fire is only a formality.'],
+ 'The Secret History':['A murder mystery where the murder is on page one and the mystery is the people.',
+  ['A handful of beautiful, clever students study Greek with a teacher who tells them beauty is terror, and they believe him. Tartt tells you who dies before the story begins, and the suspense becomes something worse: watching intelligent people talk themselves into anything.',
+   'The prose is gorgeous and a little drunk on itself, which is exactly right, because so are they. Snow on a Vermont campus, cocktails, Homer, a creeping cold. It made me think about how easy it is to mistake being chosen for being good.'],
+  'Beauty is terror. They should have taken that as a warning.'],
+ 'Kitchen Confidential':['A love letter to kitchens, written in grease, swearing and stubborn joy.',
+  ['Bourdain pulls back the swinging door and shows you the burns, the bad decisions, the misfits who found a family on the line at two in the morning. It is funny and filthy and honest about the cost of loving something that never loves you back on schedule.',
+   'Under the bravado is real tenderness: for the dishwasher who becomes a cook, for the perfect simple thing done right every single night. I read it and wanted to cook for everyone I know, badly and generously, with the music too loud.'],
+  'Your body is not a temple, it\'s an amusement park. Enjoy the ride.']
+};
 window.UBX_BOOKS=BOOKS;
 const ov=document.createElement('div');ov.id='ubx';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);
 let mode='';
 function open(kind){mode=kind;ov.className='on k-'+kind;ov.innerHTML=`<div class="ubx-in"><button class="ubx-x" data-x aria-label="Close">← Back to the room</button>${VIEWS[kind]()}</div>`;document.documentElement.classList.add('ubx-open');AFTER[kind]&&AFTER[kind]();ov.querySelector('[data-x]').focus({preventScroll:true})}
 function close(){ov.className='';ov.innerHTML='';mode='';document.documentElement.classList.remove('ubx-open')}
-ov.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close();const t=e.target.closest('[data-rtab]');if(t){ov.querySelectorAll('[data-rtab]').forEach(b=>b.classList.toggle('on',b===t));ov.querySelectorAll('.rl-pane').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.rtab)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&mode)close()});
+ov.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close();const bk=e.target.closest('[data-book]');if(bk&&!ov.querySelector('.rl-stage')){openBook(+bk.dataset.book,bk);return}const t=e.target.closest('[data-rtab]');if(t){ov.querySelectorAll('[data-rtab]').forEach(b=>b.classList.toggle('on',b===t));ov.querySelectorAll('.rl-pane').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.rtab)}});
+addEventListener('keydown',e=>{const stg=ov.querySelector('.rl-stage');if(e.key==='Escape'&&stg){stg._shut();return}if(e.key==='Escape'&&mode)close();const bk=e.target.closest&&e.target.closest('[data-book]');if(bk&&(e.key==='Enter'||e.key===' ')&&!stg){e.preventDefault();openBook(+bk.dataset.book,bk)}});
+/* (v143) a book comes off the shelf: it lifts out of its gap, flies to the middle, and the cover swings open to
+   show my review (verdict and title on the left page, the review on the right). Click outside or Close to put it back. */
+function openBook(i,spine){const [t,a]=BOOKS[i],R=REV[t]||['','',''],c=[...spine.classList].find(k=>/^c\d$/.test(k))||'c0',r=spine.getBoundingClientRect();
+ const st=document.createElement('div');st.className='rl-stage';st.innerHTML=`<div class="rl-tome ${c}"><div class="rl-pg rl-right"><p class="rl-k">My review</p>${(R[1]||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${R[2]?`<p class="rl-stay"><span>The line that stays</span>${esc(R[2])}</p>`:''}</div>
+  <div class="rl-cover"><div class="rl-front ${c}"><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:''}<i></i></div><div class="rl-back"><p class="rl-k">From the shelf</p><h3>${esc(t)}</h3>${a?`<p class="rl-au">${esc(a)}</p>`:''}<p class="rl-verdict">${esc(R[0])}</p><p class="rl-sig">Unnati</p></div></div></div>
+  <button class="rl-close" aria-label="Put the book back">Put it back</button>`;
+ ov.appendChild(st);const tome=st.querySelector('.rl-tome'),cov=st.querySelector('.rl-cover');
+ const cr=cov.getBoundingClientRect(),dx=(r.left+r.width/2)-(cr.left+cr.width/2),dy=(r.top+r.height/2)-(cr.top+cr.height/2);
+ tome.style.transform=`translate(${dx}px,${dy}px) scale(${r.width/cr.width},${r.height/cr.height})`;spine.classList.add('out');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.add('in');tome.style.transform='';setTimeout(()=>st.classList.add('open'),650)}));
+ const shut=()=>{if(st.dataset.closing)return;st.dataset.closing=1;st.classList.remove('open');setTimeout(()=>{const r2=spine.getBoundingClientRect(),c2=cov.getBoundingClientRect();st.classList.remove('in');
+  tome.style.transform=`translate(${(r2.left+r2.width/2)-(c2.left+c2.width/2)}px,${(r2.top+r2.height/2)-(c2.top+c2.height/2)}px) scale(${r2.width/c2.width},${r2.height/c2.height})`;
+  setTimeout(()=>{spine.classList.remove('out');st.remove()},600)},700)};
+ st.addEventListener('click',e=>{if(e.target===st||e.target.closest('.rl-close'))shut()});st.querySelector('.rl-close').focus({preventScroll:true});st._shut=shut}
+
 const VIEWS={
- reading:()=>`<div class="ubx-hd"><p class="ubx-k">The bookshelf</p><h2>My reading list</h2><p class="ubx-sub">Books I read this year, plus essays, articles and poetry I keep coming back to.</p></div>
+ reading:()=>`<div class="ubx-hd"><p class="ubx-k">The bookshelf</p><h2>My reading list</h2><p class="ubx-sub">Pull a book off the shelf to read my review. Books I read this year, plus essays, articles and poetry I keep coming back to.</p></div>
   <div class="rl-tabs">${[['books','Read this year'],['essays','Essays'],['articles','Articles'],['poetry','Poetry'],['more','Other books']].map(([k,l],i)=>`<button data-rtab="${k}" class="${i?'':'on'}">${l}</button>`).join('')}</div>
-  <div class="rl-pane" data-pane="books"><div class="rl-spines">${BOOKS.map(([t,a],i)=>`<div class="rl-book c${i%6}"><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:''}</div>`).join('')}</div></div>
+  <div class="rl-pane" data-pane="books"><div class="rl-spines">${BOOKS.map(([t,a],i)=>`<div class="rl-book c${i%6}" data-book="${i}" role="button" tabindex="0" aria-label="Read my review of ${esc(t)}"><b>${esc(t)}</b>${a?`<small>${esc(a)}</small>`:''}</div>`).join('')}</div></div>
   ${['essays','articles','poetry','more'].map(k=>`<div class="rl-pane" data-pane="${k}" hidden><div class="rl-empty">This list is coming soon ✿</div></div>`).join('')}
   ${SUBSTACK?`<a class="rl-sub" href="${SUBSTACK.url}" target="_blank" rel="noopener"><span class="rl-sub-k">Substack</span><b>${esc(SUBSTACK.name)}</b><span>${esc(SUBSTACK.blurb)}</span><i>Read on Substack ↗</i></a>`:''}`,
  resume:()=>`<div class="ubx-hd"><p class="ubx-k">Fresh off the printer</p><h2>My resume</h2></div><div class="rs-paper"><img src="assets/resume/page-1.webp" alt="Unnati Bukhariya's resume"></div><div class="rs-act"><a class="ubx-btn" href="assets/resume/Unnati_Bukhariya_Resume.pdf" download>Download PDF</a><a class="ubx-btn ghost" href="assets/resume/Unnati_Bukhariya_Resume.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a></div>`,

@@ -1,6 +1,9 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v141)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v143)
    Change history:
+   - 2026-12-16 (v143): the calendar stays on November and December 2026 (arrows stop at both ends).
+   - 2026-12-16 (v143): the journal is locked for visitors: a Starry Night cover in simple shapes, a strap and padlock,
+     and a note that it unlocks soon.
    - 2026-12-16 (v141): no mention of the city on the calendar (title, polaroid, sticky note).
    - 2026-12-16 (v140): November and December are a scrapbook calendar: paper sheet, binder clip, thin dark grid,
      photos filling most days, stickers and doodles on the rest, a paper-clipped polaroid and a sticky note.
@@ -21,7 +24,7 @@ const safeUrl=u=>{u=String(u||'');return /^https:\/\//.test(u)||/^\/_blob\//.tes
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const S={db:null,assets:null,owner:false,data:{journal:[],bucket:[],trips:[],days:[]},tab:'journal',page:-2,cal:null,pick:null};
-const today=new Date();S.cal={y:today.getFullYear(),m:today.getMonth()};
+const today=new Date();S.cal={y:2026,m:11};/* (v143) the calendar only shows November and December 2026 */
 const root=document.createElement('div');root.id='nb';root.setAttribute('role','dialog');root.setAttribute('aria-label','Notebook');document.body.appendChild(root);
 root.innerHTML=`<div class="nb-top"><button data-nb-close>← Back to the room</button><div class="nb-tabs">${[['journal','Journal'],['calendar','Calendar'],['bucket','Bucket list'],['trips','Trips']].map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join('')}</div><span class="nb-own" hidden>Editing as Unnati</span></div><div class="nb-wrap" id="nbBody"></div>`;
 const body=$('#nbBody');
@@ -46,7 +49,36 @@ function spread(i){const E=entries();
  if(i>=npages())return [pageHTML('blank',null,'nl'),pageHTML('blank',null,'nr')];
  if(!E.length)return [phPages(i,'nl'),phPages(i,'nr')];
  return [pageHTML('pics',E[i],'nl'),pageHTML('text',E[i],'nr')]}
-function renderJournal(){const E=entries(),N=npages();if(S.page>N)S.page=N;const [l,r]=spread(S.page);
+/* (v143) the journal is locked for now: a cover in the spirit of Van Gogh's The Starry Night (1889) built from simple
+   shapes (swirls, a crescent moon, ringed stars, a cypress, a little village), a strap with a padlock, and a note
+   that it unlocks soon. Unnati (signed in as owner) still gets the real journal. */
+const STARRY=`<svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="sn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16307a"/><stop offset=".6" stop-color="#2450a8"/><stop offset="1" stop-color="#1b3a86"/></linearGradient></defs>
+ <rect width="400" height="540" fill="url(#sn-sky)"/>
+ <g fill="none" stroke-linecap="round">
+  <path d="M-10 170C60 120 120 210 190 160S300 90 330 150 260 230 210 205" stroke="#7fb0f0" stroke-width="16" opacity=".75"/>
+  <path d="M-10 170C60 120 120 210 190 160S300 90 330 150 260 230 210 205" stroke="#cfe2ff" stroke-width="4" opacity=".8"/>
+  <path d="M215 205c-25-15-20-45 8-48 30-3 40 30 14 40" stroke="#a9cbff" stroke-width="10" opacity=".85"/>
+  <path d="M-10 250C80 220 150 280 260 245S390 230 420 250" stroke="#5f8fe0" stroke-width="12" opacity=".6"/>
+  <path d="M20 95c40-20 80-5 110-25" stroke="#7fb0f0" stroke-width="7" opacity=".55"/>
+  <path d="M250 300c50-18 100-5 160-22" stroke="#7fb0f0" stroke-width="7" opacity=".5"/>
+ </g>
+ <g><circle cx="335" cy="70" r="46" fill="#f6d24a" opacity=".25"/><circle cx="335" cy="70" r="34" fill="#f6d24a" opacity=".35"/>
+  <path d="M352 48a26 26 0 1 0 6 40a21 21 0 1 1-6-40z" fill="#ffd84d"/></g>
+ <g fill="#ffe27a">${[[60,60,9],[150,40,7],[235,95,8],[110,215,7],[300,230,9],[30,300,6],[190,290,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r*2.3}" fill="#f6d24a" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r*1.5}" fill="none" stroke="#ffe27a" stroke-width="2" opacity=".7"/><circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+ <path d="M0 410C60 380 120 400 180 385S300 360 400 380V540H0z" fill="#1d3f74"/>
+ <path d="M0 440C80 420 160 445 240 430S350 415 400 425V540H0z" fill="#16305c"/>
+ <g fill="#0f2348">${[[150,430,22,16],[180,425,18,20],[205,432,24,14],[235,428,20,18],[262,434,22,14],[290,430,18,16],[318,436,20,12]].map(([x,y,w,h])=>`<rect x="${x}" y="${y-h}" width="${w}" height="${h}"/><path d="M${x-2} ${y-h}l${w/2+2} -9 ${w/2+2} 9z"/>`).join('')}
+  <path d="M222 432v-44l5-22 5 22v44z"/></g>
+ <g fill="#ffd84d">${[[156,422],[186,414],[212,424],[241,418],[268,426],[296,421]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4"/>`).join('')}</g>
+ <path d="M70 540C60 470 52 420 62 360 70 300 58 250 78 190 86 240 96 260 92 320 104 300 110 340 102 380 116 420 112 480 118 540z" fill="#16241c"/>
+ <path d="M78 200c6 40 2 80 10 120M70 300c8 40 4 90 14 130" stroke="#2c4a34" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>`;
+function renderLocked(){body.innerHTML=`<div class="nb-hd"><div><h2>Journal</h2><p>Some pages are just for me, for now.</p></div></div>
+ <div class="jl"><div class="jl-book"><div class="jl-art">${STARRY}</div><div class="jl-label"><b>Journal</b><span>Unnati Bukhariya</span></div>
+  <div class="jl-strap"><div class="jl-lock" role="img" aria-label="Locked"><svg viewBox="0 0 60 70"><path d="M16 30V20a14 14 0 0 1 28 0v10" fill="none" stroke="#b8902e" stroke-width="7"/><rect x="6" y="28" width="48" height="38" rx="8" fill="#e2b84a"/><rect x="6" y="28" width="48" height="38" rx="8" fill="none" stroke="#9c7622" stroke-width="2"/><circle cx="30" cy="44" r="5" fill="#6b4f14"/><path d="M28 47h4l1 10h-6z" fill="#6b4f14"/></svg></div></div></div>
+ <p class="jl-note">Journal unlocks soon.</p></div>`}
+function renderJournal(){if(!S.owner)return renderLocked();const E=entries(),N=npages();if(S.page>N)S.page=N;const [l,r]=spread(S.page);
  body.innerHTML=`<div class="nb-hd"><div><h2>Journal</h2><p>Flip through with the arrows, your arrow keys or a swipe.</p></div>${S.owner?'<button class="nb-btn" data-new>+ New entry</button>':''}</div>
  <div class="book${S.page<=-2?' closed':''}" id="book">${l}${r}</div>
  <div class="j-ctl"><button data-turn="-1" aria-label="Previous page" ${S.page<=-2?'disabled':''}>‹</button><span>${S.page<=-2?'Tap the cover to open':S.page===-1?'Inside cover':S.page>=N?'The end':`${S.page+1} / ${N}`}</span><button data-turn="1" aria-label="Next page" ${S.page>=N?'disabled':''}>›</button></div>`}
@@ -100,7 +132,7 @@ function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.
  const pol=A2[(off+7)%A2.length],pol2=A2[(off+19)%A2.length],nt=NOTE[m];
  body.innerHTML=`<div class="nb-hd"><div><h2>Photo calendar</h2><p>A little scrapbook of my months.</p></div></div>
  <div class="sb"><div class="sb-paper"><i class="sb-clip"></i>
-  <div class="sb-hd"><button data-cal="-1" aria-label="Previous month">‹</button><span class="sb-n">${pad(m+1)}</span><span class="sb-sp"></span><span class="sb-m">${MONTHS[m].toLowerCase()}</span><button data-cal="1" aria-label="Next month">›</button></div>
+  <div class="sb-hd"><button data-cal="-1" aria-label="Previous month" ${m===10?'disabled':''}>‹</button><span class="sb-n">${pad(m+1)}</span><span class="sb-sp"></span><span class="sb-m">${MONTHS[m].toLowerCase()}</span><button data-cal="1" aria-label="Next month" ${m===11?'disabled':''}>›</button></div>
   <div class="sb-wd">${WD.map(w=>`<span>${w.slice(0,3).toLowerCase()}</span>`).join('')}</div>
   <div class="sb-grid">${cells}</div>
   <span class="sb-hw sb-hw1">${nt[0]}</span>
@@ -158,7 +190,7 @@ root.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('[data-new]')){entryForm(null);return}
  const ed=t.closest('[data-edit]');if(ed){entryForm(S.data.journal.find(x=>x.id===ed.dataset.edit));return}
  const del=t.closest('[data-del]');if(del){if(!S.db)return;if(!del.dataset.armed){del.dataset.armed=1;const o=del.textContent;del.textContent='Sure? tap again';setTimeout(()=>{if(del.isConnected){delete del.dataset.armed;del.textContent=o}},3000);return}try{await S.db.doc(del.dataset.del).delete()}catch(err){}return}
- const cm=t.closest('[data-cal]');if(cm){let {y,m}=S.cal;m+=+cm.dataset.cal;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};render();return}
+ const cm=t.closest('[data-cal]');if(cm){S.cal={y:2026,m:Math.max(10,Math.min(11,S.cal.m+(+cm.dataset.cal)))};render();return}
  const day=t.closest('.cal-d.has');if(day&&day.dataset.entry){const i=entries().findIndex(x=>x.id===day.dataset.entry);if(i>=0){S.page=i;S.tab='journal';render()}return}
  const ad=t.closest('[data-addday]');if(ad){const k=ad.dataset.addday;form('Photo for '+fmt(k).nice,`<label>Photo<input type="file" name="ph" accept="image/*" required></label><div class="thumbs"></div><label>Caption<input name="cap" maxlength="40"></label>`,async f=>{const p=await upload([...f.ph.files].slice(0,1));await save('days/'+k,{photos:p,caption:f.cap.value.trim(),at:Date.now()})});return}
  if(t.closest('[data-newb]')){form('Add to the bucket list',`<label>Item<input name="t" maxlength="120" required placeholder="See the northern lights"></label>`,async f=>save('bucket/'+newId(),{t:f.t.value.trim(),done:false,at:Date.now()}));return}
