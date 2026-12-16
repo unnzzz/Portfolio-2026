@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v161)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v162)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -505,6 +505,13 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
 #case .chips{display:flex;flex-wrap:wrap;gap:8px}#case .chips span{padding:6px 12px;border-radius:999px;background:var(--chip);font-size:14px}
 #case .todo{color:var(--mute);font-style:italic}
 #case .next{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+</style>
+<style>/* (v162) no room flashing behind an open project; top bar buttons drawn solid, not blurred over the 3D view (they blinked while scrolling) */
+html.case-open :is(#gl,main,nav,#dots,#lights,#files,#scrollhint,#zoombtns,#pgrid),html.case-open #gl canvas{visibility:hidden!important}
+#case{overscroll-behavior:contain;background-color:var(--bg)}
+#home,.navl,#menubtn,.ct-menu,#modes,#sws,#lights,#zoombtns,#scrollhint,#wxbtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#home,.navl,#menubtn,.ct-menu,#modes,#sws{background:color-mix(in srgb,var(--card) 94%,transparent)!important}
+#gl{transform:translateZ(0)}
 </style>
 <div id="case" role="dialog" aria-modal="true" aria-label="Project"></div>
 
@@ -2886,6 +2893,8 @@ function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=
  if(i<0){document.querySelectorAll('.cs-toc').forEach(x=>x.remove());if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
  caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);fitDemos(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;window.UBLIVE&&UBLIVE.track&&UBLIVE.track('project',PROJ[i].id);requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
 addEventListener('hashchange',route);
+/* (v162) while a project is open the room is hidden and paused, so fast scrolling inside a project never flashes the room behind it */
+new MutationObserver(()=>document.documentElement.classList.toggle('case-open',caseEl.classList.contains('open'))).observe(caseEl,{attributes:true,attributeFilter:['class']});
 /* (v109) closing a project returns you to exactly where you were in the room (or to the projects page if you came from it) */
 function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.hash='s-projects-all';return}
  const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
@@ -2978,7 +2987,7 @@ function scrollState(){const y=scrollY+innerHeight/2;const now=performance.now()
 let first=true;const camT=new THREE.Vector3();
 function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<h?50:34;
  if(window.EXPON)camera.clearViewOffset();else if(w>=760)camera.setViewOffset(w,h,-w*.2,0,w,h);else camera.setViewOffset(w,h,0,h*.25,w,h);camera.updateProjectionMatrix();computeViews()}
-addEventListener('resize',size);size();
+addEventListener('resize',size);size();addEventListener('scroll',()=>window.__scrT=performance.now(),{passive:true});
 /* depth of field: whatever the camera is looking at stays sharp, the rest of the room softly blurs */
 
 const W={};hot.forEach(g=>W[g.userData.id]=0);W.outro=0;W.about=0;
@@ -3012,7 +3021,7 @@ const clock=new THREE.Clock();
 const IDLE={t:performance.now(),odd:false,cam:new Float32Array(16)};['pointermove','pointerdown','wheel','keydown','touchstart','touchmove','scroll'].forEach(ev=>addEventListener(ev,()=>{IDLE.t=performance.now()},{passive:true,capture:true}));
 const idleSkip=()=>{if(SHOT||!LITE)return false;const e=camera.matrixWorld.elements;let moved=false;for(let i=0;i<16;i++)if(Math.abs(e[i]-IDLE.cam[i])>1e-5){moved=true;break}IDLE.cam.set(e);if(moved)IDLE.t=performance.now();
  if(performance.now()-IDLE.t<900)return false;IDLE.odd=!IDLE.odd;return IDLE.odd};
-renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('ubx-open')&&!SHOT)return;if(idleSkip())return;const dt=SHOT?.25:Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(STILLS&&window.__ldDone&&window.__phoneFrames>3&&!window.EXPON){phoneTick();return}window.__phoneFrames=(window.__phoneFrames||0)+1;
+renderer.setAnimationLoop(()=>{const _hc=document.documentElement.classList;if((_hc.contains('ubx-open')||_hc.contains('case-open'))&&!SHOT)return;if(idleSkip())return;const dt=SHOT?.25:Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(STILLS&&window.__ldDone&&window.__phoneFrames>3&&!window.EXPON){phoneTick();return}window.__phoneFrames=(window.__phoneFrames||0)+1;
  const s=scrollState();const id=secs[s.act].dataset.stop;
  if(s.act!==actIdx){actIdx=s.act;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act))}
  if(id!==active){active=id;window.UBLIVE&&UBLIVE.track&&UBLIVE.track('stop',id);yawT=pitchT=0;ZT=1;PANT.set(0,0,0);secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id));if(id==='outro'){cats[0].userData.hop=1;setTimeout(()=>cats[1].userData.hop=1,250)}}
@@ -3060,8 +3069,8 @@ renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('u
  if(frameN>90&&!document.hidden&&!SHOT&&!STILLS){const d=Math.min(dt,.1);window.__vs=Math.min(window.__vs||1,Math.max(d,.004));if(frameN%600===0)window.__vs=d;slowT+=d;slowN++;const now=performance.now();
   if(slowN>=60&&now-(window.__prT||0)>2500){const avg=slowT/slowN,vs=Math.max(window.__vs,1/240);
    if(SMALLTOUCH&&PR<=PRMIN&&avg>1/17){window.__slowN=(window.__slowN||0)+1;if(window.__slowN>=2){enableStills();window.__lite&&__lite()}}else window.__slowN=0;
-   if(avg>vs*1.6&&PR>PRMIN){PR=Math.max(PRMIN,PR-.25);renderer.setPixelRatio(PR);size();window.__prT=now}
-   else if(avg<vs*1.15&&PR<PRMAX){PR=Math.min(PRMAX,PR+.25);renderer.setPixelRatio(PR);size();window.__prT=now}
+   if(avg>vs*1.6&&PR>PRMIN&&now-(window.__scrT||0)>400){window.__prDown=1;PR=Math.max(PRMIN,PR-.25);renderer.setPixelRatio(PR);size();window.__prT=now}
+   else if(!window.__prDown&&avg<vs*1.15&&PR<PRMAX){PR=Math.min(PRMAX,PR+.25);renderer.setPixelRatio(PR);size();window.__prT=now}
    slowT=slowN=0}}
   (!SHOT&&!QS.has('nomerge')&&__mergeLive.tick(frameN)),(window.__halo&&__halo()),(window.__BAKE&&__BAKE.ok&&__syncSpots()),(window.__filesHold&&performance.now()-window.__filesHold>900||renderer.render(scene,camera))});
 secs[0].classList.add('on');dots[0].classList.add('on');applyMode();route();
@@ -3682,5 +3691,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v161): idea tower: Gen Z slang research removed (done, see Rizz & Fall); added a learning app and a
     luck-surface-area app.
   - 2026-12-16 (v161): obsessions: Indian mythology and folklore removed (list, game and gameboy screen).
+  - 2026-12-16 (v162): fixed flicker: the room is hidden and paused while a project is open (it flashed through when scrolling fast); top bar buttons no longer blur the 3D view and the room's sharpness no longer bounces up and down while scrolling (both made the buttons blink).
 -->
 </html>
