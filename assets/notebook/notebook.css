@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v155)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v156)
    Change history:
+   - 2026-12-16 (v156): ticked style for done goals.
    - 2026-12-16 (v155): checklist rows for 2027 and Goals (.cl).
    - 2026-12-16 (v154): new bucket list design (.bl2-*), no handwriting fonts.
    - 2026-12-16 (v153): bucket list tabs, groups and two columns.
@@ -260,3 +261,6 @@
 #nb .clg{margin-top:10px}#nb .clg h4{margin:18px 0 4px;font:400 30px/48px 'Instrument Serif',Georgia,serif;color:var(--c)}
 #nb .clg h4 em{font:600 12px/1 Inter,sans-serif;font-style:normal;vertical-align:middle;margin-left:6px;padding:4px 8px;border-radius:999px;background:var(--c);color:#fff}
 @media(max-width:760px){#nb .cl{grid-template-columns:1fr}#nb .bl2-explore,#nb .bl2-doing{padding-left:58px}#nb .bl2-explore::before,#nb .bl2-doing::before{left:40px}#nb .bl2-explore::after,#nb .bl2-doing::after{left:10px}}
+#nb .cl li.done i{background:var(--c);border-color:var(--c);position:relative}
+#nb .cl li.done i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+#nb .cl li.done .tx b{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px;color:#6c6670}
