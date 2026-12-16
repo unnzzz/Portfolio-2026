@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v157)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v158)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2229,7 +2229,8 @@ hotspot('achievements','Trophy shelf · achievements',[1,.2,.1],g=>{
   [-1,1].forEach(s=>{const hd=T(t,.055,.022,col,0,.33,s*.16,Math.PI*2,M);hd.rotation.y=Math.PI/2});
   const st=star(t,.05,'#fbf8f4',.15,.3,0,{},.015);st.rotation.y=Math.PI/2;return t});
 },2.6);
-relocate(H.achievements,[-4.65,2.35,3.35],[4.38,3.12,-4.62],-Math.PI/2,[0,.15,1],.62);
+/* (v158) trophies sit on a shelf on the wall above the computer desk */
+relocate(H.achievements,[-4.65,2.35,3.35],[-2.3,2.98,-4.62],-Math.PI/2,[0,.15,1],.62);
 
 hotspot('games','Arcade · games',[-.35,.3,1],g=>{
  const a=grp(g,4.05,0,-4.05,-Math.PI/5);const pu='#efe8da',pk='#d9402b';
@@ -3675,5 +3676,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v152): MemoAR's cover shows on the All projects page (local cover paths are no longer sent to the image CDN).
   - 2026-12-16 (v153): version bump; the bucket list is filled from her notebooks (see notebook.js).
   - 2026-12-16 (v157): logo, favicons, web manifest and a share thumbnail (Open Graph and Twitter tags).
+  - 2026-12-16 (v158): the trophy shelf hangs on the wall above the computer desk.
 -->
 </html>

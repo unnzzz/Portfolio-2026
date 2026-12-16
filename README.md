@@ -178,6 +178,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v155 | 2027 and Goals shown as a checklist (tick boxes, numbers, ruled rows); places unchanged |
 | 2026-12-16 | v156 | Ticked: short films, acting in a film, tattoo art, psychology, zip line, northern lights, NGO, donating books and toys |
 | 2026-12-16 | v157 | Logo (u + neon star), favicons, manifest and a share thumbnail of the room at night |
+| 2026-12-16 | v158 | Trophy shelf moved above the computer desk |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 
