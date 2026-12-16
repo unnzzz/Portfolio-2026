@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v133)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v134)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2564,12 +2564,13 @@ pl2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  const uri='spotify:track:'+SPID[cur];
  if(!spEl.querySelector('#spHost'))spEl.innerHTML=`<div id="spHost"></div><small class="sp-note">Plays a 30-second preview, or the whole song if you're signed in to Spotify. If it doesn't start, press play in the player.</small><span id="spOpen"></span>`;
  spEl.querySelector('#spOpen').innerHTML=open;
- if(SPC){try{SPC.loadUri(uri);SPC.play()}catch(e){}return}
- SPWANT=uri;loadSpotifyApi()});
-let SPC=null,SPWANT='',SPAPI=null;
+ /* (v134) each new song: load it, then play once the player says it's ready (calling play straight away was ignored) */
+ if(SPC){SPWANTPLAY=true;try{SPC.loadUri(uri)}catch(e){}setTimeout(()=>{if(SPWANTPLAY){SPWANTPLAY=false;try{SPC.play()}catch(e){}}},1500);window.UBLIVE&&UBLIVE.track&&UBLIVE.track('song',PLS[cur][0]);return}
+ SPWANT=uri;SPWANTPLAY=true;loadSpotifyApi();window.UBLIVE&&UBLIVE.track&&UBLIVE.track('song',PLS[cur][0])});
+let SPC=null,SPWANT='',SPAPI=null,SPWANTPLAY=false;
 function loadSpotifyApi(){if(SPAPI){mkSP();return}if(document.getElementById('spApi'))return;
  window.onSpotifyIframeApiReady=api=>{SPAPI=api;mkSP()};const sc=document.createElement('script');sc.id='spApi';sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc)}
-function mkSP(){const h=document.getElementById('spHost');if(!h||SPC)return;SPAPI.createController(h,{uri:SPWANT,width:'100%',height:152},c=>{SPC=c;let played=false;c.addListener('ready',()=>{if(!played){played=true;try{c.play()}catch(e){}}})})}
+function mkSP(){const h=document.getElementById('spHost');if(!h||SPC)return;SPAPI.createController(h,{uri:SPWANT,width:'100%',height:152},c=>{SPC=c;c.addListener('ready',()=>{if(SPWANTPLAY){SPWANTPLAY=false;setTimeout(()=>{try{c.play()}catch(e){}},60)}})})}
 let ans=false,ansT=0,ansW=0,timers=[];const ansBtn=$('#answer'),hobEl=$('#hob');
 function setCall(on){ans=on;ansT=clock.elapsedTime;ansBtn.textContent=on?'Hang up':'Answer';ansBtn.classList.toggle('on',on);timers.forEach(clearTimeout);timers=[];hobEl.innerHTML='';
  if(on)HOB.forEach((h,i)=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className='pop';d.innerHTML=`<b>${esc(h[0])}</b><small>${esc(h[1])}</small>`;hobEl.appendChild(d)},400+i*550)))}
@@ -2583,7 +2584,7 @@ pallEl.addEventListener('pointerover',e=>{const b=e.target.closest('.pi');fHover
 pallEl.addEventListener('focusin',e=>{const b=e.target.closest('.pi');if(b)fHover=+b.dataset.i});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openCase(o.dataset.open)});
 /* all projects on one clean page (opens from the last projects stop or "See all projects") */
-const pgrid=$('#pgrid');const openGrid=()=>{pgrid.classList.add('on');pgrid.scrollTop=0;pgrid.querySelector('[data-gclose]').focus({preventScroll:true})};
+const pgrid=$('#pgrid');const openGrid=()=>{pgrid.classList.add('on');window.UBLIVE&&UBLIVE.track&&UBLIVE.track('open','all-projects');pgrid.scrollTop=0;pgrid.querySelector('[data-gclose]').focus({preventScroll:true})};
 /* (v117) "Projects" in a menu: travel to the folders in the room first, then open the all-projects page */
 let projTourT=0;const projTour=()=>{clearTimeout(projTourT);pgrid.classList.remove('on');document.querySelectorAll('.ct.open').forEach(c=>c.classList.remove('open'));
 window.projTour=projTour;
@@ -2763,7 +2764,7 @@ function wireCase(root,p){
  const go=k=>{const s=secs[k];if(s)root.scrollTo({top:s.offsetTop-(top?top.offsetHeight:0)-8,behavior:'smooth'})};
  root.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){e.preventDefault();go(+b.dataset.to)}});
  let last=-2;const onScroll=()=>{const st=root.scrollTop,mx=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(mx>0?st/mx*100:0)+'%';const off=(top?top.offsetHeight:0)+innerHeight*.3;let cur=-1;secs.forEach((s,k)=>{if(s.offsetTop-off<=st)cur=k});
-  if(cur===last)return;last=cur;let rc=cur;while(rc>0&&rail[rc]&&rail[rc].parentElement.hidden)rc--;[[chips,cur],[rail,rc]].forEach(([L,cc])=>L.forEach((c,k)=>{c.classList.toggle('on',k===cc);c.classList.toggle('done',k<cc);c.toggleAttribute('aria-current',k===cc)}));if(rpos)rpos.textContent=pad(rail.length?rail.slice(0,Math.max(0,rc)+1).filter(b=>!b.parentElement.hidden).length*(cur<0?0:1):Math.max(0,cur+1));if(rbar)rbar.style.width=((cur+1)/secs.length*100)+'%';if(rph)rph.textContent=cur<0?'Start reading ↓':'Phase · '+secs[cur].dataset.ph;const cs=root.querySelector('.ct-cs');if(cs)cs.textContent=' / '+(cur<0?'Intro':secs[cur].dataset.nav);
+  if(cur===last)return;last=cur;if(cur>=0&&secs[cur]){const sk=p.id+'|'+cur;if(!(window.__secSeen||(window.__secSeen=new Set())).has(sk)){__secSeen.add(sk);window.UBLIVE&&UBLIVE.track&&UBLIVE.track('section',p.id,(cur+1)+'/'+secs.length+' '+(secs[cur].dataset.nav||''))}}let rc=cur;while(rc>0&&rail[rc]&&rail[rc].parentElement.hidden)rc--;[[chips,cur],[rail,rc]].forEach(([L,cc])=>L.forEach((c,k)=>{c.classList.toggle('on',k===cc);c.classList.toggle('done',k<cc);c.toggleAttribute('aria-current',k===cc)}));if(rpos)rpos.textContent=pad(rail.length?rail.slice(0,Math.max(0,rc)+1).filter(b=>!b.parentElement.hidden).length*(cur<0?0:1):Math.max(0,cur+1));if(rbar)rbar.style.width=((cur+1)/secs.length*100)+'%';if(rph)rph.textContent=cur<0?'Start reading ↓':'Phase · '+secs[cur].dataset.ph;const cs=root.querySelector('.ct-cs');if(cs)cs.textContent=' / '+(cur<0?'Intro':secs[cur].dataset.nav);
   if(now)now.innerHTML=cur<0?`<b>Intro</b><span> · ${secs.length} sections</span>`:`<b>${cur+1} of ${secs.length}</b><span> · ${esc(secs[cur].dataset.ph)}</span>`;
   const c=chips[Math.max(0,cur)];if(c){const sc=c.parentElement;sc.scrollTo({left:c.offsetLeft-sc.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}};
  root.addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -2811,7 +2812,7 @@ addEventListener('keydown',e=>{if(!LB.classList.contains('on'))return;if(e.key==
 function openCase(id){const p=PROJ.find(x=>x.id===id);if(p&&p.story){try{sessionStorage.setItem('ubFrom',/^#project-/.test(location.hash)?'':location.hash)}catch(e){}}if(!/^#project-/.test(location.hash)){CSFROM=location.hash;window.__csY=scrollY;window.__csGrid=!!document.querySelector('#pgrid.on')}location.hash='project-'+id}
 /* (v131) a story project (Rizz & Fall) opens in a full-screen frame over the room, so moving between projects never reloads the room */
 function storyFrame(p){let f=document.getElementById('storyfr');if(!f){f=document.createElement('iframe');f.id='storyfr';f.setAttribute('allow','autoplay; fullscreen; encrypted-media');document.body.appendChild(f)}
- const u=p.story+'?embed=1';if(!f.src.endsWith(u))f.src=u;f.title=p.t;f.classList.add('on');document.documentElement.classList.add('story-open');document.documentElement.style.overflow='hidden';setTimeout(()=>{try{f.focus()}catch(e){}},50)}
+ const u=p.story+'?embed=1';if(!f.src.endsWith(u))f.src=u;f.title=p.t;f.classList.add('on');window.UBLIVE&&UBLIVE.track&&UBLIVE.track('project',p.id);document.documentElement.classList.add('story-open');document.documentElement.style.overflow='hidden';setTimeout(()=>{try{f.focus()}catch(e){}},50)}
 function storyClose(){const f=document.getElementById('storyfr');if(f&&f.classList.contains('on')){f.classList.remove('on');document.documentElement.classList.remove('story-open');document.documentElement.style.overflow=''}}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.ub)return;const d=e.data;
  if(d.ub==='back'){storyClose();closeCase();return}
@@ -2821,7 +2822,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.u
 function route(){const m=location.hash.match(/^#project-([a-z0-9-]+)$/);const i=m?PROJ.findIndex(p=>p.id===m[1]):-1;
  if(i>=0&&PROJ[i].story){if(caseEl.classList.contains('open'))caseEl.classList.remove('open');storyFrame(PROJ[i]);return}storyClose();
  if(i<0){document.querySelectorAll('.cs-toc').forEach(x=>x.remove());if(caseEl.classList.contains('open')){caseEl.classList.remove('open');document.documentElement.style.overflow=''}return}
- caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);fitDemos(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
+ caseEl.innerHTML=caseHTML(PROJ[i],i);caseEl.classList.add('cs2');wireMedia(caseEl);wireCase(caseEl,PROJ[i]);fitDemos(caseEl);caseEl.style.setProperty('--pc',PROJ[i].c);caseEl.classList.add('open');caseEl.scrollTop=0;window.UBLIVE&&UBLIVE.track&&UBLIVE.track('project',PROJ[i].id);requestAnimationFrame(()=>caseEl.dispatchEvent(new Event('scroll')));setTimeout(()=>caseEl.dispatchEvent(new Event('scroll')),400);document.documentElement.style.overflow='hidden';caseEl.querySelector('[data-close]').focus()}
 addEventListener('hashchange',route);
 /* (v109) closing a project returns you to exactly where you were in the room (or to the projects page if you came from it) */
 function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.hash='s-projects-all';return}
@@ -2899,7 +2900,7 @@ renderer.domElement.addEventListener('pointermove',e=>{if(drag&&dragged)return;m
 {const hideTip=()=>{if(tip.style.display!=='none'){tip.style.display='none';fHover=-1;pHover=-1;glow(hover,0);hover=null;renderer.domElement.style.cursor='default'}};
  renderer.domElement.addEventListener('pointerleave',hideTip);addEventListener('scroll',hideTip,{passive:true});
  addEventListener('pointermove',e=>{if(e.target!==renderer.domElement)hideTip()},{passive:true})}
-renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;if(hitA){if(hitA==='journal'){const b=document.querySelector('[data-notebook="journal"]');b&&b.click()}else if(hitA==='resume'){A.printT=clock.elapsedTime;setTimeout(()=>window.UBX&&UBX.open('resume'),700)}else window.UBX&&UBX.open(hitA);return}if(id==='experience'&&hitC>=0)expShow(hitC);if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
+renderer.domElement.addEventListener('click',e=>{if(dragged){dragged=false;return}const g=pick(e);if(!g)return;const id=g.userData.id;window.UBLIVE&&UBLIVE.track&&UBLIVE.track('click',hitA||id);if(hitA){if(hitA==='journal'){const b=document.querySelector('[data-notebook="journal"]');b&&b.click()}else if(hitA==='resume'){A.printT=clock.elapsedTime;setTimeout(()=>window.UBX&&UBX.open('resume'),700)}else window.UBX&&UBX.open(hitA);return}if(id==='experience'&&hitC>=0)expShow(hitC);if(id==='projects'&&hitF>=0){openCase(PROJ[hitF].id);return}if(id==='window'){LS.mode=MODE==='day'?'night':'day';applyMode();return}if(id==='lamp'){if(MODE==='day'){LS.mode='night'}else LS.lamp=!LS.lamp;applyMode();return}if(id==='movies'&&hitP>=0)setP(hitP);if(id==='hobbies'&&!ans)setCall(true);if(id==='film')flashNow();const s=document.getElementById('s-'+id);if(s){s.scrollIntoView({behavior:'instant'});if(id!=='hero')window.__zoomTip&&__zoomTip()}if(id==='hero')cat.userData.hop=1});
 
 /* ---------- scroll + loop ---------- */
 let active='hero',actIdx=0;const navA=[...document.querySelectorAll('nav a')],dots=[...document.querySelectorAll('#dots button')];
@@ -2951,7 +2952,7 @@ const idleSkip=()=>{if(SHOT||!LITE)return false;const e=camera.matrixWorld.eleme
 renderer.setAnimationLoop(()=>{if(document.documentElement.classList.contains('ubx-open')&&!SHOT)return;if(idleSkip())return;const dt=SHOT?.25:Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(STILLS&&window.__ldDone&&window.__phoneFrames>3&&!window.EXPON){phoneTick();return}window.__phoneFrames=(window.__phoneFrames||0)+1;
  const s=scrollState();const id=secs[s.act].dataset.stop;
  if(s.act!==actIdx){actIdx=s.act;secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act))}
- if(id!==active){active=id;yawT=pitchT=0;ZT=1;PANT.set(0,0,0);secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id));if(id==='outro'){cats[0].userData.hop=1;setTimeout(()=>cats[1].userData.hop=1,250)}}
+ if(id!==active){active=id;window.UBLIVE&&UBLIVE.track&&UBLIVE.track('stop',id);yawT=pitchT=0;ZT=1;PANT.set(0,0,0);secs.forEach((x,i)=>x.classList.toggle('on',i===s.act));dots.forEach((d,i)=>d.classList.toggle('on',i===s.act));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#s-'+id));if(id==='outro'){cats[0].userData.hop=1;setTimeout(()=>cats[1].userData.hop=1,250)}}
  for(const k in W)W[k]+=((k===id?1:0)-W[k])*Math.min(1,dt*4);
  if(SHOT&&window.__shotId!==id){window.__shotId=id;first=true}const k=first?1:1-Math.exp(-dt*7.5);first=false;
  yawC+=(yawT-yawC)*Math.min(1,dt*8);pitchC+=(pitchT-pitchC)*Math.min(1,dt*8);ZC+=(ZT-ZC)*Math.min(1,dt*8);PANC.lerp(PANT,Math.min(1,dt*8));
@@ -3570,5 +3571,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  polaroids use assets/photos/polaroid-1/2/3.webp when added.
   2026-12-15 (v132): removed the "Pages" group from the More menu (Films & stage is listed once).
   2026-12-15 (v133): an email reaches Unnati when someone pins a doodle, signs the slate or plants an idea.
+  2026-12-16 (v134): picking another song loads and plays it; anonymous analytics events (project opens, sections read,
+                 room clicks, tour stops, extras, songs, links, time on site) for the dashboard.
 -->
 </html>

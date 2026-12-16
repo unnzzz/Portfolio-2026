@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   Owner dashboard for the portfolio: visits, messages, slate signatures, ideas and votes, whiteboard doodles.
-  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v129)
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v134)
   Change history:
+    2026-12-15 (v134): Analytics tab: project views and how far people read, tour reach, room clicks, extras, songs, links, time on site.
     2026-12-15 (v129): reads the renamed visits column is_return.
     2026-12-15 (v122): first version. Sign in with the owner email (a one-time link is emailed); only that email can
                        read the data, because of the database rules in supabase/setup.sql.
@@ -30,11 +31,13 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left
 .grid figcaption{font-size:12.5px;padding:6px 2px 4px}.hid{opacity:.45}.act{display:flex;gap:6px;flex-wrap:wrap}
 .msg{border-bottom:1px solid var(--hair);padding:12px 0}.msg p{white-space:pre-wrap;margin:6px 0}.muted{opacity:.6;font-size:12.5px}
 .note{min-height:1.2em;font-size:13.5px}a{color:inherit}
+.hb{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}.hb i{display:block;height:10px;border-radius:6px;background:#1f5cff;min-width:2px}.hb b{font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--hair);padding:8px 0}summary{cursor:pointer;font-weight:600}.muted2{opacity:.55}
 </style></head><body><div class="wrap">
 <h1>Dashboard</h1><p class="sub">Who's been by, what they left, and what they said. Only you can see this page's data.</p>
 <div id="signin" class="card" hidden><h2>Sign in</h2><p>Enter your email. You'll get a one-time sign-in link.</p><form id="sf"><input id="em" type="email" required autocomplete="email"> <button>Email me a link</button></form><p class="note" id="sn"></p></div>
 <div id="app" hidden>
- <div class="tabs" id="tabs"><button data-t="visits" class="on">Visitors</button><button data-t="messages">Messages</button><button data-t="slate">Slate</button><button data-t="ideas">Ideas &amp; votes</button><button data-t="doodles">Whiteboard</button><button class="ghost" id="out" style="margin-left:auto">Sign out</button></div>
+ <div class="tabs" id="tabs"><button data-t="visits" class="on">Visitors</button><button data-t="analytics">Analytics</button><button data-t="messages">Messages</button><button data-t="slate">Slate</button><button data-t="ideas">Ideas &amp; votes</button><button data-t="doodles">Whiteboard</button><button class="ghost" id="out" style="margin-left:auto">Sign out</button></div>
  <div id="view"></div>
 </div>
 <div id="nocfg" class="card" hidden><h2>Not connected yet</h2><p>Add the Supabase project URL and public key to <code>assets/live/config.js</code>, then reload.</p></div>
@@ -54,7 +57,7 @@ sb.auth.onAuthStateChange(()=>boot());
 /* names people gave anywhere (messages, slate, ideas, doodles), matched to their browser's random id */
 async function names(){NAMES={};for(const [t,f] of [['messages','name'],['slate','name'],['ideas','by'],['doodles','name']]){const {data}=await sb.from(t).select('vid,'+f).not(f,'is',null).limit(2000);(data||[]).forEach(r=>{if(r.vid&&r[f])NAMES[r.vid]=r[f]})}}
 const V=$('#view');
-async function show(){V.innerHTML='<p class="muted">Loading…</p>';try{await ({visits,messages,slate:()=>pics('slate'),ideas,doodles:()=>pics('doodles')})[TAB]()}catch(e){V.innerHTML=`<div class="card">Could not load: ${esc(e.message)}. If this is your first time, make sure you ran supabase/setup.sql and are signed in with the owner email.</div>`}}
+async function show(){V.innerHTML='<p class="muted">Loading…</p>';try{await ({visits,analytics,messages,slate:()=>pics('slate'),ideas,doodles:()=>pics('doodles')})[TAB]()}catch(e){V.innerHTML=`<div class="card">Could not load: ${esc(e.message)}. If this is your first time, make sure you ran supabase/setup.sql and are signed in with the owner email.</div>`}}
 async function visits(){const since=new Date(Date.now()-90*864e5).toISOString();const {data,error}=await sb.from('visits').select('*').gte('at',since).order('at',{ascending:false}).limit(10000);if(error)throw error;
  const R=data||[],uniq=new Set(R.map(r=>r.vid)),today=new Date().toDateString(),d7=Date.now()-7*864e5;
  const days=[...Array(30)].map((_,i)=>{const d=new Date(Date.now()-(29-i)*864e5);return {k:d.toDateString(),l:d.toLocaleDateString(undefined,{month:'short',day:'numeric'}),n:0,u:new Set()}});const DI=Object.fromEntries(days.map((d,i)=>[d.k,i]));
@@ -77,6 +80,33 @@ async function ideas(){const [{data:I,error},{data:Vt}]=await Promise.all([sb.fr
  const voters=a=>(a||[]).map(v=>esc(NAMES[v.voter]||'Visitor '+v.voter.slice(0,4))).join(', ');
  V.innerHTML=`<div class="card"><h2>Your ideas · votes</h2><table><tr><th>Idea</th><th>Votes</th><th>Voted by</th></tr>${mine.map(([k,t])=>`<tr><td>${esc(t)}</td><td><b>${(by[k]||[]).length}</b></td><td>${voters(by[k])}</td></tr>`).join('')}</table></div>
  <div class="card"><h2>Planted by visitors (${I.length})</h2><table><tr><th>Idea</th><th>By</th><th>When</th><th>Votes</th><th>Voted by</th><th></th></tr>${I.map(i=>`<tr data-id="${i.id}" class="${i.hidden?'hid':''}"><td>${esc(i.t)}</td><td>${esc(i.by||'—')}</td><td>${when(i.at)}</td><td><b>${(by[String(i.id)]||[]).length}</b></td><td>${voters(by[String(i.id)])}</td><td class="act"><button class="sm ghost" data-hide="ideas" data-h="${i.hidden?0:1}">${i.hidden?'Show':'Hide'}</button><button class="sm ghost" data-del="ideas">Delete</button></td></tr>`).join('')}</table></div>`}
+
+/* (v134) Analytics: what visitors did, from the events table (supabase/analytics.sql) */
+const PNAME={'eo-platform':'Events Platform','arc':'Arc','rizz-and-fall':'Rizz & Fall','tinder-circles':'Tinder Circles','rerouted':'Rerouted','goal-digger':'Goal-Digger'};
+const STOPS=[['hero','Start'],['about','About'],['experience','Work'],['projects','Projects'],['achievements','Achievements'],['computer','Writing'],['shelf','Bookshelf'],['movies','Movies'],['film','Films & stage'],['hobbies','Hobbies'],['photos','Photos'],['garden','Idea tower'],['music','Music'],['obsessions','Gameboy'],['games','Arcade'],['printer','Resume'],['outro','Say hello']];
+const hbars=(rows,lab=x=>x)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(([k,n,t])=>`<div class="hb"><span>${esc(lab(k))}</span><i style="width:${n/mx*100}%"></i><b>${n}${t?` <span class="muted2">${esc(t)}</span>`:''}</b></div>`).join(''):'<p class="muted">Nothing yet.</p>'};
+const uniq=(R,f)=>{const m={};R.forEach(r=>{const k=f(r);if(k==null)return;(m[k]=m[k]||new Set()).add(r.vid)});return Object.entries(m).map(([k,v])=>[k,v.size]).sort((a,b)=>b[1]-a[1])};
+const cnt=(R,f)=>{const m={};R.forEach(r=>{const k=f(r);if(k==null)return;m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+async function analytics(){const since=new Date(Date.now()-30*864e5).toISOString();
+ const [{data:E,error},{data:Vs}]=await Promise.all([sb.from('events').select('at,vid,kind,target,extra').gte('at',since).order('at',{ascending:false}).limit(20000),sb.from('visits').select('vid,at').gte('at',since).limit(20000)]);
+ if(error)throw new Error(error.message+' (run supabase/analytics.sql once in the SQL Editor)');
+ const R=E||[],K=k=>R.filter(r=>r.kind===k),vis=new Set((Vs||[]).map(v=>v.vid));
+ const leaves=K('leave').map(r=>+r.extra).filter(n=>n>0&&n<4*3600).sort((a,b)=>a-b),med=leaves.length?leaves[Math.floor(leaves.length/2)]:0;
+ const fmt=s=>s>=60?Math.floor(s/60)+'m '+(s%60)+'s':s+'s';
+ const proj=K('project'),pv=new Set(proj.map(r=>r.vid));
+ /* how far people read each project: furthest section per visitor */
+ const sec=K('section'),reach={};sec.forEach(r=>{const m=/^(\d+)\/(\d+)\s?(.*)$/.exec(r.extra||'');if(!m)return;const P=reach[r.target]=reach[r.target]||{tot:+m[2],names:{},by:{}};P.names[+m[1]]=m[3];P.by[r.vid]=Math.max(P.by[r.vid]||0,+m[1])});
+ const prow=uniq(proj,r=>r.target).map(([id,u])=>{const P=reach[id];let avg='';if(P){const v=Object.values(P.by);avg=Math.round(v.reduce((a,b)=>a+b,0)/v.length/P.tot*100)+'% read'}const o=proj.filter(r=>r.target===id).length;return [id,u,(u===1?'person':'people')+' · '+o+(o===1?' open':' opens')+(avg?' · '+avg:'')]});
+ const secDetail=Object.entries(reach).map(([id,P])=>{const rows=[];for(let k=1;k<=P.tot;k++){const n=Object.values(P.by).filter(x=>x>=k).length;rows.push([`${k}. ${P.names[k]||'Section '+k}`,n])}return `<details><summary>${esc(PNAME[id]||id)} · how far people read</summary>${hbars(rows)}</details>`}).join('');
+ const stops=uniq(K('stop'),r=>r.target),SM=Object.fromEntries(stops);const funnel=STOPS.map(([k,l])=>[l,SM[k]||0]);
+ V.innerHTML=`<div class="kpis"><div class="kpi"><b>${vis.size}</b><span>visitors, last 30 days</span></div><div class="kpi"><b>${fmt(med)}</b><span>typical time on site</span></div><div class="kpi"><b>${proj.length}</b><span>project opens</span></div><div class="kpi"><b>${vis.size?Math.round(pv.size/vis.size*100):0}%</b><span>of visitors opened a project</span></div><div class="kpi"><b>${K('song').length}</b><span>songs played</span></div></div>
+ <div class="card"><h2>Projects</h2><p class="muted">People who opened each one, how many opens, and on average how much of it they read.</p>${hbars(prow,k=>PNAME[k]||k)}${secDetail}</div>
+ <div class="cols"><div class="card"><h2>How far people get on the tour</h2><p class="muted">Visitors who reached each stop.</p>${hbars(funnel)}</div>
+ <div class="card"><h2>Most clicked in the room</h2>${hbars(cnt(K('click'),r=>r.target).slice(0,15),k=>({hero:'Me (the character)',about:'Mirror · about',experience:'ID cards · work',projects:'Folders · projects',achievements:'Trophy shelf',computer:'Old computer',shelf:'Bookshelf',movies:'Poster wall',film:'Camera + VHS',hobbies:'Rotary phone',photos:'Calendar + polaroids',garden:'Idea tower',music:'Turntable',games:'Arcade',window:'Window (day/night)',lamp:'Desk lamp',journal:'Journal',reading:'Books',slate:'Film slate',resume:'Printer',obsessions:'Gameboy',whiteboard:'Whiteboard'})[k]||k)}</div></div>
+ <div class="cols"><div class="card"><h2>Extras opened</h2>${hbars(cnt(K('open'),r=>r.target).slice(0,15),k=>({'all-projects':'All projects page','reading':'Reading list','resume':'Resume','slate':'Film slate','obsessions':'Gameboy','whiteboard':'Whiteboard'})[k]||k.replace('notebook:','Notebook: '))}</div>
+ <div class="card"><h2>Songs played</h2>${hbars(cnt(K('song'),r=>r.target))}</div>
+ <div class="card"><h2>Links people followed</h2>${hbars(cnt(K('link'),r=>r.target).slice(0,15))}</div></div>
+ <p class="muted">Counted anonymously with a random id kept in each visitor's browser. Last 30 days.</p>`}
 V.addEventListener('click',async e=>{const d=e.target.closest('[data-del]'),h=e.target.closest('[data-hide]');const b=d||h;if(!b)return;const id=b.closest('[data-id]').dataset.id;
  if(d){if(!confirmDelete())return;await sb.from(d.dataset.del).delete().eq('id',id)}else{await sb.from(h.dataset.hide).update({hidden:h.dataset.h==='1'}).eq('id',id)}show()});
 function confirmDelete(){return window.confirm('Delete this for good? This cannot be undone.')}
