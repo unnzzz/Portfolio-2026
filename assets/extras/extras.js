@@ -2,6 +2,7 @@
    current obsessions.
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v120)
    Change history:
+   - 2026-12-15 (v133): Unnati gets an email when someone pins a doodle or signs the slate.
    - 2026-12-15 (v130): The obsessions list sits beside the gameboy on wide screens.
    - 2026-12-15 (v128): The gameboy is pink, the runner is a girl, and the obsessions are real topics, each with why
                         and a fun fact you unlock by catching its icon.
@@ -106,7 +107,7 @@ const AFTER={obsessions(){
  wall('slate','slWall');if(!L||!L.on)N.textContent='Signing the slate for everyone works on the live site; here it stays in your browser.';
  document.getElementById('slSend').onclick=async()=>{if(!L||!L.on){N.textContent='Signing works on the live site (unnzzz.github.io). Your drawing is kept in this browser.';return}
   if(!dirty&&!localStorage.getItem('ubxSlate')){N.textContent='Draw or write something first.';return}
-  N.textContent='Signing…';try{await L.add('slate',{name:document.getElementById('slName').value.trim(),img:shrink(c,600,'#f7f3ea')});N.textContent='Signed. Thank you!';x.clearRect(0,0,c.width,c.height);save();dirty=false;wall('slate','slWall')}catch(e){N.textContent='Could not sign it right now. Try again in a bit.'}}},
+  N.textContent='Signing…';try{await L.add('slate',{name:document.getElementById('slName').value.trim(),img:shrink(c,600,'#f7f3ea')});N.textContent='Signed. Thank you!';L.mail('Someone signed your slate',{from:document.getElementById('slName').value.trim()||'a visitor',see_it:'https://unnzzz.github.io/Portfolio-2026/admin.html'}).catch(()=>{});x.clearRect(0,0,c.width,c.height);save();dirty=false;wall('slate','slWall')}catch(e){N.textContent='Could not sign it right now. Try again in a bit.'}}},
  whiteboard(){const c=document.getElementById('wbCanvas'),x=c.getContext('2d');let col='#141418',w=4,er=false,draw=false,last=null;const hist=[];
  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};x.lineCap='round';x.lineJoin='round';
  const pick=(sel,b)=>{ov.querySelectorAll(sel).forEach(q=>q.classList.toggle('on',q===b))};
@@ -120,7 +121,7 @@ const AFTER={obsessions(){
  const up=()=>{draw=false;x.globalCompositeOperation='source-over'};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  const L=window.UBLIVE,N=document.getElementById('wbNote');wall('doodles','wbWall');if(!L||!L.on)N.textContent='Pinning doodles works on the live site (unnzzz.github.io).';
  document.getElementById('wbSend').onclick=async()=>{if(!L||!L.on){N.textContent='Pinning works on the live site (unnzzz.github.io).';return}if(!hist.length){N.textContent='Draw something first.';return}
-  N.textContent='Pinning…';try{await L.add('doodles',{name:document.getElementById('wbName').value.trim(),img:shrink(c,700,'#ffffff')});N.textContent='Pinned! Thank you.';window.UBWB_refresh&&UBWB_refresh();hist.length=0;x.clearRect(0,0,c.width,c.height);wall('doodles','wbWall')}catch(e){N.textContent='Could not pin it right now. Try again in a bit.'}}}};
+  N.textContent='Pinning…';try{await L.add('doodles',{name:document.getElementById('wbName').value.trim(),img:shrink(c,700,'#ffffff')});N.textContent='Pinned! Thank you.';L.mail('New doodle on your whiteboard',{from:document.getElementById('wbName').value.trim()||'a visitor',see_it:'https://unnzzz.github.io/Portfolio-2026/admin.html'}).catch(()=>{});window.UBWB_refresh&&UBWB_refresh();hist.length=0;x.clearRect(0,0,c.width,c.height);wall('doodles','wbWall')}catch(e){N.textContent='Could not pin it right now. Try again in a bit.'}}}};
 /* (v122) shared walls for the slate and the whiteboard */
 function shrink(c,W,bg){const k=W/c.width,t=document.createElement('canvas');t.width=W;t.height=Math.round(c.height*k);const x=t.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0,t.width,t.height);let u=t.toDataURL('image/webp',.8);if(!u.startsWith('data:image/webp'))u=t.toDataURL('image/jpeg',.8);return u}
 function wall(table,id){const L=window.UBLIVE,el=document.getElementById(id);if(!L||!L.on||!el)return;

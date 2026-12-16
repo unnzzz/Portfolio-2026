@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v132)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v133)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2289,7 +2289,7 @@ $('#ideas').addEventListener('click',async e=>{const bt=e.target.closest('.like'
  if(LIVE){lvVotes=on?[...lvVotes,{idea:id,voter:LIVE.vid}]:lvVotes.filter(v=>!(v.idea===id&&v.voter===LIVE.vid));renderIdeas();try{await LIVE.vote(id,on)}catch(err){$('#ideaNote').textContent='Could not save that vote.'}return}
  if(ideaDB){try{await ideaDB.doc('likes/'+UID).set({ids:[...set]})}catch(err){$('#ideaNote').textContent='Could not save that like.'}}else{localLikes=[...set];saveLocal();renderIdeas()}});
 $('#ideaForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,t=f.t.value.trim(),by=f.by.value.trim()||'A visitor',c=f.c.value.trim();if(!t)return;
- if(LIVE){try{await LIVE.add('ideas',{t,by});if(c)LIVE.add('messages',{kind:'idea',name:by,email:c,body:'Idea: '+t}).catch(()=>{});f.reset();$('#ideaNote').textContent='Planted. Thank you!';lvLoad()}catch(err){$('#ideaNote').textContent='Could not plant it right now. Try again in a bit.'}return}
+ if(LIVE){try{await LIVE.add('ideas',{t,by});if(c)LIVE.add('messages',{kind:'idea',name:by,email:c,body:'Idea: '+t}).catch(()=>{});f.reset();$('#ideaNote').textContent='Planted. Thank you!';lvLoad();LIVE.mail('New idea planted on your idea tower',{idea:t,from:by,see_it:'https://unnzzz.github.io/Portfolio-2026/admin.html'}).catch(()=>{})}catch(err){$('#ideaNote').textContent='Could not plant it right now. Try again in a bit.'}return}
  if(ideaDB){try{await ideaDB.doc('ideas/'+UID).set({t,by,at:Date.now()});if(c)await ideaDB.doc('contacts/'+UID).set({c,by,t,at:Date.now()});$('#ideaNote').textContent='Planted. Thank you!'}catch(err){$('#ideaNote').textContent='Could not plant it here. You may need an invite to add ideas.'}}
  else{localIdeas.push({id:'l'+Date.now(),t,by});saveLocal();renderIdeas();$('#ideaNote').textContent='Planted in your browser. Shared planting needs a signed-in, invited visitor.'}
  f.reset();f.closest('details').open=false});
@@ -3569,5 +3569,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  the calendar shows this month with today circled and a photo slot (assets/photos/calendar.webp);
                  polaroids use assets/photos/polaroid-1/2/3.webp when added.
   2026-12-15 (v132): removed the "Pages" group from the More menu (Films & stage is listed once).
+  2026-12-15 (v133): an email reaches Unnati when someone pins a doodle, signs the slate or plants an idea.
 -->
 </html>
