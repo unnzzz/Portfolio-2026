@@ -3168,8 +3168,10 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script src="assets/extras/extras.js" defer></script>
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
-(()=>{const G=[['In the room',[['','Films & stage','#s-film'],['','Movies I love','#s-movies'],['','Music','#s-music'],['','Arcade games','#s-games'],['','Idea tower','#s-garden'],['','Hobbies','#s-hobbies'],['','Photos','#s-photos'],['','The bookshelf','#s-shelf'],['',"Places I've been",'places.html'],['','The printer','#s-printer'],['','The gameboy','#s-obsessions'],['','Contact me','#s-outro']]],
- ['Open up',[['','Journal','nb:journal'],['','Photo calendar','nb:calendar'],['','Bucket list','nb:bucket'],['','Trips','nb:trips'],['','Reading list','ubx:reading'],['','Resume','ubx:resume'],['','Sign the slate','ubx:slate'],['','Whiteboard','ubx:whiteboard'],['','Current obsessions','ubx:obsessions']]]];
+(()=>{/* (v146) one link per thing: room stops that only open a notebook tab or overlay are listed once, by what they open */
+ const G=[['Things I make',[['','Films & stage','#s-film'],['','Movies I love','#s-movies'],['','Music','#s-music'],['','Arcade games','#s-games'],['','Hobbies','#s-hobbies'],['','Idea tower','#s-garden']]],
+ ['Peek inside',[['','Reading list','ubx:reading'],['','Travel log','nb:trips'],['','Photo calendar','nb:calendar'],['','Journal','nb:journal'],['','Current obsessions','ubx:obsessions'],['','Resume','ubx:resume']]],
+ ['Say hi',[['','Sign the slate','ubx:slate'],['','Whiteboard','ubx:whiteboard'],['','Contact me','#s-outro']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
  el.innerHTML=`<div class="mp-h"><b>More of me</b><button class="mp-x" aria-label="Close">×</button></div>`+G.map(([h,L])=>`<div class="mp-g"><p>${h}</p><div class="mp-l">${L.map(([i,t,v])=>v.startsWith('nb:')?`<button data-notebook="${v.slice(3)}"><i>${i}</i>${t}</button>`:v.startsWith('ubx:')?`<button data-ubx="${v.slice(4)}"><i>${i}</i>${t}</button>`:v.startsWith('#')?`<a href="${v}" data-mp-go><i>${i}</i>${t}</a>`:`<a href="${v}"><i>${i}</i>${t}</a>`).join('')}</div></div>`).join('');
  document.body.appendChild(el);
@@ -3583,5 +3585,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v142): removed the Places I've been button from the photo calendar stop.
   - 2026-12-16 (v143): version bump (journal lock, book reviews, calendar range, travel log fixes live in their own files).
   - 2026-12-16 (v146): short, catchy intro on the start page; About me drops the hometown and the cats note.
+  - 2026-12-16 (v146): the More menu lists each thing once, in three short groups (Things I make, Peek inside, Say hi); Bucket list stays reachable from the notebook tabs.
 -->
 </html>
