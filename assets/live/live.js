@@ -1,7 +1,8 @@
 /* Live features for the portfolio: anonymous visit counts, the contact form, slate signatures, ideas and votes,
    and the shared whiteboard. Talks to a Supabase project over its REST API (no library needed).
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v129)
    Change history:
+     2026-12-15 (v129): visits use the column is_return (renamed from returning).
      2026-12-15 (v122): first version. Works on the GitHub Pages site once assets/live/config.js has the project's
                         URL and public key. Inside the Claude artifact, other sites can't be reached, so these features
                         stay quiet there (ideas fall back to the artifact's own storage).
@@ -23,7 +24,7 @@ window.UBLIVE={on:ON,vid:VID,add,get,vote,mail};
 if(ON&&!/[?&](shot|phone)\b/.test(location.search)){const ua=navigator.userAgent;
  const device=(/iPad|Tablet/.test(ua)?'Tablet':/Mobi|Android|iPhone/.test(ua)?'Phone':'Computer')+' · '+(/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Other');
  let ref='';try{ref=document.referrer&&new URL(document.referrer).host!==location.host?new URL(document.referrer).host:''}catch(e){}
- add('visits',{page:location.pathname.split('/').pop()||'index.html',ref,lang:navigator.language||'',tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',device,screen:`${screen.width}x${screen.height}`,returning:RET}).catch(()=>{})}
+ add('visits',{page:location.pathname.split('/').pop()||'index.html',ref,lang:navigator.language||'',tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',device,screen:`${screen.width}x${screen.height}`,is_return:RET}).catch(()=>{})}
 
 /* the contact form on the last stop */
 document.addEventListener('submit',async e=>{const f=e.target.closest('#contactForm');if(!f)return;e.preventDefault();

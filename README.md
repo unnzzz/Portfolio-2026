@@ -149,6 +149,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v126 | Doodle button under Send; no Back to the start button; scrolling past the end loops to the start |
 | 2026-12-15 | v127 | Printer hover label fixed; equal-width contact buttons; no emojis anywhere |
 | 2026-12-15 | v128 | Pink gameboy, girl runner, real obsessions with fun facts, room pauses behind overlays |
+| 2026-12-15 | v129 | Supabase setup fix: visits column "returning" renamed to "is_return" |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

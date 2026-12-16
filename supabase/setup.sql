@@ -1,6 +1,7 @@
 -- Portfolio live features: visits, messages, slate signatures, ideas + votes, whiteboard doodles.
--- Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
+-- Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v129)
 -- Change history:
+--   2026-12-15 (v129): renamed the visits column "returning" to "is_return" ("returning" is a reserved word in Postgres).
 --   2026-12-15 (v122): first version.
 --
 -- How to use: Supabase dashboard → SQL Editor → New query → paste this whole file → Run.
@@ -21,7 +22,7 @@ create table if not exists public.visits (
   tz text check (char_length(tz) <= 60),
   device text check (char_length(device) <= 60),
   screen text check (char_length(screen) <= 20),
-  returning boolean default false
+  is_return boolean default false             -- this browser had visited before
 );
 
 create table if not exists public.messages (

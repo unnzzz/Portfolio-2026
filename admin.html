@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   Owner dashboard for the portfolio: visits, messages, slate signatures, ideas and votes, whiteboard doodles.
-  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v129)
   Change history:
+    2026-12-15 (v129): reads the renamed visits column is_return.
     2026-12-15 (v122): first version. Sign in with the owner email (a one-time link is emailed); only that email can
                        read the data, because of the database rules in supabase/setup.sql.
 -->
@@ -64,7 +65,7 @@ async function visits(){const since=new Date(Date.now()-90*864e5).toISOString();
  V.innerHTML=`<div class="kpis"><div class="kpi"><b>${R.filter(r=>new Date(r.at).toDateString()===today).length}</b><span>visits today</span></div><div class="kpi"><b>${new Set(R.filter(r=>+new Date(r.at)>d7).map(r=>r.vid)).size}</b><span>visitors, last 7 days</span></div><div class="kpi"><b>${uniq.size}</b><span>visitors, last 90 days</span></div><div class="kpi"><b>${R.length}</b><span>visits, last 90 days</span></div><div class="kpi"><b>${named.length}</b><span>visitors who left a name</span></div></div>
  <div class="card"><h2>Visitors per day · last 30 days</h2><div class="bars">${days.map(d=>`<i style="height:${d.u.size/mx*100}%" data-t="${d.l}: ${d.u.size} visitor${d.u.size===1?'':'s'}"></i>`).join('')}</div></div>
  <div class="cols"><div class="card"><h2>Came from</h2>${li(count(r=>r.ref,'Direct or unknown'))}</div><div class="card"><h2>Where (time zone)</h2>${li(count(r=>(r.tz||'').replace(/_/g,' ')))}</div><div class="card"><h2>Devices</h2>${li(count(r=>r.device))}</div></div>
- <div class="card"><h2>Recent visits</h2><table><tr><th>When</th><th>Visitor</th><th>Page</th><th>From</th><th>Where</th><th>Device</th></tr>${R.slice(0,150).map(r=>`<tr><td>${when(r.at)}</td><td>${NAMES[r.vid]?'<b>'+esc(NAMES[r.vid])+'</b>':'Visitor '+esc(r.vid.slice(0,4))}${r.returning?' <span class="muted">· back again</span>':''}</td><td>${esc(r.page)}</td><td>${esc(r.ref||'—')}</td><td>${esc((r.tz||'').replace(/_/g,' '))}</td><td>${esc(r.device)}</td></tr>`).join('')}</table>
+ <div class="card"><h2>Recent visits</h2><table><tr><th>When</th><th>Visitor</th><th>Page</th><th>From</th><th>Where</th><th>Device</th></tr>${R.slice(0,150).map(r=>`<tr><td>${when(r.at)}</td><td>${NAMES[r.vid]?'<b>'+esc(NAMES[r.vid])+'</b>':'Visitor '+esc(r.vid.slice(0,4))}${r.is_return?' <span class="muted">· back again</span>':''}</td><td>${esc(r.page)}</td><td>${esc(r.ref||'—')}</td><td>${esc((r.tz||'').replace(/_/g,' '))}</td><td>${esc(r.device)}</td></tr>`).join('')}</table>
  <p class="muted">Visitors are counted by a random id kept in their browser, so the same person on two devices counts twice. Names appear when someone signed, doodled, planted an idea or wrote to you.</p></div>`}
 async function messages(){const {data,error}=await sb.from('messages').select('*').order('at',{ascending:false}).limit(500);if(error)throw error;
  V.innerHTML=`<div class="card"><h2>Messages (${data.length})</h2>${data.map(m=>`<div class="msg" data-id="${m.id}"><b>${esc(m.name||'No name')}</b> ${m.email?`· <a href="${/^[^\s@]+@[^\s@]+$/.test(m.email)?'mailto:'+esc(m.email):'#'}">${esc(m.email)}</a>`:''} <span class="muted">· ${when(m.at)} · ${m.kind==='idea'?'from the idea tower':'contact form'}</span><p>${esc(m.body)}</p><button class="sm ghost" data-del="messages">Delete</button></div>`).join('')||'<p class="muted">No messages yet.</p>'}</div>`}
