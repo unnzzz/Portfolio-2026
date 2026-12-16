@@ -2,14 +2,16 @@
    and the shared whiteboard. Talks to a Supabase project over its REST API (no library needed).
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v129)
    Change history:
-     2026-12-15 (v129): visits use the column is_return (renamed from returning).
+     2026-12-15 (v129): visits use the column is_return (renamed from returning); works with Supabase's new
+                        publishable keys (sent in the apikey header only) as well as legacy anon keys.
      2026-12-15 (v122): first version. Works on the GitHub Pages site once assets/live/config.js has the project's
                         URL and public key. Inside the Claude artifact, other sites can't be reached, so these features
                         stay quiet there (ideas fall back to the artifact's own storage).
 */
 (()=>{
 const CFG=window.UB_LIVE||{};const ON=!!(CFG.url&&CFG.key);
-const H=(x={})=>({apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json',...x});
+/* new publishable keys (sb_publishable_...) go in the apikey header only; legacy anon keys (eyJ...) also as a bearer token */
+const H=(x={})=>({apikey:CFG.key,...(/^eyJ/.test(CFG.key||'')?{Authorization:'Bearer '+CFG.key}:{}),'Content-Type':'application/json',...x});
 const rid=()=>([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 let VID='',RET=false;try{VID=localStorage.getItem('ub-vid')||'';RET=!!VID;if(!VID){VID=rid();localStorage.setItem('ub-vid',VID)}}catch(e){VID=rid()}
 const add=(table,row)=>ON?fetch(`${CFG.url}/rest/v1/${table}`,{method:'POST',headers:H({Prefer:'return=minimal'}),body:JSON.stringify({vid:VID,...row})}).then(r=>{if(!r.ok)throw new Error(r.status);return true}):Promise.reject(new Error('off'));
