@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v144)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v145)
    Change history:
+   - 2026-12-16 (v145): journal with thickness: back cover, page edge, strap over the edge, lock on the edge.
    - 2026-12-16 (v144): silver 3D padlock and a metal clasp on the strap.
    - 2026-12-16 (v143): locked journal cover (.jl-*).
    - 2026-12-16 (v142): Trips frame stays see-through in night mode (no white box).
@@ -183,19 +184,26 @@
 @media(max-width:900px){#nb .sb{padding:0;margin-top:30px}#nb .sb-pol,#nb .sb-note{display:none}#nb .sb-paper{padding:26px 12px 20px}#nb .sb-n{font-size:34px}#nb .sb-m{font-size:32px}#nb .sb-wd{font-size:10px}#nb .sb-d b{font-size:10px}#nb .sb-hw{display:none}}
 /* (v140) hobbies: real photos as taped snapshots, not stickers */
 
-/* (v143) locked journal: Starry Night cover, strap and padlock */
-#nb .jl{display:flex;flex-direction:column;align-items:center;gap:22px;margin:18px auto 30px}
-#nb .jl-book{position:relative;width:min(380px,78vw);aspect-ratio:400/540;border-radius:6px 16px 16px 6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 16px 0 0 rgba(0,0,0,.25);transform:rotate(-2deg)}
+/* (v145) locked journal: a hardcover with thickness. Back cover and page block peek out on the right and bottom;
+   the strap comes from the back cover, wraps over the page edge, and fastens to a clasp on the front, with a silver
+   padlock hanging on the page edge between the two covers */
+#nb .jl{display:flex;flex-direction:column;align-items:center;gap:26px;margin:18px auto 30px}
+#nb .jl-wrap{position:relative;width:min(360px,70vw);aspect-ratio:400/540;transform:rotate(-2deg);margin-right:40px}
+#nb .jl-back{position:absolute;left:10px;top:10px;right:-26px;bottom:-12px;border-radius:6px 16px 16px 6px;background:#132457;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#nb .jl-pages{position:absolute;left:8px;top:5px;right:-20px;bottom:-7px;border-radius:2px 8px 8px 2px;background:repeating-linear-gradient(90deg,#f4efe2 0 2px,#ddd5c2 2px 3px);box-shadow:inset 0 -2px 0 #cfc6b0}
+#nb .jl-pages::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(0deg,#f4efe2 0 2px,#ddd5c2 2px 3px);border-radius:0 0 8px 2px}
+#nb .jl-book{position:absolute;inset:0;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:6px 4px 10px rgba(0,0,0,.35),inset 16px 0 0 rgba(0,0,0,.25)}
 #nb .jl-art,#nb .jl-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #nb .jl-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 70%,rgba(0,0,0,.2));z-index:2}
-#nb .jl-label{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(1deg);background:#f7f3ec;padding:14px 26px 12px;border-radius:4px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:2}
+#nb .jl-label{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) rotate(1deg);background:#f7f3ec;padding:14px 26px 12px;border-radius:4px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:2}
 #nb .jl-label b{display:block;font:700 40px/1 Caveat,cursive;color:#1d2f6b}#nb .jl-label span{font:600 10px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6c6670}
-#nb .jl-strap{position:absolute;right:-2px;top:58%;width:38%;height:54px;background:linear-gradient(#8a5630,#5c3516 60%,#43260f);border-radius:10px 0 0 10px;box-shadow:0 6px 12px rgba(0,0,0,.4);z-index:3;display:flex;align-items:center;padding-left:6px}
-#nb .jl-strap::after{content:"";position:absolute;inset:6px 0 6px 52px;border-top:2px dashed rgba(255,220,170,.35);border-bottom:2px dashed rgba(255,220,170,.35)}
-#nb .jl-lock{width:72px;height:90px;margin-top:-40px;margin-left:-8px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4));transform-origin:50% 30%;cursor:pointer}
-#nb .jl-lock svg{width:100%;height:100%}#nb .jl-book:hover .jl-lock{animation:jl-shake .5s}
+/* strap: starts on the front (under the clasp), runs off the right edge, over the pages, round to the back */
+#nb .jl-strap{position:absolute;right:-30px;top:55%;width:30%;height:50px;z-index:3;background:linear-gradient(#8a5630,#5c3516 60%,#43260f);border-radius:8px 14px 14px 8px;box-shadow:0 6px 12px rgba(0,0,0,.45),inset -10px 0 12px -6px rgba(0,0,0,.5)}
+#nb .jl-strap::after{content:"";position:absolute;inset:6px 20px 6px 8px;border-top:2px dashed rgba(255,220,170,.35);border-bottom:2px dashed rgba(255,220,170,.35)}
+#nb .jl-hasp{position:absolute;left:-22px;top:50%;width:40px;height:34px;transform:translateY(-50%);border-radius:6px;background:linear-gradient(#f4f6f8,#a3a9b0 55%,#6b7178);box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(0,0,0,.45)}
+#nb .jl-hasp::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:6px;transform:translate(-50%,-50%);border-radius:3px;background:#2a2e33;box-shadow:inset 0 1px 2px #000}
+/* the padlock hangs from the hasp, right on the page edge between the covers */
+#nb .jl-lock{position:absolute;right:-24px;top:50%;width:66px;height:84px;margin-top:-18px;z-index:4;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));transform-origin:50% 22%;cursor:pointer}
+#nb .jl-lock svg{width:100%;height:100%}#nb .jl-wrap:hover .jl-lock{animation:jl-shake .5s}
 @keyframes jl-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
 #nb .jl-note{margin:0;font:700 34px/1 Caveat,cursive;color:#fff}
-#nb .sb-hd button:disabled{opacity:.2;cursor:default}
-#nb .jl-strap::before{content:"";position:absolute;left:20px;top:50%;width:34px;height:26px;transform:translateY(-50%);border-radius:5px;background:linear-gradient(#f1f3f5,#9aa0a8 60%,#6b7178);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.4)}
-#nb .jl-lock{position:relative;z-index:1}
