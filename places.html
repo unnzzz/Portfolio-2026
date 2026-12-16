@@ -1,12 +1,14 @@
 <!doctype html>
 <!--
   Places I've been: every trip pinned on a map, with all the photos and videos from it.
-  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v137)
+  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v138)
   Change history:
   - 2026-12-16 (v135): Page created. Locations read from each photo's and video's GPS data; photos and videos grouped
                        into 14 places; a canvas where every photo is a tile that gathers on the map or into a heart,
                        star, "hi!", camera, spiral or timeline; each place has its photos and videos (videos play on hover). Shapes flow on their own (no buttons), including India with
                        Indore, her hometown.
+  - 2026-12-16 (v138): photos can no longer be seen up close: removed the photo list under each place, the full-size
+    viewer and the hover zoom; a picked place's photos stay small thumbnails.
   - 2026-12-16 (v137): a small map always on the left; clicking a pin swaps the photos to that place (the rest tuck
                        into their pins); hovering magnifies a photo and pushes its neighbours aside; sharper photos when
                        big; works inside the notebook's Trips tab (?embed=1).
@@ -59,27 +61,7 @@ html.embed .top{display:none}html.embed .wrap{padding-top:10px}html.embed body{b
 .stage .cap{position:absolute;left:18px;bottom:14px;margin:0;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);z-index:2;transition:opacity .6s}
 .hint{font-size:13px;color:var(--mute);margin:10px 2px 0}
 .tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:10px;transform:translate(12px,12px);white-space:nowrap;display:none}
-/* chapters */
-.chap{margin:70px 0 0;scroll-margin-top:90px}
-.ch-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.ch-pin{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pc);box-shadow:0 2px 0 rgba(0,0,0,.15);flex:none;align-self:center}
-.chap h2{font:400 clamp(40px,5vw,60px)/1 var(--serif);margin:0}
-.ch-meta{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.ch-note{color:var(--lede);font-size:17px;max-width:62ch;margin:10px 0 0}
-.gal{columns:4 220px;column-gap:12px;margin:22px 0 0}
-.gal .it{break-inside:avoid;margin:0 0 12px;position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#eee;transform:rotate(var(--r,0deg));transition:transform .25s}
-.gal .it:hover{transform:rotate(0) scale(1.02);z-index:2}
-.gal img,.gal video{display:block;width:100%;height:auto}
-.gal .vid::after{content:"▶";position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;display:grid;place-items:center;padding-left:2px}
-.more{margin:6px 0 0;font:600 13px/1 var(--sans);background:#fff;border:1px solid var(--hair);border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:var(--soft)}
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:60;background:rgba(18,16,22,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
-.lb.on{display:flex}
-.lb img,.lb video{max-width:min(92vw,1300px);max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lb p{color:#fff;margin:0;font-size:14px;opacity:.85}
-.lb button{position:absolute;background:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer}
-.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
-@media(max-width:700px){.gal{columns:2 140px;column-gap:8px}.gal .it{margin-bottom:8px}.top .nav{display:none}.lb .pv,.lb .nx{top:auto;bottom:18px}}
+@media(max-width:700px){.top .nav{display:none}}
 </style>
 </head>
 <body>
@@ -89,14 +71,12 @@ html.embed .top{display:none}html.embed .wrap{padding-top:10px}html.embed body{b
 <main class="wrap">
  <p class="k">Travel log</p>
  <div class="head"><h1>Places I've <em>been</em></h1></div>
- <p class="lede">I grew up in <b>Indore, India</b>, and these are the places I've been since. Every little square is a photo or video I took there. They drift into new shapes on their own. Pick a place on the map to see its photos.</p>
+ <p class="lede">I grew up in <b>Indore, India</b>, and these are the places I've been since. Every little square is a photo or video I took there. They drift into new shapes on their own. Pick a place on the map to gather its photos.</p>
  <div class="stats" id="stats"></div><style>.stats b{display:block}</style>
   <div class="stage"><p class="cap" id="cap"></p><canvas id="cv" width="1200" height="720" aria-label="All my travel photos arranged as a shape"></canvas></div>
- <p class="hint">Click a pin on the map to see that place. Hover the photos to look closer; click one to open it.</p><p class="hint" id="litenote" hidden>This preview shows small square versions; the full-size photos and videos are on the live site.</p>
- <div id="chapters"></div>
+ <p class="hint">Click a pin on the map to see that place. Hover a photo to see where and when it was taken.</p>
 </main>
 <div class="tip" id="tip"></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">←</button><button class="nx" aria-label="Next">→</button><div id="lbm"></div><p id="lbc"></p></div>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -108,41 +88,22 @@ const span=p=>{const a=fmtM(p.from),b=fmtM(p.to);return a===b?a:a+' – '+b};
 const allIt=D.places.flatMap(p=>p.items.map(it=>({id:it[0],v:it[1],d:it[2],p})));
 const states=new Set(D.places.flatMap(p=>p.state.split(' · ')));
 $('#stats').innerHTML=`<div><b>Indore</b><span>hometown, India</span></div>`+[[D.places.length,'places'],[states.size,'states'],[allIt.filter(x=>!x.v).length,'photos'],[allIt.filter(x=>x.v).length,'videos']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
-/* ---------- chapters ---------- */
 const fmtD=d=>d?new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
-const LIST=[];
-$('#chapters').innerHTML=[...D.places].sort((a,b)=>b.items.length-a.items.length).map(p=>`<section class="chap" id="pl-${p.id}" style="--pc:${p.c}"><div class="ch-head"><i class="ch-pin"></i><h2>${esc(p.name)}</h2><span class="ch-meta">${esc(p.state)} · ${span(p)} · ${p.items.length} ${p.items.length===1?'memory':'memories'}</span></div>${p.note?`<p class="ch-note">${esc(p.note)}</p>`:''}<div class="gal" data-p="${p.id}"></div>${p.items.length>12?`<button class="more" data-more="${p.id}">Show all ${p.items.length}</button>`:''}</section>`).join('');
-const LITEP=!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);const SI=Object.fromEntries(D.atlas.order.map((id,i)=>[id,i]));
-const sq=id=>{const i=SI[id],sh=i/100|0,j=i%100;return `background:url(assets/places/sheet${sh}.webp) ${-(j%10)*100}% ${-(j/10|0)*100}%/1000% 1000%`.replace(/-?\d+%/g,m=>m)};
-const sqs=id=>{const i=SI[id],j=i%100;return `background-image:url(assets/places/sheet${i/100|0}.webp);background-size:1000% 1000%;background-position:${(j%10)/9*100}% ${(j/10|0)/9*100}%`};
-const tile=(it,k)=>{if(LITEP)return `<div class="it${it.v?' vid':''}" style="--r:0deg;aspect-ratio:1;${sqs(it.id)}" data-id="${it.id}"></div>`;const r=((k*37)%7-3)*.45;return it.v?`<div class="it vid" style="--r:${r}deg" data-id="${it.id}"><video src="assets/places/v/${it.id}.mp4" poster="assets/places/t/${it.id}.webp" muted loop playsinline preload="none"></video></div>`:`<div class="it" style="--r:${r}deg" data-id="${it.id}"><img src="assets/places/t/${it.id}.webp" loading="lazy" alt="${esc(it.p.name)}${it.d?', '+esc(fmtD(it.d)):''}"></div>`};
-const fill=(p,all)=>{const g=document.querySelector(`.gal[data-p="${p.id}"]`);const L=allIt.filter(x=>x.p===p);g.innerHTML=(all?L:L.slice(0,12)).map(tile).join('')};
-D.places.forEach(p=>fill(p,false));
-function showPlace(p){document.querySelectorAll('.chap').forEach(c=>c.hidden=!!p&&c.id!=='pl-'+p.id);if(p){fill(p,true);const m=document.querySelector(`[data-more="${p.id}"]`);m&&m.remove()}}if(LITEP)$('#litenote').hidden=false;
-document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){fill(D.places.find(p=>p.id===m.dataset.more),true);m.remove()}});
-document.addEventListener('mouseover',e=>{const v=e.target.closest('.it.vid');if(v){const x=v.querySelector('video');x.play().catch(()=>{})}});
-document.addEventListener('mouseout',e=>{const v=e.target.closest('.it.vid');if(v&&!v.contains(e.relatedTarget)){const x=v.querySelector('video');x.pause()}});
-/* ---------- lightbox ---------- */
-let cur=-1;const lb=$('#lb');
-const show=i=>{cur=(i+allIt.length)%allIt.length;const it=allIt[cur];$('#lbm').innerHTML=LITEP?`<div style="width:min(80vw,70vh);aspect-ratio:1;border-radius:12px;${sqs(it.id)}"></div>`:it.v?`<video src="assets/places/v/${it.id}.mp4" poster="assets/places/t/${it.id}.webp" controls autoplay playsinline onerror="this.outerHTML='<img src=&quot;assets/places/t/${it.id}.webp&quot; alt=&quot;&quot;>'"></video>`:`<img src="assets/places/p/${it.id}.webp" onerror="this.onerror=null;this.src='assets/places/t/${it.id}.webp'" alt="">`;$('#lbc').textContent=`${it.p.name}, ${it.p.state}${it.d?' · '+fmtD(it.d):''}`;lb.classList.add('on')};
-const close=()=>{lb.classList.remove('on');$('#lbm').innerHTML=''};
-document.addEventListener('click',e=>{const t=e.target.closest('.gal .it');if(t)show(allIt.findIndex(x=>x.id===t.dataset.id))});
-lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb)close()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+const showPlace=()=>{};
+/* (v138) no lightbox: photos never open big */
 /* ---------- the photo field (v137) ----------
    Left: a small map that is always there; click a pin to pick a place. Right: the photos. With no place picked
    they flow from shape to shape on their own; with a place picked they lay out as that place's photo wall.
    Hovering magnifies the photo under the pointer and gently pushes its neighbours aside (like a dock). */
 const cv=$('#cv'),x=cv.getContext('2d'),A=new Image();A.src='assets/places/atlas.webp';await A.decode().catch(()=>{});
-const SHEETS=Array.from({length:D.sheets||0},(_,i)=>{const im=new Image();im.src=`assets/places/sheet${i}.webp`;return im});
+
 const W=1200,H=720,AC=D.atlas.cols,IDX=Object.fromEntries(D.atlas.order.map((id,i)=>[id,i]));
 const nation=new Path2D(D.map.nation),borders=new Path2D(D.map.borders);
 const FX=470,FW=W-FX-14,FCX=FX+FW/2;                       /* the photo field on the right */
 const MS=Math.min((FX-30)/975,(H-60)/610),MX=12,MY=(H-610*MS)/2;  /* the little map on the left */
 const pinXY=p=>[MX+p.x*MS,MY+p.y*MS];
 const P=allIt.map((it,i)=>({it,a:IDX[it.id],x:FCX+(Math.random()-.5)*FW,y:Math.random()*H,tx:0,ty:0,vx:0,vy:0,s:12,ts:12,o:1,to:1,dx:0,dy:0,ds:1}));
-const draw=(q,x0,y0,s)=>{const sh=SHEETS[q.a/100|0];if(s>40&&sh&&sh.complete&&sh.naturalWidth){const j=q.a%100;x.drawImage(sh,(j%10)*160,(j/10|0)*160,160,160,x0,y0,s,s)}else x.drawImage(A,(q.a%AC)*64,(q.a/AC|0)*64,64,64,x0,y0,s,s)};
+const draw=(q,x0,y0,s)=>x.drawImage(A,(q.a%AC)*64,(q.a/AC|0)*64,64,64,x0,y0,s,s);
 /* shapes, drawn for the full canvas and squeezed into the field */
 const fieldT=g=>{g.translate(FCX,H/2);g.scale(.62,.62);g.translate(-W/2,-H/2)};
 const sample=(drawFn,n)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';fieldT(g);drawFn(g);const d=g.getImageData(0,0,W,H).data;
@@ -160,8 +121,9 @@ const SH={
  grid:()=>{const n=P.length,h=H-40,c=Math.ceil(Math.sqrt(n*FW/h)),s=Math.min(FW/c,h/Math.ceil(n/c));[...P].sort((a,b)=>(a.it.d||'').localeCompare(b.it.d||'')).forEach((q,k)=>{q.tx=FX+(k%c+.5)*s;q.ty=20+((k/c|0)+.5)*s;q.ts=s-1;q.to=1})}
 };
 /* one place picked: its photos as a wall in the field, everything else tucks into its pin on the map */
-function placeWall(p){const mine=P.filter(q=>q.it.p===p),n=mine.length,h=H-40;let c=1;while(Math.ceil(n/c)*(FW/c)>h)c++;const s=Math.min(FW/c,h/Math.ceil(n/c));
- const oy=(H-Math.ceil(n/c)*s)/2;mine.forEach((q,k)=>{q.tx=FX+(k%c+.5)*s;q.ty=oy+((k/c|0)+.5)*s;q.ts=s-Math.max(2,s*.06);q.to=1});
+function placeWall(p){const mine=P.filter(q=>q.it.p===p),n=mine.length,h=H-40;let c=1;while(Math.ceil(n/c)*(FW/c)>h)c++;const s=Math.min(46,FW/c,h/Math.ceil(n/c));
+ c=Math.min(n,Math.floor(FW/s),Math.max(c,Math.ceil(Math.sqrt(n*1.6))));const rows=Math.ceil(n/c),ox=FX+(FW-c*s)/2,oy=(H-rows*s)/2;
+ mine.forEach((q,k)=>{q.tx=ox+(k%c+.5)*s;q.ty=oy+((k/c|0)+.5)*s;q.ts=s-2;q.to=1});
  P.forEach(q=>{if(q.it.p!==p){const [px,py]=pinXY(q.it.p);q.tx=px;q.ty=py;q.ts=2;q.to=0}})}
 const SEQ=[['india','Home: Indore, India'],['heart','Every place, with love'],['spiral','Every trip, in a swirl'],['star','The best ones'],['hi','Hi from all of them'],['camera','Shot on my phone'],['grid','In the order I took them']];
 let si=0,sel=null,held=false,next=performance.now()+8000;const cap=$('#cap');
@@ -178,7 +140,7 @@ cv.addEventListener('pointermove',e=>{[mx,my]=toC(e);held=true;const tip=$('#tip
  hov=null;if(!hovPin){let best=0;for(const q of P){if(q.o<.5)continue;const s=q.s*q.ds/2;if(Math.abs(mx-(q.x+q.dx))<s&&Math.abs(my-(q.y+q.dy))<s&&q.ds>best){best=q.ds;hov=q}}}
  if(hovPin||hov){tip.style.display='block';tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.textContent=hovPin?`${hovPin.name} · ${hovPin.items.length} · click to see them`:hov.it.p.name+(hov.it.d?' · '+fmtD(hov.it.d):'')+(hov.it.v?' · video':'');cv.style.cursor='pointer'}else{tip.style.display='none';cv.style.cursor=''}});
 cv.addEventListener('pointerleave',()=>{mx=my=-1e4;held=false;hov=hovPin=null;$('#tip').style.display='none'});
-cv.addEventListener('click',()=>{if(hovPin){pick(sel===hovPin?null:hovPin);return}if(hov){show(allIt.indexOf(hov.it));return}if(mx<FX&&sel)pick(null)});
+cv.addEventListener('click',()=>{if(hovPin){pick(sel===hovPin?null:hovPin);return}if(mx<FX&&sel)pick(null)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
 function frame(){requestAnimationFrame(frame);if(!vis)return;const now=performance.now(),T=now/1000;
  if(!sel&&!held&&now>next){next=now+7000;go(si+1)}
@@ -189,7 +151,7 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;const now=performan
  /* dock-style magnifier: a soft bump around the pointer, nearest photo largest, neighbours pushed out */
  const inField=mx>FX-20,SIG=sel?90:70;
  for(const q of P){const dx=q.x-mx,dy=q.y-my,d=Math.hypot(dx,dy)||1;const g=inField&&q.o>.5?Math.exp(-(d*d)/(2*SIG*SIG)):0;
-  const tds=1+g*(sel?1.15:2.6),push=g*(sel?26:34);q.ds+=(tds-q.ds)*.2;q.dx+=(dx/d*push-q.dx)*.2;q.dy+=(dy/d*push-q.dy)*.2;
+  const tds=1,push=g*14;q.ds+=(tds-q.ds)*.2;q.dx+=(dx/d*push-q.dx)*.2;q.dy+=(dy/d*push-q.dy)*.2;
   const fl=now<(q.delay||0),k=fl?.004:.03,fx=Math.sin(q.y*.011+T*1.3)*1.4+Math.cos(q.x*.007-T)*1.1,fy=Math.cos(q.x*.009+T*1.1)*1.4;
   q.vx+=(q.tx-q.x)*k+(fl?fx*.35:fx*.03);q.vy+=(q.ty-q.y)*k+(fl?fy*.35:fy*.03);q.vx*=.86;q.vy*=.86;if(reduce){q.x=q.tx;q.y=q.ty}else{q.x+=q.vx;q.y+=q.vy}q.s+=(q.ts-q.s)*.08;q.o+=(q.to-q.o)*.06}
  const order=[...P].sort((a,b)=>a.ds-b.ds);

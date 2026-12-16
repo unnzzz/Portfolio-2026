@@ -2,7 +2,7 @@
 
 **Author:** Unnati Bukhariya
 **Created:** 2026-12-11
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-16
 
 An interactive 3D room portfolio. Scroll and the camera moves from object to object: about me, work, projects, achievements, writing, films, music and more. Drag to rotate the room, click objects to open them, and switch between day and night (it follows the visitor's local time by default).
 
@@ -158,6 +158,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v135 | Places I've been page (photos + videos by GPS, photo-swarm shapes), sticker recap calendar for Nov/Dec, no hover haze |
 | 2026-12-16 | v136 | Hobbies board with photo stickers; hometown Indore in About and on the Places page; Places shapes flow on their own |
 | 2026-12-16 | v137 | Trips tab = Places page; map always on the left, pick a pin to swap photos, dock-style hover magnify; Nov/Dec calendar filled with Ann Arbor photos + stickers |
+| 2026-12-16 | v138 | Privacy: Places page has no photo list, no full-size viewer, no hover zoom; calendar photos don't open big |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

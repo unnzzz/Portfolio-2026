@@ -1,6 +1,7 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v135)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v138)
    Change history:
+   - 2026-12-16 (v138): calendar photos and stickers no longer open big when clicked.
    - 2026-12-16 (v137): November and December use the usual calendar look, filled with Ann Arbor photos and a few
                         cut-out stickers over the grid (the recap layout is no longer used).
    - 2026-12-16 (v137): The Trips tab shows the Places I've been page (map, photos that change with the place picked).
@@ -75,8 +76,7 @@ function renderRecap(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m
  <div class="rc-hd"><span>${MONTHS[m].toLowerCase()}</span><i>${DECO[1].replace('#a3171c','#a3171c')}</i><span>recap</span></div>
  <div class="rc-wd">${['mon','tue','wed','thu','fri','sat','sun'].map(w=>`<span>${w}</span>`).join('')}</div><div class="rc-grid">${cells}</div>
  <p class="nb-note">Photos from my camera roll, on the day I took them. Tap one to see it big.</p></div>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-big]');if(!t)return;const v=t.dataset.v==='1',id=t.dataset.big;const o=document.createElement('div');o.className='rc-lb';
- o.innerHTML=v?`<video src="assets/places/v/${id}.mp4" controls autoplay playsinline></video>`:`<img src="assets/places/p/${id}.webp" alt="">`;o.onclick=ev=>{if(ev.target===o)o.remove()};document.body.appendChild(o)});
+/* (v138) photos never open big: no lightbox */
 /* (v137) November and December 2026 keep the usual calendar look, filled with Ann Arbor photos, plus a few cut-out
    stickers laid over the grid like a scrapbook page */
 function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.length))return renderCalendarOld();
