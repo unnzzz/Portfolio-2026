@@ -155,6 +155,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v132 | More menu: Pages group removed |
 | 2026-12-15 | v133 | Email alerts for new doodles, slate signatures and ideas |
 | 2026-12-16 | v134 | Song switching fixed; site analytics (run supabase/analytics.sql once) with an Analytics tab in admin.html |
+| 2026-12-16 | v135 | Places I've been page (photos + videos by GPS, photo-swarm shapes), sticker recap calendar for Nov/Dec, no hover haze |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

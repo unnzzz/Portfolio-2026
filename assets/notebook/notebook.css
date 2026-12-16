@@ -117,3 +117,23 @@
 .pol.ph{display:grid;place-items:center;background:#fffdf7}.pol.ph span{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b8afa0}
 .j-text.ph{opacity:.55;font-style:italic}
 @media(max-width:860px){.book.closed{transform:none}.book .nbp.nghost{display:none}}
+
+/* (v135) recap calendar: photos on the day they were taken, stickers and photo squares, little shapes on empty days */
+#nb .rc{background:#fbf5e4;border-radius:18px;padding:28px 26px 20px;position:relative;max-width:900px;margin:0 auto;color:#141b3d}
+#nb .rc-nav{position:absolute;top:18px;right:18px;display:flex;gap:6px}#nb .rc-nav button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;font-size:18px;cursor:pointer}
+#nb .rc-hd{display:flex;align-items:center;justify-content:space-between;font:400 clamp(40px,6vw,72px)/1 'Instrument Sans',Inter,sans-serif;letter-spacing:-.02em;margin:6px 10px 26px}
+#nb .rc-hd i{width:clamp(50px,7vw,80px)}#nb .rc-hd i svg{width:100%;display:block}
+#nb .rc-wd,#nb .rc-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+#nb .rc-wd span{text-align:center;font:400 clamp(14px,2vw,22px)/1 'Instrument Sans',sans-serif;padding:0 0 14px}
+#nb .rc-d{position:relative;aspect-ratio:1/1.2;min-width:0}
+#nb .rc-d b{position:absolute;left:8px;top:8px;font:700 12px/1 'Instrument Sans',sans-serif;z-index:3;color:#141b3d}
+#nb .rc-d.has b{background:#fbf5e4;border-radius:6px;padding:2px 4px}
+#nb .rc-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;z-index:1;border-radius:0}
+#nb .rc-st{position:absolute;left:50%;top:52%;width:118%;max-height:132%;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));cursor:pointer;z-index:2;transition:transform .2s}
+#nb .rc-st:hover{transform:translate(-50%,-50%) rotate(0) scale(1.15);z-index:5}
+#nb .rc-st.rc-x0{left:78%;top:78%;width:70%;z-index:4}#nb .rc-st.rc-x1{left:22%;top:85%;width:62%;z-index:4}
+#nb .rc-blk{position:absolute;inset:0;display:block}
+#nb .rc-deco{position:absolute;left:50%;top:55%;width:55%;transform:translate(-50%,-50%)}#nb .rc-deco svg{width:100%;display:block}
+.rc-lb{position:fixed;inset:0;z-index:1300;background:rgba(18,16,22,.9);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.rc-lb img,.rc-lb video{max-width:92vw;max-height:88vh;border-radius:12px;cursor:default}
+#nb .nb-places{display:inline-block;margin:0 0 14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}

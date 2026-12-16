@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v134)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v135)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -426,7 +426,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="photos" id="s-photos"><div class="card">
-  <p class="k">Photos</p><h2>A photo a day</h2><p>A calendar with a picture from each day. Tap a day to read that page of my journal.</p><button class="btn" data-notebook="calendar">Open the photo calendar</button>
+  <p class="k">Photos</p><h2>A photo a day</h2><p>A calendar with a picture from each day. Tap a day to read that page of my journal.</p><button class="btn" data-notebook="calendar">Open the photo calendar</button> <a class="btn ghost" href="places.html">Places I've been</a>
  </div></section>
 
  <section class="st" data-stop="garden" id="s-garden"><div class="card">
@@ -2831,7 +2831,8 @@ caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCa
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'The gameboy · current obsessions',whiteboard:'Leave a doodle on my whiteboard'};
 function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;hitA='';while(o&&!o.userData.id){if(o.userData.act&&!hitA)hitA=o.userData.act;if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
-const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
+/* (v135) no grey wash over objects on hover; the label and pointer cursor are enough */
+const glow=()=>{};
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
 cnv.addEventListener('pointerdown',e=>{if(window.EXPON||(e.pointerType==='touch'&&(window.__touches>1||window.__pinchLock)))return;drag={x:e.clientX,y:e.clientY,yaw:yawT,pitch:pitchT,pan:e.button===2||e.shiftKey,p0:PANT.clone(),touch:e.pointerType==='touch'};dragged=false;cnv.setPointerCapture(e.pointerId)});
 addEventListener('pointerup',()=>{drag=null;cnv.style.cursor='grab'});
@@ -3167,7 +3168,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script src="assets/extras/extras.js" defer></script>
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
-(()=>{const G=[['In the room',[['','Films & stage','#s-film'],['','Movies I love','#s-movies'],['','Music','#s-music'],['','Arcade games','#s-games'],['','Idea tower','#s-garden'],['','Hobbies','#s-hobbies'],['','Photos','#s-photos'],['','The bookshelf','#s-shelf'],['','The printer','#s-printer'],['','The gameboy','#s-obsessions'],['','Contact me','#s-outro']]],
+(()=>{const G=[['In the room',[['','Films & stage','#s-film'],['','Movies I love','#s-movies'],['','Music','#s-music'],['','Arcade games','#s-games'],['','Idea tower','#s-garden'],['','Hobbies','#s-hobbies'],['','Photos','#s-photos'],['','The bookshelf','#s-shelf'],['',"Places I've been",'places.html'],['','The printer','#s-printer'],['','The gameboy','#s-obsessions'],['','Contact me','#s-outro']]],
  ['Open up',[['','Journal','nb:journal'],['','Photo calendar','nb:calendar'],['','Bucket list','nb:bucket'],['','Trips','nb:trips'],['','Reading list','ubx:reading'],['','Resume','ubx:resume'],['','Sign the slate','ubx:slate'],['','Whiteboard','ubx:whiteboard'],['','Current obsessions','ubx:obsessions']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
  el.innerHTML=`<div class="mp-h"><b>More of me</b><button class="mp-x" aria-label="Close">×</button></div>`+G.map(([h,L])=>`<div class="mp-g"><p>${h}</p><div class="mp-l">${L.map(([i,t,v])=>v.startsWith('nb:')?`<button data-notebook="${v.slice(3)}"><i>${i}</i>${t}</button>`:v.startsWith('ubx:')?`<button data-ubx="${v.slice(4)}"><i>${i}</i>${t}</button>`:v.startsWith('#')?`<a href="${v}" data-mp-go><i>${i}</i>${t}</a>`:`<a href="${v}"><i>${i}</i>${t}</a>`).join('')}</div></div>`).join('');
@@ -3573,5 +3574,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   2026-12-15 (v133): an email reaches Unnati when someone pins a doodle, signs the slate or plants an idea.
   2026-12-16 (v134): picking another song loads and plays it; anonymous analytics events (project opens, sections read,
                  room clicks, tour stops, extras, songs, links, time on site) for the dashboard.
+  2026-12-16 (v135): no grey wash on hover in the room; new Places I've been page (places.html, linked from the photos
+                 stop and the More menu); November and December recap calendars with photo stickers.
 -->
 </html>

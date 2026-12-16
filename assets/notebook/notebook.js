@@ -1,6 +1,8 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v135)
    Change history:
+   - 2026-12-16 (v135): November and December 2026 show as recap calendars: photos from Unnati's camera roll on the day
+                        they were taken, some cut out as stickers, some as photo squares, with little shapes on empty days.
    - 2026-12-15: Created. Entries live in the artifact's shared db (only the owner can write); on GitHub Pages it
                  reads assets/notebook/notebook.json. Photos are uploaded with the assets capability.   - 2026-12-15 (v119): Journal starts closed and opens when you tap the cover; inside cover and a hello page;
                  blank dated pages to flip through until real entries are added.
@@ -53,7 +55,27 @@ function turn(d){const to=S.page+d;if(turning||to<-2||to>npages())return;
 function dayPhotos(){const map={};entries().forEach(e=>{const P=pics(e);if(P.length&&!map[e.date])map[e.date]={src:P[0],cap:e.title||'',entry:e.id}});
  S.data.days.forEach(d=>{const P=pics(d);if(P.length&&!map[d.id])map[d.id]={src:P[0],cap:d.caption||''}});return map}
 const pad=n=>String(n).padStart(2,'0');
-function renderCalendar(){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=dayPhotos();
+/* (v135) recap months: photos from Unnati's camera roll placed on the day they were taken, some cut out as stickers,
+   some as plain photo squares, with little shapes on the empty days (assets/places/places.json → days) */
+let RECAP=null;fetch('assets/places/places.json').then(r=>r.json()).then(j=>{RECAP=j.days||{};if(S.tab==='calendar')render()}).catch(()=>{RECAP={}});
+const DECO=['<svg viewBox="0 0 40 40"><path d="M20 2l4 13 14-1-11 8 6 13-13-8-13 8 6-13L2 14l14 1z" fill="#8fb4ec"/></svg>','<svg viewBox="0 0 40 40"><g fill="#a3171c">'+[0,45,90,135].map(a=>`<ellipse cx="20" cy="20" rx="5" ry="17" transform="rotate(${a} 20 20)"/>`).join('')+'</g></svg>','<svg viewBox="0 0 40 40"><path d="M2 20a18 18 0 0 1 36 0z" fill="#a3171c"/><path d="M2 22a18 18 0 0 0 36 0z" fill="#8fb4ec"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20 12-2 18-8 20-20z" fill="#8fb4ec"/></svg>'];
+function recapMonth(y,m){if(!RECAP)return null;const pre=`${y}-${pad(m+1)}`;const ks=Object.keys(RECAP).filter(k=>k.startsWith(pre));return ks.length?ks:null}
+function renderRecap(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let cells='';
+ const lead=(first+6)%7;for(let i=0;i<lead;i++)cells+=`<div class="rc-d out">${i===1?`<i class="rc-deco">${DECO[1]}</i>`:''}</div>`;
+ for(let d=1;d<=days;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,P=RECAP[k]||[];let inner='';
+  if(P.length){const [id,kind]=P[0];inner+=kind==='tile'?`<img class="rc-fill" src="assets/places/s/${id}.webp" alt="" data-big="${id}" data-v="${P[0][2]==='vid'?1:0}">`:`<img class="rc-st" style="--r:${((d*29)%13-6)}deg" src="assets/places/s/${id}.webp" alt="" data-big="${id}" data-v="${P[0][2]==='vid'?1:0}">`;
+   P.slice(1).forEach(([id,kd,kv],j)=>{inner+=`<img class="rc-st rc-x${j}" style="--r:${((d*17+j*11)%15-7)}deg" src="assets/places/s/${id}.webp" alt="" data-big="${id}" data-v="${kv==='vid'?1:0}">`})}
+  else if((d*7)%5===0)inner=`<i class="rc-blk" style="background:${d%2?'#a3171c':'#8fb4ec'}"></i>`;else if((d*13)%9===0)inner=`<i class="rc-deco">${DECO[d%4]}</i>`;
+  cells+=`<div class="rc-d${P.length?' has':''}"><b>${d}</b>${inner}</div>`}
+ const tail=(7-((lead+days)%7))%7;for(let i=0;i<tail;i++)cells+=`<div class="rc-d out">${i===tail-1?`<i class="rc-deco">${DECO[3]}</i>`:''}</div>`;
+ body.innerHTML=`<div class="rc"><div class="rc-nav"><button data-cal="-1" aria-label="Previous month">‹</button><button data-cal="1" aria-label="Next month">›</button></div>
+ <div class="rc-hd"><span>${MONTHS[m].toLowerCase()}</span><i>${DECO[1].replace('#a3171c','#a3171c')}</i><span>recap</span></div>
+ <div class="rc-wd">${['mon','tue','wed','thu','fri','sat','sun'].map(w=>`<span>${w}</span>`).join('')}</div><div class="rc-grid">${cells}</div>
+ <p class="nb-note">Photos from my camera roll, on the day I took them. Tap one to see it big.</p></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-big]');if(!t)return;const v=t.dataset.v==='1',id=t.dataset.big;const o=document.createElement('div');o.className='rc-lb';
+ o.innerHTML=v?`<video src="assets/places/v/${id}.mp4" controls autoplay playsinline></video>`:`<img src="assets/places/p/${id}.webp" alt="">`;o.onclick=ev=>{if(ev.target===o)o.remove()};document.body.appendChild(o)});
+function renderCalendar(){const {y,m}=S.cal;if(recapMonth(y,m))return renderRecap(y,m);renderCalendarOld()}
+function renderCalendarOld(){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=dayPhotos();
  const keys=Object.keys(map).filter(k=>k.startsWith(`${y}-${pad(m+1)}`)).sort();const feat=keys.length?map[keys[keys.length-1]]:null;
  const nm=(m+1)%12,ny=m===11?y+1:y,nf=new Date(ny,nm,1).getDay(),nd=new Date(ny,nm+1,0).getDate();let mini='<tr>'+['S','M','T','W','T','F','S'].map(c=>`<td>${c}</td>`).join('')+'</tr><tr>';for(let i=0;i<nf;i++)mini+='<td></td>';for(let d=1;d<=nd;d++){mini+=`<td>${d}</td>`;if((nf+d)%7===0)mini+='</tr><tr>'}mini+='</tr>';
  let cells='';for(let i=0;i<first;i++)cells+='<div class="cal-d out"></div>';
@@ -72,7 +94,7 @@ function renderBucket(){const L=[...S.data.bucket].sort((a,b)=>(a.at||0)-(b.at||
 const xy=(lat,lng)=>[(Number(lng)+180)/360*100,(90-Number(lat))/180*100];
 function renderTrips(){const T=[...S.data.trips].sort((a,b)=>String(a.when||'').localeCompare(String(b.when||'')));
  body.innerHTML=`<div class="nb-hd"><div><h2>Trips I've taken</h2><p>${T.length} place${T.length===1?'':'s'} so far. Tap a pin to see where.</p></div>${S.owner?'<button class="nb-btn" data-newt>+ Add a trip</button>':''}</div>
- <div class="trips"><div class="map${S.pick?' pick':''}" id="map"><img src="assets/notebook/world.svg" alt="World map">${T.map(t=>{const [x,y]=xy(t.lat,t.lng);return `<span class="pin" style="left:${x}%;top:${y}%" data-pin="${esc(t.id)}" title="${esc(t.place)}"></span>`}).join('')}${S.pick&&S.pick.lat!=null?`<span class="pin temp" style="left:${xy(S.pick.lat,S.pick.lng)[0]}%;top:${xy(S.pick.lat,S.pick.lng)[1]}%"></span>`:''}<span class="pin-lbl" id="pinLbl" hidden></span></div>
+ <a class="nb-places" href="places.html">See every place I've been, with all the photos and videos →</a><div class="trips"><div class="map${S.pick?' pick':''}" id="map"><img src="assets/notebook/world.svg" alt="World map">${T.map(t=>{const [x,y]=xy(t.lat,t.lng);return `<span class="pin" style="left:${x}%;top:${y}%" data-pin="${esc(t.id)}" title="${esc(t.place)}"></span>`}).join('')}${S.pick&&S.pick.lat!=null?`<span class="pin temp" style="left:${xy(S.pick.lat,S.pick.lng)[0]}%;top:${xy(S.pick.lat,S.pick.lng)[1]}%"></span>`:''}<span class="pin-lbl" id="pinLbl" hidden></span></div>
  <div class="tlist"><h4>The list</h4>${T.length?T.map(t=>`<div class="trip" data-pin="${esc(t.id)}">${S.owner?`<button class="x" data-del="trips/${esc(t.id)}">remove</button>`:''}<b>${esc(t.place)}</b><small>${esc(t.when||'')}</small>${t.note?`<p>${esc(t.note)}</p>`:''}</div>`).join(''):`<p style="font:400 22px/1.3 Caveat,cursive;color:#7a6d5c">${S.owner?'Add your first trip, then click the map to drop its pin.':'Pins coming soon ✿'}</p>`}</div></div>`}
 /* ---------- render + data ---------- */
 function render(){if(!root.classList.contains('open'))return;root.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));root.querySelector('.nb-own').hidden=!S.owner;
