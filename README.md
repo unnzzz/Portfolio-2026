@@ -159,6 +159,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v136 | Hobbies board with photo stickers; hometown Indore in About and on the Places page; Places shapes flow on their own |
 | 2026-12-16 | v137 | Trips tab = Places page; map always on the left, pick a pin to swap photos, dock-style hover magnify; Nov/Dec calendar filled with Ann Arbor photos + stickers |
 | 2026-12-16 | v138 | Privacy: Places page has no photo list, no full-size viewer, no hover zoom; calendar photos don't open big |
+| 2026-12-16 | v139 | Removed look-alike photos (same setting, one after another): 630 → 409 photos and videos |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 
