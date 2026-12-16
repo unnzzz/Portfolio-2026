@@ -1,12 +1,13 @@
 <!doctype html>
 <!--
   Places I've been: every trip pinned on a map, with all the photos and videos from it.
-  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v160)
+  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v164)
   Change history:
   - 2026-12-16 (v135): Page created. Locations read from each photo's and video's GPS data; photos and videos grouped
                        into 14 places; a canvas where every photo is a tile that gathers on the map or into a heart,
                        star, "hi!", camera, spiral or timeline; each place has its photos and videos (videos play on hover). Shapes flow on their own (no buttons), including India with
                        Indore, her hometown.
+  - 2026-12-16 (v164): phones held upright: passport shown twice as big, swipe sideways between its two pages.
   - 2026-12-16 (v160): large photos load their own 480px picture so they stay sharp; removed 33 photos whose place
     was only guessed (no GPS and no place folder), two mirror selfies, two Miami mirror photos, and two paintings
     (now on the Hobbies board) (places.json).
@@ -244,5 +245,16 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;const now=performan
 frame();
 })();
 </script>
+<style>/* (v164) phones held upright: the passport is shown twice as big and you swipe sideways from the stamps page to the map page */
+@media (max-width:700px) and (orientation:portrait){
+ html.embed .wrap{padding:10px 0 0!important}
+ html.embed .stage{justify-content:flex-start!important;align-items:center;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 14px}
+ html.embed .stage::-webkit-scrollbar{display:none}
+ html.embed canvas{width:200vw!important;max-width:none!important;height:auto!important;flex:none;touch-action:pan-x pan-y}
+ html.embed .swipe{display:block}
+}
+.swipe{display:none;text-align:center;font:600 13px/1 'Instrument Sans',Inter,sans-serif;color:rgba(255,255,255,.75);margin:14px 0 0;letter-spacing:.02em}
+</style>
+<script>(()=>{const st=document.querySelector('.stage');if(!st)return;const p=document.createElement('p');p.className='swipe';p.textContent='Swipe to turn the page →';st.after(p);st.addEventListener('scroll',()=>{p.textContent=st.scrollLeft>st.scrollWidth/4?'← Swipe back to the stamps':'Swipe to turn the page →'},{passive:true})})()</script>
 </body>
 </html>

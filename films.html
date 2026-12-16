@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Films and stage: Unnati Bukhariya's short films and the QuickSCRIPTS plays she directed and wrote.
-  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v157)
+  Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v164)
   Change history:
   - 2026-12-15: Page created with the films and plays from the Readymag portfolio (YouTube embeds, click to play).
   - 2026-12-15: Restyled with a cinema feel (marquee, showreel screen, film strip, ticket stubs).
@@ -11,6 +11,7 @@
                        A folder opens a clean player panel with the details, prev/next and a YouTube link.
   - 2026-12-15 (v119): Retro yellow cursor; Projects link goes through the room.
   2026-12-15 (v120): "More" in the menu opens the More pop-over on the main site.
+  - 2026-12-16 (v164): phones: numbers in a 2 by 2 grid, filters on one swipeable line; film pictures load straight away with a backup source (they showed as black boxes on iPhone).
 -->
 <html lang="en">
 <head>
@@ -153,7 +154,7 @@ const fg=c=>lum(c)<.4?'#fffaf0':'#141418';
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const R=[-3,2,-1.5,3,-2.5,1.5,-2];
 const folder=(v,i)=>`<article class="fold" data-i="${i}" data-k="${v.k}" style="--pcol:${v.c};--fg:${fg(v.c)};--r:${R[i%R.length]}deg" tabindex="0" role="button" aria-label="Watch ${esc(v.t)}">
- <div class="fd-back"></div><div class="frame"><img src="${thumb(v.id)}" alt="" loading="lazy"></div>
+ <div class="fd-back"></div><div class="frame"><img src="${thumb(v.id)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg'}"></div>
  <div class="fd-front"><span class="fd-n">${String(i+1).padStart(2,'0')} · ${v.k==='film'?'Film':'Stage'}</span><h3>${esc(v.t)}</h3><p class="tags">${v.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</p>
  <div class="fd-foot"><span>${v.k==='film'?'Short film':'10-minute play'}</span><b>Watch ▶</b></div></div></article>`;
 document.getElementById('films').innerHTML=FILMS.map((v,i)=>folder(v,i)).join('');
@@ -178,5 +179,14 @@ document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.close
 /* back: return to the exact spot in the room the visitor came from */
 try{const r=document.referrer;if(r&&new URL(r).origin===location.origin){document.getElementById('backRoom').addEventListener('click',e=>{if(history.length>1){e.preventDefault();history.back()}})}}catch(e){}
 </script>
+<style>/* (v164) phones: the four numbers sit in a tidy 2 by 2 grid across the full width, and the filters stay on one line you can swipe */
+@media(max-width:700px){
+ .stats{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+ .stats div{min-width:0!important}
+ .filters .f{white-space:nowrap;flex:none}
+ .stats b{font-size:30px}
+ .filters,.chips,[role=tablist]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+}
+</style>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v156)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v164)
    Change history:
+   - 2026-12-16 (v164): phones: top bar on one line, no sideways drift.
    - 2026-12-16 (v156): ticked style for done goals.
    - 2026-12-16 (v155): checklist rows for 2027 and Goals (.cl).
    - 2026-12-16 (v154): new bucket list design (.bl2-*), no handwriting fonts.
@@ -264,3 +265,15 @@
 #nb .cl li.done i{background:var(--c);border-color:var(--c);position:relative}
 #nb .cl li.done i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 #nb .cl li.done .tx b{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px;color:#6c6670}
+
+/* (v164) phones: the top bar stays on one line ("Room" back button, tabs scroll sideways if needed) and the notebook never drifts sideways */
+#nb{overflow-x:hidden}
+.nb-top button,.nb-tabs button{white-space:nowrap}
+@media(max-width:760px){
+ .nb-top{padding:10px 10px;gap:6px}
+ .nb-top>[data-nb-close]{font-size:0!important;padding:0 13px!important;flex:none}
+ .nb-top>[data-nb-close]::before{content:"← Room";font:600 13px/38px Inter,sans-serif}
+ .nb-tabs{margin:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+ .nb-tabs::-webkit-scrollbar{display:none}
+ .nb-tabs button{flex:none;padding:0 10px!important;font-size:13px!important}
+}
