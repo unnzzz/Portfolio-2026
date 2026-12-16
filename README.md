@@ -140,4 +140,5 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v117 | Events Platform in green; Projects in the menu shows the room folders, then the all-projects page |
 | 2026-12-15 | v118 | Events Platform contents rail shortened to 10 entries |
 | 2026-12-15 | v119 | Tinder Circles 4th file, Goal-Digger last, Imprint/Applynk removed; bigger covers; chips in night mode; Goal-Digger videos cropped; cactus; spinning record + Spotify; book spines + reading list + Substack; journal opens and flips; printer resume; signable slate; current obsessions; Y2K cursor |
+| 2026-12-15 | v120 | Printer moved; cactus flicker fixed; books lit at night; obsessions as a retro handheld; Substack link removed; Spotify covers + preview player; "More" pop-over menu; backdrop-free covers for Events Platform, Arc and Tinder Circles |
 | 2026-12-14 | v99: letter stickers removed from the project folders |

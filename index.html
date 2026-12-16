@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v119)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v120)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -31,6 +31,9 @@ a{color:var(--cyan)}
 <style>
 [data-open="goal-digger"] .pp.pp-cover,.lb.gd-view img{background:transparent!important;box-shadow:none!important}
 [data-open="goal-digger"] .pp.pp-cover img{object-fit:contain}
+/* (v120) Tinder Circles cover: just the three phones, no backdrop */
+[data-open="tinder-circles"] .pp.pp-cover,[data-open="eo-platform"] .pp.pp-cover,[data-open="arc"] .pp.pp-cover{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+[data-open="tinder-circles"] .pp.pp-cover img,[data-open="eo-platform"] .pp.pp-cover img,[data-open="arc"] .pp.pp-cover img{object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
 #case .gd-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 5%}
 #case .gd-gallery .cs-fig{text-align:center;min-width:0}
 #case .gd-gallery .cs-fig video,.lb.gd-view video{border-radius:15% / 7.15%!important;clip-path:inset(0 round 15% / 7.15%);background:none!important;cursor:zoom-in}
@@ -39,6 +42,19 @@ a{color:var(--cyan)}
 #case .gd-gallery figcaption{padding:10px 28px 10px 0;text-align:left;min-height:38px}
 #case .gd-gallery figcaption:before{content:none}
 @media(max-width:680px){#case .gd-gallery{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
+</style>
+<style>
+/* (v120) "More" opens a pop-over with every extra corner of the portfolio */
+#morepop{position:fixed;z-index:1150;top:64px;right:16px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card,#fffaf0);color:var(--ink,#141418);border:2px solid var(--ink,#141418);border-radius:18px;box-shadow:6px 6px 0 var(--ink,#141418);padding:16px 16px 12px;display:none;font-family:var(--sans,Inter),system-ui,sans-serif}
+#morepop.on{display:block;animation:mpIn .18s ease-out}
+@keyframes mpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#morepop .mp-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px}
+#morepop .mp-h b{font-size:15px}#morepop .mp-x{background:none;border:0;font-size:20px;line-height:1;color:inherit;padding:4px 8px}
+#morepop .mp-g{margin:0 0 12px}#morepop .mp-g>p{margin:0 4px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+#morepop .mp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#morepop .mp-l a,#morepop .mp-l button{display:flex;gap:8px;align-items:center;text-align:left;font:inherit;font-size:13.5px;color:inherit;text-decoration:none;background:transparent;border:1.5px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:12px;padding:8px 10px}
+#morepop .mp-l a:hover,#morepop .mp-l button:hover{background:#ffd84d;color:#141418;border-color:#141418}
+#morepop .mp-l i{font-style:normal;font-size:16px;width:20px;text-align:center}
 </style>
 </head>
 <body>
@@ -1165,7 +1181,7 @@ video[poster*="video/gd-"],img[src*="video/gd-"]{border-radius:15% / 7.15%!impor
 .fd-back{top:20%!important}
 .fd-front{height:50%!important}
 .pj-card.fold:hover .pp.pp-cover{transform:translateY(-6%) rotate(-1deg)!important}
-#spEmbed iframe{display:block;margin-top:12px;border-radius:12px;border:0}.sp-open{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:inherit}
+#spEmbed .sp-note{display:block;font-size:12px;opacity:.7;margin-top:6px}#spEmbed iframe{display:block;margin-top:12px;border-radius:12px;border:0}.sp-open{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:inherit}
 /* (v107) all-projects page: category chips under each title */
 .pp.pp-cover{width:88%;aspect-ratio:3/2;top:0}
 .pj-card.fold:hover .pp.pp-cover{transform:translateY(-10%) rotate(-1deg)}
@@ -1746,7 +1762,7 @@ const grd=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial
 
 /* (v119) tall floor cactus (replaces the money plant by the arcade) */
 function floorCactus(p,x,y,z,s=1,pot='#ffbf1f'){const g=grp(p,x,y,z);g.scale.setScalar(s);g.rotation.y=.5;
- lathe(g,[[0,0],[.2,0],[.24,.36],[.26,.38],[.26,.42],[0,.42]],pot);C(g,.235,.235,.02,'#5a3b2a',0,.41,0);
+ lathe(g,[[0,0],[.2,0],[.24,.36],[.26,.38],[.26,.42],[.232,.42],[.228,.37]],pot);C(g,.229,.229,.012,'#5a3b2a',0,.378,0);
  const gm='#3f8f4a',dk='#2f6a3c';const body=add(g,new THREE.CapsuleGeometry(.11,.62,8,18),gm,0,.84,0);
  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const r=add(g,new THREE.CapsuleGeometry(.018,.6,4,8),dk,Math.cos(a)*.1,.84,Math.sin(a)*.1)}
  const arm=(sx,y0,h)=>{const e=add(g,new THREE.CapsuleGeometry(.06,.12,6,12),gm,sx*.16,y0,0);e.rotation.z=sx*Math.PI/2;add(g,new THREE.CapsuleGeometry(.06,h,6,12),gm,sx*.24,y0+h/2+.02,0)};
@@ -1971,7 +1987,7 @@ function relocate(g,from,to,ry=0,n,sc=1){const piv=new THREE.Group(),inner=new T
 
 hotspot('computer','Old computer · writing',[.1,.35,1],g=>{
  /* (v119) printer with my resume in the tray */
- {const pr=grp(g,-3.72,1.46,-4.5,.35);const cr='#efe8da',cd='#dcd2c0';B(pr,.62,.26,.46,cr,0,.13,0,.05).userData.act='resume';B(pr,.56,.04,.3,cd,0,.27,-.02,.02).userData.act='resume';
+ {const pr=grp(g,-.5,1.46,-3.92,-.5);const cr='#efe8da',cd='#dcd2c0';B(pr,.62,.26,.46,cr,0,.13,0,.05).userData.act='resume';B(pr,.56,.04,.3,cd,0,.27,-.02,.02).userData.act='resume';
   B(pr,.5,.02,.16,'#c9bda9',0,.2,.27,.01);const RT=tex(256,330,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#1d1b20';x.font='700 22px "Instrument Sans", Inter';x.fillText('UNNATI',22,40);x.fillText('BUKHARIYA',22,64);x.fillStyle='#c7c2cc';for(let i=0;i<14;i++)x.fillRect(22,90+i*16,(i%4===0?120:200)-((i*37)%50),6);x.fillStyle='#d9402b';x.font='700 16px "Instrument Sans", Inter';x.fillText('RESUME',22,h-20)});
   const pap=grp(pr,0,.235,.26);pap.rotation.x=-1.25;const pm=pl(pap,.4,.52,RT,0,.24,0);pm.userData.act='resume';A.paper=pap;
   S(pr,.018,'#4c9a5e',.22,.27,.17,{e:'#5dff8a',ei:1.4});B(pr,.12,.02,.04,cd,-.16,.275,.17,.008)}
@@ -2081,8 +2097,11 @@ hotspot('shelf','Bookshelf · journal + books',[1,.25,.15],g=>{
  const RB=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unlocking the Moon',''],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
  const spine=(t,a,c,w,h)=>tex(Math.round(w*900),Math.round(h*900),(x,W,Hh)=>{x.fillStyle=c;x.fillRect(0,0,W,Hh);const dark=['#1f1d22','#2b2a2f','#d9402b','#1f5cff','#4f86ff'].includes(c);const ink=dark?'#f6f1e6':'#1d1b20';x.fillStyle=ink;x.globalAlpha=.85;x.fillRect(0,Hh*.06,W,3);x.fillRect(0,Hh*.94,W,3);x.globalAlpha=1;x.save();x.translate(W/2,Hh*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.textBaseline='middle';let fs=Math.min(W*.42,46);x.font=`400 ${fs}px "Instrument Serif", Georgia, serif`;while(x.measureText(t).width>Hh*.66&&fs>12){fs--;x.font=`400 ${fs}px "Instrument Serif", Georgia, serif`}x.fillText(t,0,a?-W*.12:0);if(a){x.font=`600 ${Math.min(W*.18,18)}px "Instrument Sans", Inter`;x.globalAlpha=.75;x.fillText(a.toUpperCase(),0,W*.26)}x.restore()});
  [[2.3,1,5],[1.2,0,9],[.1,0,8]].forEach(([y,diary,n],s)=>{let z=-3.02;for(let i=0;i<n;i++){const rb=s===1?RB[i]:null;const h=diary?.66:rb?.74+((i*37)%3)*.05:.6+((i*37+s*11)%5)*.06,w=diary?.15:rb?.15+((i*13)%3)*.015:.08+((i*13)%3)*.035;const c=P[(i+s*3)%P.length];const b=B(g,.5,h,w,c,-4.55,y+h/2,z+w/2,diary?.05:.018);b.userData.y0=b.position.y;A.books.push(b);
-  if(diary)b.userData.act='journal';if(rb){b.userData.act='reading';const sp=pl(g,w-.012,h-.02,spine(rb[0],rb[1],c,w,h),-4.55+.252,y+h/2,z+w/2,Math.PI/2);sp.userData.act='reading';b.userData.sp=sp}
+  if(diary)b.userData.act='journal';if(rb){b.userData.act='reading';const sp=pl(g,w-.012,h-.02,spine(rb[0],rb[1],c,w,h),-4.55+.252,y+h/2,z+w/2,Math.PI/2);{const st=sp.material.map;sp.material.emissive=new THREE.Color('#ffffff');sp.material.emissiveMap=st;sp.material.emissiveIntensity=.42}sp.userData.act='reading';b.userData.sp=sp}
   if(diary){B(g,.52,.06,w+.004,'#f3efe8',-4.55,y+h*.7,z+w/2,.01)}else if(rb){}else if(i%3===0){B(g,.505,.03,w+.002,'#1f5cff',-4.55,y+h*.8,z+w/2,.008)}z+=w+(diary?.07:.025)}});
+
+ /* (v120) warm reading light under the top shelf so the spines read at night */
+ {const sl=new THREE.PointLight('#ffe2b0',1.6,2.6,1.6);sl.position.set(-4.05,2.12,-2.15);g.add(sl);B(g,.06,.03,1.7,'#fff3d6',-4.3,2.235,-2.2,.01,{e:'#ffe2b0',ei:1.5})}
 },2.8);
 
 hotspot('photos','Calendar + polaroids · photos',[1,.1,0],g=>{
@@ -2156,10 +2175,17 @@ hotspot('hobbies','Rotary phone · hobbies',[.25,.55,1],g=>{
  const pts=[];for(let i=0;i<=80;i++){const t=i/80,a=t*Math.PI*18;pts.push([-.3-t*.2+Math.cos(a)*.03,.08+Math.sin(a)*.03,-.05+t*.25])}tube(ph,pts,.01,red);
 },2.2);
 relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
-/* (v119) "currently obsessed" lightbox on the wall by the bed */
-{const ob=grp(H.hobbies,-4.86,1.62,2.05,Math.PI/2);ob.scale.setScalar(.85);const OT=tex(640,420,(x,w,h)=>{const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#fff6d6');gr.addColorStop(1,'#ffe1f0');x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle='#141418';x.textAlign='center';x.font='700 30px "Instrument Sans", Inter';x.fillText('CURRENTLY',w/2,90);x.font='400 96px "Instrument Serif", Georgia';x.fillStyle='#d6247a';x.fillText('obsessed',w/2,190);x.fillStyle='#141418';x.font='700 30px "Instrument Sans", Inter';x.fillText('WITH ↓',w/2,250);['✦','♫','❦','✿','✎','☾'].forEach((g,i)=>{x.font='34px serif';x.fillText(g,w/2-175+i*70,330)});x.font='600 20px "Instrument Sans", Inter';x.fillStyle='rgba(20,20,24,.55)';x.fillText('tap to see the list',w/2,385)});
- B(ob,1.12,.78,.06,'#141418',0,0,-.02,.03).userData.act='obsessions';const f=pl(ob,1.02,.68,OT,0,0,.015,0,true);f.userData.act='obsessions';A.obs=f;
- const gl=new THREE.PointLight('#ffd6ea',.6,1.6);gl.position.set(.0,0,.5);ob.add(gl)}
+/* (v120) a little retro handheld on the bed holds my current obsessions */
+{const gb=grp(H.hobbies,-3.62,.79,2.3,.5);gb.rotation.x=-Math.PI/2+.18;const bd='#e8e2f2',dk='#3a3550';
+ const body=B(gb,.34,.52,.07,bd,0,0,0,.05);body.userData.act='obsessions';B(gb,.27,.22,.072,'#5b5670',0,.1,0,.03).userData.act='obsessions';
+ const ST=tex(200,160,(x,w,h)=>{});A.gbTex=ST;const scr=pl(gb,.2,.16,ST,0,.1,.038,0,true);scr.userData.act='obsessions';
+ const dp=grp(gb,-.08,-.11,.036);B(dp,.09,.03,.02,dk,0,0,0,.004).userData.act='obsessions';B(dp,.03,.09,.02,dk,0,0,0,.004).userData.act='obsessions';
+ [[.06,-.1,'#d6247a'],[.11,-.07,'#d6247a']].forEach(([x,y,c])=>{const b=C(gb,.024,.024,.02,c,x,y,.04);b.rotation.x=Math.PI/2;b.userData.act='obsessions'});
+ [-.03,.03].forEach(x=>{const b=B(gb,.04,.012,.01,'#8a849c',x,-.19,.037,.004);b.rotation.z=-.5;b.userData.act='obsessions'});
+ const W=['WATCHING','LISTENING','READING','EATING','MAKING','WEARING'];let k=0,f=0;
+ const draw=()=>{const x=ST.userData.x,w=ST.userData.w,h=ST.userData.h;x.fillStyle='#9bbc0f';x.fillRect(0,0,w,h);x.fillStyle='#0f380f';x.font='bold 15px monospace';x.textAlign='center';x.fillText('NOW OBSESSED',w/2,26);
+  x.fillStyle='#306230';x.fillRect(14,36,w-28,2);x.fillStyle='#0f380f';x.font='bold 20px monospace';x.fillText(W[k],w/2,80);x.font='13px monospace';x.fillText('coming soon',w/2,104);
+  if(f%2){x.fillText('PRESS A ▶',w/2,140)}ST.needsUpdate=true;f++;if(f%6===0)k=(k+1)%W.length};draw();setInterval(draw,600)}
 
 /* movie poster wall: original title-card designs */
 function movieArt(m){const [title,year,bg,fg,motif]=m;return (x,w,h)=>{let sd=7+motif*131;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.strokeStyle=fg;
@@ -2448,17 +2474,22 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 
 /* ---------- interactions ---------- */
 const pl2=$('#pl');let cur=-1;
-const drawPl=()=>pl2.innerHTML=PLS.map((p,i)=>`<button data-i="${i}" class="sp${i===cur?' on':''}"><span class="sp-n">${i===cur?'❚❚':i+1}</span><span class="sp-a" style="background:linear-gradient(135deg,${p[4][0]},${p[4][1]})"></span><span class="sp-t"><b>${esc(p[0])}</b><small>${p[5]?'<i>E</i>':''}${esc(p[1])}</small></span><span class="sp-d">${esc(p[3])}</span></button>`).join('');drawPl();
+const drawPl=()=>{pl2.innerHTML=PLS.map((p,i)=>`<button data-i="${i}" class="sp${i===cur?' on':''}"><span class="sp-n">${i===cur?'❚❚':i+1}</span><span class="sp-a" style="background:linear-gradient(135deg,${p[4][0]},${p[4][1]})"></span><span class="sp-t"><b>${esc(p[0])}</b><small>${p[5]?'<i>E</i>':''}${esc(p[1])}</small></span><span class="sp-d">${esc(p[3])}</span></button>`).join('');window.__covReady&&rowCovers()};drawPl();
 window.SONG=-1;
 /* (v119) picking a song spins the record, loads Spotify's player and puts the song's cover on the label */
 const spEl=document.createElement('div');spEl.id='spEmbed';pl2.after(spEl);
+const CANEMBED=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 function recLabel(img){const T=A.recTex;if(!T)return;const x=T.userData.x,w=T.userData.w,h=T.userData.h;x.fillStyle='#141418';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.07)';for(let r=70;r<126;r+=4){x.beginPath();x.arc(128,128,r,0,7);x.stroke()}
  x.save();x.beginPath();x.arc(128,128,66,0,7);x.clip();if(img)x.drawImage(img,62,62,132,132);else{x.fillStyle='#ff5a4a';x.fillRect(0,0,w,h)}x.restore();x.fillStyle='#fff';x.beginPath();x.arc(128,128,4,0,7);x.fill();T.needsUpdate=true}
-const COV={};function songCover(i){const id=SPID[i];if(COV[id]){recLabel(COV[id]);return}recLabel(null);
- fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+id)).then(r=>r.json()).then(j=>{if(!j.thumbnail_url)return;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{COV[id]=im;if(window.SONG===i)recLabel(im)};im.src=j.thumbnail_url}).catch(()=>{})}
+/* covers come from Spotify at runtime (row art + record label); nothing is copied into the site */
+const COV={},CURL={};const coverUrl=i=>CURL[i]?Promise.resolve(CURL[i]):fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+SPID[i])).then(r=>r.json()).then(j=>CURL[i]=j.thumbnail_url||'');
+function songCover(i){const id=SPID[i];if(COV[id]){recLabel(COV[id]);return}recLabel(null);
+ coverUrl(i).then(u=>{if(!u)return;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{COV[id]=im;if(window.SONG===i){try{recLabel(im)}catch(e){recLabel(null)}}};im.src=u}).catch(()=>{})}
+function rowCovers(){PLS.forEach((_,i)=>coverUrl(i).then(u=>{if(!u)return;const a=pl2.querySelector(`[data-i="${i}"] .sp-a`);if(a){a.style.backgroundImage=`url("${u}")`;a.style.backgroundSize='cover'}}).catch(()=>{}))}
+window.__covReady=true;rowCovers();
 pl2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cur=cur===i?-1:i;window.SONG=cur;drawPl();
  if(cur<0){spEl.innerHTML='';recLabel(null);return}
- spEl.innerHTML=`<iframe title="Spotify player: ${esc(PLS[cur][0])}" src="https://open.spotify.com/embed/track/${SPID[cur]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="sp-open" href="https://open.spotify.com/track/${SPID[cur]}" target="_blank" rel="noopener">Open in Spotify ↗</a>`;songCover(cur)});
+ spEl.innerHTML=(CANEMBED?`<iframe title="Spotify player: ${esc(PLS[cur][0])}" src="https://open.spotify.com/embed/track/${SPID[cur]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><small class="sp-note">Plays a 30-second preview, or the whole song if you're signed in to Spotify.</small>`:'')+`<a class="sp-open" href="https://open.spotify.com/track/${SPID[cur]}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`;songCover(cur)});
 let ans=false,ansT=0,ansW=0,timers=[];const ansBtn=$('#answer'),hobEl=$('#hob');
 function setCall(on){ans=on;ansT=clock.elapsedTime;ansBtn.textContent=on?'Hang up':'Answer';ansBtn.classList.toggle('on',on);timers.forEach(clearTimeout);timers=[];hobEl.innerHTML='';
  if(on)HOB.forEach((h,i)=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className='pop';d.innerHTML=`<b>${esc(h[0])}</b><small>${esc(h[1])}</small>`;hobEl.appendChild(d)},400+i*550)))}
@@ -2558,7 +2589,7 @@ const pjCover=(p,big)=>{const c=p.cover;if(c&&c.img)return `<img loading="lazy" 
  return `<span class="pj-art" aria-hidden="true"><b>${esc(p.t)}</b><i></i><i></i><i></i></span>`};
 const pjLum=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)/255};
 /* (v107) all-projects page: one clean cover graphic per project */
-const PJCOVER={'eo-platform':'assets/img/covers/eo-platform.webp','arc':'assets/img/covers/arc.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/goal-digger/hero.svg','tinder-circles':'assets/img/circles/cover.webp'};
+const PJCOVER={'eo-platform':'assets/img/covers/eo-platform-cutout.webp','arc':'assets/img/covers/arc-screen.webp','rizz-and-fall':'assets/img/covers/rizz-and-fall.webp','goal-digger':'assets/img/goal-digger/hero.svg','tinder-circles':'assets/img/circles/cover-cutout.webp'};
 const pjPapers=p=>{let u=PJCOVER[p.id]||(FOLDPICS[p.id]||[])[0];if(!u&&p.cover)u=p.cover.img?RMI(p.cover.img,900):p.cover.poster;
  if(!u)return `<span class="pp pp-art" style="--r:-3deg;--x:12%"><b>${esc(p.t)}</b><i></i><i></i></span>`;
  return `<span class="pp pp-cover" style="--r:-2deg;--x:6%"><img loading="lazy" decoding="async" src="${u}" alt=""></span>`};
@@ -2706,7 +2737,7 @@ function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.ha
  const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCase();return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'Current obsessions'};
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'Current obsessions · press A'};
 function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;hitA='';while(o&&!o.userData.id){if(o.userData.act&&!hitA)hitA=o.userData.act;if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
@@ -3034,6 +3065,26 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 </script>
 <script src="assets/notebook/notebook.js" defer></script>
 <script src="assets/extras/extras.js" defer></script>
+<script>
+/* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
+(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf']]],
+ ['Open up',[['📓','Journal','nb:journal'],['🗓️','Photo calendar','nb:calendar'],['✅','Bucket list','nb:bucket'],['✈️','Trips','nb:trips'],['📖','Reading list','ubx:reading'],['🖨️','Resume','ubx:resume'],['🖊️','Sign the slate','ubx:slate'],['🎮','Current obsessions','ubx:obsessions']]],
+ ['Pages',[['🎞️','Films & plays page','films.html'],['💬','Rizz & Fall','projects/rizz-and-fall.html']]]];
+ const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
+ el.innerHTML=`<div class="mp-h"><b>More of me</b><button class="mp-x" aria-label="Close">×</button></div>`+G.map(([h,L])=>`<div class="mp-g"><p>${h}</p><div class="mp-l">${L.map(([i,t,v])=>v.startsWith('nb:')?`<button data-notebook="${v.slice(3)}"><i>${i}</i>${t}</button>`:v.startsWith('ubx:')?`<button data-ubx="${v.slice(4)}"><i>${i}</i>${t}</button>`:v.startsWith('#')?`<a href="${v}" data-mp-go><i>${i}</i>${t}</a>`:`<a href="${v}"><i>${i}</i>${t}</a>`).join('')}</div></div>`).join('');
+ document.body.appendChild(el);
+ const open=()=>{el.classList.add('on')},close=()=>el.classList.remove('on');window.UBMORE={open,close};
+ const isMore=a=>a&&/(^|#)s-film$/.test(a.getAttribute('href')||'')&&a.textContent.trim()==='More';
+ document.addEventListener('click',e=>{const a=e.target.closest('.navl a,.ct-menu a');
+  if(isMore(a)){e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll('nav.open').forEach(n=>n.classList.remove('open'));el.classList.contains('on')?close():open();return}
+  if(e.target.closest('.mp-x')){close();return}
+  const g=e.target.closest('[data-mp-go]');if(g){e.preventDefault();close();const h=g.getAttribute('href');const pg=document.getElementById('pgrid');pg&&pg.classList.remove('on');document.querySelectorAll('.ct.open').forEach(c=>c.classList.remove('open'));
+   if(location.hash!==h)location.hash=h;else window.dispatchEvent(new HashChangeEvent('hashchange'));return}
+  if(e.target.closest('#morepop [data-notebook],#morepop [data-ubx]')){setTimeout(close,0);return}
+  if(el.classList.contains('on')&&!el.contains(e.target))close()},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ if(location.hash==='#more'){history.replaceState(null,'','#s-film');setTimeout(open,900)}})();
+</script>
 </body>
 <!-- CHANGE HISTORY
   Unnati Bukhariya — portfolio (3D scroll room)
@@ -3383,5 +3434,12 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  Spotify's player and the song's cover on the label. Book spines for this year's reads, a reading list
                  with my Substack. Journal opens from a closed cover and flips. Printer with my resume. A film slate
                  visitors can sign with a black marker. Current obsessions lightbox. Retro yellow Y2K cursor.
+  2026-12-15 (v120): printer moved to the other side of the desk; floor-cactus pot no longer flickers; books on the shelf
+                 lit (glowing spines + a warm shelf light) so they read at night; "current obsessions" is now a retro
+                 handheld on the bed with its own Game Boy-style viewer; removed the wrong Substack link; songs show
+                 their Spotify cover art in the list and on the record, and the Spotify player (30-second preview)
+                 plays on the live site; "More" in every menu opens a pop-over with all the extra corners of the site;
+                 all-projects covers without backdrops: Events Platform as a desktop screen + phone, Arc as the live
+                 app's feed screen, Tinder Circles as just the three phones.
 -->
 </html>
