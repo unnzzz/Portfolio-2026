@@ -1,6 +1,7 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v154)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v155)
    Change history:
+   - 2026-12-16 (v155): 2027 and Goals read as a checklist again: ruled rows, empty tick boxes, running numbers.
    - 2026-12-16 (v154): bucket list redesigned (numbered 2027 list, colour-coded goal chips, postcard places) in
      Instrument Serif and Inter; nothing marked done; personal and childish items removed, two-in-one items split,
      everything reworded professionally.
@@ -195,9 +196,9 @@ function renderBucket(){const L=[...S.data.bucket].sort((a,b)=>(a.at||0)-(b.at||
  const nG=B.doing.groups.reduce((a,g)=>a+g[2].length,0),PC=['#e8574a','#3a6fd6','#2f8a57','#d07a12','#7a3fb5','#1d1b20'];
  body.innerHTML=`<div class="nb-hd"><div><h2>Bucket list</h2><p>Things I want to learn, make, do and see.</p></div>${S.owner?'<button class="nb-btn" data-newb>+ Add</button>':''}</div>
  <div class="bk-tabs">${[['explore','2027'],['doing',`Goals · ${nG}`],['places',`Places · ${B.places.items.length}`]].map(([k,l])=>`<button data-bk="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>
- <div class="bl2 bl2-${tab}">${tab==='explore'?`<h3>${B.explore.h}</h3><ol class="bl2-ex">${B.explore.items.map(([t,d],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</li>`).join('')}</ol>`
+ <div class="bl2 bl2-${tab}">${tab==='explore'?`<h3>${B.explore.h}</h3><ul class="cl" style="--c:#e8574a">${B.explore.items.map(([t,d],i)=>`<li><i></i><span class="n">${String(i+1).padStart(2,'0')}</span><span class="tx"><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span></li>`).join('')}</ul>`
   :tab==='places'?`<h3>${B.places.h}</h3><div class="bl2-pc">${B.places.items.map(([p,c],i)=>`<div class="pc" style="--c:${PC[i%PC.length]};--r:${((i*37)%7-3)*.6}deg"><i></i><b>${esc(p)}</b>${c?`<small>${esc(c)}</small>`:''}</div>`).join('')}</div>`
-  :`<h3>${B.doing.h}</h3><div class="bl2-gr">${B.doing.groups.map(([g,c,xs])=>`<section style="--c:${c}"><h4>${esc(g)} <em>${xs.length}</em></h4><div class="chips">${xs.map(t=>`<span>${esc(t)}</span>`).join('')}</div></section>`).join('')}</div>`}
+  :`<h3>${B.doing.h}</h3>${(()=>{let n=0;return B.doing.groups.map(([g,c,xs])=>`<section class="clg" style="--c:${c}"><h4>${esc(g)} <em>${xs.length}</em></h4><ul class="cl cl2">${xs.map(t=>`<li><i></i><span class="n">${String(++n).padStart(2,'0')}</span><span class="tx"><b>${esc(t)}</b></span></li>`).join('')}</ul></section>`).join('')})()}`}
   ${L.length&&tab==='doing'?`<section class="bl2-add"><h4>Added lately</h4>${L.map(b=>`<div class="bk-it${b.done?' done':''}"><span class="box" ${S.owner?`data-tog="${esc(b.id)}" role="checkbox" aria-checked="${!!b.done}" tabindex="0"`:''}></span><span class="t">${esc(b.t)}</span>${S.owner?`<button class="x" data-del="bucket/${esc(b.id)}">remove</button>`:''}</div>`).join('')}</section>`:''}</div>`}
 /* ---------- trips ---------- */
 const xy=(lat,lng)=>[(Number(lng)+180)/360*100,(90-Number(lat))/180*100];

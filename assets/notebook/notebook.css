@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v154)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v155)
    Change history:
+   - 2026-12-16 (v155): checklist rows for 2027 and Goals (.cl).
    - 2026-12-16 (v154): new bucket list design (.bl2-*), no handwriting fonts.
    - 2026-12-16 (v153): bucket list tabs, groups and two columns.
    - 2026-12-16 (v145): journal with thickness: back cover, page edge, strap over the edge, lock on the edge.
@@ -245,3 +246,17 @@
 #nb .pc small{display:block;margin-top:8px;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 #nb .bl2-add{margin-top:22px}
 @media(max-width:760px){#nb .bl2{padding:24px 18px}#nb .bl2-ex{grid-template-columns:1fr}#nb .bl2-pc{grid-template-columns:1fr 1fr}}
+
+/* (v155) a real bucket list: ruled rows, empty tick boxes, running numbers */
+#nb .bl2-explore,#nb .bl2-doing{background:#fbf8f1;border-left:0;position:relative;padding-left:86px}
+#nb .bl2-explore::before,#nb .bl2-doing::before{content:"";position:absolute;left:62px;top:0;bottom:0;width:2px;background:rgba(232,87,74,.45)}
+#nb .bl2-explore::after,#nb .bl2-doing::after{content:"";position:absolute;left:22px;top:40px;bottom:40px;width:16px;background:radial-gradient(circle,#2f3a5a 5px,transparent 6px) 0 0/16px 70px repeat-y}
+#nb .cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+#nb .cl li{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:13px 0 11px;cursor:default;border-bottom:1px solid rgba(58,111,214,.16)}
+#nb .cl li i{flex:none;width:20px;height:20px;margin-top:1px;border:2px solid #1d1b20;border-radius:5px;background:#fff;transition:background .2s,transform .2s}
+#nb .cl li:hover i{background:color-mix(in srgb,var(--c) 22%,#fff);transform:rotate(-6deg)}
+#nb .cl .n{flex:none;width:24px;font:600 12px/22px Inter,sans-serif;color:var(--c)}
+#nb .cl .tx b{display:block;font:500 16.5px/22px Inter,sans-serif}#nb .cl .tx small{display:block;font:400 13.5px/1.4 Inter,sans-serif;color:#6c6670;margin-top:2px}
+#nb .clg{margin-top:10px}#nb .clg h4{margin:18px 0 4px;font:400 30px/48px 'Instrument Serif',Georgia,serif;color:var(--c)}
+#nb .clg h4 em{font:600 12px/1 Inter,sans-serif;font-style:normal;vertical-align:middle;margin-left:6px;padding:4px 8px;border-radius:999px;background:var(--c);color:#fff}
+@media(max-width:760px){#nb .cl{grid-template-columns:1fr}#nb .bl2-explore,#nb .bl2-doing{padding-left:58px}#nb .bl2-explore::before,#nb .bl2-doing::before{left:40px}#nb .bl2-explore::after,#nb .bl2-doing::after{left:10px}}
