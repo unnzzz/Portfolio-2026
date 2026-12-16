@@ -143,6 +143,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v120 | Printer moved; cactus flicker fixed; books lit at night; obsessions as a retro handheld; Substack link removed; Spotify covers + preview player; "More" pop-over menu; backdrop-free covers for Events Platform, Arc and Tinder Circles |
 | 2026-12-15 | v121 | Handheld moved to the record cabinet; printer and handheld scroll stops; LinkedIn + email on the last stop; phone stills for new stops |
 | 2026-12-15 | v122 | Live features (Supabase): visit counts, contact form to email, shared slate signatures, ideas + votes, whiteboard doodles; owner dashboard admin.html; resume stop moved to the end |
+| 2026-12-15 | v123 | Rolling whiteboard in the room (click to doodle); gameboy obsessions runner game + paragraph |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

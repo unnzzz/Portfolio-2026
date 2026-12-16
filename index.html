@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v122)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v123)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -435,7 +435,7 @@ html.inroom #cur{mix-blend-mode:difference;background:#fff}html.inroom #ring{opa
  </div></section>
 
  <section class="st" data-stop="obsessions" id="s-obsessions"><div class="card">
-  <p class="k">Right now</p><h2>Current obsessions</h2><p>The handheld next to my record player keeps track of what I can't stop watching, listening to, reading, eating, making and wearing.</p><button class="btn" data-ubx="obsessions">Press A ▶</button>
+  <p class="k">Right now</p><h2>Current obsessions</h2><p>The gameboy by my record player has a little runner game. Jump the bugs and catch the icons to find out what I can't stop listening to, reading, watching and making.</p><button class="btn" data-ubx="obsessions">Press A ▶</button>
  </div></section>
 
  <section class="st" data-stop="games" id="s-games"><div class="card">
@@ -2193,7 +2193,7 @@ relocate(H.hobbies,[-.62,1.46,-3.72],[-3.0,.8,2.85],.9,[.45,.6,1]);
  const dp=grp(gb,-.08,-.11,.036);B(dp,.09,.03,.02,dk,0,0,0,.004).userData.act='obsessions';B(dp,.03,.09,.02,dk,0,0,0,.004).userData.act='obsessions';
  [[.06,-.1,'#d6247a'],[.11,-.07,'#d6247a']].forEach(([x,y,c])=>{const b=C(gb,.024,.024,.02,c,x,y,.04);b.rotation.x=Math.PI/2;b.userData.act='obsessions'});
  [-.03,.03].forEach(x=>{const b=B(gb,.04,.012,.01,'#8a849c',x,-.19,.037,.004);b.rotation.z=-.5;b.userData.act='obsessions'});
- const W=['WATCHING','LISTENING','READING','EATING','MAKING','WEARING'];let k=0,f=0;
+ const W=['LISTENING','READING','WATCHING','MAKING'];let k=0,f=0;
  const draw=()=>{const x=ST.userData.x,w=ST.userData.w,h=ST.userData.h;x.fillStyle='#9bbc0f';x.fillRect(0,0,w,h);x.fillStyle='#0f380f';x.font='bold 15px monospace';x.textAlign='center';x.fillText('NOW OBSESSED',w/2,26);
   x.fillStyle='#306230';x.fillRect(14,36,w-28,2);x.fillStyle='#0f380f';x.font='bold 20px monospace';x.fillText(W[k],w/2,80);x.font='13px monospace';x.fillText('coming soon',w/2,104);
   if(f%2){x.fillText('PRESS A ▶',w/2,140)}ST.needsUpdate=true;f++;if(f%6===0)k=(k+1)%W.length};draw();setInterval(draw,600)}
@@ -2232,7 +2232,7 @@ hotspot('lamp','Desk lamp · click to switch',[0,.3,1],g=>{const m=new THREE.Mes
 
 /* hydroponic idea tower: every pod is an idea */
 const MYIDEAS=[{id:'u1',t:'Visual research on Gen Z slang',by:'Unnati'},{id:'u2',t:'How the national mood shows up at the box office',by:'Unnati'},{id:'u3',t:'What changes in job posts after political news',by:'Unnati'},{id:'u4',t:'Rerouted: finding good stops on the way',by:'Unnati'},{id:'u5',t:'This portfolio room',by:'Unnati'}];
-let TOWERL=null;const TW=new THREE.Vector3(3.75,0,.7);const PODS=[];let towerG;
+const WBP=[2.35,2.75,.55];let TOWERL=null;const TW=new THREE.Vector3(3.75,0,.7);const PODS=[];let towerG;
 const podPos=i=>{const a=i*2.39996,y=.78+i*.12;return [Math.cos(a)*.17,y,Math.sin(a)*.17,a]};
 hotspot('garden','Idea tower · plant an idea',[-.5,.5,1],g=>{towerG=grp(g,TW.x,0,TW.z);const t=towerG;
  C(t,.46,.5,.14,'#ffffff',0,.07,0);C(t,.42,.42,.36,'#1f5cff',0,.32,0);C(t,.44,.44,.04,'#ffffff',0,.5,0);
@@ -2314,6 +2314,20 @@ plant(room,2.1,2.74,-4.78,.45,false,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,fa
 window.__lp&&__lp(.65);await new Promise(r=>setTimeout(r,0));
 /* ---------- character: you (original chunky cartoon style: big round head, big eyes, round glasses) ---------- */
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
+/* (v123) a rolling whiteboard on the floor: click it to leave a doodle (it has no stop in the scroll tour) */
+hotspot('whiteboard','Whiteboard · leave a doodle',[.5,.35,1],g=>{const wb=grp(g,WBP[0],0,WBP[1],WBP[2]);const al='#c9cbd1',act=o=>{o.userData.act='whiteboard';return o};
+ [-.78,.78].forEach(x=>{act(B(wb,.05,1.95,.05,al,x,.98,0,.01,SILVER));act(B(wb,.06,.04,.5,al,x,.05,0,.01,SILVER));[-.2,.2].forEach(z=>act(S(wb,.035,'#1f1d22',x,.035,z)))});
+ act(B(wb,1.62,1.02,.05,'#e9ebef',0,1.42,0,.02,SILVER));
+ const WT=tex(640,400,(x,w,h)=>{x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';
+  x.strokeStyle='#1f5cff';x.lineWidth=5;x.font='italic 600 46px "Comic Sans MS","Marker Felt",cursive';x.fillStyle='#1f5cff';x.textAlign='center';x.fillText('leave a doodle!',w/2,70);
+  x.strokeStyle='#e0342b';x.beginPath();x.moveTo(170,86);x.quadraticCurveTo(320,104,470,86);x.stroke();
+  x.strokeStyle='#141418';x.lineWidth=4;x.beginPath();x.arc(140,220,52,0,7);x.stroke();x.beginPath();x.arc(122,206,5,0,7);x.arc(158,206,5,0,7);x.fill();x.beginPath();x.arc(140,226,26,.2,Math.PI-.2);x.stroke();
+  x.strokeStyle='#1a9a52';x.beginPath();x.moveTo(300,290);for(let i=0;i<6;i++)x.lineTo(300+i*40+20,i%2?250:330);x.stroke();
+  x.fillStyle='#f2a20c';x.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?22:50;x.lineTo(520+Math.cos(a)*r,210+Math.sin(a)*r)}x.closePath();x.fill();
+  x.fillStyle='#c043c9';x.font='600 26px "Comic Sans MS",cursive';x.fillText('♡ your name here',w/2,370)});
+ A.wbTex=WT;{const bm=act(pl(wb,1.54,.94,WT,0,1.42,.027));bm.material.emissive=new THREE.Color('#ffffff');bm.material.emissiveMap=WT;bm.material.emissiveIntensity=.35}
+ act(B(wb,1.3,.035,.1,al,0,.88,.06,.01,SILVER));['#141418','#e0342b','#1f5cff'].forEach((c,i)=>{const m=act(C(wb,.016,.016,.16,c,-.3+i*.12,.915,.07,{},10));m.rotation.z=Math.PI/2});
+},3.2);
 hotspot('hero','You',[.7,.35,1],g=>g.add(ch),4.4);
 /* (v41) soft warm spotlight that follows her at night so she isn't lost in the dark */
 {const L=new THREE.SpotLight('#fff3e8',0,7,.36,.8,1);L.castShadow=false;scene.add(L);scene.add(L.target);window.__projL=L}
@@ -2758,7 +2772,7 @@ function closeCase(){if(window.__csGrid||CSFROM==='#s-projects-all'){location.ha
  const y=window.__csY;history.pushState(null,'',location.pathname+location.search);route();if(typeof y==='number')requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}
 caseEl.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeCase();return}const n=e.target.closest('[data-go]');if(n)openCase(n.dataset.go)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caseEl.classList.contains('open')&&!LB.classList.contains('on'))closeCase()});
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'Current obsessions · press A'};
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=$('#tip');let hover=null,mx=0,my=0,hitF=-1,hitP=-1,hitC=-1,hitA='';const ACTL={journal:'Open my journal',reading:'Reading list',slate:'Sign the slate',resume:'Print my resume',obsessions:'Current obsessions · press A',whiteboard:'Leave a doodle on my whiteboard'};
 function pick(e){ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(hot,true)[0];let o=h&&h.object;hitF=-1;hitP=-1;hitC=-1;hitA='';while(o&&!o.userData.id){if(o.userData.act&&!hitA)hitA=o.userData.act;if(o.userData.ci!==undefined&&hitC<0)hitC=o.userData.ci;if(o.userData.fi!==undefined&&hitF<0)hitF=o.userData.fi;if(o.userData.pi!==undefined&&hitP<0)hitP=o.userData.pi;o=o.parent}return o||null}
 const glow=(g,on)=>g&&!['hero','movies','photos'].includes(g.userData.id)&&g.traverse(m=>{const M=m.material;if(M&&M.emissive){if(M.userData.e0===undefined)M.userData.e0=M.emissive.getHex();M.emissive.setHex(on?0x262626:M.userData.e0)}});
 let drag=null,dragged=false,yawT=0,pitchT=0,yawC=0,pitchC=0,ZT=1,ZC=1;const PANT=new THREE.Vector3(),PANC=new THREE.Vector3();const cnv=renderer.domElement;cnv.style.cursor='grab';
@@ -3088,7 +3102,7 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
 <script src="assets/extras/extras.js" defer></script>
 <script>
 /* (v120) the "More" menu: every miscellaneous thing on the portfolio in one place */
-(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf'],['🖨️','The printer','#s-printer'],['🎮','The handheld','#s-obsessions'],['👋','Contact me','#s-outro']]],
+(()=>{const G=[['In the room',[['🎬','Films & stage','#s-film'],['📽️','Movies I love','#s-movies'],['🎧','Music','#s-music'],['🕹️','Arcade games','#s-games'],['🌱','Idea tower','#s-garden'],['📞','Hobbies','#s-hobbies'],['📷','Photos','#s-photos'],['📚','The bookshelf','#s-shelf'],['🖨️','The printer','#s-printer'],['🎮','The gameboy','#s-obsessions'],['👋','Contact me','#s-outro']]],
  ['Open up',[['📓','Journal','nb:journal'],['🗓️','Photo calendar','nb:calendar'],['✅','Bucket list','nb:bucket'],['✈️','Trips','nb:trips'],['📖','Reading list','ubx:reading'],['🖨️','Resume','ubx:resume'],['🖊️','Sign the slate','ubx:slate'],['✏️','Whiteboard','ubx:whiteboard'],['🎮','Current obsessions','ubx:obsessions']]],
  ['Pages',[['🎞️','Films & plays page','films.html'],['💬','Rizz & Fall','projects/rizz-and-fall.html']]]];
  const el=document.createElement('div');el.id='morepop';el.setAttribute('role','dialog');el.setAttribute('aria-label','More');
@@ -3469,5 +3483,8 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  last stop that emails Unnati (FormSubmit) and saves the message, slate signatures and whiteboard doodles
                  everyone can see, ideas and votes shared between visitors; owner dashboard at admin.html; new shared
                  whiteboard (More menu and the last stop); the resume stop moved to the end, just before "Say hello".
+  2026-12-15 (v123): a rolling whiteboard on the floor (click it to leave a doodle; not a scroll stop); current
+                 obsessions is now a pixel runner game on the gameboy with a short paragraph and list of obsessions;
+                 no brand name on the handheld.
 -->
 </html>

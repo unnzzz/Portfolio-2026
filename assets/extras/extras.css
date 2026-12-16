@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
    Change history:
+   - 2026-12-15 (v123): Styles for the gameboy runner and the obsessions list.
    - 2026-12-15 (v122): Styles for signing the slate, the shared whiteboard and the walls of signatures and doodles.
    - 2026-12-15 (v119): Created, in the portfolio's cream, grid-paper style. */
 #ubx{position:fixed;inset:0;z-index:1200;display:none;overflow:auto;background-color:#fbfaf7;background-image:linear-gradient(rgba(29,27,32,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,27,32,.06) 1px,transparent 1px);background-size:34px 34px;color:#1d1b20;font:400 16px/1.55 'Instrument Sans',Inter,system-ui,sans-serif}
@@ -80,3 +81,10 @@
 #ubx .wb-w.on,#ubx .wb-e.on{border-color:#141418;background:#ffd84d}
 #ubx .wb-e{font:inherit;font-size:12.5px;color:#141418;border:1.5px solid #c9ccd3;background:#fff;border-radius:8px;padding:6px 10px}
 #ubx .wb-sep{width:1px;height:22px;background:#c9ccd3;margin:0 4px}
+
+/* (v123) the gameboy runner: crisp pixels, a line for what you just caught, and the list of obsessions */
+#ubx canvas.gbx-lcd{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;cursor:pointer}
+#ubx .gbx-found{min-height:2.6em;margin:14px 2px 16px;font:500 13px/1.35 ui-monospace,Menlo,monospace;color:#3a3550}
+#ubx .gbx-list{list-style:none;padding:0;margin:22px auto 0;max-width:520px;display:grid;gap:8px}
+#ubx .gbx-list li{display:flex;gap:10px;align-items:baseline;background:#fff;border:2px solid #141418;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #141418;opacity:.55}
+#ubx .gbx-list li.on{opacity:1}#ubx .gbx-list b{min-width:96px}#ubx .gbx-list span{font-size:14px}

@@ -2,6 +2,8 @@
    current obsessions.
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v120)
    Change history:
+   - 2026-12-15 (v123): Current obsessions is now a little pixel runner on the gameboy: jump the bugs, catch the icons,
+                        each one shows an obsession; a short paragraph lists them all. No brand name on the handheld.
    - 2026-12-15 (v122): Signing the slate now saves your signature (with your name) for everyone to see on the live site;
                         new shared whiteboard where visitors leave doodles.
    - 2026-12-15 (v120): Removed the Substack link (it wasn't mine) until the right one is added.
@@ -13,7 +15,12 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BOOKS=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unlocking the Moon',''],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
 const SUBSTACK=null;/* (v120) the earlier link wasn't Unnati's; add hers here as {name,url,blurb} */
-const OBS=[['Watching','✦'],['Listening to','♫'],['Reading','❦'],['Eating','✿'],['Making','✎'],['Wearing','☾']];
+/* (v123) Unnati's current obsessions: [category, what, icon used in the game] */
+const OBS=[['Listening to','Glory Box by Portishead and Blackest Eyes by Porcupine Tree, on repeat','note'],
+ ['Reading','The Secret History by Donna Tartt','book'],
+ ['Watching','Mulholland Drive and Fleabag, again','film'],
+ ['Making','this little room you\'re walking around in','pen']];
+const OBS_PARA='Right now I can\'t stop playing Glory Box and Blackest Eyes, I\'m deep in The Secret History, I keep rewatching Mulholland Drive and Fleabag, and I spend my evenings building this little room.';
 window.UBX_BOOKS=BOOKS;
 const ov=document.createElement('div');ov.id='ubx';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);
 let mode='';
@@ -37,14 +44,46 @@ const VIEWS={
   <canvas id="wbCanvas" width="1400" height="800" aria-label="Whiteboard drawing area"></canvas></div>
   <div class="rs-act sl-sign"><input id="wbName" maxlength="60" placeholder="Your name" aria-label="Your name"><button class="ubx-btn" id="wbSend">Pin it to the whiteboard</button></div><p class="lv-note" id="wbNote" aria-live="polite"></p>
   <h3 class="lv-h">Pinned doodles</h3><div class="lv-wall wide" id="wbWall"><p class="lv-empty">No doodles yet. Yours could be first.</p></div>`,
- obsessions:()=>`<div class="ubx-hd"><p class="ubx-k">Right now</p><h2>Current obsessions</h2><p class="ubx-sub">Use the arrows or A / B to flip through what I can’t stop thinking about.</p></div>
-  <div class="gbx"><div class="gbx-screen"><div class="gbx-lcd" id="gbLcd"></div><span class="gbx-bat">● BATTERY</span></div><div class="gbx-brand">unnati<i>BOY</i></div>
-  <div class="gbx-ctl"><div class="gbx-pad"><button data-gb="-1" aria-label="Previous">◀</button><button data-gb="1" aria-label="Next">▶</button></div><div class="gbx-ab"><button data-gb="-1" aria-label="B, previous">B</button><button data-gb="1" aria-label="A, next">A</button></div></div>
-  <div class="gbx-ss"><span>SELECT</span><span>START</span></div></div>`
+ obsessions:()=>`<div class="ubx-hd"><p class="ubx-k">Right now</p><h2>Current obsessions</h2><p class="ubx-sub">${esc(OBS_PARA)}</p></div>
+  <div class="gbx"><div class="gbx-screen"><canvas class="gbx-lcd" id="gbCv" width="160" height="144" aria-label="Pixel runner game: press A or tap to jump and catch the icons"></canvas><span class="gbx-bat">● POWER</span></div>
+  <div class="gbx-found" id="gbFound" aria-live="polite">Press A to start. Jump the bugs, catch the icons.</div>
+  <div class="gbx-ctl"><div class="gbx-pad"><button data-gb="up" aria-label="Jump">▲</button></div><div class="gbx-ab"><button data-gb="b" aria-label="B, restart">B</button><button data-gb="a" aria-label="A, jump">A</button></div></div>
+  <div class="gbx-ss"><span>SELECT</span><span>START</span></div></div>
+  <ul class="gbx-list" id="gbList">${OBS.map(([c,w],i)=>`<li data-i="${i}"><b>${esc(c)}</b><span>???</span></li>`).join('')}</ul>`
 };
-const AFTER={obsessions(){let k=0;const L=document.getElementById('gbLcd');const show=()=>{const [t,g]=OBS[k];L.innerHTML=`<div class="gbx-top">NOW OBSESSED ${k+1}/${OBS.length}</div><div class="gbx-ic">${g}</div><div class="gbx-t">${esc(t.toUpperCase())}</div><div class="gbx-s">coming soon</div><div class="gbx-dots">${OBS.map((_,i)=>i===k?'■':'□').join(' ')}</div>`};show();
- ov.querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>{k=(k+(+b.dataset.gb)+OBS.length)%OBS.length;show()});
- ov.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='a'){k=(k+1)%OBS.length;show()}if(e.key==='ArrowLeft'||e.key==='b'){k=(k-1+OBS.length)%OBS.length;show()}}},
+const AFTER={obsessions(){
+ /* a tiny dino-style runner on a 160x144 green screen */
+ const cv=document.getElementById('gbCv'),x=cv.getContext('2d'),F=document.getElementById('gbFound'),LI=[...document.querySelectorAll('#gbList li')];
+ const P=['#0f380f','#306230','#8bac0f','#9bbc0f'],W=160,GY=128;
+ const spr=(rows,px,py,c,k=2)=>{x.fillStyle=c;px=Math.round(px);py=Math.round(py);rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.')x.fillRect(px+i*k,py+j*k,k,k)})};
+ const GIRL=[['..####..','.######.','.##..##.','.#.##.#.','..####..','.######.','#.####.#','..####..','..#..#..','.##..##.'],['..####..','.######.','.##..##.','.#.##.#.','..####..','.######.','#.####.#','..####..','..#..#..','..#..##.']];
+ const BUG=['..#..#..','...##...','.######.','########','#.####.#','.######.','.#.##.#.','#......#'];
+ const ICON={note:['...###','...#.#','...#..','...#..','.###..','####..','.##...'],book:['.#####.','#.....#','#.###.#','#.....#','#.###.#','#.....#','.#####.'],film:['#.#.#.#','#######','#.....#','#.....#','#.....#','#######','#.#.#.#'],pen:['.....##','....###','...###.','..###..','.###...','##.....','#......']};
+ let st='idle',y=0,vy=0,t=0,spd=1.6,obs=[],items=[],score=0,got=new Set(JSON.parse(localStorage.getItem('ub-obs-got')||'[]')),nextO=60,nextI=110,flash=0,raf=0,msg='';
+ const mark=()=>LI.forEach((l,i)=>{if(got.has(i)){l.classList.add('on');l.querySelector('span').textContent=OBS[i][1]}});mark();
+ const reset=()=>{y=0;vy=0;t=0;spd=1.6;obs=[];items=[];score=0;nextO=70;nextI=100;st='run';F.textContent='Go! Jump with A, ▲, space or a tap.'};
+ const jump=()=>{if(st!=='run'){reset();return}if(y===0)vy=3.3};
+ const draw=()=>{x.fillStyle=P[3];x.fillRect(0,0,W,144);
+  x.fillStyle=P[1];x.fillRect(0,GY,W,2);for(let i=0;i<W;i+=11)x.fillRect(((i-(t*spd))%W+W)%W,GY+5+(i%4),3,2);
+  spr(GIRL[(st==='run'&&y===0)?((t>>3)&1):0],16,GY-20-y,P[0]);
+  obs.forEach(o=>spr(BUG,o.x,GY-16,P[0]));items.forEach(o=>spr(ICON[OBS[o.k][2]],o.x,o.y,P[1]));
+  x.fillStyle=P[0];x.font='8px monospace';x.textAlign='right';x.fillText(String(Math.floor(score/4)).padStart(4,'0'),W-4,10);x.textAlign='left';x.fillText(`${got.size}/${OBS.length}`,4,10);
+  if(flash>0){x.fillStyle=P[2];x.fillRect(8,24,W-16,26);x.fillStyle=P[0];x.textAlign='center';x.font='bold 9px monospace';x.fillText(msg.toUpperCase(),W/2,40);flash--}
+  if(st!=='run'){x.fillStyle=P[2];x.fillRect(20,52,W-40,40);x.fillStyle=P[0];x.textAlign='center';x.font='bold 10px monospace';x.fillText(st==='idle'?'OBSESSION RUN':'GAME OVER',W/2,68);x.font='8px monospace';x.fillText('PRESS A',W/2,82)}};
+ let last=performance.now(),acc=0;const tick=()=>{raf=requestAnimationFrame(tick);if(!document.getElementById('gbCv'))return cancelAnimationFrame(raf);
+  const now=performance.now();acc=Math.min(acc+now-last,200);last=now;while(acc>=16.7){acc-=16.7;step()}draw()};
+ const step=()=>{
+  if(st==='run'){t++;score++;spd=1.6+Math.min(1.6,t/900);
+   if(y>0||vy>0){y+=vy;vy-=.18;if(y<=0){y=0;vy=0}}
+   if(--nextO<=0){obs.push({x:W+4});nextO=80+Math.random()*80}
+   if(--nextI<=0){const left=OBS.map((_,i)=>i).filter(i=>!got.has(i)),pool=left.length?left:OBS.map((_,i)=>i);items.push({x:W+4,y:GY-62+Math.random()*20,k:pool[Math.floor(Math.random()*pool.length)]});nextI=140+Math.random()*120}
+   obs.forEach(o=>o.x-=spd);items.forEach(o=>o.x-=spd);obs=obs.filter(o=>o.x>-10);
+   const top=GY-20-y;for(const o of obs)if(o.x+2<32&&o.x+14>20&&top+18>GY-12){st='over';F.textContent=`Ouch, a bug! Score ${Math.floor(score/4)}. Press A to run again.`}
+   items=items.filter(o=>{if(o.x<32&&o.x+14>16&&o.y<top+20&&o.y+14>top){const [c,w]=OBS[o.k];got.add(o.k);try{localStorage.setItem('ub-obs-got',JSON.stringify([...got]))}catch(e){}mark();msg=c;flash=70;score+=200;F.innerHTML=`<b>${esc(c)}:</b> ${esc(w)}`;return false}return o.x>-10})}};
+ const key=e=>{if(!document.getElementById('gbCv')){removeEventListener('keydown',key);return}if([' ','ArrowUp','a','A','Enter'].includes(e.key)){e.preventDefault();jump()}if(e.key==='b'||e.key==='B'){st='idle';F.textContent='Press A to start.'}};
+ addEventListener('keydown',key);cv.addEventListener('pointerdown',jump);
+ ov.querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>{if(b.dataset.gb==='b'){st='idle';F.textContent='Press A to start.'}else jump()});
+ tick()},
  slate(){const c=document.getElementById('slCanvas'),x=c.getContext('2d');let draw=false,last=null,take=1;
  try{const d=localStorage.getItem('ubxSlate');if(d){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=d}}catch(e){}
  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
