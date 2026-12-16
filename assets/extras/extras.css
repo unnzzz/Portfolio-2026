@@ -1,6 +1,7 @@
 /* Room extras overlays (reading list, resume, slate, obsessions).
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-15 (v122)
    Change history:
+   - 2026-12-15 (v128): Pink gameboy and the obsessions list with fun facts.
    - 2026-12-15 (v123): Styles for the gameboy runner and the obsessions list.
    - 2026-12-15 (v122): Styles for signing the slate, the shared whiteboard and the walls of signatures and doodles.
    - 2026-12-15 (v119): Created, in the portfolio's cream, grid-paper style. */
@@ -88,3 +89,14 @@
 #ubx .gbx-list{list-style:none;padding:0;margin:22px auto 0;max-width:520px;display:grid;gap:8px}
 #ubx .gbx-list li{display:flex;gap:10px;align-items:baseline;background:#fff;border:2px solid #141418;border-radius:10px;padding:8px 12px;box-shadow:3px 3px 0 #141418;opacity:.55}
 #ubx .gbx-list li.on{opacity:1}#ubx .gbx-list b{min-width:96px}#ubx .gbx-list span{font-size:14px}
+
+/* (v128) the gameboy is pink; obsessions list shows why and an unlockable fun fact */
+#ubx .gbx{background:#ff9ec7;box-shadow:inset -6px -8px 0 rgba(120,20,70,.14),0 30px 60px -20px rgba(120,20,70,.45)}
+#ubx .gbx-screen{background:#4a2e48}#ubx .gbx-bat{color:#ffd1e5}
+#ubx .gbx-pad button{background:#4a2440;color:#ffd1e5}#ubx .gbx-ab button{background:#c2185b}
+#ubx .gbx-ss{color:#a83f6c}#ubx .gbx-ss span:before{background:#d0698f}
+#ubx .gbx-found{color:#4a2440}
+#ubx .gbx-list{max-width:640px}#ubx .gbx-list li{display:grid;grid-template-columns:1fr;gap:3px;opacity:1}
+#ubx .gbx-list li b{font-size:15px}#ubx .gbx-list li span{font-size:14px}
+#ubx .gbx-list li em{font-style:normal;font-size:13px;color:#7a7385}
+#ubx .gbx-list li.on{background:#fff4f9}#ubx .gbx-list li.on em{color:#4a2440}
