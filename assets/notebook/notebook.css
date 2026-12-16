@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
    Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v138)
    Change history:
+   - 2026-12-16 (v138): calendar photos are not clickable.
    - 2026-12-15: Created (flip-through journal with photos, photo-a-day calendar, bucket list, trips map). */
 #nb{position:fixed;inset:0;z-index:46;display:none;background:#2f3a5a;color:#2a2522;overflow:auto;font-family:Inter,system-ui,sans-serif}
 #nb.open{display:block;animation:nbIn .45s cubic-bezier(.2,.8,.2,1)}
