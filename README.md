@@ -145,6 +145,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-15 | v122 | Live features (Supabase): visit counts, contact form to email, shared slate signatures, ideas + votes, whiteboard doodles; owner dashboard admin.html; resume stop moved to the end |
 | 2026-12-15 | v123 | Rolling whiteboard in the room (click to doodle); gameboy obsessions runner game + paragraph |
 | 2026-12-15 | v124 | Whiteboard on the wall under the star, showing pinned doodles; Goal-Digger pictures hosted locally; Arc panels readable at night; Arc onboarding cover |
+| 2026-12-15 | v125 | Whiteboard moved left of the pink star, above the polaroids and calendar |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

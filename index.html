@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v124)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-15 (v125)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2316,9 +2316,9 @@ plant(room,2.1,2.74,-4.78,.45,false,'#ffbf1f');plant(room,-4.55,2.25,-1.55,.6,fa
 window.__lp&&__lp(.65);await new Promise(r=>setTimeout(r,0));
 /* ---------- character: you (original chunky cartoon style: big round head, big eyes, round glasses) ---------- */
 const ch=new THREE.Group();ch.position.set(0,0,.75);ch.rotation.y=Math.PI/4;
-/* (v124) a whiteboard on the wall by the bed, under the pink star and next to the calendar. It shows the latest
+/* (v124) a whiteboard on the wall by the bed, left of the pink star, above the polaroids and the calendar. It shows the latest
    doodles visitors pinned (live site) and opens the whiteboard when clicked. No stop in the scroll tour. */
-hotspot('whiteboard','Whiteboard · leave a doodle',[1,.15,0],g=>{const wb=grp(g,-4.84,3.12,1.6,Math.PI/2);const al='#c9cbd1',act=o=>{o.userData.act='whiteboard';return o};
+hotspot('whiteboard','Whiteboard · leave a doodle',[1,.15,0],g=>{const wb=grp(g,-4.84,3.72,4.12,Math.PI/2);wb.scale.setScalar(.86);const al='#c9cbd1',act=o=>{o.userData.act='whiteboard';return o};
  act(B(wb,1.5,.98,.05,'#e9ebef',0,0,0,.02,SILVER));
  const draw0=(x,w,h)=>{x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';x.fillStyle='#1f5cff';x.textAlign='center';x.font='italic 600 44px "Comic Sans MS","Marker Felt",cursive';x.fillText('leave a doodle!',w/2,64);
   x.strokeStyle='#e0342b';x.lineWidth=5;x.beginPath();x.moveTo(170,80);x.quadraticCurveTo(320,98,470,80);x.stroke();
@@ -3500,5 +3500,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
                  the latest pinned doodles; Goal-Digger's pictures are now hosted with the site (they came from the old
                  portfolio's image host, which the Claude version can't reach), sticky-note photos turned upright; the
                  Arc redesign panels keep dark text at night; Arc's all-projects cover is the onboarding screen.
+  2026-12-15 (v125): whiteboard moved to the empty wall left of the pink star, above the polaroids and the calendar.
 -->
 </html>
