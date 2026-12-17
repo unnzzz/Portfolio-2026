@@ -1,6 +1,7 @@
 /* Notebook: journal, photo calendar, bucket list and trips map
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v164)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v166)
    Change history:
+   - 2026-12-16 (v166): calendar video squares.
    - 2026-12-16 (v164): phones: top bar on one line, no sideways drift.
    - 2026-12-16 (v156): ticked style for done goals.
    - 2026-12-16 (v155): checklist rows for 2027 and Goals (.cl).
@@ -172,7 +173,7 @@
 #nb .sb-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1.5px solid #1d1b20;border-left:1.5px solid #1d1b20}
 #nb .sb-d{position:relative;aspect-ratio:1;border-right:1.5px solid #1d1b20;border-bottom:1.5px solid #1d1b20}
 #nb .sb-d.out{background:transparent}
-#nb .sb-d.ph{overflow:hidden}#nb .sb-d.ph img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover}
+#nb .sb-d.ph{overflow:hidden}#nb .sb-d.ph video,.sb-d.ph img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover}
 #nb .sb-d b{position:absolute;left:5px;top:4px;z-index:2;font:500 12px/1 Inter,sans-serif;color:#1d1b20}
 #nb .sb-d.ph b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #nb .sb-stk{position:absolute;left:50%;top:54%;width:100%;max-height:100%;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 4px 5px rgba(0,0,0,.25));z-index:3;pointer-events:none}
@@ -277,3 +278,6 @@
  .nb-tabs::-webkit-scrollbar{display:none}
  .nb-tabs button{flex:none;padding:0 10px!important;font-size:13px!important}
 }
+
+/* (v166) calendar video days fill their square like photos */
+.sb-d.ph video{object-fit:cover;background:#ddd}

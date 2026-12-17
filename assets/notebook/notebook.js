@@ -1,6 +1,7 @@
 /* Notebook: journal (flip-through book with photos), photo-a-day calendar, bucket list and trips map.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v156)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v166)
    Change history:
+   - 2026-12-16 (v166): calendar: every photo day has its own picture, November and December never share one (month photos on their real dates, the rest from the whole camera roll); a few days are short silent video loops.
    - 2026-12-16 (v156): ticked: Write and direct my own short films, Act in a film, Learn tattoo art, Psychology, Zip line, See the
      northern lights, Volunteer with an NGO, Donate books and toys.
    - 2026-12-16 (v155): 2027 and Goals read as a checklist again: ruled rows, empty tick boxes, running numbers.
@@ -126,7 +127,7 @@ function dayPhotos(){const map={};entries().forEach(e=>{const P=pics(e);if(P.len
 const pad=n=>String(n).padStart(2,'0');
 /* (v135) recap months: photos from Unnati's camera roll placed on the day they were taken, some cut out as stickers,
    some as plain photo squares, with little shapes on the empty days (assets/places/places.json → days) */
-let RECAP=null,A2=[];fetch('assets/places/places.json').then(r=>r.json()).then(j=>{RECAP=j.days||{};const a=(j.places||[]).find(p=>p.id==='a2');A2=a?a.items.filter(i=>!i[1]).map(i=>i[0]):[];if(S.tab==='calendar')render()}).catch(()=>{RECAP={}});
+let RECAP=null,A2=[],ALLPH=[];fetch('assets/places/places.json').then(r=>r.json()).then(j=>{RECAP=j.days||{};ALLPH=(j.places||[]).flatMap(p=>p.items.map(i=>({id:i[0],v:!!i[1],d:i[2]||''})));const a=(j.places||[]).find(p=>p.id==='a2');A2=a?a.items.filter(i=>!i[1]).map(i=>i[0]):[];if(S.tab==='calendar')render()}).catch(()=>{RECAP={}});
 const DECO=['<svg viewBox="0 0 40 40"><path d="M20 2l4 13 14-1-11 8 6 13-13-8-13 8 6-13L2 14l14 1z" fill="#8fb4ec"/></svg>','<svg viewBox="0 0 40 40"><g fill="#a3171c">'+[0,45,90,135].map(a=>`<ellipse cx="20" cy="20" rx="5" ry="17" transform="rotate(${a} 20 20)"/>`).join('')+'</g></svg>','<svg viewBox="0 0 40 40"><path d="M2 20a18 18 0 0 1 36 0z" fill="#a3171c"/><path d="M2 22a18 18 0 0 0 36 0z" fill="#8fb4ec"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20 12-2 18-8 20-20z" fill="#8fb4ec"/></svg>'];
 function recapMonth(y,m){if(!RECAP)return null;const pre=`${y}-${pad(m+1)}`;const ks=Object.keys(RECAP).filter(k=>k.startsWith(pre));return ks.length?ks:null}
 function renderRecap(y,m){const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let cells='';
@@ -151,15 +152,29 @@ const DOOD=[`<svg viewBox="0 0 60 60"><path d="M30 4l6 18 19 1-15 11 6 19-16-11-
  `<svg viewBox="0 0 60 60" fill="none" stroke="#3a6fd6" stroke-width="3.5" stroke-linecap="round"><path d="M30 6v48M6 30h48M13 13l34 34M47 13L13 47"/></svg>`,
  `<svg viewBox="0 0 70 40" fill="none" stroke="#1d1b20" stroke-width="3" stroke-linecap="round"><path d="M4 22c6-14 12 14 18 0s12 14 18 0 12 14 18 0"/></svg>`];
 const NOTE={10:['cozy season','slow days','more soon'],11:['december dump','slow days','more soon']};
-function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.length))return renderCalendarOld();
+let CALP=null;function calPool(){if(CALP)return CALP;
+ const rnd=(()=>{let x=20261116;return()=>(x=(x*1103515245+12345)%2147483648)/2147483648})();
+ const own={10:{},11:{}},used=new Set();
+ ALLPH.filter(i=>!i.v&&/^2026-1[12]-/.test(i.d)).forEach(i=>{const m=+i.d.slice(5,7)-1,d=+i.d.slice(8,10);if(!own[m][d]){own[m][d]=i;used.add(i.id)}});
+ const rest=ALLPH.filter(i=>!used.has(i.id));for(let i=rest.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+ const img=rest.filter(i=>!i.v),vid=rest.filter(i=>i.v);
+ /* each month: 4 videos spread through 26 pictures, then two polaroids; nothing is used twice */
+ const take=(m,o)=>{const a=img.slice(o,o+26),v=vid.slice(m===10?0:4,m===10?4:8);v.forEach((x,i)=>a.splice(3+i*7,0,x));return a};
+ CALP={own,fill:{10:take(10,0),11:take(11,26)},pol:{10:[img[52].id,img[53].id],11:[img[54].id,img[55].id]}};return CALP}
+function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&ALLPH.length))return renderCalendarOld();
  const days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),off=m===11?30:0,STK=Object.values(RECAP||{}).flat().filter(r=>r[1]==='cut').map(r=>r[0]);
- const blank=d=>(d*7+off)%9<2||(d+off)%11===0;let k=off,n=0,cells='';
+ const blank=d=>(d*7+off)%9<2||(d+off)%11===0;let n=0,cells='';
+ /* (v166) every photo day gets its own picture: the month's own photos on the day they were taken, the rest from the whole
+    camera roll (other months and trips), shuffled once so November and December never share a picture; a few days are short
+    silent video loops */
+ const P=calPool(),own=P.own[m]||{},fill=P.fill[m]||[];let k=0;
+ const cell=(it,d)=>it.v?`<div class="sb-d ph vd"><video muted loop playsinline preload="none" poster="assets/places/t/${it.id}.webp" data-src="assets/places/v/${it.id}.mp4"></video><b>${d}</b></div>`:`<div class="sb-d ph"><img loading="lazy" src="assets/places/t/${it.id}.webp" alt=""><b>${d}</b></div>`;
  for(let i=0;i<first;i++)cells+='<div class="sb-d out"></div>';
  for(let d=1;d<=days;d++){if(blank(d)){const st=STK[(n+(m===11?5:0))%Math.max(1,STK.length)],dz=DOOD[(d+off)%DOOD.length];
    cells+=`<div class="sb-d"><b>${d}</b>${n%2===0&&st?`<img class="sb-stk" src="assets/places/s/${st}.webp" alt="" style="--r:${((d*23)%17-8)}deg">`:`<i class="sb-dz" style="--r:${((d*13)%21-10)}deg">${dz}</i>`}</div>`;n++}
-  else{const id=A2[k++%A2.length];cells+=`<div class="sb-d ph"><img loading="lazy" src="assets/places/t/${id}.webp" alt=""><b>${d}</b></div>`}}
+  else{const it=own[d]||fill[k++%Math.max(1,fill.length)];if(it)cells+=cell(it,d)}}
  const tail=(7-((first+days)%7))%7;for(let i=0;i<tail;i++)cells+='<div class="sb-d out"></div>';
- const pol=A2[(off+7)%A2.length],pol2=A2[(off+19)%A2.length],nt=NOTE[m];
+ const pol=P.pol[m][0],pol2=P.pol[m][1],nt=NOTE[m];
  body.innerHTML=`<div class="nb-hd"><div><h2>Photo calendar</h2><p>A little scrapbook of my months.</p></div></div>
  <div class="sb"><div class="sb-paper"><i class="sb-clip"></i>
   <div class="sb-hd"><button data-cal="-1" aria-label="Previous month" ${m===10?'disabled':''}>‹</button><span class="sb-n">${pad(m+1)}</span><span class="sb-sp"></span><span class="sb-m">${MONTHS[m].toLowerCase()}</span><button data-cal="1" aria-label="Next month" ${m===11?'disabled':''}>›</button></div>
@@ -169,7 +184,9 @@ function renderCalendar(){const {y,m}=S.cal;if(!(y===2026&&(m===10||m===11)&&A2.
  </div>
  <figure class="sb-pol"><i class="sb-pc"></i><img src="assets/places/t/${pol}.webp" alt=""><figcaption>lately</figcaption></figure>
  <figure class="sb-pol sb-pol2"><img src="assets/places/t/${pol2}.webp" alt=""></figure>
- <div class="sb-note">${nt[1]}<br><small>${nt[2]}</small></div></div>`}
+ <div class="sb-note">${nt[1]}<br><small>${nt[2]}</small></div></div>`;calVids()}
+/* (v166) calendar videos load and play only while they are on screen */
+function calVids(){const vs=document.querySelectorAll('#nb .sb-d.vd video');if(!vs.length)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.2});vs.forEach(v=>io.observe(v))}
 function renderCalendarOld(OVR){const {y,m}=S.cal,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const map=OVR||dayPhotos();
  const keys=Object.keys(map).filter(k=>k.startsWith(`${y}-${pad(m+1)}`)).sort();const feat=keys.length?map[keys[keys.length-1]]:null;
  const nm=(m+1)%12,ny=m===11?y+1:y,nf=new Date(ny,nm,1).getDay(),nd=new Date(ny,nm+1,0).getDate();let mini='<tr>'+['S','M','T','W','T','F','S'].map(c=>`<td>${c}</td>`).join('')+'</tr><tr>';for(let i=0;i<nf;i++)mini+='<td></td>';for(let d=1;d<=nd;d++){mini+=`<td>${d}</td>`;if((nf+d)%7===0)mini+='</tr><tr>'}mini+='</tr>';
