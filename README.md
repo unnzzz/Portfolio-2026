@@ -188,6 +188,7 @@ It also works on GitHub Pages: set Pages to deploy from the `main` branch, root 
 | 2026-12-16 | v165 | Responsive pass on 16 screen sizes: cards never scroll inside themselves (finger, wheel or trackpad always moves the room), fit by trimming long lists then tightening; project files fit with buttons in view; compact contact form on short screens; passport stacked on phones (map above, photos below) |
 | 2026-12-16 | v166 | Calendar: every photo day has its own picture and November and December never share one (month photos on their real dates, the rest from the whole camera roll); a few silent looping video days |
 | 2026-12-16 | v167 | Calendar rebuilt by hand from Ann Arbor photos only; every photo, video and sticker used once across November and December; Chicago photo and mirror selfies left out |
+| 2026-12-17 | v168 | Bookshelf: Unhooking the Moon by Gregory Hughes (title was misspelled) with a rewritten review |
 | 2026-12-14 | v99: letter stickers removed from the project folders |
 
 

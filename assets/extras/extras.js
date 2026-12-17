@@ -1,7 +1,8 @@
 /* Room extras: reading list (with Substack), resume from the printer, the film slate you can draw on, and
    current obsessions.
-   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-16 (v161)
+   Author: Unnati Bukhariya · Created: 2026-12-15 · Last updated: 2026-12-17 (v168)
    Change history:
+   - 2026-12-17 (v168): book title fixed to Unhooking the Moon (Gregory Hughes) and its review rewritten.
    - 2026-12-16 (v161): Indian mythology and Folklore removed from the obsessions list (gameboy).
    - 2026-12-16 (v160): the painting card leads with two of her paintings (assets/hobbies/paint-0, paint-1).
    - 2026-12-16 (v150): bookshelf tabs are Read this year, My poems and My essays (all her own writing, plus
@@ -26,7 +27,7 @@
                         current obsessions board (placeholders until the list is added). */
 (()=>{
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BOOKS=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unlocking the Moon',''],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
+const BOOKS=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unhooking the Moon','Gregory Hughes'],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
 const SUBSTACK=null;/* (v120) the earlier link wasn't Unnati's; add hers here as {name,url,blurb} */
 /* (v128) Unnati's current obsessions: [topic, why I'm into it, a fun fact, icon used in the game] */
 /* (v136) hobbies board: [file key, title, line, number of photo stickers] */
@@ -53,10 +54,10 @@ const REV={
   ['Liesel steals her first book before she can read it. That is the heart of this novel: words as contraband, as shelter, as the one thing a war cannot ration. Zusak lets Death tell the story, and Death is tired, curious, a little in love with the colours of the sky.',
    'The sentences do strange, lovely things. Some of them hurt on purpose. Hans Hubermann and his accordion, Rudy and his lemon-coloured hair, a basement where a man paints over a book to write a new one. I knew how it would end. It still undid me.'],
   'Words can be stolen. They can also be the thing that saves you.'],
- 'Unlocking the Moon':['A book I read slowly, the way you open a window at night.',
-  ['Some books are loud about what they mean. This one is not. It works in the half-light, trusting the reader to sit with an image a little longer than is comfortable and to find the door in it on their own.',
-   'I came to it tired and left it rested, which is the rarest thing I can say about any book. It reminded me that wonder is a practice, not a mood, and that the moon has been there every night, waiting for someone to look up properly.'],
-  'Look up. Then look again.'],
+ 'Unhooking the Moon':['A road trip led by the funniest, strangest little girl I have met in a book.',
+  ['Marie, who goes by the Rat, and her big brother Bob leave Winnipeg for New York to find an uncle they barely know. She is fearless, rude in the best way and absolutely sure she knows how the world works. Bob mostly just tries to keep up.',
+   'It is funny for most of its pages and then it quietly breaks your heart. I loved how much it trusts a child to be wise, and how it lets love look like bickering on a long bus ride. I closed it wanting to call my family.'],
+  'Read it, then call your sibling.'],
  'Mahabharata':['Not a book so much as a whole sky of stories.',
   ['Everyone is right and everyone is wrong. That is what makes the Mahabharata feel more modern than most modern novels. Duty pulls against love, love pulls against justice, and even the gods cheat at dice. There are no clean heroes here, only people choosing, and paying.',
    'I grew up hearing these stories in pieces. Reading them whole is like stepping back far enough to see that the scattered stars were a constellation all along. In the middle of the battlefield sits the Gita, a pause in the war to ask what a person owes the world. It is still the best question I know.'],

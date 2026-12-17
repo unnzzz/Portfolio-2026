@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v165)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-17 (v168)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -2305,7 +2305,7 @@ hotspot('experience','ID cards · experience',[0,0,1],g=>{
  const mg=grp(b,0,3.4,-.5);lathe(mg,[[0,.001],[.07,0],[.075,.16],[.065,.16],[.06,.01],[0,.012]],'#d9402b');T(mg,.045,.012,'#d9402b',0,.08,.075,Math.PI*2).rotation.y=Math.PI/2}
 hotspot('shelf','Bookshelf · journal + books',[1,.25,.15],g=>{
  A.books=[];const P=['#1f1d22','#d9402b','#ffbf1f','#1f5cff','#2b2a2f','#f3efe8','#efe8da','#4f86ff'];
- const RB=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unlocking the Moon',''],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
+ const RB=[['The Vegetarian','Han Kang'],['Dracula','Bram Stoker'],['The Book Thief','Markus Zusak'],['Unhooking the Moon','Gregory Hughes'],['Mahabharata',''],['The God of Small Things','Arundhati Roy'],['Fahrenheit 451','Ray Bradbury'],['The Secret History','Donna Tartt'],['Kitchen Confidential','Anthony Bourdain']];
  const spine=(t,a,c,w,h)=>tex(Math.round(w*900),Math.round(h*900),(x,W,Hh)=>{x.fillStyle=c;x.fillRect(0,0,W,Hh);const dark=['#1f1d22','#2b2a2f','#d9402b','#1f5cff','#4f86ff'].includes(c);const ink=dark?'#f6f1e6':'#1d1b20';x.fillStyle=ink;x.globalAlpha=.85;x.fillRect(0,Hh*.06,W,3);x.fillRect(0,Hh*.94,W,3);x.globalAlpha=1;x.save();x.translate(W/2,Hh*.5);x.rotate(-Math.PI/2);x.textAlign='center';x.textBaseline='middle';let fs=Math.min(W*.42,46);x.font=`400 ${fs}px "Instrument Serif", Georgia, serif`;while(x.measureText(t).width>Hh*.66&&fs>12){fs--;x.font=`400 ${fs}px "Instrument Serif", Georgia, serif`}x.fillText(t,0,a?-W*.12:0);if(a){x.font=`600 ${Math.min(W*.18,18)}px "Instrument Sans", Inter`;x.globalAlpha=.75;x.fillText(a.toUpperCase(),0,W*.26)}x.restore()});
  [[2.3,1,5],[1.2,0,9],[.1,0,8]].forEach(([y,diary,n],s)=>{let z=-3.02;for(let i=0;i<n;i++){const rb=s===1?RB[i]:null;const h=diary?.66:rb?.74+((i*37)%3)*.05:.6+((i*37+s*11)%5)*.06,w=diary?.15:rb?.15+((i*13)%3)*.015:.08+((i*13)%3)*.035;const c=P[(i+s*3)%P.length];const b=B(g,.5,h,w,c,-4.55,y+h/2,z+w/2,diary?.05:.018);b.userData.y0=b.position.y;A.books.push(b);
   if(diary)b.userData.act='journal';if(rb){b.userData.act='reading';const sp=pl(g,w-.012,h-.02,spine(rb[0],rb[1],c,w,h),-4.55+.252,y+h/2,z+w/2,Math.PI/2);{const st=sp.material.map;sp.material.emissive=new THREE.Color('#ffffff');sp.material.emissiveMap=st;sp.material.emissiveIntensity=.42}sp.userData.act='reading';b.userData.sp=sp}
@@ -3820,5 +3820,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v164): phones: More/Less toggle removed (cards always short, never scroll inside themselves, so swipes always move the room); cards between stops hidden instead of half see-through.
   - 2026-12-16 (v164): phones: solid cards; Work card lists all five jobs in full and a tapped job opens in a bottom sheet.
   - 2026-12-16 (v165): phones: cards use the height between the top bar and the bottom buttons and trim long lists by whole items so nothing is cut off; project files always fit with their buttons in view and never scroll inside themselves.
+  - 2026-12-17 (v168): bookshelf: Unhooking the Moon by Gregory Hughes (was misspelled Unlocking).
 -->
 </html>
