@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Unnati Bukhariya — portfolio (3D scroll room)
-  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v164)
+  Author: Unnati Bukhariya · Created: 2026-12-11 · Last updated: 2026-12-16 (v165)
   Full change history is at the end of this file.
 -->
 <html lang="en">
@@ -525,7 +525,6 @@ html.case-open :is(#gl,main,nav,#dots,#lights,#files,#scrollhint,#zoombtns,#pgri
 <style>/* (v164) phones: solid cards; the Work card lists every job in full, and tapping a job opens its details in a sheet from the bottom */
 @media (max-width:760px){
  main .card{background:var(--card)!important}
- #s-experience .card{max-height:64dvh!important}
  #exp .idrow{display:block!important;padding:10px 0!important;border-top:1px solid var(--hair,rgba(0,0,0,.08))}
  #exp .idrow:first-child{border-top:0}
  #exp .idtop{display:flex;align-items:center;gap:12px;position:relative;padding-right:22px}
@@ -551,6 +550,65 @@ html.case-open :is(#gl,main,nav,#dots,#lights,#files,#scrollhint,#zoombtns,#pgri
 #jobsheet li{position:relative;padding-left:16px;margin:0 0 11px;font-size:15px;line-height:1.5}
 #jobsheet li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--ink,#141418);opacity:.5}
 #jobsheet .x{all:unset;cursor:pointer;display:block;margin:18px auto 0;padding:11px 22px;border-radius:999px;background:var(--ink,#141418);color:#fff;font:600 14px/1 Inter,sans-serif}
+</style>
+<style>/* (v165) phones: a project file always fits the screen with its buttons in view (the picture shrinks to make room)
+   and never scrolls inside itself, so a swipe anywhere on it moves the room */
+@media (max-width:860px){
+ .file{padding:60px 10px 64px!important}.file::before{top:40px!important}
+ .f-paper{display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:10px!important;padding:16px 16px 14px!important;touch-action:pan-y}
+ .f-paper>*,.f-left>*{flex-shrink:0}
+ .f-lab{margin:0!important}
+ .f-title{font-size:clamp(30px,9.6vw,46px)!important;line-height:1!important;margin:0!important}
+ .file .f-tag{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;max-height:none!important;margin:0!important;font-size:15px!important;line-height:1.4!important}
+ .f-col{order:2;flex:1 1 0!important;min-height:0!important;height:auto!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden}
+ .f-col .deck{width:auto!important;height:100%!important;max-width:100%!important;max-height:100%;margin:0!important;aspect-ratio:16/10!important;animation:none!important}
+ .f-col .f-m.dk{height:100%!important;width:100%!important}
+ .f-col .f-m.dk img,.f-col .f-m.dk video{width:100%!important;height:100%!important;object-fit:contain!important}
+ .f-facts{order:3;flex:none}
+ .f-notes{display:none!important}
+ .f-cta{order:4;flex:none!important;margin:0!important;flex-wrap:nowrap!important;gap:8px!important}
+ .f-cta .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding-left:12px!important;padding-right:12px!important;font-size:14px!important}
+}
+@media (max-width:860px) and (max-height:720px){.f-facts{display:none!important}.file .f-tag{-webkit-line-clamp:2!important}}
+</style>
+<style>/* (v165) phones: a card may use all the height between the top bar and the bottom buttons; if a long list still does not fit,
+   it shows fewer items (whole items, never half a line), and its buttons always stay in view */
+@media (max-width:760px){
+ main .st .card:not(.open),main .st .card{max-height:calc(100dvh - 140px)!important}
+ .fitcut{display:none!important}
+}
+@media (max-height:820px){main #s-outro .card{max-height:calc(100dvh - 100px)!important}}
+@media (max-height:640px){#s-outro [data-ubx=whiteboard]{display:none!important}}
+@media (max-height:760px){
+ #s-outro .cf{grid-template-columns:1fr 1fr;gap:6px!important}
+ #s-outro .cf label{font-size:12px;gap:3px}
+ #s-outro .cf label:nth-of-type(3),#s-outro .cf button,#s-outro .cf .cf-note{grid-column:1/-1}
+ #s-outro .cf input{padding:7px 9px!important;min-width:0}
+ #s-outro .cf textarea{min-height:44px!important;height:44px}
+}
+@media (max-width:760px) and (max-height:760px){main .st .card{padding:16px 18px 14px!important}main .card h2{margin-bottom:6px!important}#s-outro .cf textarea{min-height:40px!important;height:40px}#s-outro .cf{gap:6px!important}#s-outro .socials .btn{padding-top:9px!important;padding-bottom:9px!important}#s-outro .card>p:not(.k){font-size:14px}
+ #s-outro .cf{grid-template-columns:1fr 1fr;gap:8px!important}
+ #s-outro .cf label{font-size:12px;gap:3px}
+ #s-outro .cf label:nth-of-type(3),#s-outro .cf button,#s-outro .cf .cf-note{grid-column:1/-1}
+ #s-outro .cf input{padding:7px 9px!important;min-width:0}
+ #s-outro .cf textarea{min-height:58px!important;height:58px}
+ #s-outro .socials{margin-bottom:10px}
+ #s-outro>.card>p:not(.k){margin-bottom:10px}
+}
+</style>
+<style>/* (v165) touch screens of any size (tablets too): nothing inside a card scrolls on its own, so a swipe always moves the room */
+@media (pointer:coarse){main .st .card{overflow:hidden!important;overscroll-behavior:none}#ideas{overflow:visible!important;max-height:none!important}}
+</style>
+<style>/* (v165) every screen: a card never scrolls inside itself (a wheel, trackpad or finger on it always moves the room);
+   it fits by trimming long lists, then tightening (.tight) and shortening long paragraphs (.tighter) on short screens */
+main .st .card{overflow:hidden!important;overscroll-behavior:none}#ideas{overflow:visible!important;max-height:none!important}
+main .st .card.tight{padding-top:16px!important;padding-bottom:14px!important}
+main .st .card.tight h2{font-size:.88em;margin-bottom:6px!important}
+main .st .card.tight p{margin-top:0;margin-bottom:8px}
+main .st .card.tight .btn{padding-top:8px!important;padding-bottom:8px!important}
+main .st .card.tighter>p:not(.k):not(.roles2){display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+main .st .card.tighter .hint,main .st .card.tighter .note,main .st .card.tighter .idhint{display:none!important}
+.fitcut{display:none!important}
 </style>
 <div id="case" role="dialog" aria-modal="true" aria-label="Project"></div>
 
@@ -1755,6 +1813,22 @@ $('#exp').innerHTML=EXP.map((e,i)=>`<div class="idrow" data-i="${i}" tabindex="0
 /* (v110) hovering an ID card (or a row) opens that job's details in the written panel */
 window.expShow=i=>{document.querySelectorAll('#exp .idrow').forEach(r=>r.classList.toggle('on',+r.dataset.i===i))};
 $('#exp').addEventListener('pointerover',e=>{const r=e.target.closest('.idrow');if(r)expShow(+r.dataset.i)});
+
+/* (v165) phones: trim long lists inside a card, one whole item at a time from the end, until the card fits (no half-cut text) */
+{const PH=()=>true;
+ const SEL='.rows>*,ul>li,ol>li,#ideas>*,.achs>*,#pl>.sp,.lbx-recent>*';
+ const vis=e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed';
+ const fit=c=>{c.querySelectorAll('.fitcut').forEach(e=>e.classList.remove('fitcut'));c.classList.remove('tight','tighter');if(!PH()||!vis(c))return;let g=60;
+  while(c.scrollHeight>c.clientHeight+2&&g--){const cand=[...c.querySelectorAll(SEL)].filter(e=>!e.classList.contains('fitcut')&&vis(e)&&!e.closest('form')&&!e.querySelector('.btn.primary'));
+   const groups=new Map();cand.forEach(e=>{const p=e.parentElement;if(!groups.has(p))groups.set(p,[]);groups.get(p).push(e)});
+   /* take from the longest list, but always keep at least one item of each list */
+   let best=null;groups.forEach(l=>{if(l.length>1&&(!best||l.length>best.length))best=l});if(!best)break;best[best.length-1].classList.add('fitcut')}
+  /* still too tall (short screens): tighten spacing, then shorten long paragraphs */
+  if(c.scrollHeight>c.clientHeight+2)c.classList.add('tight');if(c.scrollHeight>c.clientHeight+2)c.classList.add('tighter')};
+ const fitAll=()=>document.querySelectorAll('main .st .card').forEach(fit);window.__fitCards=fitAll;
+ let t;const later=()=>{clearTimeout(t);t=setTimeout(fitAll,120)};addEventListener('resize',later);addEventListener('load',later);setTimeout(fitAll,1500);setTimeout(fitAll,5000);
+ document.querySelectorAll('main .st').forEach(st=>new MutationObserver(()=>{if(st.classList.contains('on'))fit(st.querySelector('.card'))}).observe(st,{attributes:true,attributeFilter:['class']}));
+ new MutationObserver(later).observe(document.querySelector('main'),{childList:true,subtree:true});}
 /* (v164) phones: a tapped job opens in a bottom sheet with its details */
 {const js=document.createElement('div');js.id='jobsheet';js.setAttribute('role','dialog');js.setAttribute('aria-modal','true');js.innerHTML='<div class="bg"></div><div class="sh"><div class="grab"></div><div class="in"></div><button class="x" type="button">Close</button></div>';document.body.appendChild(js);
  const close=()=>{js.classList.remove('on');setTimeout(()=>{if(!js.classList.contains('on'))js.style.display=''},330)};
@@ -3745,5 +3819,6 @@ window.__ldDone=true;setTimeout(()=>$('#load').classList.add('done'),60);setTime
   - 2026-12-16 (v163): new logo: "ub" inside a neon pink star on the navy tile (favicon, app icons, link preview).
   - 2026-12-16 (v164): phones: More/Less toggle removed (cards always short, never scroll inside themselves, so swipes always move the room); cards between stops hidden instead of half see-through.
   - 2026-12-16 (v164): phones: solid cards; Work card lists all five jobs in full and a tapped job opens in a bottom sheet.
+  - 2026-12-16 (v165): phones: cards use the height between the top bar and the bottom buttons and trim long lists by whole items so nothing is cut off; project files always fit with their buttons in view and never scroll inside themselves.
 -->
 </html>

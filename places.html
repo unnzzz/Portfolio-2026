@@ -1,12 +1,13 @@
 <!doctype html>
 <!--
   Places I've been: every trip pinned on a map, with all the photos and videos from it.
-  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v164)
+  Author: Unnati Bukhariya · Created: 2026-12-16 · Last updated: 2026-12-16 (v165)
   Change history:
   - 2026-12-16 (v135): Page created. Locations read from each photo's and video's GPS data; photos and videos grouped
                        into 14 places; a canvas where every photo is a tile that gathers on the map or into a heart,
                        star, "hi!", camera, spiral or timeline; each place has its photos and videos (videos play on hover). Shapes flow on their own (no buttons), including India with
                        Indore, her hometown.
+  - 2026-12-16 (v165): phones held upright: passport stacked instead, map page on top and photos page below, drawn sharper.
   - 2026-12-16 (v164): phones held upright: passport shown twice as big, swipe sideways between its two pages.
   - 2026-12-16 (v160): large photos load their own 480px picture so they stay sharp; removed 33 photos whose place
     was only guessed (no GPS and no place folder), two mirror selfies, two Miami mirror photos, and two paintings
@@ -136,6 +137,8 @@ const showPlace=()=>{};
    Hovering magnifies the photo under the pointer and gently pushes its neighbours aside (like a dock). */
 const cv=$('#cv'),x=cv.getContext('2d'),A=new Image();A.src='assets/places/atlas.webp';await A.decode().catch(()=>{});
 
+/* (v165) phones held upright: the passport is drawn at double resolution and shown stacked, map page above and photos page below */
+const PORT=document.documentElement.classList.contains('embed')&&matchMedia('(max-width:700px) and (orientation:portrait)').matches,K=PORT?2:1;if(PORT){cv.width=1200*K;cv.height=720*K;x.scale(K,K)}window.PORT_=PORT;
 const W=1200,H=720,AC=D.atlas.cols,IDX=Object.fromEntries(D.atlas.order.map((id,i)=>[id,i]));
 const nation=new Path2D(D.map.nation),borders=new Path2D(D.map.borders);
 const FX=430,FW=W-FX-30,FCX=FX+12+FW/2,FS=.9;                       /* the photo field on the right */
@@ -158,8 +161,8 @@ function stamp(g,cx,cy,r,col,top,big,bot,shape,rot){g.save();g.translate(cx,cy);
  g.textAlign='center';g.textBaseline='middle';g.font=`700 ${r*.22}px "Instrument Sans",sans-serif`;g.fillText(top.toUpperCase(),0,-r*.45);
  g.font=`800 ${r*.5}px "Instrument Sans",sans-serif`;g.fillText(big,0,r*.05);g.font=`700 ${r*.2}px "Instrument Sans",sans-serif`;g.fillText(bot.toUpperCase(),0,r*.52);
  g.textBaseline='alphabetic';g.restore()}
-const BG=document.createElement('canvas');BG.width=W;BG.height=H;
-function paintBG(){const g=BG.getContext('2d');g.clearRect(0,0,W,H);
+const BG=document.createElement('canvas');BG.width=W*K;BG.height=H*K;
+function paintBG(){const g=BG.getContext('2d');g.setTransform(K,0,0,K,0,0);g.clearRect(0,0,W,H);
  g.fillStyle='#22336a';g.beginPath();g.roundRect(0,0,W,H,26);g.fill();
  const page=(x0,x1)=>{g.save();g.beginPath();g.roundRect(x0,10,x1-x0,H-20,18);g.clip();g.fillStyle='#f4f1e6';g.fillRect(x0,0,x1-x0,H);
   g.strokeStyle='rgba(45,91,209,.075)';g.lineWidth=1;for(let k=0;k<34;k++){g.beginPath();for(let xx=x0;xx<=x1;xx+=6){const yy=20+k*21+Math.sin(xx*.021+k*.7)*9+Math.sin(xx*.006+k)*6;xx===x0?g.moveTo(xx,yy):g.lineTo(xx,yy)}g.stroke()}
@@ -205,7 +208,7 @@ let si=0,sel=null,held=false,next=performance.now()+8000;const cap=$('#cap');
 const setCap=t=>{capT=t;cap.style.opacity=0;setTimeout(()=>{cap.textContent=t;cap.style.opacity=1},400)};
 const wave=()=>P.forEach(q=>{q.delay=performance.now()+(q.x-FX)/FW*700+Math.random()*250});
 const go=k=>{si=k%SEQ.length;SH[SEQ[si][0]]();setCap(SEQ[si][1]);wave()};
-const pick=p=>{sel=p;if(p){placeWall(p);setCap(`${p.name}, ${p.state} · ${p.items.length} ${p.items.length===1?'memory':'memories'} · ${span(p)}`);wave();showPlace(p)}else{go(si);showPlace(null)}};
+const pick=p=>{window.__selP=p;sel=p;if(p){placeWall(p);setCap(`${p.name}, ${p.state} · ${p.items.length} ${p.items.length===1?'memory':'memories'} · ${span(p)}`);wave();showPlace(p)}else{go(si);showPlace(null)}};
 window.__pickPlace=id=>pick(D.places.find(p=>p.id===id)||null);
 go(0);
 /* pointer */
@@ -217,9 +220,9 @@ const onMove=e=>{[mx,my]=toC(e);held=true;const tip=$('#tip');hovPin=null;{let b
 cv.addEventListener('pointerleave',()=>{mx=my=-1e4;held=false;hov=hovPin=null;$('#tip').style.display='none'});
 cv.addEventListener('click',e=>{onMove(e);if(hovPin){pick(sel===hovPin?null:hovPin);return}if(mx<FX&&sel)pick(null)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
-function frame(){requestAnimationFrame(frame);if(!vis)return;const now=performance.now(),T=now/1000;
+function frame(){requestAnimationFrame(frame);if(window.__portSetup&&!window.__portDone){window.__portDone=1;__portSetup()};if(!vis)return;const now=performance.now(),T=now/1000;
  if(!sel&&!held&&now>next){next=now+7000;go(si+1)}
- x.clearRect(0,0,W,H);x.drawImage(BG,0,0);
+ x.clearRect(0,0,W,H);x.drawImage(BG,0,0,W,H);
  /* the little map */
  x.fillStyle='#a9c6e8';x.beginPath();x.roundRect(MX-14,MY-34,975*MS+28,610*MS+62,16);x.fill();
  x.save();x.translate(MX,MY);x.scale(MS,MS);x.fillStyle='#f7f3ec';x.fill(nation);x.strokeStyle='rgba(58,111,214,.28)';x.lineWidth=1.2/MS;x.stroke(borders);x.strokeStyle='#3a6fd6';x.lineWidth=1.6/MS;x.stroke(nation);x.restore();
@@ -240,21 +243,41 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;const now=performan
   x.fillStyle='#fff';x.beginPath();x.arc(px,cy,R*.4,0,7);x.fill();x.globalAlpha=1;
   if(on||(!sel&&p.items.length>25))LBL.push([p.name,px,cy-R])});
  LBL.forEach(([n,px,ty])=>{x.font='600 12px "Instrument Sans",Inter,sans-serif';const w=x.measureText(n).width+16;x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.roundRect(px-w/2,ty-24,w,20,10);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(px-w/2,ty-26,w,20,10);x.fill();x.fillStyle='#1d1b20';x.fillText(n,px,ty-12)});
- x.font='600 11px "Instrument Sans",sans-serif';x.fillStyle='#24407a';x.textAlign='left';x.fillText(sel?'Click another pin, or empty map to see everything':'Click a pin to open that page',MX-6,MY+610*MS+44);
+ x.font='600 11px "Instrument Sans",sans-serif';x.fillStyle='#24407a';x.textAlign='left';x.fillText(PORT?(sel?'Tap another pin, or the map to see everything':'Tap a pin to open that page'):(sel?'Click another pin, or empty map to see everything':'Click a pin to open that page'),MX-6,MY+610*MS+44);
  if(!sel&&SEQ[si][0]==='india'){const ix=FCX+(INDORE[0]-W/2)*FS,iy=H/2+(INDORE[1]-H/2)*FS;x.fillStyle='#e0342b';x.beginPath();x.arc(ix,iy-20,7,0,7);x.fill();x.fillStyle='rgba(255,255,255,.95)';x.font='600 13px "Instrument Sans",sans-serif';x.textAlign='center';const w=x.measureText('Indore').width+14;x.beginPath();x.roundRect(ix-w/2,iy-50,w,21,10);x.fill();x.fillStyle='#1d1b20';x.fillText('Indore',ix,iy-35)}}
 frame();
 })();
 </script>
-<style>/* (v164) phones held upright: the passport is shown twice as big and you swipe sideways from the stamps page to the map page */
+<style>/* (v165) phones held upright: the passport stacked, map page on top and photos page below; you scroll down through it */
 @media (max-width:700px) and (orientation:portrait){
- html.embed .wrap{padding:10px 0 0!important}
- html.embed .stage{justify-content:flex-start!important;align-items:center;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 14px}
- html.embed .stage::-webkit-scrollbar{display:none}
- html.embed canvas{width:200vw!important;max-width:none!important;height:auto!important;flex:none;touch-action:pan-x pan-y}
- html.embed .swipe{display:block}
+ html.embed body{overflow:hidden}
+ html.embed .wrap{padding:0!important;height:100vh;height:100dvh;display:flex!important;flex-direction:column}
+ html.embed .stage{display:block!important;flex:1;min-height:0;overflow-y:auto!important;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:6px 12px 30px!important}
+ html.embed #cv{position:fixed!important;left:0;top:0;width:1200px!important;max-width:none!important;height:720px!important;opacity:0;pointer-events:none;z-index:-1}
+ #cv2{display:block;width:100%;height:auto;touch-action:pan-y;border-radius:14px}
+ html.embed #tip{display:none!important}
 }
-.swipe{display:none;text-align:center;font:600 13px/1 'Instrument Sans',Inter,sans-serif;color:rgba(255,255,255,.75);margin:14px 0 0;letter-spacing:.02em}
 </style>
-<script>(()=>{const st=document.querySelector('.stage');if(!st)return;const p=document.createElement('p');p.className='swipe';p.textContent='Swipe to turn the page →';st.after(p);st.addEventListener('scroll',()=>{p.textContent=st.scrollLeft>st.scrollWidth/4?'← Swipe back to the stamps':'Swipe to turn the page →'},{passive:true})})()</script>
+<script>window.__portSetup=()=>{const PORT=window.PORT_;
+ /* the notebook can load this page while it is still hidden, so check the shape again once it is shown */
+ const want=()=>document.documentElement.classList.contains('embed')&&innerWidth>0&&matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+ addEventListener('resize',()=>{clearTimeout(window.__pt);window.__pt=setTimeout(()=>{if(innerWidth>0&&want()!==PORT)location.reload()},150)});
+ if(!PORT)return;
+ const cv=document.getElementById('cv'),st=document.querySelector('.stage');
+ /* left page 12..430 (stamps and map) on top, scaled to the width of the right page 430..1188 (photos) below */
+ const L=[12,10,418,700],R=[430,10,758,700],M=12,CW=R[2]+M*2,s1=R[2]/L[2],TH=L[3]*s1,CH=M+TH+M+R[3]+M;
+ const c2=document.createElement('canvas');c2.id='cv2';c2.width=CW*2;c2.height=CH*2;c2.setAttribute('aria-label',cv.getAttribute('aria-label')||'');st.appendChild(c2);const g=c2.getContext('2d');g.scale(2,2);
+ const tick=()=>{requestAnimationFrame(tick);g.fillStyle='#22336a';g.fillRect(0,0,CW,CH);
+  g.drawImage(cv,L[0]*2,L[1]*2,L[2]*2,L[3]*2,M,M,R[2],TH);g.drawImage(cv,R[0]*2,R[1]*2,R[2]*2,R[3]*2,M,M+TH+M,R[2],R[3])};tick();
+ /* taps on the stacked view are passed to the real passport at the matching spot */
+ const map=e=>{const r=c2.getBoundingClientRect(),px=(e.clientX-r.left)*CW/r.width,py=(e.clientY-r.top)*CH/r.height,cr=cv.getBoundingClientRect();let X,Y;
+  if(py<M+TH){X=L[0]+(px-M)/s1;Y=L[1]+(py-M)/s1}else{X=R[0]+(px-M);Y=R[1]+(py-M-TH-M)}
+  return {clientX:cr.left+X*cr.width/1200,clientY:cr.top+Y*cr.height/720,realX:e.clientX,realY:e.clientY}};
+ const fwd=(type,e)=>{const m=map(e);const ev=new MouseEvent(type,{clientX:m.clientX,clientY:m.clientY,bubbles:true});cv.dispatchEvent(ev);const tip=document.getElementById('tip');if(tip&&tip.style.display==='block'){tip.style.left=m.realX+'px';tip.style.top=m.realY+'px'}};
+ c2.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')fwd('pointermove',e)});
+ c2.addEventListener('click',e=>{const was=window.__selName;fwd('click',e);const r=c2.getBoundingClientRect(),py=(e.clientY-r.top)*CH/r.height;
+  /* a pin tapped on the map: glide down to that place's photos */
+  if(py<M+TH)setTimeout(()=>{if(!window.__selP)return;const y=c2.offsetTop+(M+TH)*r.height/CH-8;if(st.scrollTop<y-40)st.scrollTo({top:y,behavior:'smooth'})},350)});c2.addEventListener('pointerleave',()=>cv.dispatchEvent(new MouseEvent('pointerleave')));
+}</script>
 </body>
 </html>
